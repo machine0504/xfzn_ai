@@ -61,6 +61,12 @@
 			 */
 			async submit() {
 				if(this.$refs.form.validate()){
+					// await this.http.post('/yzh-sfzsmyz',{
+					// 	grqch:this.formData.grqch,
+					// 	zjhm:this.formData.zjhm
+					// }).then(res=>{
+						
+					// })
 					await this.http.post('/user/assignWxUserToLxdh',this.formData).then(async res=>{
 						await this.http.post('/user/login',{openid:this.formData.openid}).then(res1=>{
 							uni.navigateTo({
