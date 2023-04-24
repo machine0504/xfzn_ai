@@ -1,9 +1,0 @@
-{
-  "navigationBarTitleText": "会话列表",
-  "enablePullDownRefresh": false,
-  "usingComponents": {
-    "uni-list": "/uni_modules/uni-list/components/uni-list/uni-list",
-    "uni-list-chat": "/uni_modules/uni-list/components/uni-list-chat/uni-list-chat",
-    "uni-load-more": "/uni_modules/uni-load-more/components/uni-load-more/uni-load-more"
-  }
-}

@@ -1,1 +1,0 @@
-<view><block wx:if="{{topShow}}"><view data-event-opts="{{[['tap',[['goTop']]]]}}" class="top" bindtap="__e"><uni-icons vue-id="7f0b9cf6-1" type="arrow-up" size="30" bind:__l="__l"></uni-icons></view></block></view>
