@@ -1,0 +1,26 @@
+<template>
+	<view>
+		<template v-if="aishow">
+			<web-view :src="url"></web-view>
+		</template>
+	</view>
+</template>
+<script>
+	export default{
+		data(){
+			return{
+				aishow:false,
+				url:`https://www.fangwinwin.com.cn?token=${uni.getStorageSync('uni-id-pages-userInfo').token}&timeStamp=${new Date().getTime()}`
+			}
+		},
+		created() {
+			if(uni.getStorageSync('uni-id-pages-userInfo').token){
+				this.aishow=true
+			}else{
+				uni.navigateTo({
+					url:'/uni_modules/uni-id-pages/pages/login/login-withoutpwd'
+				})
+			}
+		}
+	}
+</script>

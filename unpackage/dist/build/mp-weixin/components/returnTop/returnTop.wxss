@@ -1,0 +1,1 @@
+.top{height:80rpx;width:80rpx;text-align:center;line-height:80rpx;border-radius:50%;background-color:hsla(0,0%,100%,.8);border:1rpx solid #ddd;position:fixed;z-index:999;right:44rpx;bottom:124rpx;-webkit-animation:heart .3s;animation:heart .3s}@-webkit-keyframes heart{0%{right:-44rpx}100%{right:44rpx}}@keyframes heart{0%{right:-44rpx}100%{right:44rpx}}

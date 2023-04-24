@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "uni-im-msg-list": "/uni_modules/uni-im/components/uni-im-msg-list/uni-im-msg-list",
+    "uni-im-icons": "/uni_modules/uni-im/components/uni-im-icons/uni-im-icons",
+    "uni-im-sound": "/uni_modules/uni-im/components/uni-im-sound/uni-im-sound",
+    "uni-im-control": "/uni_modules/uni-im/components/uni-im-control/uni-im-control"
+  }
+}

@@ -1,0 +1,13 @@
+view,
+label,
+swiper-item,
+scroll-view{display:flex;flex-direction:column;flex-shrink:0;flex-grow:0;flex-basis:auto;align-items:stretch;align-content:flex-start}view,
+image,
+input,
+scroll-view,
+swiper,
+swiper-item,
+text,
+textarea,
+video{position:relative;border:0 solid #000;box-sizing:border-box}swiper-item{position:absolute}button{margin:0}page.data-v-aa0b8638,
+.pages.data-v-aa0b8638{width:750rpx;flex:1;background-color:#efefef}.usersInfo.data-v-aa0b8638{flex-direction:row;padding:10px 0;margin-bottom:8px;background-color:#fff;flex-wrap:wrap}.item.data-v-aa0b8638{width:150rpx;margin:5px 0;align-items:center;justify-content:center;position:relative}.minus-filled.data-v-aa0b8638{position:absolute;top:0;right:5px}.avatar.data-v-aa0b8638{width:100rpx;height:100rpx;border-radius:10px}.nickname.data-v-aa0b8638{width:150rpx;text-align:center;font-size:14px;color:#666;padding:0 16rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;lines:1}.logo.data-v-aa0b8638{width:50px;height:50px}.invite-box.data-v-aa0b8638{align-items:center}.invite.data-v-aa0b8638{width:100rpx;height:100rpx;margin:5px 0;justify-content:center;border-radius:10px;background-color:#efefef}.exitGroup.data-v-aa0b8638{margin:10px 0;background-color:#fff;padding:6px 0;color:#e64141;border-radius:0}.exitGroup.data-v-aa0b8638::after{display:none}.introduction.data-v-aa0b8638{color:#666;max-width:560rpx;font-size:14px}.join_option.data-v-aa0b8638{color:#666;font-size:14px}.slot-code.data-v-aa0b8638{align-items:center;flex-direction:row}.group-code.data-v-aa0b8638{width:50rpx;height:50rpx;margin-left:10rpx}

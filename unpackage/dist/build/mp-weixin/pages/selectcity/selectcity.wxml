@@ -1,0 +1,1 @@
+<view style="width:100%;height:auto;"><uni-data-picker class="vue-ref" vue-id="7638f4e0-1" self-field="code" parent-field="parent_code" collection="opendb-city-china" field="code as value,name as text" placeholder="请选择地区" data-ref="data_picker" data-event-opts="{{[['^change',[['getCity']]]]}}" bind:change="__e" bind:__l="__l"></uni-data-picker></view>

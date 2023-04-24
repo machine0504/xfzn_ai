@@ -1,0 +1,1001 @@
+<template>
+	<view id="page">
+		<!-- <uni-list>
+			<uni-list-item title="新的朋友" thumb="/static/im-conversation/add.jpg" to="./add/add"></uni-list-item>
+		</uni-list> -->
+
+		<!-- #ifdef H5 -->
+		<match-media min-width="960">
+			<!-- 底部版权声明栏 -->
+			<text id="about">欢迎体验基于uni-push2.0的uni-im</text>
+			<!-- 布局最左侧 菜单栏 -->
+			<view id="left-tabbar">
+				<cloud-image class="avatar toUcenter" @click="toUcenter" :src="avatarUrl" width="50px" height="50px"
+					borderRadius="100px"></cloud-image>
+				<!-- {{currentUserInfo.username}} -->
+				<uni-icons @click="showPopupView = false" class="toChat" :color="showPopupView?'#c5c5c5':'#5fc08e'"
+					size="36" type="chatbubble-filled"></uni-icons>
+				<uni-badge size="small" :text="unreadSystemNoticeCount" absolute="rightTop" type="error">
+					<uni-icons @click="showPopupView = true" class="toUcenter"
+						:color="showPopupView?'#5fc08e':'#c5c5c5'" size="36" type="staff-filled"></uni-icons>
+				</uni-badge>
+
+			</view>
+		</match-media>
+		<!-- #endif -->
+		<!-- 会话列表 -->
+		<view id="conversation">
+			<!-- #ifdef H5 -->
+			<!-- 搜索会话用户、聊天记录... -->
+			<match-media min-width="960">
+				<view id="search-bar-box">
+					<uni-search-bar class="search-bar" radius="5" placeholder="搜索" clearButton="auto"
+						cancelButton="none" @confirm="search"></uni-search-bar>
+					<uni-icons @click="addUser" color="#848386" size="26" type="plus"></uni-icons>
+				</view>
+			</match-media>
+			<!-- #endif -->
+			<!-- #ifdef H5 -->
+			<view id="showPopupView1" v-show="isWidescreen && showPopupView">
+				<uni-im-contacts @clickMenu="clickMenu" id="uni-im-contacts"></uni-im-contacts>
+			</view>
+			<scroll-view id="user-list-box" scroll-y="true" @scrolltolower="loadMore()">
+				<!-- #endif -->
+				<!-- 会话用户列表 -->
+				<uni-list class="user-list" :style="{'height':wHeight,'width':'750rpx'}">
+					<uni-list-chat v-for="(item,index) in conversationList" :key="item.id"
+						:showBadge="item.unread_count>0" :badgeText="item.unread_count" link :title="item.title"
+						class="item user-list-item" :class="{active:currentConversationId==item.id}"
+						:note="item.last_msg_note"
+						:avatar="item.avatar_file&&item.avatar_file.url ? item.avatar_file.url : '/uni_modules/uni-im/static/avatarUrl.png'"
+						@click="toChat(item.id)" direction="column" :time="formatTime(item.update_time)">
+						<template v-slot:header>
+							<text class="group-icon" v-if="item.group_id">群</text>
+						</template>
+					</uni-list-chat>
+					<!-- #ifdef APP-NVUE -->
+					<!-- nvue端appear（元素一旦显示在可视窗口中）就触发加载更多。-->
+					<cell v-if="conversationList.length" @appear="loadMore()"></cell>
+					<!-- #endif -->
+				</uni-list>
+
+				<uni-load-more :contentText='{contentrefresh: "正在加载...",contentnomore: "没有会话数据"}' class="tip"
+					v-if="!conversationList.length" :status="getConversationReady?'noMore':'loading'"></uni-load-more>
+
+				<!-- #ifdef H5 -->
+			</scroll-view>
+			<!-- #endif -->
+
+		</view>
+		<!-- #ifdef H5 -->
+		<match-media min-width="960" v-if="isWidescreen">
+			<!-- 聊天窗口 -->
+			<view id="chat-view-box">
+				<view id="chat-header">
+					<!-- 群标题 -->
+					<block v-if="currentConversationId">
+						<text :selectable="true">{{conversationDatas[currentConversationId] ? conversationDatas[currentConversationId].title :''}}</text>
+					</block>
+				</view>
+				<view id="chat-view">
+					<chat-view v-if="!showPopupView" ref="chat-view"></chat-view>
+				</view>
+				<view v-if="!currentConversationId" class="null-ccid-tip">
+					<text class="null-ccid-tip-text">未选择会话对象</text>
+				</view>
+			</view>
+			<view id="showPopupView2" v-show="showPopupView">
+				<view class="view2-title-box">{{view2Title}}</view>
+				<component ref="autoComponent" :is="componentName"></component>
+			</view>
+		</match-media>
+		<!-- #endif -->
+	</view>
+</template>
+
+<script>
+	const db = uniCloud.database();
+	// #ifdef H5
+	import chatView from '@/uni_modules/uni-im/pages/chat/chat';
+	// #endif
+	import uniImUtils from '@/uni_modules/uni-im/common/utils.js';
+	import {
+		store as uniIdStore,
+		mutations as uniIdMutations
+	} from '@/uni_modules/uni-id-pages/common/store.js';
+
+	import contacts from '@/uni_modules/uni-im/pages/contacts/contacts';
+
+	// #ifdef H5
+	import systemNotice from '@/uni_modules/uni-im/pages/contacts/systemNotice/systemNotice';
+	import addPeopleGroups from '@/uni_modules/uni-im/pages/contacts/addPeopleGroups/addPeopleGroups';
+	import groupList from '@/uni_modules/uni-im/pages/contacts/groupList/groupList';
+	import createGroup from '@/uni_modules/uni-im/pages/contacts/createGroup/createGroup';
+	// #endif
+
+	let lastConversationId = false
+	import {
+		mapState,
+		mapMutations,
+		mapGetters,
+		mapActions
+	} from 'vuex';
+	export default {
+		data() {
+			return {
+				wHeight: 'auto',
+				isWidescreen: false,
+				userInfo: {},
+				componentName: 'uni-im-addPeopleGroups', //通过动态组件引入页面在pc端显示
+				view2Title: '加人/加群',
+				showPopupView: false,
+				getConversationReady: false,
+				noTabbar: false // 演示没有tabbar的效果
+			};
+		},
+		// #ifdef H5
+		components: {
+			chatView,
+			"uni-im-contacts": contacts,
+			"uni-im-systemNotice": systemNotice,
+			"uni-im-addPeopleGroups": addPeopleGroups,
+			"uni-im-groupList": groupList,
+			"uni-im-createGroup": createGroup,
+		},
+		// #endif
+		watch: {
+			isWidescreen(isWidescreen) {
+				this.setStyle()
+				if (!this.noTabbar) {
+					if (isWidescreen) {
+						uni.hideTabBar()
+					} else {
+						uni.showTabBar()
+					}
+				}
+			},
+			unread_count(unread_count) {
+				console.log({
+					unread_count
+				});
+				if (unread_count == 0) {
+					try {
+						uni.removeTabBarBadge({
+							index: 0,
+							complete: (e) => {
+								console.log(e)
+							}
+						})
+					} catch (e) {
+						//TODO handle the exception
+					}
+				} else {
+					try {
+						uni.setTabBarBadge({
+							index: 0,
+							text: unread_count + '',
+							complete: (e) => {
+								// console.log(e)
+							}
+						})
+					} catch (e) {
+						//TODO handle the exception
+					}
+				}
+			},
+			showPopupView(showPopupView) {
+				if (showPopupView) {
+					lastConversationId = this.currentConversationId
+					this.setCurrentConversationId(false);
+				} else {
+					this.setCurrentConversationId(lastConversationId);
+					this.$nextTick(() => {
+						this.toChat(lastConversationId)
+					})
+				}
+			}
+		},
+		computed: {
+			...mapState({
+				//当前正在对话端用户ID，实现pc端高亮效果
+				currentConversationId: state => state.uniIm.currentConversationId,
+				timestamp: state => state.uniIm.timestamp,
+				conversationDatas: state => state.uniIm.conversationDatas
+			}),
+			...mapGetters({
+				conversationList: 'uniIm/conversationList',
+				unread_count: 'uniIm/unread_count',
+				systemNoticeDatas: "uniIm/systemNoticeDatas"
+			}),
+			unreadSystemNoticeCount() {
+				return this.systemNoticeDatas().reduce((sum, item) => {
+					// console.log(item);
+					if (!item.is_read) {
+						sum++
+					}
+					return sum
+				}, 0)
+			},
+			currentUserInfo() {
+				return uniIdStore.userInfo
+			},
+			avatarUrl() {
+				if (this.currentUserInfo.avatar_file && this.currentUserInfo.avatar_file.url) {
+					return this.currentUserInfo.avatar_file.url
+				}
+				return '/uni_modules/uni-im/static/avatarUrl.png'
+			}
+		},
+		async onShow() {
+			// #ifdef H5
+			this.setStyle()
+			// #endif
+		},
+		beforeCreate() {},
+		created() {
+			// #ifdef H5
+			const mediaQueryOb = uni.createMediaQueryObserver(this)
+			mediaQueryOb.observe({
+				minWidth: 960
+			}, matches => {
+				this.isWidescreen = matches;
+			})
+			// #endif
+
+			// #ifdef APP-NVUE
+			this.wHeight = uni.getSystemInfoSync().windowHeight + 'px'
+			// #endif
+		},
+		async onLoad(param) {
+			let {
+				token,
+				user_id,
+				goods,
+				conversation_id,
+				noTabbar
+			} = param
+
+			this.noTabbar = noTabbar
+			// 发布新版本后，清理旧版本下的storage避免脏数据引发问题
+			let version = '2023.02.15.02'
+			if (uni.getStorageSync('uni-im-storage-version') != version) {
+				let data = uni.getStorageInfoSync();
+				// console.log('data.keys', JSON.stringify(data.keys));
+				data.keys.forEach(item => {
+					if (item.includes('uni-im-msg:') || item.includes('uni-im-conversation')) {
+						// console.log(item);
+						uni.removeStorageSync(item);
+					}
+				});
+				uni.setStorageSync('uni-im-storage-version', version)
+			}
+
+
+			if (token) {
+				// #ifdef H5
+				//删除地址栏的token，且不刷新页面
+				history.pushState({}, '', '/#/');
+				// #endif
+				//来源三方系统登录的token
+				const uniImCo = uniCloud.importObject("uni-im-co", {
+					loadingOptions: {
+						title: '登录中'
+					}
+				})
+				let res = await uniImCo.loginWithJWT(token) // 这里改成你自己的登录接口
+				await uniIdMutations.updateUserInfo()
+			}else if(uniCloud.getCurrentUserInfo().tokenExpired < Date.now()){
+				console.info('当前用户的登录状态无效，将自动跳转至登录页面。',param)
+				let url = '/uni_modules/uni-id-pages/pages/login/login-withpwd?uniIdRedirectUrl='
+				let paramString = '/uni_modules/uni-im/pages/index/index?'
+				for (let key in param) {
+					paramString += `${key}=${param[key]}&`
+				}
+				paramString = paramString.substring(0,paramString.length-1) //携带参数，实现登录成功后 跳回首页时传回
+				url += encodeURIComponent(paramString) 
+				uni.reLaunch({url})
+			}
+
+			this.$nextTick(() => {
+				this.init({
+					user_id,
+					goods,
+					conversation_id
+				})
+			})
+			
+			this.onLoginSuccess = async()=>{
+				this.init({
+					user_id,
+					goods,
+					conversation_id
+				})
+			}
+			
+			uni.$on('uni-id-pages-login-success',this.onLoginSuccess)
+
+			uni.$on('uni-im-toChat', param => {
+				this.showPopupView = false
+				this.toChat(param)
+			})
+		},
+		onReady() {
+			// #ifdef H5
+			// 判断是否为宽屏显示
+			uni.createMediaQueryObserver(this)
+			   .observe(
+					{
+						minWidth: 960
+					},
+					isWidescreen => {
+						this.$store.commit('uniIm/setState',{isWidescreen})
+					}
+				)
+			let systemInfo = uni.getSystemInfoSync()
+			this.$store.commit('uniIm/setState',{systemInfo})
+			// console.log('systemInfo',systemInfo);
+			if(!['edge','chrome','safari'].includes(systemInfo.browserName)){
+				let newElement = document.createElement('div')
+				newElement.innerHTML = `
+				<div style="background: #fff9ea;color: #ff9a43;position: fixed;top: 0;left: 0;width: 100vw;padding: 15px;font-size: 18px;">
+					注意：本系统仅兼容chrome、edge、safari浏览器
+				</div>
+				`
+				document.body.appendChild(newElement)
+			}
+			// #endif
+		},
+		onUnload() {
+			uni.$off('uni-id-pages-login-success',this.onLoginSuccess)
+		},
+		onHide() {},
+		methods: {
+			...mapMutations({
+				setCurrentConversationId: 'uniIm/setCurrentConversationId',
+				updateConversation: 'uniIm/updateConversation'
+			}),
+			...mapActions({
+				// 加载更多会话数据
+				loadMore: 'uniIm/loadMoreConversation',
+				initConversationData: 'uniIm/initConversationData',
+				getConversation: 'uniIm/getConversation',
+				setMsgList: 'uniIm/setMsgList'
+			}),
+			onLoginSuccess(){
+				
+			},
+			clickMenu(data) {
+				// console.log('79879789798898798978789', data);
+				this.componentName = data.componentName
+
+				if (data.title) {
+					this.view2Title = data.title
+				}
+
+				if (data.param) {
+					this.$nextTick(() => {
+						this.$refs.autoComponent.setParam(data.param)
+					})
+				}
+				if (data.componentName == 'uni-im-createGroup') {
+					this.$nextTick(() => {
+						this.$refs.autoComponent.getFriendsData()
+					})
+				}
+			},
+			readQrCode() {
+				uni.scanCode({
+					complete: (e) => {
+						// console.log(e);
+						try {
+							let data = JSON.parse(e.result)
+							// console.log(data);
+							if (data.type == 'uni-im' && data.subType == "groupInfo") {
+
+							}
+						} catch (e) {
+							//TODO handle the exception
+						}
+					}
+				})
+			},
+			addNotice() {
+				this.$store.dispatch('uniIm/setMsgList', {
+					conversation_id: 'uni-im-system',
+					action: 'push',
+					data: {
+						"body": "加群申请" + Date.now(),
+						"type": "text",
+						"from_uid": "uni-im-system",
+						"is_read": false,
+						"create_time": Date.now(),
+						"conversation_id": "uni-im-system"
+					}
+				})
+			},
+			async init({
+				conversation_id,
+				user_id,
+				goods
+			}) {
+				// 初始化会话列表
+				// console.log('初始化会话列表',{
+				// 	conversation_id,
+				// 	user_id,
+				// 	goods
+				// });
+				await this.initConversationData()
+				this.getConversationReady = true
+				if (conversation_id) {
+					// console.log('conversation_id', conversation_id);
+					this.toChat(conversation_id)
+				} else if (user_id) {
+					//创建会话
+					const currentConversation = await this.getConversation({
+						friend_uid: user_id
+					})
+					// console.log('currentConversation', currentConversation);
+					// 当前用户给对方发个消息
+					this.toChat(currentConversation.id)
+				} else {
+					if (this.isWidescreen) {
+						let [firstConversation] = this.conversationList
+						if (firstConversation) {
+							setTimeout(() => {
+								this.toChat(firstConversation.id)
+							}, 100);
+						} else {
+							// uni.showModal({
+							// 	content: '没有任何会话，请先到用户列表选择用户',
+							// 	showCancel: false
+							// });
+						}
+					}
+				}
+
+				if (this.isWidescreen && goods) {
+					// console.log(goods);
+					if (typeof goods != 'object') {
+						goods = JSON.parse(goods)
+					}
+					const {
+						name,
+						url
+					} = goods
+					if (name && url) {
+						this.$refs['chat-view'].chatText = '【' + name + ':' + url + '】'
+					}
+				}
+			},
+			search(e) {
+				// console.log("search-e: " + JSON.stringify(e));
+				uni.showToast({
+					title: '加好友功能入口，暂时在左侧菜单的通讯录中',
+					icon: 'none',
+					duration: 3000
+				});
+			},
+			addUser() {
+				uni.showToast({
+					title: '加好友功能入口，暂时在左侧菜单的通讯录中',
+					icon: 'none',
+					duration: 3000
+				});
+			},
+			toChat(param) {
+				let conversation_id = ''
+				if (typeof param == 'string') {
+					conversation_id = param
+				} else {
+					if (param.conversation_id) {
+						conversation_id = param.conversation_id
+					}
+					if (param.group_id) {
+						conversation_id = 'group_' + param.group_id
+					}
+					if (param.user_id || param.friend_uid) {
+						conversation_id = uniImUtils.getConversationId(param.user_id || param.friend_uid)
+					}
+				}
+				// console.log('toChat',{conversation_id,'isWidescreen':this.isWidescreen});
+				this.setCurrentConversationId(conversation_id);
+				if (this.isWidescreen) { //若为宽屏，则触发右侧详情页的自定义事件，通知右侧窗体刷新详情
+					if (this.$refs['chat-view']) {
+						this.$refs['chat-view'].load(conversation_id)
+					}
+				} else { // 若为窄屏，则打开新窗体，在新窗体打开详情页面
+					uni.navigateTo({
+						url: '/uni_modules/uni-im/pages/chat/chat?conversation_id=' + conversation_id,
+						animationDuration: 300
+					})
+				}
+			},
+			toUcenter() {
+				uni.navigateTo({
+					url: '/uni_modules/uni-id-pages/pages/userinfo/userinfo?showLoginManage=true',
+					complete(e) {
+						console.log("e: " + JSON.stringify(e));
+					}
+				})
+			},
+			formatTime(timestamp) {
+				return uniImUtils.formatTime(timestamp)
+			},
+			setStyle() {
+				// #ifdef H5
+				/* 删除页面的占位元素 */
+				let conversationChildDom = document.querySelector(
+					'uni-page[data-page="uni_modules/uni-im/pages/index/index"]')
+				if (!conversationChildDom) {
+					return
+				}
+				let conversationDom = conversationChildDom.parentElement
+				if (!conversationDom) {
+					// token无效会被重新定向到登录页面时，找不到conversationDom
+					return
+				}
+
+				const oldClassName = 'uni-body uni_modules-uni-im-pages-index-index'
+				let uniPageBodyDom = conversationDom.querySelector('uni-page-body'),
+					uniPageHeadDom = conversationDom.querySelector('.uni-page-head'),
+					uniPlaceholderDom = conversationDom.querySelector('.uni-placeholder'),
+					uniPageDom = conversationDom.querySelector('uni-page')
+				if (this.isWidescreen) {
+					if (uniPageBodyDom) {
+						uniPageBodyDom.style.background = 'none'
+					}
+					if (uniPageHeadDom) {
+						uniPageHeadDom.style.display = 'none'
+					}
+					if (uniPlaceholderDom) {
+						uniPlaceholderDom.style.display = 'none'
+					}
+					if (uniPageDom) {
+						uniPageDom.style.transform = 'scale(0.86) translateY(-30px)';
+					}
+					conversationDom.className = oldClassName + ' uni-im-dark'
+				} else {
+					if (uniPageHeadDom) {
+						uniPageHeadDom.style.display = 'flex'
+					}
+					if (uniPlaceholderDom) {
+						uniPlaceholderDom.style.display = 'flex'
+					}
+					if (uniPageDom) {
+						uniPageDom.style.transform = 'scale(1)';
+					}
+					conversationDom.className = oldClassName
+				}
+				// #endif
+			}
+		},
+		async onReachBottom() {
+			await this.loadMore()
+		},
+		onNavigationBarButtonTap(e) {
+			// console.log(e);
+			if (e.index) {
+				let data = uni.getStorageInfoSync();
+				// console.log('data.keys', JSON.stringify(data.keys));
+				data.keys.forEach(item => {
+					if (item.includes('uni-im-msg:') || item.includes('uni-im-conversation')) {
+						// console.log(item);
+						uni.removeStorageSync(item);
+						// console.log(uni.getStorageSync(item));
+					}
+				});
+				uni.showToast({
+					title: 'clear storage ok',
+					icon: 'none'
+				});
+			} else {
+				uni.navigateTo({
+					url: '/uni_modules/uni-id-pages/pages/userinfo/userinfo',
+					complete: e => {
+						console.log(e);
+					}
+				});
+			}
+		},
+	}
+</script>
+
+<style lang="scss" scoped>
+	/* #ifndef APP-NVUE */
+	#page {
+		justify-content: center;
+	}
+
+	#page,
+	view {
+		display: flex;
+		flex-direction: row;
+	}
+
+	view,
+	scroll-view {
+		display: flex;
+		flex-direction: column;
+	}
+
+	/* #endif */
+
+	/* #ifdef H5 */
+	#conversation {
+		/* #ifdef VUE2 */
+		flex: 1;
+		/* #endif */
+		// background-color: #f6f6f6;
+		border-right: solid 1px #dededd;
+	}
+
+	#user-list-box {
+		height: calc(100vh - 94px);
+	}
+
+	@media screen and (min-width: 960px) {
+
+		#page,
+		page {
+			background-color: #2e2e3e;
+		}
+
+		#user-list-box {
+			width: 299px;
+		}
+
+		#left-tabbar {
+			display: flex;
+			width: 68px;
+			height: 100vh;
+			background-color: #ECECEC;
+			border-radius: 15px 0 0 15px;
+			align-items: center;
+			padding: 10vh 0;
+		}
+
+		#left-tabbar>* {
+			margin-bottom: 44px;
+			// cursor: pointer; //插件市场客服系统隐藏
+		}
+
+		#left-tabbar ::v-deep .uni-icons {
+			width: 38px;
+			height: 38px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		#left-tabbar ::v-deep .uni-icons:hover {
+			// box-shadow: 0 0 10px #CCCCCC; //插件市场客服系统隐藏
+			// border: solid 1px #FFF;
+			border-radius: 5px;
+		}
+		
+		.toUcenter{
+			cursor: pointer;
+		}
+
+		.avatar {
+			border: solid 1px #FFF;
+			box-sizing: content-box;
+		}
+
+		#conversation {
+			width: 300px;
+			height: 100vh;
+			bottom: 0;
+			z-index: 900;
+			background-color: #FFF;
+		}
+
+		#user-list-box {
+			height: calc(100vh - 70px);
+		}
+
+		#user-list-box .user-list {
+			width: 100% !important;
+		}
+
+		#chat-view-box {
+			height: 100vh;
+			width: 660px;
+			border-radius: 0 10px 10px 0;
+			overflow: hidden;
+			background-color: #FFF;
+			position: relative;
+		}
+
+		.null-ccid-tip {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 660px;
+			z-index: 999;
+			height: 100vh;
+			background: rgba(0, 0, 0, 0.1);
+			align-items: center;
+		}
+
+		.null-ccid-tip-text {
+			margin-top: 260px;
+		}
+
+		#chat-header {
+			padding: 15px;
+			display: flex;
+			align-items: center;
+			flex-direction: row;
+			height: 70px;
+			width: 100%;
+			z-index: 99;
+			background-color: #FFF;
+		}
+
+		#chat-view {
+			background-color: #f8f8f8;
+			flex: 1;
+			// margin-top: -30px;
+		}
+
+		#chat-view ::v-deep uni-scroll-view {
+			height: calc(100vh - 270px);
+		}
+
+		#chat-view ::v-deep uni-scroll-view .msg-box {
+			padding-left: 20px;
+			padding-right: 30px;
+		}
+
+		#chat-view ::v-deep #list {
+			margin-bottom: 5px;
+		}
+
+		#chat-view ::v-deep .page {
+			width: 660px;
+		}
+
+		// pc端不用占位符,因为头部是虚拟的
+		#chat-view ::v-deep .msg-list-box {
+			margin-top: 0;
+		}
+
+		#chat-view ::v-deep .page * {
+			max-width: 660px !important;
+		}
+
+		#chat-view ::v-deep .unread_count {
+			position: fixed;
+			left: -25px;
+			top: 180px;
+			flex-direction: row;
+			height: 16px;
+			line-height: 16px;
+			justify-content: center;
+			align-items: center;
+			background-color: #ff5a5f;
+			border-radius: 0;
+			color: #FFF;
+			border-radius: 100px;
+			padding: 4px;
+			font-size: 10px;
+		}
+
+		#chat-view ::v-deep .chat-foot {
+			border-radius: 0 0 10px 0;
+		}
+
+		#conversation ::v-deep .uni-list--border,
+		#conversation ::v-deep .uni-list--border-top {
+			display: none;
+		}
+
+		/* #ifdef VUE3 && H5 */
+		::v-deep {
+
+			.formatTime,
+			.msg-list,
+			.msg-box,
+			.loadMore,
+			.tip-view {
+				width: 660px;
+			}
+		}
+
+		/* #endif */
+	}
+
+	@media screen and (max-width: 960px) {
+		// .uni-body {
+		// 	background-color: #fefefe;
+		// }
+	}
+
+	/* #endif */
+
+	/* #ifndef APP-NVUE */
+	::v-deep .uni-list--border-bottom {
+		display: none;
+	}
+
+	/* #endif */
+
+
+	.conversation-null {
+		justify-content: center;
+		align-items: center;
+		margin: 36rpx;
+		color: #999999;
+	}
+
+	/* #ifndef APP-NVUE */
+	.item {
+		cursor: pointer;
+	}
+
+	/* #endif */
+
+	.active {
+		background-color: #f8faf5;
+	}
+
+	/* #ifdef H5 */
+	#search-bar-box {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-direction: row;
+		height: 70px;
+	}
+
+	.search-bar {
+		z-index: 999;
+		width: 222px;
+		display: flex;
+		justify-content: center;
+		margin: 8px;
+	}
+
+	::v-deep .uni-searchbar__box {
+		border-radius: 5px;
+		background-color: #ECECEC !important;
+		height: 30px;
+		width: 100px;
+	}
+
+	.uni-searchbar {
+		// flex-direction: row;
+		padding: 0;
+	}
+
+	.uni-searchbar__box-search-input {
+		color: #efefef;
+	}
+
+	#about {
+		color: rgb(255, 255, 255);
+		position: fixed;
+		bottom: -60px;
+		left: calc(50% - 130px);
+		width: 300px;
+		text-align: center;
+		z-index: 999;
+	}
+
+	/* #endif */
+
+	.user-list-item {
+		position: relative;
+	}
+
+	.group-icon {
+		position: absolute;
+		top: 5px;
+		left: 90rpx;
+		background-color: #ea4938;
+		color: #FFFFFF;
+		font-size: 12px;
+		width: 16px;
+		height: 16px;
+		line-height: 16px;
+		text-align: center;
+	}
+
+	/* #ifdef H5 */
+	#showPopupView1 {
+		position: absolute;
+		top: 0;
+		z-index: 999;
+		width: 300px;
+		background-color: #FFFFFF;
+		height: 100vh;
+	}
+
+	// #showPopupView1 ::v-deep * {
+	// 	max-width: 300px;
+	// }
+
+	#showPopupView1 ::v-deep * :not(.user-list-item *) {
+		max-width: 300px;
+	}
+
+	#showPopupView1 ::v-deep .user-list-item {
+		max-width: 350px;
+	}
+
+	#showPopupView1 ::v-deep .user-list-item-scroll-view {
+		width: 300px;
+	}
+
+	#showPopupView2 {
+		position: absolute;
+		top: 0;
+		z-index: 999;
+		width: 660px;
+		background-color: #FFFFFF;
+		height: 100vh;
+		border-left: solid 1px #efefef;
+		overflow: scroll;
+	}
+
+	#showPopupView2 ::v-deep * {
+		max-width: 660px;
+	}
+
+	#showPopupView2 ::v-deep .uni-popup * {
+		max-width: 100vw;
+	}
+
+	#showPopupView2 ::v-deep .uni-popup [name=mask] {
+		background-color: transparent !important;
+	}
+
+	#showPopupView2 ::v-deep .uni-popup .uni-popup__wrapper.center:before {
+		content: '';
+		background: rgba(0, 0, 0, 0.5);
+		width: 1000vw;
+		height: 1000vw;
+		position: fixed;
+		display: flex;
+		top: -100vw;
+		left: -100vw;
+	}
+
+	#showPopupView2 ::v-deep .uni-navbar__content.uni-navbar--fixed.uni-navbar--border {
+		left: 305px;
+		width: 659px;
+	}
+
+	#showPopupView2 ::v-deep .uni-navbar__header-btns-left {
+		display: none;
+	}
+
+	.view2-title-box {
+		height: 60px;
+		justify-content: center;
+		padding-left: 20rpx;
+		font-size: 18px;
+		color: #666;
+		// margin-bottom: -40px;
+		z-index: 99;
+		background-color: #FFFFFF;
+		border-bottom: solid 1px #efefef;
+		position: sticky;
+		top: 0;
+	}
+
+	#showPopupView2 ::v-deep .container {
+		height: calc(100vh - 60px) !important;
+	}
+
+	#notice {
+		position: fixed;
+		top: 70px;
+		left: 304px;
+		z-index: 999;
+		width: 660px;
+	}
+
+	/* #endif */
+</style>

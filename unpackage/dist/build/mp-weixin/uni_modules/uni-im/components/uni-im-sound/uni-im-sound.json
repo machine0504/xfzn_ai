@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "uni-im-icons": "/uni_modules/uni-im/components/uni-im-icons/uni-im-icons"
+  }
+}
