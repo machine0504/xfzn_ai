@@ -82,6 +82,7 @@
 		}
 	},
 	"dependencies": {
+		"encryptlong": "^3.1.4",
 		"jsencrypt": "^3.3.2",
 		"qrcodejs2": "^0.0.2"
 	},

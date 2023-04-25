@@ -11,6 +11,10 @@
 			</uni-list-item>
 			<uni-list-item class="item" @click="bindMobile" title="手机号" :rightText="userInfo.grInfo&&userInfo.grInfo.lxdh||'未绑定'" link>
 			</uni-list-item>
+			<uni-list-item class="item" @click="setKhyh('')" title="开户银行" :rightText="userInfo.grInfo&&userInfo.grInfo.khyh||'未绑定'" link>
+			</uni-list-item>
+			<uni-list-item class="item" @click="setYhzh('')" title="银行账号" :rightText="userInfo.grInfo&&userInfo.grInfo.yhzh||'未绑定'" link>
+			</uni-list-item>
       <!-- 如未开通实人认证服务，可以将实名认证入口注释 -->
 			<uni-list-item class="item" @click="realNameVerify" title="实名认证" :rightText="realNameStatus !== 2 ? '未认证': '已认证'" link>
 			</uni-list-item>
@@ -20,14 +24,24 @@
 		<uni-list class="mt10">
 			<uni-list-item @click="deactivate" title="注销账号" link="navigateTo"></uni-list-item>
 		</uni-list>
-		<uni-popup ref="dialog" type="dialog" v-if="userInfo.grInfo">
+		<uni-popup ref="dialog" v-if="userInfo.grInfo">
 			<uni-popup-dialog mode="input" :value="userInfo.grInfo.grqch" @confirm="setGrqch"
 				title="设置姓名" placeholder="请输入姓名">
 			</uni-popup-dialog>
 		</uni-popup>
 		<uni-popup ref="dialog1" type="dialog" v-if="userInfo.grInfo">
-			<uni-popup-dialog mode="input" :value="userInfo.grInfo.zjhm" @confirm="setZjhm"
+			<uni-popup-dialog mode="input"  :value="userInfo.grInfo.zjhm" @confirm="setZjhm"
 				title="设置证件号码" placeholder="请输入证件号码">
+			</uni-popup-dialog>
+		</uni-popup>
+		<uni-popup ref="dialog2" type="dialog" v-if="userInfo.grInfo">
+			<uni-popup-dialog mode="input"  :value="userInfo.grInfo.khyh" @confirm="setKhyh"
+				title="设置证件号码" placeholder="请输入开户银行名称">
+			</uni-popup-dialog>
+		</uni-popup>
+		<uni-popup ref="dialog3" type="dialog" v-if="userInfo.grInfo">
+			<uni-popup-dialog mode="input"  :value="userInfo.grInfo.yhzh" @confirm="setYhzh"
+				title="设置证件号码" placeholder="请输入开户银行账号">
 			</uni-popup-dialog>
 		</uni-popup>
 		<uni-id-pages-bind-mobile ref="bind-mobile-by-sms" @success="bindMobileSuccess"></uni-id-pages-bind-mobile>
@@ -41,6 +55,7 @@
     store,
     mutations
   } from '@/uni_modules/uni-id-pages/common/store.js'
+  import rules from '../userinfo/wxbind/validator.js';
 	export default {
     computed: {
       userInfo() {
@@ -158,31 +173,95 @@
 							this.$refs.dialog.close()
 							mutations.setUserInfo({grInfo:res1,token:uni.getStorageSync('uni-id-pages-userInfo').token},true)
 						})
-					}).catch(err=>{
-						uni.showToast({
-							title:err,
-							icon:'none'
-						})
 					})
 				} else {
 					this.$refs.dialog.open()
 				}
 			},
-			setZjhm(zjhm){
+			async setZjhm(zjhm){
 				if (zjhm) {
-					this.http.post('/user/updateLoginedUserInfo',{
-						zjhm:zjhm,
-						grxh:uni.getStorageSync('uni-id-pages-userInfo').grInfo.grxh
-					}).then(res=>{
+					if(this.userInfo.grInfo.grqch){
+						await this.http.post('/call/adi/common',{
+							type:'get',
+							param:{
+								real_name:this.userInfo.grInfo.grqch,
+								id_card:zjhm
+							},
+							path:'/yzh-sfzsmyz'
+						}).then(async res0=>{
+							await this.http.post('/user/updateLoginedUserInfo',{
+								zjhm:zjhm,
+								grxh:uni.getStorageSync('uni-id-pages-userInfo').grInfo.grxh
+							}).then(async res=>{
+								console.log(res)
+								await this.http.post('/user/getLoginedUserInfo',{}).then(res1=>{
+									console.log('res1',res1)
+									this.$refs.dialog1.close()
+									mutations.setUserInfo({grInfo:res1,token:uni.getStorageSync('uni-id-pages-userInfo').token},true)
+								})
+							})
+						})
+					}else{
+						uni.showToast({
+							title:'请先完善姓名',
+							icon:'none',
+							duration:1500
+						})
+					}
+				} else {
+					this.$refs.dialog1.open()
+				}
+			},
+			async setKhyh(khyh) {
+				if (khyh) {
+					await this.http.put('/user/fill/bank',{
+						khyh:khyh,
+						yhzh:''
+					}).then(async res=>{
 						console.log(res)
-						this.http.post('/user/getLoginedUserInfo',{}).then(res1=>{
+						await this.http.post('/user/getLoginedUserInfo',{}).then(res1=>{
 							console.log('res1',res1)
-							this.$refs.dialog1.close()
+							this.$refs.dialog.close()
 							mutations.setUserInfo({grInfo:res1,token:uni.getStorageSync('uni-id-pages-userInfo').token},true)
 						})
 					})
 				} else {
-					this.$refs.dialog1.open()
+					this.$refs.dialog2.open()
+				}
+			},
+			async setYhzh(yhzh) {
+				if(this.userInfo.grInfo.khyh){
+					if (yhzh) {
+						await this.http.post('/call/adi/common',{
+							type:'get',
+							param:{
+								real_name:this.userInfo.grInfo.grqch,
+								id_card:zjhm,
+								card_no:yhzh
+							},
+							path:'/yzh-yhk3ysyz'
+						}).then(async res0=>{
+							await this.http.put('/user/fill/bank',{
+								yhzh:yhzh,
+								khyh:this.userInfo.grInfo.khyh
+							}).then(async res=>{
+								console.log(res)
+								await this.http.post('/user/getLoginedUserInfo',{}).then(res1=>{
+									console.log('res1',res1)
+									this.$refs.dialog.close()
+									mutations.setUserInfo({grInfo:res1,token:uni.getStorageSync('uni-id-pages-userInfo').token},true)
+								})
+							})
+						})
+					} else {
+						this.$refs.dialog3.open()
+					}
+				}else{
+					uni.showToast({
+						title:'请先完善开户银行名称',
+						icon:'none',
+						duration:1500
+					})
 				}
 			},
 			deactivate(){

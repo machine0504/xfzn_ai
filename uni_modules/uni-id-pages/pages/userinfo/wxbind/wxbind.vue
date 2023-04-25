@@ -94,6 +94,9 @@
 							// this.imgPath = base64Data;
 							this.http.post('/textorc/idcardOrc',{
 								idcardstr:base64Res.data
+							},{
+								//不加密
+								noencry:true
 							}).then(res=>{
 								this.formData.grqch=res.name.result
 								this.formData.zjhm=res.idcard_number.result
@@ -130,14 +133,15 @@
 						},
 						path:'/yzh-sfzsmyz'
 					}).then(async res=>{
-						await this.http.post('/user/assignWxUserToLxdh',this.formData).then(async res1=>{
-							await this.http.post('/user/login',{openid:this.formData.openid}).then(res2=>{
-								// uni.navigateTo({
-								// 	url:'/pages/index/index'
-								// })
-								mutations.loginSuccess(res2)
-								uni.navigateTo({
-									url:'/pages/ucenter/user-plus/user-plus'
+						await this.http.post('/user/assignWxUserToLxdh',this.formData,{noencry:true}).then(async res1=>{
+							await this.http.post('/user/login',{openid:this.formData.openid}).then(async res2=>{
+								await mutations.loginSuccess(res2)
+								await this.http.get('/user/get/vip/info').then(res3=>{
+									if(!res3.isVip){
+										uni.navigateTo({
+											url:'/pages/ucenter/user-plus/user-plus'
+										})
+									}
 								})
 							})
 						})

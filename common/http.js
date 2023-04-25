@@ -3,6 +3,7 @@ const encryptData=(data, publicKey='MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDLMA6e
 	  const encrypt = new JSEncrypt();
 	  encrypt.setPublicKey(publicKey);
 	  if(typeof data =='object'){
+		  console.log(123,data)
 		  let jsonStr=JSON.stringify(data)
 		  const encryptedData = encrypt.encrypt(jsonStr);
 		  return encryptedData;
@@ -24,7 +25,7 @@ function requestFn(method,url,data,config){
 		uni.request({
 			url: (url.indexOf('http')==0)?url:(baseUrl+url),
 			method:method,
-			data: data?method=='GET'?data:{
+			data: data?method=='GET'||config.noencry?data:{
 				encBody:encryptData(data)
 			}:{},
 			...config,

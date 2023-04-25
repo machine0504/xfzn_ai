@@ -4,10 +4,12 @@
 			
 			<view class="defaultAvatarUrl">
 				<template v-if="isVip">
-					<uni-icons color="#ffffff" size="50" type="auth" />
+					<image src="../../static/uni-center/vip.png" mode="" style="width: 120rpx;height: 120rpx;"></image>
+					<!-- <uni-icons color="#ffffff" size="50" type="auth" /> -->
 				</template>
 				<template v-else>
-					<uni-icons color="#ffffff" size="50" type="person-filled" />
+					<image src="../../static/uni-center/novip.png" mode="" style="width: 120rpx;height: 120rpx;"></image>
+					<!-- <uni-icons color="#ffffff" size="50" type="person-filled" /> -->
 				</template>
 			</view>
 			
@@ -190,7 +192,7 @@
 	.defaultAvatarUrl{
 		width: 150rpx;
 		height: 150rpx;
-		background-color: #007aff;
+		background-color: #fffff;
 		border-radius: 100%;
 		justify-content: center;
 		align-items: center;

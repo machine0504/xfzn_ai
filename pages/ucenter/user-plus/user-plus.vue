@@ -98,7 +98,8 @@
 							paySign: res.extendInfo.paySign,
 							success: res1=> {
 								this.http.get('/wxPayInfo/query/status',{
-									lsh:res.requestId
+									lsh:res.requestId,
+									bitOrdId:res.extendInfo.orderNo
 								}).then(res2=>{
 									console.log(res2.status)
 									if(res2.status==0){
