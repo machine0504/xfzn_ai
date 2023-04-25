@@ -1,14 +1,32 @@
-// import store from '@/store/index.js'
-const baseUrl = 'https://www.fangwinwin.com.cn/fww-ui';
+import JSEncrypt from 'jsencrypt';
+const encryptData=(data, publicKey='MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDLMA6e6aTFt6aMjiJXnzJAtmx/I83cCjt/I/h9sH0YFaMK5JDc8QfrK4xf2y/ti0P1Un4DkQhPr2gKmENj815oA6cGZvRRYWGslzCRqyr2t+sop3GsA6MVts72d6S6+cE4qYLYHhLCNcOuUsEZQchOBvzzgNAV5Hae4zCZ3fGfMwIDAQAB')=>{			
+	  const encrypt = new JSEncrypt();
+	  encrypt.setPublicKey(publicKey);
+	  if(typeof data =='object'){
+		  let jsonStr=JSON.stringify(data)
+		  const encryptedData = encrypt.encrypt(jsonStr);
+		  return encryptedData;
+	  }else{
+		  return data
+	  }
+}
 function requestFn(method,url,data,config){
 	return new Promise((resolve,reject)=>{
+		const accountInfo = uni.getAccountInfoSync();
+		var baseUrl='https://www.fangwinwin.com.cn:30999/fww-ui'
+		if(accountInfo.miniProgram.envVersion=='release'){
+			//小程序正式版
+			baseUrl = 'https://www.fangwinwin.com.cn/fww-ui';
+		}
 		uni.showLoading({
 			title: '加载中'
 		});
 		uni.request({
 			url: (url.indexOf('http')==0)?url:(baseUrl+url),
 			method:method,
-			data: data?data:{},
+			data: data?method=='GET'?data:{
+				encBody:encryptData(data)
+			}:{},
 			...config,
 			success: res => {
 				uni.hideLoading();
@@ -84,7 +102,7 @@ function requestFn(method,url,data,config){
 export default {
 	/**
 	 * post请求
-	 * @author 王小天
+	 * @author 
 	 * @param {String} url 请求的path 以http开头不添加baseUrl
 	 * @param {Object} data 请求的data
 	 * @param {Object} config 配置object
@@ -95,25 +113,6 @@ export default {
 				resolve(res)
 			})
 		})
-		// return new Promise((resolve,reject)=>{
-		// 	uni.request({
-		// 		url: (url.indexOf('http')==0)?url:(baseUrl+url),
-		// 		method:'POST',
-		// 		data: data?data:{},
-		// 		...config,
-		// 		success: res => {
-		// 			if(res.data.type=='success'){
-		// 				resolve(res.data.data?res.data.data:res);
-		// 			}else{
-		// 				reject(res.data.msg);
-		// 			}
-		// 		},
-		// 		fail: err => {
-		// 			reject(err);
-		// 		},
-		// 		complete: e => {}
-		// 	});
-		// })
 	},
 	put:(url,data={},config={})=>{
 		return new Promise((resolve,reject)=>{
@@ -121,29 +120,10 @@ export default {
 				resolve(res)
 			})
 		})
-		// return new Promise((resolve,reject)=>{
-		// 	uni.request({
-		// 		url: (url.indexOf('http')==0)?url:(baseUrl+url),
-		// 		method:'PUT',
-		// 		data: data?data:{},
-		// 		...config,
-		// 		success: res => {
-		// 			if(res.data.type=='success'){
-		// 				resolve(res.data.data?res.data.data:res);
-		// 			}else{
-		// 				reject(res.data.msg);
-		// 			}
-		// 		},
-		// 		fail: err => {
-		// 			reject(err);
-		// 		},
-		// 		complete: e => {}
-		// 	});
-		// })
 	},
 	/**
 	 * get请求
-	 * @author 王小天
+	 * @author 
 	 * @param {String} url 请求的path 以http开头不添加baseUrl
 	 * @param {Object} data 请求的data
 	 * @param {Object} config 配置object
@@ -154,25 +134,6 @@ export default {
 				resolve(res)
 			})
 		})
-		// return new Promise((resolve,reject)=>{
-		// 	uni.request({
-		// 		url: (url.indexOf('http')==0)?url:(baseUrl+url),
-		// 		method:'GET',
-		// 		data: data?data:{},
-		// 		...config,
-		// 		success: res => {
-		// 			if(res.data.type=='success'){
-		// 				resolve(res.data.data?res.data.data:res);
-		// 			}else{
-		// 				reject(res.data.msg);
-		// 			}
-		// 		},
-		// 		fail: err => {
-		// 			reject(err);
-		// 		},
-		// 		complete: e => {}
-		// 	});
-		// })
 	},
 	all:(requestArr,config)=>{
 		console.log('all')

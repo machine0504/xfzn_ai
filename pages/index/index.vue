@@ -556,18 +556,6 @@
 				}
 			},
 			inputDialogToggle() {
-				// //PC还是移动端
-				// this.$fww.deviceType().then(res=>{
-				// 	//pc跳转路由展示
-				// 	if(res&&res=='PC'){
-				// 		uni.redirectTo({
-				// 			url:'/pages/selectcity/selectcity?dqcity='+this.address,
-				// 		})
-				// 	}else{
-				// 		this.cityshow=true
-				// 		this.$refs.data_picker.show()
-				// 	}
-				// })
 				uni.redirectTo({
 					url:'/pages/selectcity/selectcity?dqcity='+this.address,
 				})
@@ -585,7 +573,7 @@
 			//打开城市选择器
 			openMap(){
 				const key = 'XNHBZ-E6BC4-ODNUZ-X5ER5-BFIYK-UVBGW'; // 使用在腾讯位置服务申请的key
-				const referer = '房稳稳'; // 调用插件的app的名称
+				const referer = '幸福智能'; // 调用插件的app的名称
 				const hotCitys = ''; // 用户自定义的的热门城市
 				uni.navigateTo({
 				  url: `plugin://citySelector/index?key=${key}&referer=${referer}&hotCitys=${hotCitys}`,

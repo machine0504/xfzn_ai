@@ -14,6 +14,9 @@
 			}
 		},
 		created() {
+			if(this.$fww.envExist()!='正式'){
+				this.url=`https://www.fangwinwin.com.cn:30999?token=${uni.getStorageSync('uni-id-pages-userInfo').token}&timeStamp=${new Date().getTime()}`
+			}
 			if(uni.getStorageSync('uni-id-pages-userInfo').token){
 				this.aishow=true
 			}else{

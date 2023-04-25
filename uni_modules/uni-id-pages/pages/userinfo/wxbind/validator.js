@@ -66,4 +66,18 @@ export default {
 		],
 		"label": "证件号码"
 	},
+	"lxdh":{
+		"rules":[{
+			required: true,
+			errorMessage: '手机号码不能为空',
+		},{
+			validateFunction: (rule, value, data, callback)=> {
+				const idRegEx = /^1[3456789]\d{9}$/
+				if(!idRegEx.test(value)){
+					callback('手机号格式不正确!')
+				}
+			}
+		}],
+		"label":"手机号码"
+	}
 }

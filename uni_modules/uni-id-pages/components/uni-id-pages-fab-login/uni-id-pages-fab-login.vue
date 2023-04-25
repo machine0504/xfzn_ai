@@ -139,41 +139,8 @@
 
 			servicesList = servicesList.filter(item => {
 
-				// #ifndef APP
-				//非app端去掉apple登录
-				if (item.id == 'apple') {
-					return false
-				}
-				// #endif
-
-				// #ifdef APP
-				//去掉非ios系统上的apple登录
-				if (item.id == 'apple' && uni.getSystemInfoSync().osName != 'ios') {
-					return false
-				}
-				// #endif
-
 				return loginTypes.includes(item.id)
 			})
-			//处理一键登录
-			if (loginTypes.includes('univerify')) {
-				this.univerifyStyle.privacyTerms.privacyItems = this.agreements
-				//设置一键登录功能底下的快捷登录按钮
-				servicesList.forEach(({
-					id,
-					logo,
-					path
-				}) => {
-					if (id != 'univerify') {
-						this.univerifyStyle.buttons.list.push({
-							"iconPath": logo,
-							"provider": id,
-							path //路径用于点击快捷按钮时判断是跳转页面
-						})
-					}
-				})
-			}
-			//	console.log(servicesList);
 
 			//去掉当前页面对应的登录选项
 			this.servicesList = servicesList.filter(item => {
@@ -190,9 +157,6 @@
 				// #ifdef H5
 				return this.$parent.$parent;
 				// #endif
-			},
-			setUserInfo(e) {
-				console.log('setUserInfo', e);
 			},
 			getRoute(n = 0) {
 				let pages = getCurrentPages();
@@ -242,204 +206,13 @@
 					});
 				}
 
-				//检查当前环境是否支持这种登录方式
-				// #ifdef APP
-				let isAppExist = true
-				await new Promise((callback) => {
-					plus.oauth.getServices(oauthServices => {
-						let index = oauthServices.findIndex(e => e.id == type)
-						if(index != -1){
-							isAppExist = oauthServices[index].nativeClient
-							callback()
-						}else{
-							return uni.showToast({
-								title: '当前设备不支持此登录，请选择其他登录方式',
-								icon: 'none',
-								duration: 3000
-							});
-						}
-					}, err => {
-						throw new Error('获取服务供应商失败：' + JSON.stringify(err))
-					})
-				})
-				// #endif
-
-				if (
-					// #ifdef APP
-					!isAppExist
-					// #endif
-
-					//非app端使用了，app特有登录方式
-					// #ifndef APP
-					["univerify","apple"].includes(type)
-					// #endif
-
-				) {
-					return uni.showToast({
-						title: '当前设备不支持此登录，请选择其他登录方式',
-						icon: 'none',
-						duration: 3000
-					});
-				}
-
-				//判断是否需要弹出隐私协议授权框
-				// let needAgreements = (config?.agreements?.scope || []).includes('register')
-				// if (type != 'univerify' && needAgreements && !this.agree) {
-				// 	let agreementsRef = this.getParentComponent().$refs.agreements
-				// 	return agreementsRef.popup(() => {
-				// 		this.login_before(type, navigateBack, options)
-				// 	})
-				// }
-
-			// #ifdef H5
-			if(type == 'weixin'){
-            // #ifdef VUE2
-            const baseUrl = process.env.BASE_URL
-            // #endif
-            // #ifdef VUE3
-            const baseUrl = import.meta.env.BASE_URL
-            // #endif
-
-            let redirectUrl = location.protocol +
-                '//' +
-                location.host +
-                (baseUrl ? '/': '') +
-                baseUrl.replace(/^\/|\/$/, '') +
-                (window.location.href.includes('#')?'/#':'') +
-                '/uni_modules/uni-id-pages/pages/login/login-withoutpwd?is_weixin_redirect=true&type=weixin'
-
-						// console.log('redirectUrl----',redirectUrl);
-						let ua = window.navigator.userAgent.toLowerCase();
-						if (ua.match(/MicroMessenger/i) == 'micromessenger'){
-							// console.log('在微信公众号内');
-							return window.open(`https://open.weixin.qq.com/connect/oauth2/authorize?
-										appid=${config.appid.weixin.h5}
-										&redirect_uri=${encodeURIComponent(redirectUrl)}
-										&response_type=code
-										&scope=snsapi_userinfo
-										&state=STATE&connect_redirect=1#wechat_redirect`);
-
-						}else{
-							// console.log('非微信公众号内');
-							return location.href = `https://open.weixin.qq.com/connect/qrconnect?appid=${config.appid.weixin.web}
-											&redirect_uri=${encodeURIComponent(redirectUrl)}
-											&response_type=code&scope=snsapi_login&state=STATE#wechat_redirect`
-						}
-				}
-				// #endif
-
 				uni.showLoading({
 					mask: true
 				})
-
-				if (type == 'univerify') {
-					let univerifyManager = uni.getUniverifyManager()
-					let clickAnotherButtons = false
-					let onButtonsClickFn = async res => {
-						console.log('点击了第三方登录，provider：', res, res.provider, this.univerifyStyle.buttons.list);
-						clickAnotherButtons = true
-						let checkBoxState = await uni.getCheckBoxState();
-						// 同步一键登录弹出层隐私协议框是否打勾
-						// #ifdef VUE2
-						this.agree = checkBoxState[1].state
-						// #endif
-						// #ifdef VUE3
-						this.agree = checkBoxState.state
-						// #endif
-						let {
-							path
-						} = this.univerifyStyle.buttons.list[res.index]
-						if (path) {
-							if( this.getRoute(1).includes('login-withoutpwd') && path.includes('login-withoutpwd') ){
-								this.getParentComponent().showCurrentWebview()
-							}
-							this.toPage(path,1)
-							closeUniverify()
-						} else {
-							if (this.agree) {
-								closeUniverify()
-								setTimeout(() => {
-									this.login_before(res.provider)
-								}, 500)
-							} else {
-								uni.showToast({
-									title: "你未同意隐私政策协议",
-									icon: 'none',
-									duration: 3000
-								});
-							}
-						}
-					}
-
-					function closeUniverify() {
-						uni.hideLoading()
-						univerifyManager.close()
-						// 取消订阅自定义按钮点击事件
-						univerifyManager.offButtonsClick(onButtonsClickFn)
-					}
-					// 订阅自定义按钮点击事件
-					univerifyManager.onButtonsClick(onButtonsClickFn)
-					//判断当前设备环境是否支持一键登录
-					uni.preLogin({
-						provider: 'univerify',
-						success(){  //预登录成功
-							// 显示一键登录选项
-							// 调用一键登录弹框
-							return univerifyManager.login({
-								"univerifyStyle": this.univerifyStyle,
-								success: res => {
-									console.log(555)
-									this.login(res.authResult, 'univerify')
-								},
-								fail(err) {
-									console.log(1233,err,clickAnotherButtons)
-									if(!clickAnotherButtons){
-										uni.navigateBack()
-									}
-									// uni.showToast({
-									// 	title: JSON.stringify(err),
-									// 	icon: 'none',
-									// 	duration: 3000
-									// });
-								},
-								complete: async e => {
-									uni.hideLoading()
-									//同步一键登录弹出层隐私协议框是否打勾
-									// this.agree = (await uni.getCheckBoxState())[1].state
-									// 取消订阅自定义按钮点击事件
-									univerifyManager.offButtonsClick(onButtonsClickFn)
-								}
-							})
-						},
-						fail(res){  // 预登录失败
-							// 不显示一键登录选项（或置灰）
-					    // 根据错误信息判断失败原因，如有需要可将错误提交给统计服务器
-							console.log(res.errCode)
-							console.log(res.errMsg)
-						}
-					})
-				}
-
-				if (type === 'weixinMobile') {
-					return this.login({
-						phoneCode: options.phoneNumberCode
-					}, type)
-				}
 				uni.login({
 					"provider": type,
 					"onlyAuthorize": true,
-					// #ifdef APP
-					"univerifyStyle": this.univerifyStyle,
-					// #endif
 					success: async e => {
-						console.log(e)
-						if (type == 'apple') {
-							let res = await this.getUserInfo({
-								provider: "apple"
-							})
-							Object.assign(e.authResult, res.userInfo)
-							uni.hideLoading()
-						}
 						this.login(type == 'weixin' ? {
 							code: e.code
 						} : e.authResult, type)
@@ -453,68 +226,24 @@
 			async login(params, type) { //联网验证登录
 			//20230419
 				if(type=='weixin'){
-					//特殊接口 报错需跳转 还要传值过去
 					await this.http.post('/user/getOpenidByJscode',{
 						code:params.code
 					}).then(async res=>{
-						await this.http.post('/user/login',{openid:res.openid},{handerEvent:'wxbind',handerData:res.openid}).then(res1=>{
+						await this.http.post('/user/login',{openid:res.openid},{handerEvent:'wxbind',handerData:res.openid}).then(async res1=>{
 							console.log(235,res1)
 							//登录成功 存储基本信息
 							mutations.loginSuccess(res1)
+							await this.http.get('/user/get/vip/info').then(res2=>{
+								if(!res2.isVip){
+									uni.navigateTo({
+										url:'/pages/ucenter/user-plus/user-plus'
+									})
+								}
+							})
 						})
-					})
-				}else{
-					// console.log('执行登录开始----');
-					console.log({params,type});
-					//toLowerCase
-					let action = 'loginBy' + type.trim().replace(type[0], type[0].toUpperCase())
-					const uniIdCo = uniCloud.importObject("uni-id-co",{
-						customUI:true
-					})
-					uniIdCo[action](params).then(result => {
-						uni.showToast({
-							title: '登录成功',
-							icon: 'none',
-							duration: 2000
-						});
-						// #ifdef H5
-						result.loginType = type
-						// #endif
-						console.log('result',result)
-						mutations.loginSuccess(result)
-					})
-					.catch(e=>{
-						uni.showModal({
-							content: e.message,
-							confirmText:"知道了",
-							showCancel: false
-						});
-					})
-					.finally(e => {
-						if (type == 'univerify') {
-							uni.closeAuthView()
-						}
-						uni.hideLoading()
 					})
 				}
 			},
-			async getUserInfo(e) {
-				return new Promise((resolve, reject) => {
-					uni.getUserInfo({
-						...e,
-						success: (res) => {
-							resolve(res);
-						},
-						fail: (err) => {
-							uni.showModal({
-								content: JSON.stringify(err),
-								showCancel: false
-							});
-							reject(err);
-						}
-					})
-				})
-			}
 		}
 	}
 </script>
