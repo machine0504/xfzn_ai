@@ -71,6 +71,20 @@
 				"navigationBarTitleText": "我要推荐",
 				"enablePullDownRefresh": false
 			}
+		},
+		{
+			"path": "pages/ucenter/order/order",
+			"style": {
+				"navigationBarTitleText": "我的订单",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			  "path": "pages/webview-page/webview-page",
+			  "style": {
+			    "navigationBarTitleText": "Webview",
+				"enablePullDownRefresh": false
+			  }
 		}
     ,{
             "path" : "pages/selectcity/selectcity",
@@ -243,6 +257,13 @@
 					"path": "userinfo/wxbind/wxbind",
 					"style": {
 						"navigationBarTitleText": "绑定资料"
+					}
+				},
+				{
+					"path": "userinfo/yhbind/yhbind",
+					"style": {
+						"navigationBarTitleText": "绑定银行卡",
+						"navigationStyle": "custom"
 					}
 				},
 				{

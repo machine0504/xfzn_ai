@@ -25,10 +25,12 @@ function requestFn(method,url,data,config){
 		uni.request({
 			url: (url.indexOf('http')==0)?url:(baseUrl+url),
 			method:method,
-			data: data?method=='GET'||config.noencry?data:{
-				encBody:encryptData(data)
-			}:{},
+			// data: data?method=='GET'||config.noencry?data:{
+			// 	encBody:encryptData(data)
+			// }:{},
+			data:data?data:{},
 			...config,
+			timeout:6000,// 设置超时时间为6秒
 			success: res => {
 				uni.hideLoading();
 				if(res.data.type=='success'){
@@ -50,7 +52,6 @@ function requestFn(method,url,data,config){
 				}
 				else{
 					if(res.data.msg){
-						console.log(5652,config)
 						uni.showModal({
 							title:'提示',
 							content:res.data.msg,
@@ -59,7 +60,7 @@ function requestFn(method,url,data,config){
 								if(response.confirm){
 									if(config.handerEvent&&config.handerEvent=='wxbind'){
 										uni.navigateTo({
-											url:'/uni_modules/uni-id-pages/pages/userinfo/wxbind/wxbind?openid='+config.handerData
+											url:'/uni_modules/uni-id-pages/pages/userinfo/wxbind/wxbind?openid='+config.handerData+'&invitationCode='+config.handerCode
 										})
 									}
 								}
@@ -90,11 +91,21 @@ function requestFn(method,url,data,config){
 				}
 			},
 			fail: err => {
-				uni.showToast({
-					title:err,
-					icon:'error',
-					duration:3000
-				})
+				uni.hideLoading();
+				if(err.errMsg.includes('timeout')){
+					  uni.showModal({
+						title:'提示',
+						content:`${url}接口请求超时,请检查网络或稍后重试`,
+						showCancel:false,
+						success: () => {}
+					  });
+				}else{
+					uni.showToast({
+						title:err,
+						icon:'error',
+						duration:1500
+					})
+				}
 			},
 			complete: e => {}
 		});
@@ -102,7 +113,7 @@ function requestFn(method,url,data,config){
 }
 export default {
 	/**
-	 * post请求
+	 * post/put/delete请求
 	 * @author 
 	 * @param {String} url 请求的path 以http开头不添加baseUrl
 	 * @param {Object} data 请求的data
@@ -118,6 +129,13 @@ export default {
 	put:(url,data={},config={})=>{
 		return new Promise((resolve,reject)=>{
 			requestFn('PUT',url,data,config).then(res=>{
+				resolve(res)
+			})
+		})
+	},
+	delete:(url,data={},config={})=>{
+		return new Promise((resolve,reject)=>{
+			requestFn('DELETE',url,data,config).then(res=>{
 				resolve(res)
 			})
 		})
@@ -148,8 +166,8 @@ uni.addInterceptor('request',{
 			AITTUSERTOKEN:uni.getStorageSync('uni-id-pages-userInfo')?uni.getStorageSync('uni-id-pages-userInfo').token:'',
 			...e.header
 		}
-		//超时 10分钟
-		e.timeout = 600000;
+		//超时 6秒
+		e.timeout = 6000;
 		return e;
 	},
 	returnValue(e){//方法调用后触发，处理返回值

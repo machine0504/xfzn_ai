@@ -1,14 +1,11 @@
 <template>
 	<view class="container">
-<!-- 		<button @tap="startRecord">开始录音</button>
-		<button @tap="endRecord">停止录音</button> -->
-		<button @tap="playVoice">播放录音</button>
 		<view class="bottom">
 			<view class="voice-input">
 				<view class="wave-wrapper" v-if="isRecording">
 					<view class="wave" :style="{animationDelay: index * 0.1 + 's'}" v-for="(item, index) in waves" :key="index"></view>
 				</view>
-				<uni-icons type="mic-filled" size="48" color="#409EFF" @click="toggleRecording" ></uni-icons>
+				<uni-icons type="mic-filled" size="48" color="#409EFF" @touchend="stopRecording" @longpress.stop="toggleRecording" ></uni-icons>
 			</view>
 		</view>
 	</view>
@@ -32,20 +29,47 @@ export default {
 		recorderManager.onStop(res=> {
 			console.log('recorder stop' + JSON.stringify(res));
 			this.voicePath = res.tempFilePath;
+			this.convertRecordFileToBase64(this.voicePath);
 		});
 	},
 	created() {
 
 	},
     methods: {
+		convertRecordFileToBase64(filePath){
+		  let that = this;
+		  uni.getFileSystemManager().readFile({
+			filePath: filePath,
+			encoding: 'base64',
+			success(res) {
+			  console.log('录音文件转换成功：', res.data);
+			  that.http.post('/speechOrc/speechOrc',{
+				  speechBase64:res.data
+			  }).then(res1=>{
+				  console.log(res1)
+				  uni.showModal({
+				  	title:res1[0],
+					icon:'none',
+					duration:3000
+				  })
+			  })
+			},
+			fail(err) {
+			  console.error('录音文件转换失败：', err);
+			}
+		  });
+		},
         toggleRecording() {
             this.isRecording = !this.isRecording;
             if (this.isRecording) {
-                // 开始录音
+				//抖动效果
+				uni.vibrateLong({
+					success: function () {
+						console.log('success');
+					}
+				});
+				// 开始录音
                 this.startRecording();
-            } else {
-                // 停止录音
-                this.stopRecording();
             }
         },
         startRecording() {
@@ -55,29 +79,16 @@ export default {
 			  sampleRate: 16000,
 			  numberOfChannels: 1,
 			  encodeBitRate: 96000,
-			  format: 'mp3',
+			  format: 'wav',
 			  frameSize: 50
 			};
 			recorderManager.start(recordOptions);
         },
         stopRecording() {
             // 在这里编写停止录音的逻辑
+			this.isRecording=false
 			recorderManager.stop();
         },
-		// startRecord(){
-		// 	const recordOptions = {
-		// 	  duration: 10000,
-		// 	  sampleRate: 16000,
-		// 	  numberOfChannels: 1,
-		// 	  encodeBitRate: 96000,
-		// 	  format: 'mp3',
-		// 	  frameSize: 50
-		// 	};
-		// 	recorderManager.start(recordOptions);
-		// },
-		// endRecord(){
-		// 	recorderManager.stop();
-		// },
 		playVoice(){
 			console.log('播放录音');
 			if (this.voicePath) {
@@ -99,7 +110,7 @@ export default {
 }
 .bottom{
 	position: fixed;
-	bottom: 0;
+	bottom: 32px;
 }
 .voice-input {
     position: relative;

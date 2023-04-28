@@ -39,22 +39,22 @@
 				jzlist:[
 					{
 						rq:'1',
-						jz:0.01,
+						jz:100,
 						vipLevel:1,
-						yljz:100,
+						yljz:199,
 						class:'setbg',
 						recommend:true
 					},{
 						rq:'2',
-						jz:0.02,
+						jz:170,
 						vipLevel:2,
-						yljz:200,
+						yljz:299,
 						recommend:false
 					},{
 						rq:'3',
-						jz:0.03,
+						jz:255,
 						vipLevel:3,
-						yljz:300,
+						yljz:399,
 						recommend:false
 					}
 				]

@@ -128,6 +128,12 @@
 				}
 			}
 		},
+		props:{
+			invitationCode:{
+				type:String,
+				default:''
+			}
+		},
 		watch: {
 			agree(agree) {
 				this.univerifyStyle.privacyTerms.defaultCheckBoxState = agree
@@ -229,7 +235,7 @@
 					await this.http.post('/user/getOpenidByJscode',{
 						code:params.code
 					}).then(async res=>{
-						await this.http.post('/user/login',{openid:res.openid},{handerEvent:'wxbind',handerData:res.openid}).then(async res1=>{
+						await this.http.post('/user/login',{openid:res.openid},{handerEvent:'wxbind',handerData:res.openid,handerCode:this.invitationCode}).then(async res1=>{
 							console.log(235,res1)
 							//登录成功 存储基本信息
 							mutations.loginSuccess(res1)

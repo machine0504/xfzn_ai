@@ -23,11 +23,13 @@ export default {
 	// #ifdef MP-WEIXIN
 	    'weixin',
 	// #endif
+	// #ifdef H5
     'username',
     // // #ifdef APP
     // 'apple',
     // // #endif
-    'smsCode'
+    'smsCode',
+	// #endif
   ],
   // 政策协议
   agreements: {

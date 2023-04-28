@@ -46,7 +46,8 @@
 					zjhm: "",
 					zjlb:"居民身份证",
 					openid:"",
-					lxdh:''
+					lxdh:'',
+					invitationCode:''
 				},
 				rules,
 				focusgrqch: false,
@@ -56,6 +57,9 @@
 		},
 		onLoad(option) {
 			this.formData.openid=option.openid
+			if(option.invitationCode){
+				this.formData.invitationCode=option.invitationCode
+			}
 		},
 		onReady() {
 			this.$refs.form.setRules(this.rules)
@@ -204,6 +208,7 @@
 		height: 50px;
 		.wxbtn{
 			position: absolute;
+			min-width: 80px;
 			right: 0;
 			top: 0;
 			width:25%;

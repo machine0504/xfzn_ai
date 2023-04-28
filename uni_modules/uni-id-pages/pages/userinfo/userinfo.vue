@@ -16,12 +16,12 @@
 			<uni-list-item class="item" @click="setYhzh('')" title="银行账号" :rightText="userInfo.grInfo&&userInfo.grInfo.yhzh||'未绑定'" link>
 			</uni-list-item>
       <!-- 如未开通实人认证服务，可以将实名认证入口注释 -->
-			<uni-list-item class="item" @click="realNameVerify" title="实名认证" :rightText="realNameStatus !== 2 ? '未认证': '已认证'" link>
+			<uni-list-item v-if="false" class="item" @click="realNameVerify" title="实名认证" :rightText="realNameStatus !== 2 ? '未认证': '已认证'" link>
 			</uni-list-item>
 			<uni-list-item v-if="hasPwd" class="item" @click="changePassword" title="修改密码" link>
 			</uni-list-item>
 		</uni-list>
-		<uni-list class="mt10">
+		<uni-list class="mt10" v-if="false">
 			<uni-list-item @click="deactivate" title="注销账号" link="navigateTo"></uni-list-item>
 		</uni-list>
 		<uni-popup ref="dialog" v-if="userInfo.grInfo">
@@ -36,12 +36,12 @@
 		</uni-popup>
 		<uni-popup ref="dialog2" type="dialog" v-if="userInfo.grInfo">
 			<uni-popup-dialog mode="input"  :value="userInfo.grInfo.khyh" @confirm="setKhyh"
-				title="设置证件号码" placeholder="请输入开户银行名称">
+				title="设置开户银行名称" placeholder="请输入开户银行名称">
 			</uni-popup-dialog>
 		</uni-popup>
 		<uni-popup ref="dialog3" type="dialog" v-if="userInfo.grInfo">
 			<uni-popup-dialog mode="input"  :value="userInfo.grInfo.yhzh" @confirm="setYhzh"
-				title="设置证件号码" placeholder="请输入开户银行账号">
+				title="设置开户银行账号" placeholder="请输入开户银行账号">
 			</uni-popup-dialog>
 		</uni-popup>
 		<uni-id-pages-bind-mobile ref="bind-mobile-by-sms" @success="bindMobileSuccess"></uni-id-pages-bind-mobile>
@@ -168,7 +168,7 @@
 						grxh:uni.getStorageSync('uni-id-pages-userInfo').grInfo.grxh
 					}).then(async res=>{
 						console.log(res)
-						await this.http.post('/user/getLoginedUserInfo',{}).then(res1=>{
+						await this.http.post('/user/getLoginedUserInfo').then(res1=>{
 							console.log('res1',res1)
 							this.$refs.dialog.close()
 							mutations.setUserInfo({grInfo:res1,token:uni.getStorageSync('uni-id-pages-userInfo').token},true)
@@ -194,7 +194,7 @@
 								grxh:uni.getStorageSync('uni-id-pages-userInfo').grInfo.grxh
 							}).then(async res=>{
 								console.log(res)
-								await this.http.post('/user/getLoginedUserInfo',{}).then(res1=>{
+								await this.http.post('/user/getLoginedUserInfo').then(res1=>{
 									console.log('res1',res1)
 									this.$refs.dialog1.close()
 									mutations.setUserInfo({grInfo:res1,token:uni.getStorageSync('uni-id-pages-userInfo').token},true)
@@ -219,7 +219,7 @@
 						yhzh:''
 					}).then(async res=>{
 						console.log(res)
-						await this.http.post('/user/getLoginedUserInfo',{}).then(res1=>{
+						await this.http.post('/user/getLoginedUserInfo').then(res1=>{
 							console.log('res1',res1)
 							this.$refs.dialog.close()
 							mutations.setUserInfo({grInfo:res1,token:uni.getStorageSync('uni-id-pages-userInfo').token},true)
@@ -236,7 +236,7 @@
 							type:'get',
 							param:{
 								real_name:this.userInfo.grInfo.grqch,
-								id_card:zjhm,
+								id_card:this.userInfo.grInfo.zjhm,
 								card_no:yhzh
 							},
 							path:'/yzh-yhk3ysyz'
@@ -246,7 +246,7 @@
 								khyh:this.userInfo.grInfo.khyh
 							}).then(async res=>{
 								console.log(res)
-								await this.http.post('/user/getLoginedUserInfo',{}).then(res1=>{
+								await this.http.post('/user/getLoginedUserInfo').then(res1=>{
 									console.log('res1',res1)
 									this.$refs.dialog.close()
 									mutations.setUserInfo({grInfo:res1,token:uni.getStorageSync('uni-id-pages-userInfo').token},true)

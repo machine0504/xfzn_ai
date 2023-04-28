@@ -28,7 +28,7 @@
 			<button class="uni-btn" type="primary" @click="toSmsPage">获取验证码</button>
 		</template>
 		<!-- 固定定位的快捷登录按钮 -->
-		<uni-id-pages-fab-login ref="uniFabLogin"></uni-id-pages-fab-login>
+		<uni-id-pages-fab-login ref="uniFabLogin" :invitationCode="invitationCode"></uni-id-pages-fab-login>
 	</view>
 </template>
 
@@ -43,7 +43,8 @@
 				type: "", //快捷登录方式
 				phone: "", //手机号码
 				focusPhone: false,
-				logo: "/static/logo.png"
+				logo: "/static/logo.png",
+				invitationCode:''
 			}
 		},
 		computed: {
@@ -59,6 +60,9 @@
 			}
 		},
 		async onLoad(e) {
+			if(e.invitationCode){
+				this.invitationCode=e.invitationCode
+			}
 			//获取通过url传递的参数type设置当前登录方式，如果没传递直接默认以配置的登录
 			let type = e.type || config.loginTypes[0]
 			this.type = type
