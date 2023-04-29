@@ -262,8 +262,7 @@
 				{
 					"path": "userinfo/yhbind/yhbind",
 					"style": {
-						"navigationBarTitleText": "绑定银行卡",
-						"navigationStyle": "custom"
+						"navigationBarTitleText": "绑定银行卡"
 					}
 				},
 				{

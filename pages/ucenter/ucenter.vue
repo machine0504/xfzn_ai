@@ -77,19 +77,23 @@
 							"icon": "compose"
 						}
 					],
-					[{
-						"title": "意见反馈",
-						"to": '/uni_modules/uni-feedback/pages/opendb-feedback/opendb-feedback',
-						"icon": "help"
-					},{
+					[
+					// {
+					// 	"title": "意见反馈",
+					// 	"to": '/uni_modules/uni-feedback/pages/opendb-feedback/opendb-feedback',
+					// 	"icon": "help"
+					// },
+					{
 						"title": '关于我们',
 						"to": '/pages/ucenter/about/about',
 						"icon": "info"
-					},{
-						"title": '功能调试',
-						"to": '/pages/ucenter/test/test',
-						"icon": "gear-filled"
-					}]
+					},
+					// {
+					// 	"title": '功能调试',
+					// 	"to": '/pages/ucenter/test/test',
+					// 	"icon": "gear-filled"
+					// },
+					]
 				],
 				isVip:false,
 				vipDqTime:''
@@ -115,30 +119,34 @@
 							"to": '/pages/ucenter/invite/invite',
 							"icon": "redo"
 						},
-						{
-							"title":"我的订单",
-							"to": '/pages/ucenter/order/order',
-							"icon": "gift"
-						},
+						// {
+						// 	"title":"我的订单",
+						// 	"to": '/pages/ucenter/order/order',
+						// 	"icon": "gift"
+						// },
 						{
 							"title":"个人信息",
 							"to": '/uni_modules/uni-id-pages/pages/userinfo/userinfo',
 							"icon": "compose"
 						}
 					],
-					[{
-						"title": "意见反馈",
-						"to": '/uni_modules/uni-feedback/pages/opendb-feedback/opendb-feedback',
-						"icon": "help"
-					},{
+					[
+					// {
+					// 	"title": "意见反馈",
+					// 	"to": '/uni_modules/uni-feedback/pages/opendb-feedback/opendb-feedback',
+					// 	"icon": "help"
+					// },
+					{
 						"title": '关于我们',
 						"to": '/pages/ucenter/about/about',
 						"icon": "info"
-					},{
-						"title": '功能调试',
-						"to": '/pages/ucenter/test/test',
-						"icon": "gear-filled"
-					}]
+					},
+					// {
+					// 	"title": '功能调试',
+					// 	"to": '/pages/ucenter/test/test',
+					// 	"icon": "gear-filled"
+					// },
+					]
 				]
 				}
 			})

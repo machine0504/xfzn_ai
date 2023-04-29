@@ -7,16 +7,16 @@
 		</view>
 		<view class="example">
 			<text class="title">请根据具体需求选择费用</text>
-			<view class="jzlist">
-				<view class="jzitem" v-for="(item,index) in jzlist" :key="index" :class="item.class?item.class:''" @click="clickFn(index)">
+			<view class="jglist">
+				<view class="jzitem" v-for="(item,index) in jglist" :key="index" :class="item.class?item.class:''" @click="clickFn(index,item.vipLevel)">
 					<text class="recommend" v-if="item.recommend">推荐</text>
-					<text class="top">{{item.rq}}年</text>
+					<text class="top">{{item.year}}年</text>
 					<view class="center">
 						<text class="rmb">￥</text>
-						<text class="mx">{{item.jz}}</text>
+						<text class="mx">{{item.jg}}</text>
 					</view>
 					<text class="bottom">
-						原价{{item.yljz}}
+						原价{{item.yj}}
 					</text>
 				</view>
 			</view>
@@ -33,31 +33,8 @@
 	export default {
 		data() {
 			return {
-				baseFormData:{
-					jyzj:1
-				},
-				jzlist:[
-					{
-						rq:'1',
-						jz:100,
-						vipLevel:1,
-						yljz:199,
-						class:'setbg',
-						recommend:true
-					},{
-						rq:'2',
-						jz:170,
-						vipLevel:2,
-						yljz:299,
-						recommend:false
-					},{
-						rq:'3',
-						jz:255,
-						vipLevel:3,
-						yljz:399,
-						recommend:false
-					}
-				]
+				vipLevel:1,
+				jglist:[]
 			}
 		},
 		onLoad() {
@@ -69,10 +46,18 @@
 		onReachBottom() {
 
 		},
+		onShow() {
+			this.http.get('/wxPayInfo/get/price').then(res=>{
+				this.jglist=res
+				if(this.jglist&&this.jglist.length>0){
+					this.jglist[0].class='setbg'
+				}
+			})
+		},
 		methods: {
-			clickFn(index){
-				this.baseFormData.jyzj=index+1
-				this.jzlist.forEach((v,m)=>{
+			clickFn(index,vipLevel){
+				this.vipLevel=vipLevel
+				this.jglist.forEach((v,m)=>{
 					if(m==index){
 						v.class='setbg'
 					}else{
@@ -85,7 +70,7 @@
 			},
 			fdcreateOrder(){
 				this.http.put('/wxPayInfo/create/chat/vip/order',{
-					"vipLevel":this.baseFormData.jyzj,
+					"vipLevel":this.vipLevel,
 					"openId":uni.getStorageSync('uni-id-pages-userInfo').grInfo.zw
 				}).then(res=>{
 						//微信支付
@@ -195,7 +180,7 @@
 				margin-top: 30px;
 				margin-left: 20px;
 			}
-			.jzlist{
+			.jglist{
 				width: calc(100% - 40px);
 				margin: 0 20px;
 				height: 111px;
@@ -285,19 +270,5 @@
 				}
 			}
 		}
-		// .item_center{
-		// 	width: 100%;
-		// 	padding: 24px;
-		// 	display: flex;
-		// 	justify-content: center;
-		// 	align-items: center;
-		// }
-		// .item_bottom{
-		// 	width: 100%;
-		// 	padding: 24px;
-		// 	display: flex;
-		// 	justify-content: center;
-		// 	align-items: center;
-		// }
 	}
 </style>

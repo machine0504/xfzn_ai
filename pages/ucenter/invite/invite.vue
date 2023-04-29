@@ -4,7 +4,7 @@
 			<view class="item">
 				<view class="item" v-if="status==1">
 					<view class="mutline">
-						<text style="font-weight: bold;">提示</text>:请点击立即分享按钮(您可以分享链接在朋友或朋友圈中,用户点击链接注册成功即可自动绑定您的推荐码。用户升级会员以后,将自动将70%的会员费打入您的银行卡中)
+						<text style="font-weight: bold;">提示</text>:请点击立即分享按钮(您可以分享链接给您的朋友,朋友点击链接注册成功即可自动绑定您的推荐码;朋友升级会员以后,将自动将70%的会员费打入您的银行卡中)
 					</view>
 					<button type="primary" open-type="share" style="margin: 16px 0;">立即分享</button>
 				</view>
@@ -24,9 +24,9 @@
 				  <view class="popup-content">
 					<view class="wrap">
 						<text class="wxts">温馨提示</text>
-						<text class="gs">感谢你选择幸福智能!</text>
-						<view class="ms">我们对您的个人信息处理将严格按照法律法规进行，为了更好地保障您的合法权益，请你在使用我们的服务前，务必审慎阅读并充分理解<view class="link" @click="openWebview">{{signtitle}}</view>内的所有条款。</view>
-						<text class="zy">【请你注意】点击“同意”即表示您已充分阅读、理解并接受上述协议的全部内容。</text>
+						<text class="gs">感谢您选择幸福智能!</text>
+						<view class="ms">我们对您的个人信息处理将严格按照法律法规进行，为了更好地保障您的合法权益，请您在使用我们的服务前，务必审慎阅读并充分理解<view class="link" @click="openWebview">{{signtitle}}</view>内的所有条款。</view>
+						<text class="zy">【请您注意】点击“同意”即表示您已充分阅读、理解并接受上述协议的全部内容。</text>
 						<view class="btns">
 							<view class="disagree" @click="closePopup">
 								不同意
@@ -59,7 +59,7 @@ export default {
 	},
 	async onShareAppMessage() {
 		return {
-			title: "邀请您加入幸福认知智能",
+			title:`[${uni.getStorageSync('uni-id-pages-userInfo').grInfo.grqch}]邀请您加入幸福认知智能`,
 			path: `/uni_modules/uni-id-pages/pages/login/login-withoutpwd?invitationCode=${this.invitationCode}`,
 			imageUrl:'http://118.195.148.27:30002/images2023/04/27/2023042700002/1682575989125490.jpg'
 		}

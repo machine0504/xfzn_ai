@@ -2,15 +2,15 @@
 	<view class="about">
 		<view class="box">
 			<image class="logoImg" :src="logo"></image>
-			<text class="tip">Version 1.0.0</text>
+			<text class="tip">Version 1.0.1</text>
 			<text class="tip">北京认知智能科技有限公司,成立于2021年,位于北京市,是一家以从事科技推广和应用服务业为主的企业</text>
 		</view>
 		<view class="copyright">
-			<view class="agreement-box" v-for="(agreement,index) in agreements" :key="index">
+<!-- 			<view class="agreement-box" v-for="(agreement,index) in agreements" :key="index">
 				<text class="agreement" @click="navigateTo(agreement)">《{{agreement.title}}》</text>
 				<text class="hint" v-if="agreements.length-1>index">{{$t('about.and')}}</text>
-			</view>
-			<text class="hint">Copyright © {{year}}</text>
+			</view> -->
+			<text class="hint">Copyright © 2023</text>
 			<text class="hint">北京认知智能科技有限公司</text>
 		</view>
 	</view>
@@ -43,7 +43,6 @@
 			};
 		},
 		created() {
-			console.log(6555222,this.about)
 			this.year = (new Date).getFullYear()
 		},
 		methods: {
@@ -80,6 +79,7 @@
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
+		padding: 0 16px;
 	}
 
 	.logoImg {
