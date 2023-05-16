@@ -14,7 +14,7 @@
 					class="quickLoginBtn"></image>
 				<button v-else type="primary" open-type="getPhoneNumber" @getphonenumber="quickLogin"
 					class="uni-btn">微信授权手机号登录</button>
-				<uni-id-pages-agreements scope="register" ref="agreements"></uni-id-pages-agreements>
+				<uni-id-pages-agreements @setAgree="agreeFn" scope="register" ref="agreements"></uni-id-pages-agreements>
 			</view>
 		</template>
 		<template v-else>
@@ -44,7 +44,8 @@
 				phone: "", //手机号码
 				focusPhone: false,
 				logo: "/static/logo.png",
-				invitationCode:''
+				invitationCode:'',
+				agreeRes:false
 			}
 		},
 		computed: {
@@ -111,6 +112,9 @@
 			//#endif
 		},
 		methods: {
+			agreeFn(e){
+				this.agreeRes=e
+			},
 			showCurrentWebview(){
 				// 恢复当前页面窗体的显示 一键登录，默认不显示当前窗口
 				currentWebview.setStyle({
@@ -118,14 +122,22 @@
 				})
 			},
 			quickLogin(e) {
-				let options = {}
-
-				if (e.detail?.code) {
-					options.phoneNumberCode = e.detail.code
+				if(this.agreeRes){
+					let options = {}
+					
+					if (e.detail?.code) {
+						options.phoneNumberCode = e.detail.code
+					}
+					
+					if (this.type === 'weixinMobile' && !e.detail?.code) return
+					this.$refs.uniFabLogin.login_before(this.type, true, options)
+				}else{
+					uni.showToast({
+						title:'请先同意用户注册协议和隐私注册!',
+						icon:'none',
+						duration:3000
+					})
 				}
-
-				if (this.type === 'weixinMobile' && !e.detail?.code) return
-				this.$refs.uniFabLogin.login_before(this.type, true, options)
 			},
 			toSmsPage() {
 				if (!this.isPhone) {
@@ -136,7 +148,7 @@
 						duration: 3000
 					});
 				}
-				if (this.needAgreements && !this.agree) {
+				if (this.needAgreements && !this.agreeRes) {
 					return this.$refs.agreements.popup(this.toSmsPage)
 				}
 				// 发送验证码

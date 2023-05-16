@@ -19,7 +19,7 @@
 				"enablePullDownRefresh": true,
 				// #endif
 				"navigationBarTextStyle": "black",
-				"navigationBarTitleText": "人工智能问答",
+				"navigationBarTitleText": "幸福智能",
 				"navigationBarBackgroundColor":"#ffffff"
 			}
 		},
@@ -76,6 +76,20 @@
 			"path": "pages/ucenter/order/order",
 			"style": {
 				"navigationBarTitleText": "我的订单",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/ucenter/profit/profit",
+			"style": {
+				"navigationBarTitleText": "我的收益",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/ucenter/order/seefp",
+			"style": {
+				"navigationBarTitleText": "查看发票",
 				"enablePullDownRefresh": false
 			}
 		},
@@ -267,6 +281,12 @@
 				},
 				{
 					"path": "login/login-withoutpwd"
+				},
+				{
+					"path": "agreement/agreement",
+					"style": {
+						"navigationBarTitleText": "用户注册协议及隐私条款"
+					}
 				},
 				{
 					"path": "login/login-withpwd"

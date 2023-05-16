@@ -19,6 +19,36 @@
 		},
 		onLaunch: function() {
 			console.log('App Launch')
+		    const updateManager = uni.getUpdateManager();
+			// 检查更新
+			updateManager.onCheckForUpdate((res) => {
+			    if (res.hasUpdate) {
+			        console.log("有新版本可用");
+			    } else {
+			        console.log("当前已是最新版本");
+			    }
+			});
+			// 下载更新包成功
+			updateManager.onUpdateReady(() => {
+			    uni.showModal({
+			        title: "更新提示",
+			        content: "新版本已经准备好，是否重启应用？",
+			        success: (res) => {
+			            if (res.confirm) {
+			                // 应用新版本并重启
+			                updateManager.applyUpdate();
+			            }
+			        },
+			    });
+			});
+			// 下载更新包失败
+			updateManager.onUpdateFailed(() => {
+			    uni.showModal({
+			        title: "更新失败",
+			        content: "新版本下载失败，请检查网络设置并重试",
+			        showCancel: false,
+			    });
+			});
 			this.globalData.$i18n = this.$i18n
 			this.globalData.$t = str => this.$t(str)
 			initApp();

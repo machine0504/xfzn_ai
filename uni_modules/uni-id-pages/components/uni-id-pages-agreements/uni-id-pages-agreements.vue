@@ -48,7 +48,7 @@
 				return [
 					{
 						url:serviceUrl,
-						title:"用户服务协议"
+						title:"用户注册协议"
 					},
 					{
 						url:privacyUrl,
@@ -81,12 +81,9 @@
 					this.$refs.popupAgreement.open()
 				})
 			},
-			navigateTo({
-				url,
-				title
-			}) {
+			navigateTo({url,title}) {
 				uni.navigateTo({
-					url: '/uni_modules/uni-id-pages/pages/common/webview/webview?url=' + url + '&title=' + title,
+					url: '/uni_modules/uni-id-pages/pages/agreement/agreement',
 					success: res => {},
 					fail: () => {},
 					complete: () => {}

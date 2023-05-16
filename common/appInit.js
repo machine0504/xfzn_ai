@@ -7,6 +7,7 @@ let config={
 		"/uni_modules/uni-id-pages/pages/login/login-withpwd",
 		"/uni_modules/uni-id-pages/pages/login/login-smscode",
 		"/uni_modules/uni-id-pages/pages/register/register",
+		"/uni_modules/uni-id-pages/pages/agreement/agreement"
 		//......
 	],
 	//登录页

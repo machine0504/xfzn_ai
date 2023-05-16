@@ -1,15 +1,57 @@
 <template>
-	<view>
+	<view class="container">
+		<image src="../../../static/uni-center/invite_banner.png" style="width: 100%;height: 120px;"></image>
 		<view class="content">
 			<view class="item">
-				<view class="item" v-if="status==1">
-					<view class="mutline">
-						<text style="font-weight: bold;">提示</text>:请点击立即分享按钮(您可以分享链接给您的朋友,朋友点击链接注册成功即可自动绑定您的推荐码;朋友升级会员以后,将自动将70%的会员费打入您的银行卡中)
+				<view class="sharecontent" v-if="status==1">
+					<view class="sharebtns" style="position: relative;">
+						<image src="../../../static/uni-center/invite_person.png" style="width: 100%;height: 44px;position: absolute;top: -12px;"></image>
+						<view class="share-cloumn">
+							<button class="circle-button" open-type="share">
+							  <uni-icons type="weixin" size="36" color="#ffffff" />
+							</button>
+							<view class="item-wx">微信好友</view>
+							<view class="item-btn">分享给好友/群聊</view>
+						</view>
 					</view>
-					<button type="primary" open-type="share" style="margin: 16px 0;">立即分享</button>
+					<view class="sharesection">
+						<image src="../../../static/uni-center/invite_steps.png" style="width: 100%;height: 140px;"></image>
+					</view>
+					<view class="invite-list">
+						<view class="item">
+							<image src="../../../static/uni-center/invite_list.png" style="width: 100px;height: 24px;"></image>
+						</view>
+						<view class="item-gr">
+							<view class="num">
+								<text class="common" style="font-size: 28px;font-weight: bold;margin-bottom: 6px;">{{invite_num}}
+									<text style="font-size: 12px;">人</text>
+								</text>
+								<text class="common" style="color: #ccc;font-size: 14px;">共邀请好友</text>
+							</view>
+							<view class="money">
+								<text class="common" style="font-size: 28px;font-weight: bold;margin-bottom: 6px;">{{invite_money}}
+									<text style="font-size: 12px;">元</text>
+								</text>
+								<text class="common" style="color: #ccc;font-size: 14px;">已获得奖励</text>
+							</view>
+						</view>
+					</view>
+<!-- 					<template v-if="fenruiList.length>0">
+							<uni-tr>
+								<uni-th align="center">被邀请人</uni-th>
+								<uni-th align="center">分润金额</uni-th>
+								<uni-th align="center">分润日期</uni-th>
+							</uni-tr>
+							<uni-tr v-for="(item,index) in fenruiList" :key="index">
+								<uni-td align="center">{{item.shareUser.grqch}}</uni-td>
+								<uni-td align="center">{{item.money}}</uni-td>
+								<uni-td align="center">{{item.time}}</uni-td>
+							</uni-tr>
+						</uni-table>
+					</template> -->
 				</view>
 				<view class="mutline" v-if="status!=1">
-					<text style="font-weight: bold;">提示</text>:请点击立即签约按钮(请您签约的目的:您和灵活用工平台签约后,本系统才能通过灵活用工平台把其他用户付费金额的70%自动打入您预留的银行卡号)
+					<text style="font-weight: bold;">提示</text>:请点击立即签约按钮(请您签约的目的:您和灵活用工平台签约后,本系统才能通过灵活用工平台把您推荐用户付费金额的70%自动打入您预留的银行卡号)
 				</view>
 				<view class="mutline">
 					<text style="font-weight: bold;">当前签约状态:</text>
@@ -54,7 +96,12 @@ export default {
 			signed_at:'',
 			signtitle:'',
 			signwx:'',
-			showPopup: false
+			showPopup: false,
+			fenruiList:[],
+			invite_num:0,
+			invite_money:0,
+			pageSize:2000,
+			pageNum:0
 		};
 	},
 	async onShareAppMessage() {
@@ -88,10 +135,25 @@ export default {
 				await this.http.get('/chat/get/InvitationCode').then(res=>{
 					this.invitationCode = res
 				})
+				//分润查询
+				await this.http.get('/wxPayInfo/get/share/list',{
+					pageSize:this.pageSize,
+					pageNum:this.pageNum
+				}).then(res=>{
+					if(res){
+						this.invite_money=0
+						this.fenruiList=res
+						this.invite_num=this.fenruiList.length
+						this.fenruiList.forEach(v=>{
+							this.invite_money+=v.money
+						})
+						this.invite_money=parseFloat(this.invite_money.toFixed(2))
+					}
+				})
 			}else{
 				uni.showModal({
 					title:"温馨提示",
-					content:"请维护银行卡基本信息(请您预留银行卡号的目的:当其他用户通过点击您分享的连接,完成小程序注册并付费后,本系统将自动把其他用户付费金额的70%自动打入您预留的银行卡号)",
+					content:"请维护银行卡基本信息(请您预留银行卡号的目的:当其他用户通过点击您分享的连接,完成小程序注册并付费后,本系统将把您推荐用户付费金额的70%自动打入您预留的银行卡号)",
 					showCancel:false,
 					success: (res) => {
 						if(res.confirm){
@@ -122,6 +184,10 @@ export default {
 
 	},
 	methods: {
+		//生成海报
+		imageFn(){
+
+		},
 		openPopup(){
 			this.$refs.popup.open();
 		},
@@ -165,12 +231,6 @@ export default {
 				})
 			})
 		},
-		// async shareFn(){
-		// 	//需要验证是否已经签约
-		// 	await this.http.get('/chat/get/InvitationCode').then(res=>{
-		// 		this.invitationCode = res
-		// 	})
-		// },
 		openWebview(){
 			const url = encodeURIComponent(this.signwx);
 			uni.navigateTo({
@@ -185,8 +245,95 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+	.container{
+		background-color: #eeeeee;
+		min-height: 100vh;
+	}
 	.content{
 		padding: 16px;
+		.sharecontent{
+			.sharebtns{
+				// display: flex;
+				// justify-content: center;
+				padding: 48px 0 10px 0;
+				border-radius: 5px;
+				background-color: #fff;
+				box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+				overflow-wrap: break-word;
+				word-wrap: break-word;
+				word-break: break-all;
+				white-space: pre-wrap;
+				margin-bottom: 16px;
+				.share-cloumn{
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+					.circle-button {
+					  display: flex;
+					  align-items: center;
+					  justify-content: center;
+					  width: 48px;
+					  height: 48px;
+					  background-color: #3B94FF;
+					  border-radius: 50%;
+					  cursor: pointer;
+					}
+					.item-wx{
+						font-size: 16px;
+						font-weight: 500;
+						color: #000000;
+						margin-top: 10px;
+					}
+					.item-btn{
+						font-size: 14px;
+						color: #cccccc;
+						margin-top: 6px;
+					}
+				}
+			}
+			.sharesection{
+				margin-bottom:16px;
+				border-radius: 5px;
+			}
+			.invite-list{
+				border-radius: 5px;
+				background-color: #fff;
+				box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+				overflow-wrap: break-word;
+				word-wrap: break-word;
+				word-break: break-all;
+				white-space: pre-wrap;
+				margin-bottom: 16px;
+				.item{
+					display: flex;
+					justify-content: center;
+					padding: 16px 0;
+				}
+				.item-gr{
+					display: flex;
+					flex-wrap: nowrap;
+					flex-direction: row;
+					padding-bottom: 32px;
+					.num{
+						width: 50%;
+						display: flex;
+						flex-direction: column;
+						align-items: center;
+						border-right: 1px solid #cccccc;
+						box-sizing: border-box;
+					}
+					.money{
+						width: 50%;
+						display: flex;
+						flex-direction: column;
+						align-items: center;
+					}
+					.common{
+						display: block;
+					}
+				}
+			}
+		}
 		.mutline{
 			font-size: 16px;
 			line-height: 1.5;

@@ -1,29 +1,342 @@
 <template>
-	<view>
-		<template v-if="aishow">
-			<web-view :src="url"></web-view>
+	<view class="container">
+		<view class="web-wrap" :style="{ bottom: search_bottom + 'px' }" v-if="web_search_delete_show">
+			<view class="web-bottom">
+				<view class="web-search" :style="{ width: sendshow ? '85%' : '100%' }">
+					<uni-easyinput cursorSpacing="28" focus  prefixIcon="search" :inputBorder="false" v-model="searchValue" placeholder="请输入您的问题..." style="background-color: #fff;height: 36px;"></uni-easyinput>
+					<!-- <input v-model="searchValue" type="text" adjust-position placeholder="请输入您的问题..." style="background-color: #fff;height: 36px;border-radius: 5px;"> -->
+					<!-- <uni-search-bar id="search_bar" ref="searchBar" placeholder="请输入您的问题..." bgColor="#ffffff" @confirm="search" v-model="searchValue" cancelButton="none"></uni-search-bar> -->
+				</view>
+				<view class="web-send" v-if="sendshow"><uni-icons type="paperplane-filled" @click="sendMessage" color="#2196f3" size="32"></uni-icons></view>
+			</view>
+		</view>
+		<view class="web-delete-history" v-if="web_select.length > 2&&web_search_delete_show">
+			<button  type="warn" style="height: 36px;text-align: center;line-height: 36px;" @click="clearHistory">清空聊天界面</button>
+		</view>
+		<template v-if="web_select.length > 0">
+			<view
+				class="web-quesition-answer"
+				:style="{ 'margin-bottom': index + 1 == web_select.length ? question_answer_bottom + 'px' : '8px' }"
+				v-for="(item, index) in web_select"
+				:key="index"
+			>
+				<view class="web-quesition">
+					<view class="web-quesition-content">
+						<text class="web-text-content">{{ item.question }}</text>
+					</view>
+					<view class="web-quesition-icon"><image src="../../static/uni-center/renzhizhineng.png" mode="scaleToFill" style="width: 32px;height: 32px;"></image></view>
+				</view>
+				<view class="web-answer" :id="'item-' + index">
+					<view class="web-answer-icon"><image src="../../static/uni-center/robot.png" mode="scaleToFill" style="width: 32px;height: 32px;"></image></view>
+					<view class="web-answer-content">
+						<text class="web-text" :user-select="true">{{ item.answer }}</text>
+					</view>
+				</view>
+			</view>
 		</template>
 	</view>
 </template>
 <script>
-	export default{
-		data(){
-			return{
-				aishow:false,
-				url:`https://www.fangwinwin.com.cn?token=${uni.getStorageSync('uni-id-pages-userInfo').token}&timeStamp=${new Date().getTime()}`
+export default {
+	data() {
+		return {
+			socket: null,
+			reconnectInterval: 3000,
+			maxReconnectAttempts: 5,
+			reconnectAttempts: 0,
+			textareaHeight: 100, // 初始文本框高度
+			//搜索内容
+			searchValue: '',
+			web_select: [],
+			//当前点击次数
+			clickIndex: 0,
+			sendshow: false,
+			//
+			search_bottom: 0,
+			//
+			question_answer_bottom: 56,
+			//
+			web_search_delete_show: true
+		};
+	},
+	onShow() {
+	},
+	onHide() {
+	},
+	watch: {
+		searchValue(nval, oval) {
+			if (nval) {
+				this.sendshow = true;
+				this.deleteshow = false;
+			} else {
+				this.sendshow = false;
+			}
+		}
+	},
+	created() {
+		this.setupWebSocket();
+	},
+	beforeDestroy() {
+		this.socket.close();
+	},
+	methods: {
+		search(res) {
+			console.log(res.value)
+		},
+		setupWebSocket() {
+			this.socket = uni.connectSocket({
+				url: this.$fww.envExist() != '正式' ? 'wss://www.fangwinwin.com.cn:30999/chatapi/v1/stream' : 'wss://www.fangwinwin.com.cn/chatapi/v1/stream', // 将此处替换为你的 WebSocket 服务器地址
+				header: {
+					'content-type': 'application/json'
+				},
+				success: res => {
+					console.log(715, res);
+				},
+				fail: err => {
+					console.log(716, err);
+				}
+			});
+
+			this.socket.onOpen(() => {
+				console.log('WebSocket 已连接');
+				this.reconnectAttempts = 0;
+			});
+
+			this.socket.onMessage(res => {
+				// console.log('收到服务器消息: ' + res.data);
+				uni.hideLoading();
+				const unicodeString = JSON.parse(res.data);
+				if (unicodeString.text) {
+					//
+					this.web_search_delete_show=false
+					// 转换为汉字
+					var hanzi = unicodeString.text.replace(/\\u([\d\w]{4})/gi, (match, code) => {
+						return String.fromCharCode(parseInt(code, 16));
+					});
+					//添加答案到变量answer中
+					this.web_select[this.clickIndex - 1].answer += hanzi;
+					if (this.web_select.length > 2) {
+						this.search_bottom = 46;
+						this.question_answer_bottom = 96;
+					}
+					this.$nextTick(() => {
+						const lastIndex = this.web_select.length - 1;
+						const query = uni.createSelectorQuery();
+						query.select('#item-' + lastIndex).boundingClientRect();
+						query.selectViewport().scrollOffset();
+						query.exec(res => {
+							const targetY = res[0].bottom + res[1].scrollTop;
+							uni.pageScrollTo({
+								scrollTop: targetY,
+								duration: 200
+							});
+						});
+					});
+					this.$forceUpdate();
+				}
+				if (unicodeString.event == 'stream_end') {
+					//websocket消息完善标识
+					this.http
+						.post('/chat/save/mesg', {
+							request: this.web_select[this.clickIndex - 1].question,
+							answer: this.web_select[this.clickIndex - 1].answer
+						})
+						.then(res1 => {
+							this.web_search_delete_show=true
+						});
+				}
+			});
+
+			this.socket.onClose(() => {
+				console.log('WebSocket 已关闭');
+				this.reconnect();
+			});
+
+			this.socket.onError(error => {
+				console.log('WebSocket 发生错误: ', error);
+				this.socket.close();
+			});
+		},
+		reconnect() {
+			if (this.reconnectAttempts < this.maxReconnectAttempts) {
+				this.reconnectAttempts += 1;
+				console.log(`尝试重连，第 ${this.reconnectAttempts} 次`);
+				setTimeout(() => {
+					this.setupWebSocket();
+				}, this.reconnectInterval);
+			} else {
+				// console.log('达到最大重连次数，放弃重连');
+				uni.showToast({
+					title: 'websocket异常,请刷新界面!',
+					icon: 'none',
+					duration: 1500
+				});
 			}
 		},
-		created() {
-			if(this.$fww.envExist()!='正式'){
-				this.url=`https://www.fangwinwin.com.cn:30999?token=${uni.getStorageSync('uni-id-pages-userInfo').token}&timeStamp=${new Date().getTime()}`
+		sendMessage() {
+			if (this.searchValue) {
+				let history = [];
+				if (this.web_select.length > 0) {
+					this.web_select.forEach(v => {
+						history.push([v.question, v.answer]);
+					});
+				}
+				const message = { prompt: this.searchValue, token: uni.getStorageSync('uni-id-pages-userInfo').token, history: history };
+				console.log(412, message);
+				//添加问题到变量web_select中
+				this.web_select.push({
+					question: this.searchValue,
+					answer: ''
+				});
+				this.searchValue = '';
+				this.clickIndex++;
+				uni.showLoading({
+					title: '加载中'
+				});
+				this.socket.send({
+					data: JSON.stringify(message)
+				});
+			} else {
+				uni.showToast({
+					title: '请输入!',
+					icon: 'none',
+					duration: 1500
+				});
 			}
-			if(uni.getStorageSync('uni-id-pages-userInfo').token){
-				this.aishow=true
-			}else{
-				uni.navigateTo({
-					url:'/uni_modules/uni-id-pages/pages/login/login-withoutpwd'
-				})
+		},
+		clearHistory() {
+			this.web_select = [];
+			this.clickIndex = 0;
+			this.searchValue = '';
+			this.search_bottom = 0;
+			this.sendshow = false;
+			this.web_search_delete_show=true
+			this.$forceUpdate();
+		}
+	}
+};
+</script>
+<style lang="scss" scoped>
+.container {
+	background-color: #eeeeee;
+	min-height: 100vh;
+	.web-delete-history {
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		z-index: 99;
+		width: 100%;
+		padding: 0 10px 10px 10px;
+	}
+	.web-wrap {
+		position: fixed;
+		// bottom: 0;
+		left: 0;
+		z-index: 99;
+		width: 100%;
+		.web-bottom {
+			width: 100%;
+			display: flex;
+			flex-wrap: nowrap;
+			flex-direction: row;
+			align-items: center;
+			.web-search {
+				// width: 85%;
+				height: 56px;
+				background-color: #eeeeee;
+				//
+				padding: 10px;
+			}
+			.web-send {
+				width: 15%;
+				display: flex;
+				align-items: center;
 			}
 		}
 	}
-</script>
+	.web-clear {
+		color: #ffffff;
+		width: 48px;
+		height: 48px;
+		font-size: 12px;
+		border-radius: 30px;
+		background-color: #e64340;
+		font-weight: 600;
+		text-align: center;
+		line-height: 48px;
+		position: fixed;
+		top: 60px;
+		right: 80px;
+		z-index: 99;
+	}
+	.web-btn {
+		color: #ffffff;
+		width: 48px;
+		height: 48px;
+		font-size: 16px;
+		border-radius: 30px;
+		background-color: #1aad19;
+		font-weight: 600;
+		text-align: center;
+		line-height: 48px;
+		position: fixed;
+		top: 60px;
+		right: 20px;
+		z-index: 99;
+	}
+	.web-quesition-answer {
+		margin-top: 16px;
+		// margin-bottom: 56px;
+		.web-quesition {
+			display: flex;
+			flex-direction: row;
+			flex-wrap: nowrap;
+			justify-content: flex-end;
+			.web-quesition-icon {
+				width: 15%;
+				display: flex;
+				align-items: center;
+			}
+			.web-quesition-content {
+				// width: 84%;
+				max-width: 84%;
+				margin-right: 1%;
+				text-align: end;
+				color: #ffffff;
+				padding: 10px;
+				background-color: #2196f3;
+				border-radius: 5px;
+				.web-text-content {
+					display: block;
+				}
+			}
+		}
+		.web-answer {
+			display: flex;
+			flex-direction: row;
+			flex-wrap: nowrap;
+			margin-top: 8px;
+			.web-answer-icon {
+				width: 15%;
+				display: flex;
+				align-items: center;
+			}
+			.web-answer-content {
+				width: 84%;
+				.web-text {
+					width: 100%;
+					// min-height: 100px;
+					padding: 10px;
+					font-size: 16px;
+					line-height: 1.5;
+					border-radius: 5px;
+					outline: none;
+					resize: none;
+					box-sizing: border-box;
+					background-color: #ffffff;
+				}
+			}
+		}
+	}
+}
+</style>

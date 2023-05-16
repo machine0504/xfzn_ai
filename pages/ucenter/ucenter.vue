@@ -119,11 +119,16 @@
 							"to": '/pages/ucenter/invite/invite',
 							"icon": "redo"
 						},
-						// {
-						// 	"title":"我的订单",
-						// 	"to": '/pages/ucenter/order/order',
-						// 	"icon": "gift"
-						// },
+						{
+							"title":"我的订单",
+							"to": '/pages/ucenter/order/order',
+							"icon": "gift"
+						},
+						{
+							"title":"我的收益",
+							"to": '/pages/ucenter/profit/profit',
+							"icon": "wallet"
+						},
 						{
 							"title":"个人信息",
 							"to": '/uni_modules/uni-id-pages/pages/userinfo/userinfo',

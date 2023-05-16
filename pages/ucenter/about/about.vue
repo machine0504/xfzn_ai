@@ -6,10 +6,10 @@
 			<text class="tip">北京认知智能科技有限公司,成立于2021年,位于北京市,是一家以从事科技推广和应用服务业为主的企业</text>
 		</view>
 		<view class="copyright">
-<!-- 			<view class="agreement-box" v-for="(agreement,index) in agreements" :key="index">
+			<view class="agreement-box" v-for="(agreement,index) in agreements" :key="index">
 				<text class="agreement" @click="navigateTo(agreement)">《{{agreement.title}}》</text>
 				<text class="hint" v-if="agreements.length-1>index">{{$t('about.and')}}</text>
-			</view> -->
+			</view>
 			<text class="hint">Copyright © 2023</text>
 			<text class="hint">北京认知智能科技有限公司</text>
 		</view>
@@ -46,12 +46,9 @@
 			this.year = (new Date).getFullYear()
 		},
 		methods: {
-			navigateTo({
-				url,
-				title
-			}) {
+			navigateTo({url,}) {
 				uni.navigateTo({
-					url: '/uni_modules/uni-id-pages/pages/common/webview/webview?url=' + url + '&title=' + title,
+					url: '/uni_modules/uni-id-pages/pages/agreement/agreement',
 					success: res => {},
 					fail: () => {},
 					complete: () => {}
