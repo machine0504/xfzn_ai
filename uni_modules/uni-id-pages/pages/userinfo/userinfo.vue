@@ -105,8 +105,10 @@
 			navigateBack() {
 				uni.navigateBack()
 			},
-			logout() {
-				mutations.logout()
+			async logout() {
+				await this.http.get('/user/logout').then(res=>{
+					mutations.logout()
+				})
 			},
 			bindMobileSuccess() {
 				mutations.updateUserInfo()

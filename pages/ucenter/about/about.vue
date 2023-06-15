@@ -2,7 +2,7 @@
 	<view class="about">
 		<view class="box">
 			<image class="logoImg" :src="logo"></image>
-			<text class="tip">Version 1.0.1</text>
+			<text class="tip">Version 1.0.5</text>
 			<text class="tip">北京认知智能科技有限公司,成立于2021年,位于北京市,是一家以从事科技推广和应用服务业为主的企业</text>
 		</view>
 		<view class="copyright">

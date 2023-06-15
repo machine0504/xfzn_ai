@@ -114,7 +114,7 @@ export default {
 						return String.fromCharCode(parseInt(code, 16));
 					});
 					//添加答案到变量answer中
-					this.web_select[this.clickIndex - 1].answer += hanzi;
+					this.web_select[this.clickIndex - 1].answer = hanzi;
 					if (this.web_select.length > 2) {
 						this.search_bottom = 46;
 						this.question_answer_bottom = 96;

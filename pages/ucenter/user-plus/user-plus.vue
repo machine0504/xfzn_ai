@@ -85,7 +85,7 @@
 								this.http.get('/wxPayInfo/query/status',{
 									lsh:res.requestId,
 									bitOrdId:res.extendInfo.orderNo
-								}).then(res2=>{
+								},{notime:true}).then(res2=>{
 									console.log(res2.status)
 									if(res2.status==0){
 										uni.showModal({
@@ -101,8 +101,10 @@
 											showCancel:false,
 											success: (res3) => {
 												if(res3.confirm){
-													uni.switchTab({
-														url:'/pages/ucenter/ucenter'
+													this.http.get('/wxPayInfo/order/update/fww/vip').then(res4=>{
+														uni.switchTab({
+															url:'/pages/ucenter/ucenter'
+														})
 													})
 												}
 											}
@@ -118,6 +120,19 @@
 										uni.showModal({
 											title:'提示',
 											content:'支付关闭',
+											showCancel:false,
+											success: (res3) => {
+												if(res3.confirm){
+													uni.switchTab({
+														url:'/pages/ucenter/ucenter'
+													})
+												}
+											}
+										})
+									}else if(res2.status==5){
+										uni.showModal({
+											title:'提示',
+											content:'支付失败,正在退款中...',
 											showCancel:false,
 											success: (res3) => {
 												if(res3.confirm){

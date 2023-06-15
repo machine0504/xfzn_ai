@@ -29,8 +29,8 @@ function requestFn(method,url,data,config){
 			// 	encBody:encryptData(data)
 			// }:{},
 			data:data?data:{},
+			timeout:config.notime?60000:6000,// 设置超时时间为6秒
 			...config,
-			timeout:6000,// 设置超时时间为6秒
 			success: res => {
 				uni.hideLoading();
 				if(res.data.type=='success'){
@@ -167,7 +167,7 @@ uni.addInterceptor('request',{
 			...e.header
 		}
 		//超时 6秒
-		e.timeout = 6000;
+		e.timeout =e.notime? 60000:6000;
 		return e;
 	},
 	returnValue(e){//方法调用后触发，处理返回值

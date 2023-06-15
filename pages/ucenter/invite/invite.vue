@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<image src="../../../static/uni-center/invite_banner.png" style="width: 100%;height: 120px;"></image>
+		<image src="../../../static/uni-center/invite_banner.png" style="width: 100%;height: 120px;" v-if="status==1"></image>
 		<view class="content">
 			<view class="item">
 				<view class="sharecontent" v-if="status==1">
@@ -36,19 +36,6 @@
 							</view>
 						</view>
 					</view>
-<!-- 					<template v-if="fenruiList.length>0">
-							<uni-tr>
-								<uni-th align="center">被邀请人</uni-th>
-								<uni-th align="center">分润金额</uni-th>
-								<uni-th align="center">分润日期</uni-th>
-							</uni-tr>
-							<uni-tr v-for="(item,index) in fenruiList" :key="index">
-								<uni-td align="center">{{item.shareUser.grqch}}</uni-td>
-								<uni-td align="center">{{item.money}}</uni-td>
-								<uni-td align="center">{{item.time}}</uni-td>
-							</uni-tr>
-						</uni-table>
-					</template> -->
 				</view>
 				<view class="mutline" v-if="status!=1">
 					<text style="font-weight: bold;">提示</text>:请点击立即签约按钮(请您签约的目的:您和灵活用工平台签约后,本系统才能通过灵活用工平台把您推荐用户付费金额的70%自动打入您预留的银行卡号)
@@ -60,7 +47,9 @@
 					<text v-if="status==1" style="display: block;margin-top: 8px;font-weight: bold;">当前签约时间:{{signed_at}}</text>
 				</view>
 				<button v-if="status!=1" type="primary" @click="openPopup" style="margin: 16px 0;">立即签约</button>
-				<button v-else type="warn" @click="dissignFn" style="margin: 16px 0;">立即解约</button>
+				<view class="" v-else style="display: flex;justify-content: center;">
+					<button type="warn" @click="dissignFn" style="margin: 16px 0;" size="mini">立即解约</button>
+				</view>
 			</view>
 				<uni-popup ref="popup" @close="closePopup">
 				  <view class="popup-content">
@@ -216,19 +205,27 @@ export default {
 		},
 		dissignFn(){
 			//解约接口
-			this.http.delete('/delete/contract').then(res=>{
-				uni.showModal({
-					title:"提交",
-					content:"解约成功",
-					showCancel:false,
-					success: (res1) => {
-						if(res1.confirm){
-							uni.switchTab({
-								url:"/pages/ucenter/ucenter"
+			uni.showModal({
+				title:'提示',
+				content:'请确认是否解约?',
+				success: (res) => {
+					if(res.confirm){
+						this.http.delete('/delete/contract').then(res=>{
+							uni.showModal({
+								title:"提示",
+								content:"解约成功",
+								showCancel:false,
+								success: (res1) => {
+									if(res1.confirm){
+										uni.switchTab({
+											url:"/pages/ucenter/ucenter"
+										})
+									}
+								}
 							})
-						}
+						})
 					}
-				})
+				}
 			})
 		},
 		openWebview(){

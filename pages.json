@@ -24,6 +24,15 @@
 			}
 		},
 		{
+			"path": "pages/viewfloor/viewfloor",
+			"style": {
+				"enablePullDownRefresh": false,
+				"navigationBarTextStyle": "black",
+				"navigationBarTitleText": "查看房屋",
+				"navigationBarBackgroundColor":"#ffffff"
+			}
+		},
+		{
 			"path": "pages/ucenter/ucenter",
 			"style": {
 				"navigationStyle": "custom"
@@ -120,139 +129,139 @@
 				}
 			}]
 		},
-		{
-			"root": "uni_modules/uni-im/pages",
-			"pages": [{
-					"path": "index/index",
-					"style": {
-						"navigationBarTitleText": "会话列表",
-						"enablePullDownRefresh": false,
-						"maxWidth": "900",
-						"app-plus": {
-							"titleNView": {
-								"buttons": [{
-									"color": "#999999",
-									"colorPressed": "#111111",
-									"float": "right",
-									"text": "我的",
-									"fontSize": 14,
-									"onclick": "toLogin"
-								}]
-							}
-						}
-					}
-				},
-				{
-					"path": "common/uni-im-code-pages/uni-im-code-pages",
-					"style": {
-						"navigationBarTitleText": "代码浏览",
-						"enablePullDownRefresh": false
-					}
-				},
-				{
-					"path": "userList/userList",
-					"style": {
-						"navigationBarTitleText": "用户列表",
-						"enablePullDownRefresh": false
-					}
-				},
-				{
-					"path": "chat/chat",
-					"style": {
-						"navigationBarTitleText": "",
-						"enablePullDownRefresh": false,
-						"app-plus": {
-							"titleNView": {
-								"buttons": [{
-									"color": "#333",
-									"colorPressed": "#111111",
-									"float": "right",
-									"text": "...",
-									"fontSize": 26,
-									"onclick": "more"
-								}]
-							}
-						}
-					}
-				}, {
-					"path": "common/video/video",
-					"style": {
-						"navigationBarTitleText": "",
-						"enablePullDownRefresh": false,
-						"navigationStyle": "custom"
-					}
+		// {
+		// 	"root": "uni_modules/uni-im/pages",
+		// 	"pages": [{
+		// 			"path": "index/index",
+		// 			"style": {
+		// 				"navigationBarTitleText": "会话列表",
+		// 				"enablePullDownRefresh": false,
+		// 				"maxWidth": "900",
+		// 				"app-plus": {
+		// 					"titleNView": {
+		// 						"buttons": [{
+		// 							"color": "#999999",
+		// 							"colorPressed": "#111111",
+		// 							"float": "right",
+		// 							"text": "我的",
+		// 							"fontSize": 14,
+		// 							"onclick": "toLogin"
+		// 						}]
+		// 					}
+		// 				}
+		// 			}
+		// 		},
+		// 		{
+		// 			"path": "common/uni-im-code-pages/uni-im-code-pages",
+		// 			"style": {
+		// 				"navigationBarTitleText": "代码浏览",
+		// 				"enablePullDownRefresh": false
+		// 			}
+		// 		},
+		// 		{
+		// 			"path": "userList/userList",
+		// 			"style": {
+		// 				"navigationBarTitleText": "用户列表",
+		// 				"enablePullDownRefresh": false
+		// 			}
+		// 		},
+		// 		{
+		// 			"path": "chat/chat",
+		// 			"style": {
+		// 				"navigationBarTitleText": "",
+		// 				"enablePullDownRefresh": false,
+		// 				"app-plus": {
+		// 					"titleNView": {
+		// 						"buttons": [{
+		// 							"color": "#333",
+		// 							"colorPressed": "#111111",
+		// 							"float": "right",
+		// 							"text": "...",
+		// 							"fontSize": 26,
+		// 							"onclick": "more"
+		// 						}]
+		// 					}
+		// 				}
+		// 			}
+		// 		}, {
+		// 			"path": "common/video/video",
+		// 			"style": {
+		// 				"navigationBarTitleText": "",
+		// 				"enablePullDownRefresh": false,
+		// 				"navigationStyle": "custom"
+		// 			}
 
-				},
-				{
-					"path": "group/info",
-					"style": {
-						"navigationBarTitleText": "群信息",
-						"enablePullDownRefresh": false,
-						"app-plus": {
-							"titleNView": {
-								"buttons": [{
-									"color": "#333",
-									"colorPressed": "#111111",
-									"float": "right",
-									"text": "管理",
-									"fontSize": 16,
-									"onclick": "more"
-								}]
-							}
-						}
-					}
+		// 		},
+		// 		{
+		// 			"path": "group/info",
+		// 			"style": {
+		// 				"navigationBarTitleText": "群信息",
+		// 				"enablePullDownRefresh": false,
+		// 				"app-plus": {
+		// 					"titleNView": {
+		// 						"buttons": [{
+		// 							"color": "#333",
+		// 							"colorPressed": "#111111",
+		// 							"float": "right",
+		// 							"text": "管理",
+		// 							"fontSize": 16,
+		// 							"onclick": "more"
+		// 						}]
+		// 					}
+		// 				}
+		// 			}
 
-				}, {
-					"path": "contacts/systemNotice/systemNotice",
-					"style": {
-						"navigationBarTitleText": "",
-						"enablePullDownRefresh": false
-					}
+		// 		}, {
+		// 			"path": "contacts/systemNotice/systemNotice",
+		// 			"style": {
+		// 				"navigationBarTitleText": "",
+		// 				"enablePullDownRefresh": false
+		// 			}
 
-				}, {
-					"path": "contacts/contacts",
-					"style": {
-						"navigationBarTitleText": "通讯录",
-						"enablePullDownRefresh": false
-					}
+		// 		}, {
+		// 			"path": "contacts/contacts",
+		// 			"style": {
+		// 				"navigationBarTitleText": "通讯录",
+		// 				"enablePullDownRefresh": false
+		// 			}
 
-				}, {
-					"path": "contacts/addPeopleGroups/addPeopleGroups",
-					"style": {
-						"navigationStyle": "custom",
-						"enablePullDownRefresh": false
-					}
+		// 		}, {
+		// 			"path": "contacts/addPeopleGroups/addPeopleGroups",
+		// 			"style": {
+		// 				"navigationStyle": "custom",
+		// 				"enablePullDownRefresh": false
+		// 			}
 
-				}, {
-					"path": "contacts/createGroup/createGroup",
-					"style": {
-						"navigationBarTitleText": "创建群聊",
-						"enablePullDownRefresh": false
-					}
+		// 		}, {
+		// 			"path": "contacts/createGroup/createGroup",
+		// 			"style": {
+		// 				"navigationBarTitleText": "创建群聊",
+		// 				"enablePullDownRefresh": false
+		// 			}
 
-				}, {
-					"path": "group/groupQRCode",
-					"style": {
-						"navigationBarTitleText": "群聊二维码",
-						"enablePullDownRefresh": false
-					}
+		// 		}, {
+		// 			"path": "group/groupQRCode",
+		// 			"style": {
+		// 				"navigationBarTitleText": "群聊二维码",
+		// 				"enablePullDownRefresh": false
+		// 			}
 
-				}, {
-					"path": "contacts/groupList/groupList",
-					"style": {
-						"navigationBarTitleText": "我的群聊",
-						"enablePullDownRefresh": false
-					}
+		// 		}, {
+		// 			"path": "contacts/groupList/groupList",
+		// 			"style": {
+		// 				"navigationBarTitleText": "我的群聊",
+		// 				"enablePullDownRefresh": false
+		// 			}
 
-				}, {
-					"path": "chat/info",
-					"style": {
-						"navigationBarTitleText": "聊天设置",
-						"enablePullDownRefresh": false
-					}
-				}
-			]
-		},
+		// 		}, {
+		// 			"path": "chat/info",
+		// 			"style": {
+		// 				"navigationBarTitleText": "聊天设置",
+		// 				"enablePullDownRefresh": false
+		// 			}
+		// 		}
+		// 	]
+		// },
 		{
 			"root": "uni_modules/uni-id-pages/pages",
 			"pages": [{

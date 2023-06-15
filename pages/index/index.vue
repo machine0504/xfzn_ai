@@ -19,7 +19,7 @@
 			</view>
 		<!-- #endif -->
 		<view class="imagelist">
-			<view class="wrap" v-for="(item,index) in imgList" :key="index" @click="getModal">
+			<view class="wrap" v-for="(item,index) in imgList" :key="index" @click="openWebView">
 				<image :src="item.src" mode="" class="wrap_img"></image>
 				<text class="wrap_text">{{item.text}}</text>
 			</view>
@@ -32,7 +32,7 @@
 		<view class="goodslist" v-if="qfshow">
 			<uni-row :gutter="16">
 				<uni-col :xs="12" :sm="8" :md="6" :lg="4" v-for="(item,index) in qfList" :key="index">
-					<view class="item">
+					<view class="item" @click="nativeViewFloor">
 						<image :src="item.topimg" mode="aspectFill" class="item_img" :lazy-load="true"></image>
 						<view class="img_desc">
 							<uni-icons type="location" color="#fff"></uni-icons>
@@ -315,6 +315,9 @@
 					this.address=selectedCity.name
 				}
 			// #endif
+			this.http.get('/wxPayInfo/order/update/fww/vip').then(res=>{
+				console.log(res)
+			})
 		},
 		onUnload() {
 			// #ifdef MP-WEIXIN
@@ -497,18 +500,41 @@
 			},2000)
 		},
 		methods: {
-			getModal(){
+			//打开webview
+			openWebView(){
+				//第一步给出提示 选择对应城市 以便进行单点登录
 				uni.showModal({
-					title: '提示',
-					content: '这是一个模态弹窗',
-					success: function (res) {
-						if (res.confirm) {
-							console.log('用户点击确定');
-						} else if (res.cancel) {
-							console.log('用户点击取消');
+					title:'提示',
+					content:'即将跳转一体化界面,请注意左上角定位城市是否与您想登录的一体化地址相同,如若不同,请选择对应城市在登录!',
+					success: (res) => {
+						if(res.confirm){
+							//第二步 获取用户当前信息
+							if(uni.getStorageSync('uni-id-pages-userInfo')){
+								let grqch=uni.getStorageSync('uni-id-pages-userInfo').grInfo.grqch
+								let zjhm=uni.getStorageSync('uni-id-pages-userInfo').grInfo.zjhm
+								let zjlb=uni.getStorageSync('uni-id-pages-userInfo').grInfo.zjlb
+								let lxdh=uni.getStorageSync('uni-id-pages-userInfo').grInfo.lxdh
+								let DLSHI=this.address
+								const url = encodeURIComponent(`https://www.fangwinwin.com.cn/ii/#/third-login-wx-xcx?grqch=${grqch}&zjhm=${zjhm}&zjlb=${zjlb}&lxdh=${lxdh}&DLSHI=${DLSHI}`);
+								console.log(url)
+								uni.navigateTo({
+									url:`/pages/webview-page/webview-page?url=${url}`
+								})
+							}else{
+								uni.navigateTo({
+									url:'/uni_modules/uni-id-pages/pages/login/login-withoutpwd'
+								})
+							}
 						}
 					}
-				});
+				})
+			},
+			//查看房屋
+			nativeViewFloor(){
+				console.log(546)
+				uni.navigateTo({
+					url:'/pages/viewfloor/viewfloor'
+				})
 			},
 			//点击标签
 			clickTag(index,item){
