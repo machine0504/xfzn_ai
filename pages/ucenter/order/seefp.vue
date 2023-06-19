@@ -1,21 +1,12 @@
 <template>
-<!-- <view class="container">
-    <view class="image-list">
-      <view
-        class="image-item"
-        v-for="(image, index) in imageList"
-        :key="index"
-        @tap="previewImage(index)"
-      >
-        <image :src="'data:image/jpeg;base64,'+image" mode="scaleToFill" class="image" />
-      </view>
-    </view>
-  </view> -->
-  <view class="">
-	  <view class="" @click="previewImage">
+  <view class="container">
+	  <text style="margin-bottom: 16px;display: block;">长按复制,并粘贴到浏览器中打开</text>
+	  <text :user-select="true" style="margin-bottom: 16px;display: block;">{{imageurl}}</text>
+<!-- 	  <view class="" @click="previewImage">
 	  	  	<image :src="imageurl" mode="widthFix" class="image" />
 	  </view>
-	  <button @click="imageFn" type="primary">保存图片</button>
+	  <button @click="imageFn" type="primary">保存图片</button> -->
+	  <button @longpress.stop="copy" type="primary">长按复制</button>
   </view>
 </template>
 
@@ -35,9 +26,7 @@ export default {
   	}).then(res=>{
 		console.log(res)
   		if(res){
-			this.imageList.push('data:image/jpeg;base64,'+res)
-			this.imageurl='data:image/jpeg;base64,'+res
-			this.imagebase64=res
+			this.imageurl=res
   		}
   	})
   },
@@ -58,6 +47,23 @@ export default {
 	}
   },
   methods: {
+	copy(){
+		uni.setClipboardData({
+			data:this.imageurl,
+			success: () => {
+				uni.showModal({
+					title:'提示',
+					content:'复制成功',
+					showCancel:false,
+					success: (res) => {
+						if(res.confirm){
+							uni.navigateBack()
+						}
+					}
+				})
+			}
+		})
+	},
     previewImage() {
       uni.previewImage({
         urls: this.imageList, // 需要预览的图片链接列表
@@ -125,24 +131,7 @@ export default {
 
 <style>
   .container {
-    display: flex;
-    flex-wrap: wrap;
-    padding: 10px;
-  }
-  .image-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-  .image-item {
-    width: 30%;
-    margin-bottom: 10px;
-  }
-  .image {
-    width: 100%;
-    height: 0;
-    padding-bottom: 100%;
-    background-color: #f8f8f8;
+    padding: 16px;
   }
 </style>
 

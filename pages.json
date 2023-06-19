@@ -55,6 +55,13 @@
 			}
 		},
 		{
+			"path": "pages/ucenter/fpinfo/fapinfo",
+			"style": {
+				"navigationBarTitleText": "填写发票信息",
+				"enablePullDownRefresh": true
+			}
+		},
+		{
 			"path": "pages/ucenter/test/test",
 			"style": {
 				"navigationBarTitleText": "功能调试",

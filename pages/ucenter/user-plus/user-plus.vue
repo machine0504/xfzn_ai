@@ -34,7 +34,7 @@
 		data() {
 			return {
 				vipLevel:1,
-				jglist:[]
+				jglist:[],
 			}
 		},
 		onLoad() {
@@ -69,91 +69,8 @@
 				this.$forceUpdate()
 			},
 			fdcreateOrder(){
-				this.http.put('/wxPayInfo/create/chat/vip/order',{
-					"vipLevel":this.vipLevel,
-					"openId":uni.getStorageSync('uni-id-pages-userInfo').grInfo.zw
-				}).then(res=>{
-						//微信支付
-						uni.requestPayment({
-							provider: 'wxpay',
-							timeStamp: String(res.extendInfo.tiemStamp),
-							nonceStr: res.extendInfo.randomStr,
-							package:`prepay_id=${res.extendInfo.prepay_id}`,
-							signType: 'MD5',
-							paySign: res.extendInfo.paySign,
-							success: res1=> {
-								this.http.get('/wxPayInfo/query/status',{
-									lsh:res.requestId,
-									bitOrdId:res.extendInfo.orderNo
-								},{notime:true}).then(res2=>{
-									console.log(res2.status)
-									if(res2.status==0){
-										uni.showModal({
-											title:'提示',
-											content:'待支付',
-											showCancel:false,
-											success: (res3) => {}
-										})
-									}else if(res2.status==1){
-										uni.showModal({
-											title:'提示',
-											content:'支付成功',
-											showCancel:false,
-											success: (res3) => {
-												if(res3.confirm){
-													this.http.get('/wxPayInfo/order/update/fww/vip').then(res4=>{
-														uni.switchTab({
-															url:'/pages/ucenter/ucenter'
-														})
-													})
-												}
-											}
-										})
-									}else if(res2.status==2){
-										uni.showModal({
-											title:'提示',
-											content:'支付失败',
-											showCancel:false,
-											success: (res3) => {}
-										})
-									}else if(res2.status==3){
-										uni.showModal({
-											title:'提示',
-											content:'支付关闭',
-											showCancel:false,
-											success: (res3) => {
-												if(res3.confirm){
-													uni.switchTab({
-														url:'/pages/ucenter/ucenter'
-													})
-												}
-											}
-										})
-									}else if(res2.status==5){
-										uni.showModal({
-											title:'提示',
-											content:'支付失败,正在退款中...',
-											showCancel:false,
-											success: (res3) => {
-												if(res3.confirm){
-													uni.switchTab({
-														url:'/pages/ucenter/ucenter'
-													})
-												}
-											}
-										})
-									}
-								})
-							},
-							fail: err=> {
-								console.log('fail:' + JSON.stringify(err));
-								uni.showToast({
-									title:'请求取消或失败!',
-									icon:'none',
-									duration:3000
-								})
-							}
-						})
+				uni.navigateTo({
+					url:`/pages/ucenter/fpinfo/fapinfo?vipLevel=${this.vipLevel}`
 				})
 			}
 		}
