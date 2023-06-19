@@ -22,7 +22,7 @@
 					邮箱账号
 				</view>
 				<view class="input">
-					<uni-easyinput class="uni-mt-5" trim="all" v-model="yxdz" placeholder="请输入内容" :inputBorder="false" type="number"></uni-easyinput>
+					<uni-easyinput class="uni-mt-5" trim="all" v-model="yxdz" placeholder="请输入内容" :inputBorder="false"></uni-easyinput>
 				</view>
 			</view>
 			<view class="item" v-if="dwshow">
@@ -30,7 +30,7 @@
 					抬头名称
 				</view>
 				<view class="input">
-					<uni-easyinput class="uni-mt-5" trim="all" v-model="dwqch" placeholder="请输入内容" :inputBorder="false" type="number"></uni-easyinput>
+					<uni-easyinput class="uni-mt-5" trim="all" v-model="dwqch" placeholder="请输入内容" :inputBorder="false"></uni-easyinput>
 				</view>
 			</view>
 			<view class="item" v-if="dwshow">
@@ -38,7 +38,7 @@
 					单位税号
 				</view>
 				<view class="input">
-					<uni-easyinput class="uni-mt-5" trim="all" v-model="zjhm" placeholder="请输入内容" :inputBorder="false" type="number"></uni-easyinput>
+					<uni-easyinput class="uni-mt-5" trim="all" v-model="zjhm" placeholder="请输入内容" :inputBorder="false"></uni-easyinput>
 				</view>
 			</view>
 			<view class="item">
