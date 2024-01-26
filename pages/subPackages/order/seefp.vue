@@ -10,6 +10,7 @@
 	  <button @click="imageFn" type="primary">保存图片</button> -->
 	  	<button @longpress.stop="copy" class="fww-btn-primary" type="primary" style="margin-bottom: 16px;">长按复制</button>
 		<button @click="previewPdf" class="fww-btn-primary" type="primary">预览发票</button>
+<!-- 		<button @click="downloadPdf" class="fww-btn-primary" type="primary">下载发票</button> -->
 		<!-- 	  <web-view :src="imageurl"></web-view> -->
 	</view>
 </template>
@@ -72,6 +73,36 @@
 				uni.previewImage({
 					urls: this.imageList, // 需要预览的图片链接列表
 				});
+			},
+			downloadPdf(){
+				uni.downloadFile({
+					url:this.imageurl,
+					success: (res) => {
+						uni.saveFile({
+							tempFilePath:res.tempFilePath,
+							success: (res1) => {
+								uni.showToast({
+									title:'下载成功',
+									duration:1500
+								})
+							},
+							fail: (err1) => {
+								uni.showToast({
+									title:'文件保存失败',
+									icon:'error',
+									duration:1500
+								})
+							}
+						})
+					},
+					fail: (err) => {
+						uni.showToast({
+							title:'下载失败',
+							icon:'error',
+							duration:1500
+						})
+					}
+				})
 			},
 			previewPdf() {
 				uni.downloadFile({

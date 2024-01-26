@@ -69,6 +69,20 @@
 					}
 				},
 				{
+					"path": "record/record",
+					"style": {
+						"navigationBarTitleText": "语音识别",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "imgupload/imgupload",
+					"style": {
+						"navigationBarTitleText": "图像识别",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
 					"path": "syt/syt",
 					"style": {
 						"navigationBarTitleText": "收银台",

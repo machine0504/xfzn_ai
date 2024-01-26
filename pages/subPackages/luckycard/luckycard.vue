@@ -34,28 +34,36 @@
 						text: "中国风"
 					},
 					{
-						value: "卡通",
-						text: "卡通"
+						value: "卡通画",
+						text: "卡通画"
 					},
 					{
-						value: "传统",
-						text: "传统"
+						value: "古风",
+						text: "古风"
 					},
 					{
-						value: "现代感",
-						text: "现代感"
+						value: "未来主义",
+						text: "未来主义"
 					},
 					{
-						value: "现代感",
-						text: "科技感"
+						value: "概念艺术",
+						text: "概念艺术"
 					},
 					{
-						value: "数字艺术",
-						text: "数字艺术"
+						value: "赛博朋克",
+						text: "赛博朋克"
 					},
 					{
-						value: "幽默",
-						text: "幽默"
+						value: "水彩画",
+						text: "水彩画"
+					},
+					{
+						value: "动漫风",
+						text: "动漫风"
+					},
+					{
+						value: "二次元",
+						text: "二次元"
 					},
 				],
 				styleCard: '中国风',
@@ -73,7 +81,8 @@
 				width_height:'512x512',
 				textCard: '',
 				tempFilePaths: '',
-				ywbh:''
+				ywbh:'',
+				image:''
 			};
 		},
 		onLoad() {
@@ -138,6 +147,16 @@
 								let width=this.imgFn(this.width_height).width
 								let height=this.imgFn(this.width_height).height
 								console.log(this.textCard,width,height,this.styleCard)
+								this.$http.post('/business/greetingCard/createCard',{
+									text:this.textCard,
+									style:this.styleCard,
+									width:width,
+									height:height,
+									ywbh:this.ywbh,
+									image:base64Data
+								}).then(response=>{
+									console.log(response)
+								})
 							}else{
 								uni.showToast({
 									title:'描述不能为空',
@@ -160,6 +179,16 @@
 						let width=this.imgFn(this.width_height).width
 						let height=this.imgFn(this.width_height).height
 						console.log(this.textCard,width,height,this.styleCard)
+						this.$http.post('/business/greetingCard/createCard',{
+							text:this.textCard,
+							style:this.styleCard,
+							width:width,
+							height:height,
+							ywbh:this.ywbh,
+							image:this.image
+						}).then(response=>{
+							console.log(response)
+						})
 					}else{
 						uni.showToast({
 							title:'描述不能为空',
