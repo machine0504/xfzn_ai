@@ -1,0 +1,20 @@
+export default {
+	//不需要登录的页面,白名单
+	whiteList: [
+		"/",
+		"/pages/subPackages/test/test",
+		"/pages/subPackages/login/login",
+		"/pages/subPackages/login/authorize",
+		"/pages/subPackages/login/bind",
+		"/pages/subPackages/register/register",
+		"/pages/subPackages/about/about",
+		"/pages/subPackages/face/index",
+		"/pages/subPackages/face/face",
+		"/pages/subPackages/feedback/feedback",
+		"/pages/subPackages/collection/collection",
+		"/pages/subPackages/agreement/index",
+		"/pages/subPackages/calculator/calculator",
+	],
+	//登录页
+	loginPage:"/pages/subPackages/login/login"
+}

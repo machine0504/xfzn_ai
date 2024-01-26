@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<link rel="icon" href="<%= BASE_URL %>static/favicon.ico">
+		<script>
+      var coverSupport = 'CSS' in window && typeof CSS.supports === 'function' && (CSS.supports('top: env(a)') ||
+        CSS.supports('top: constant(a)'))
+      document.write(
+        '<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0' +
+        (coverSupport ? ', viewport-fit=cover' : '') + '" />')
+    </script>
+		<title>
+			<%= htmlWebpackPlugin.options.title %>
+		</title>
+<!-- 		<script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+		<script>  
+				window.fww_wx=window.wx;  
+				delete window.wx;
+		</script>
+ --><!-- 		<script src="https://unpkg.com/vconsole@latest/dist/vconsole.min.js"></script>
+		<script>
+			// VConsole 默认会挂载到 `window.VConsole` 上
+			var vConsole = new window.VConsole();
+			// 接下来即可照常使用 `console` 等方法
+				console.log('Hello world');
+				 
+				// 结束调试后，可移除掉
+				vConsole.destroy();
+		</script>
+ -->		
+		<link rel="stylesheet" href="<%= BASE_URL %>static/index.<%= VUE_APP_INDEX_CSS_HASH %>.css" />
+	</head>
+	<body>
+		<noscript>
+			<strong>Please enable JavaScript to continue.</strong>
+		</noscript>
+		<div id="app"></div>
+	</body>
+</html>

@@ -1,38 +1,27 @@
-import App from './App'
-import i18n from './lang/i18n'
-import store from './store'
-
 // #ifndef VUE3
-import Vue from 'vue'
-import {myRequest} from './common/request.js'
-import http from "./common/http.js"
-Vue.prototype.myRequest=myRequest
-Vue.prototype.http=http
-Vue.config.productionTip = false
-Vue.prototype.$store = store
-App.mpType = 'app'
+import Vue from 'vue';
+import App from './App';
+import store from './store/index.js';
+import Utils from "./utils/index.js";
+import Https from "./https/https.js";
+import Apis from "./https/apis.js";
+import Common from './common/index.js';
+
 //引入returnTop组件
-import returnTop from './components/returnTop/returnTop.vue'
+import returnTop from './components/returnTop/returnTop.vue';
 Vue.component('u-returnTop',returnTop)
-//公共方法的JS
-import fww from './common/index.js'
-Vue.prototype.$fww = fww;
+Vue.config.productionTip = false
+
+App.mpType = 'app'
+Vue.prototype.$util = Utils;
+Vue.prototype.$http = Https;
+Vue.prototype.$api = Apis;
+Vue.prototype.$com = Common;
+
+
 const app = new Vue({
 	store,
-	i18n,
-	...App
+  ...App
 })
 app.$mount()
-// #endif
-
-
-// #ifdef VUE3
-import {createSSRApp} from 'vue'
-
-export function createApp() {
-	const app = createSSRApp(App)
-	app.use(i18n)
-	app.use(store)
-	return {app}
-}
 // #endif

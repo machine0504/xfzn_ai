@@ -1,785 +1,956 @@
 <template>
-	<view class="container">
-		<!-- #ifdef MP-WEIXIN -->
-		<view class="search">
-			<text class="city" @click="openMap">{{ address }}<text style="font-size: 10px;">▼</text></text>
-			<view class="icon">
-				<image src="../../static/index/search_icon.png" mode=""></image>
+	<view class="content">
+		<!-- search -->
+		<view class="fww-search uni-px-10 sticky" :style="{'--sticky-top':'0px'}">
+			<text class="city" @click="openMap" style="color: #fff;">{{ address }}<text style="font-size: 10px;">▼</text></text>
+			<view class="view-search" @click="search">
+				<uni-search-bar class="fww-search-bar" bgColor="#fff" :radius="100" readonly placeholder="请输入感兴趣的模型"></uni-search-bar>
 			</view>
-			<text class="placeholder">你想住在哪?</text>
+			<view class="view-scan" @click="scan"><uni-icons type="scan" color="#fff" size="32"></uni-icons></view>
 		</view>
-		<!-- #endif -->
-		<!-- #ifdef H5 || APP-PLUS -->
-			<view class="search">
-				<text class="city" @click="inputDialogToggle">{{ address }}<text style="font-size: 10px;">▼</text></text>
-				<view class="icon">
-					<image src="../../static/index/search_icon.png" mode=""></image>
-				</view>
-				<text class="placeholder">你想住在哪?</text>
-			</view>
-		<!-- #endif -->
-		<view class="imagelist">
-			<view class="wrap" v-for="(item,index) in imgList" :key="index" @click="openWebView">
+		<!--tablist1 -->
+<!-- 		<view class="imagelist">
+			<view class="wrap" v-for="(item,index) in imgList" :key="index" @click="imgClick(item.text)">
 				<image :src="item.src" mode="" class="wrap_img"></image>
 				<text class="wrap_text">{{item.text}}</text>
 			</view>
-		</view>
-		<view class="tag_list" :class="{ 'goods-tab-fixed': isFixedGoodsTab }">
-			<view class="tag_view" v-for="(item1,index1) in tagList" :key="index1" @click="clickTag(index1,item1)">
-				<uni-tag :inverted="true" :text="item1.text" :type="item1.type"/>	
+		</view> -->
+		<view class="main" style="padding: 0 12px;">
+			<!--tablist2 -->
+<!-- 			<view class="tablist">
+				<view class="wrap" v-for="(item,index) in tabList" :key="index" @click="tabClick(item.text)">
+					<image :src="item.src" mode="" class="wrap_img"></image>
+		 			<text class="wrap_text">{{item.text}}</text>
+				</view>
+			</view> -->
+			<!-- btnlist -->
+			<view class="btnlist">
+				<button @click="callPhone" class="phone">
+					<view class="phone-content">
+						<view class="phone-wrap" style="margin-bottom: -30px;"> 
+							<uni-icons type="phone-filled" size="36" color="#fff" style="display: block;margin-top: -8px;"></uni-icons>
+							<view class="detail" style="margin-top: 8px;">
+								<text style="color: #fff;font-size: 14px;display: block;margin-bottom: -15px;">咨询电话</text>
+								<text style="color: #fff;font-size: 14px;display: block;">{{phoneNumber}}</text>
+							</view>
+						</view>
+						<view class="title">
+							工作时间:09:00-12:00 14:00-18:00
+						</view>
+					</view>
+				</button>
+				<button open-type="contact" bindcontact="handleContact" session-from="sessionFrom" class="weixin">
+					<view class="phone-content">
+						<view class="phone-wrap" style="margin-bottom: -30px;"> 
+							<uni-icons type="weixin" size="36" color="#fff" style="display: block;margin-top: -8px;"></uni-icons>
+							<view class="detail" style="margin-top: 8px;">
+								<text style="color: #fff;font-size: 14px;display: block;margin-bottom: -15px;">微信客服</text>
+								<text style="color: #fff;font-size: 14px;display: block;">点击跳转>></text>
+							</view>
+						</view>
+						<view class="title">
+							工作时间:09:00-12:00 14:00-18:00
+						</view>
+					</view>
+				</button>
 			</view>
-		</view>
-		<view class="goodslist" v-if="qfshow">
-			<uni-row :gutter="16">
-				<uni-col :xs="12" :sm="8" :md="6" :lg="4" v-for="(item,index) in qfList" :key="index">
-					<view class="item" @click="nativeViewFloor">
-						<image :src="item.topimg" mode="aspectFill" class="item_img" :lazy-load="true"></image>
-						<view class="img_desc">
-							<uni-icons type="location" color="#fff"></uni-icons>
-							<text class="uni-ellipsis">{{item.img_desc}}</text>
-						</view>
-						<view class="item_wrap">
-							<text class="item_xq">{{item.xq}}</text>
-							<text class="item_desc">{{item.desc}}</text>
-							<view class="item_tag">
-								<uni-tag  v-for="(item1,index1) in item.tag" :key="item1" type="primary" inverted="true" :text="item1" circle="true" size="mini" style="margin-right: 12px;"></uni-tag>
-							</view>
-							<view class="item_jgp">
-								<text class="item_jg">{{item.jg}}</text>
-								<text class="item_p">{{item.pf}}</text>
-							</view>
-							<view class="item_comment">
-								{{item.tb}}
-							</view>
-						</view>
-					</view>
-				</uni-col>
-			</uni-row>
-		</view>
-		<view class="goodslist" v-if="clfshow">
-			<uni-row :gutter="16">
-				<uni-col :xs="12" :sm="8" :md="6" :lg="4" v-for="(item,index) in goodsList" :key="index">
+			<!-- totallist -->
+<!-- 			<view class="totallist">
+				<view class="name">
+					平台统计
+				</view>
+				<view class="number">
 					<view class="item">
-						<image :src="item.topimg" mode="aspectFill" class="item_img" :lazy-load="true"></image>
-						<view class="img_desc">
-							<uni-icons type="location" color="#fff"></uni-icons>
-							<text class="uni-ellipsis">{{item.img_desc}}</text>
+						<view class="item1">
+							xxxxx
 						</view>
-						<view class="item_wrap">
-							<text class="item_xq">{{item.xq}}</text>
-							<text class="item_desc">{{item.desc}}</text>
-							<view class="item_tag">
-								<uni-tag  v-for="(item1,index1) in item.tag" :key="item1" type="primary" inverted="true" :text="item1" circle="true" size="mini" style="margin-right: 12px;"></uni-tag>
-							</view>
-							<view class="item_jgp">
-								<text class="item_jg">{{item.jg}}</text>
-								<text class="item_p">{{item.pf}}</text>
-							</view>
-							<view class="item_comment">
-								{{item.tb}}
-							</view>
+						<view class="item2">
+							累计房源挂牌
 						</view>
 					</view>
-				</uni-col>
-			</uni-row>
-		</view>
-		<view class="goodslist" v-if="zfshow">
-			<uni-row :gutter="16">
-				<uni-col :xs="12" :sm="8" :md="6" :lg="4" v-for="(item,index) in zfList" :key="index">
 					<view class="item">
-						<image :src="item.topimg" mode="aspectFill" class="item_img" :lazy-load="true"></image>
-						<view class="img_desc">
-							<uni-icons type="location" color="#fff"></uni-icons>
-							<text class="uni-ellipsis">{{item.img_desc}}</text>
+						<view class="item1">
+							xxxxx
 						</view>
-						<view class="item_wrap">
-							<text class="item_xq">{{item.xq}}</text>
-							<text class="item_desc">{{item.desc}}</text>
-							<view class="item_tag">
-								<uni-tag  v-for="(item1,index1) in item.tag" :key="item1" type="primary" inverted="true" :text="item1" circle="true" size="mini" style="margin-right: 12px;"></uni-tag>
-							</view>
-							<view class="item_jgp">
-								<text class="item_jg">{{item.jg}}</text>
-								<text class="item_p">{{item.pf}}</text>
-							</view>
-							<view class="item_comment">
-								{{item.tb}}
-							</view>
+						<view class="item2">
+							月成交量
 						</view>
 					</view>
-				</uni-col>
-			</uni-row>
-		</view>
-		<view class="loadmore">
-			<uni-load-more iconType="auto" :status="status" />
+					<view class="item">
+						<view class="item1">
+							xxxxx
+						</view>
+						<view class="item2">
+							累计成交
+						</view>
+					</view>
+				</view>
+			</view> -->
+			<!-- banner -->
+<!-- 			<view class="swiper-content">
+				<swiper :indicator-dots="true" :autoplay="true" :interval="3000" :duration="1000" indicator-active-color="#4baffe">
+					<swiper-item>
+						<view class="swiper-item">
+							<view class="fww-banner"><image style="width: 100%;height: 174px;" lazy-load src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690546236817.jpg" mode="scaleToFill"></image></view>
+						</view>
+					</swiper-item>
+					<swiper-item>
+						<view class="swiper-item">
+							<view class="fww-banner"><image style="width: 100%;height: 174px;" lazy-load src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690645961601.jpg" mode="scaleToFill"></image></view>
+						</view>
+					</swiper-item>
+					<swiper-item>
+						<view class="swiper-item">
+							<view class="fww-banner" @click="goCalculatorFn"><image style="width: 100%;height: 174px;" lazy-load src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690655530741.jpg" mode="scaleToFill"></image></view>
+						</view>
+					</swiper-item>
+				</swiper>
+			</view> -->
+			<view class="zn-house">
+				贺卡制作
+			</view>
+			<view class="zn-img" @click="makeCard">
+				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px"></image>
+				<view class="" style="z-index: 1;top: 24px;position: absolute;left: 28px;color: #000;font-size: 18px;">
+					为您生成精美祝福贺卡
+				</view>
+				<view class="" style="z-index: 1;top: 60px;position: absolute;left: 28px;color: #fff;">
+					立即查看 >
+				</view>
+			</view>
+			<view class="zn-house">
+				语音识别
+			</view>
+			<view class="zn-img">
+				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px"></image>
+				<view class="" style="z-index: 1;top: 24px;position: absolute;left: 28px;color: #000;font-size: 18px;">
+					通过声音识别宝宝情绪
+				</view>
+				<view class="" style="z-index: 1;top: 60px;position: absolute;left: 28px;color: #fff;">
+					立即查看 >
+				</view>
+			</view>
+			<view class="zn-house">
+				关注儿童
+			</view>
+			<view class="zn-img">
+				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px"></image>
+				<view class="" style="z-index: 1;top: 24px;position: absolute;left: 28px;color: #000;font-size: 18px;">
+					识别儿童是否盖被子
+				</view>
+				<view class="" style="z-index: 1;top: 60px;position: absolute;left: 28px;color: #fff;">
+					立即查看 >
+				</view>
+			</view>
+<!-- 			<view class="" :class="{ 'goods-tab-fixed': isFixedGoodsTab&&popupShow }">
+				<view class="selectlsit">
+					<view class="item" v-for="(item,index) in selectList" :key="index" @click="selectClick(item.text)">
+						<view class="cont">{{item.text}}</view>
+						<view class="single"></view>
+					</view>
+				</view>
+			</view>
+			<view class="fww-content uni-pb-5">
+				<uni-row class="view-items">
+					<template v-for="(f,index) in 6">
+						<uni-col :xs="24" :sm="12" :md="8" :lg="4" :xl="1" :key="index">
+							<view class="view-items uni-pa-3">
+								<view class="view-item">
+									<view class="view-item-img"><image style="width: 100%;height: 100%;" lazy-load src="https://5b0988e595225.cdn.sohucs.com/images/20200426/a1631bec58404ac0a88607fac478a4e3.jpeg" mode="scaleToFill"></image></view>
+									<view class="view-item-title">幸福家园一期3-60{{index+1}}</view>
+									<view class="view-item-chips">
+										<uni-tag class="uni-ma-1" size="small" :circle="true" text="满两年" type="primary" />
+										<uni-tag class="uni-ma-1" size="small" :circle="true" text="近地铁" type="success" />
+										<uni-tag class="uni-ma-1" size="small" :circle="true" text="学区房" type="warning" />
+										<uni-tag class="uni-ma-1" size="small" :circle="true" text="零首付" type="error" />
+									</view>
+									<view class="view-item-price">
+										<view class="view-item-price-l">
+											<text class="fh">￥</text>
+											<text class="jg">12500.00</text>
+											<text class="dw">元/㎡</text>
+										</view>
+										<view class="view-item-price-r"><text>110.55㎡</text></view>
+									</view>
+									<view class="view-item-des">
+										<text>该房位于亚运村安慧北里秀园，步行五分钟可至飘亮百货、北辰购物中心。十分钟可至地铁5号线大屯东路站，为小孩教育考虑的家长，该房都是您的理想选择。</text>
+									</view>
+								</view>
+							</view>
+						</uni-col>
+					</template>
+				</uni-row>
+			</view> -->
 		</view>
 		<u-returnTop ref="returnTop" :scrollTop="return_top" class="return-top"></u-returnTop>
+		<uni-popup type="top" ref="popup" :mask-click="false">
+			<view class="popup-wrap">
+				<view class="sellsit">
+					<view class="item" v-for="(item,index) in selectArr" :key="index" @click="selectClick(item.text)">
+						<view class="cont" :class="item.selected?'select-cont':''">{{item.text}}</view>
+						<view :class="item.selected?'select-single':'single'"></view>
+					</view>
+				</view>
+				<view class="content">
+					<view class="left">
+						<view class="qy" v-for="(item,index) in qy" :key="index" :class="item.selected?'qy-select':''" @click="qyClick(item.text,qy)">
+							{{item.text}}
+						</view>
+					</view>
+					<view class="center">
+						<scroll-view :scroll-top="scrollTop" scroll-y="true" class="scroll-Y" style="height: 300px;" show>
+							<view class="qylist" v-for="(item,index) in qyArr" :key="index" :class="item.selected?'qy-list-select':''" @click="qyClick(item.text,qyArr)">
+								{{item.text}}
+							</view>
+						</scroll-view>
+					</view>
+					<view class="right">
+						<view class="qydetail">
+							<view class="qydetail-list">
+								不限
+							</view>
+						</view>
+						<view class="sure">
+							<uni-icons type="checkmarkempty" size="24" color="#4baffe"></uni-icons>
+						</view>
+					</view>
+				</view>
+				<view class="bottom">
+					<view class="left">
+						<view class="icon">
+							<uni-icons type="reload" color="#000" size="24"></uni-icons>
+						</view>
+						<view class="title">
+							重置
+						</view>
+					</view>
+					<view class="right">
+						<button class="btn" @click="popupSure">确定</button>
+					</view>
+				</view>
+			</view>
+		</uni-popup>
 	</view>
 </template>
-
 <script>
-	import Vue from 'vue';
-	// #ifdef MP-WEIXIN
-	import { address } from '../../common/getlocation.js';
-	const citySelector = requirePlugin('citySelector');
-	// #endif
-	export default {
-		data() {
-			return {
-				address: '北京',
-				imgList:[
-					{
-						src:require('../../static/index/spf.png'),
-						text:'商品房'
-					},
-					{
-						src:require('../../static/index/clf.png'),
-						text:'二手房'
-					},
-					{
-						src:require('../../static/index/zf.png'),
-						text:'租房'
-					},
-					{
-						src:require('../../static/index/mf.png'),
-						text:'卖房'
-					}
-				],
-				tagList:[{
-					text:'推荐',
-					type:'primary'
-				},{
-					text:'商品房',
-					type:'default'
-				},{
-					text:'二手房',
-					type:'default'
-				},{
-					text:'租房',
-					type:'default'
-				}],
-				goodsList:[{
-					topimg:'http://t14.baidu.com/it/u=1366779119,4191593008&fm=224&app=112&f=JPEG?w=500&h=500',
-					xq:'花香龙都 2室2厅 南',
-					desc:'2室2厅 | 87.77㎡ | 南',
-					tag:['满五年','近地铁'],
-					jg:'110万',
-					pf:'12,369/平',
-					tb:'总价低于同小区同户型7%',
-					img_desc:'龙泉驿.龙泉驿城区.花香龙都'
-				},{
-					topimg:'https://img2.baidu.com/it/u=3378468643,4044557562&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=666',
-					xq:'皇冠国际 3室2厅 西',
-					desc:'3室2厅 | 96.66㎡ | 西',
-					tag:['满两年','近地铁'],
-					jg:'137万',
-					pf:'13,129/平',
-					tb:'学区房',
-					img_desc:'龙泉驿.龙泉驿城区.皇冠国际'
-				},{
-					topimg:'https://img0.baidu.com/it/u=3306343941,3190370667&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=317',
-					xq:'果壳里的城 2室2厅 东',
-					desc:'1室1厅 | 53.44㎡ | 东',
-					tag:['精装修','近地铁'],
-					jg:'89万',
-					pf:'16,259/平',
-					tb:'视野采光好',
-					img_desc:'龙泉驿.龙泉驿城区.果壳里的城'
-				},{
-					topimg:'https://img1.baidu.com/it/u=967534851,4199191342&fm=253&fmt=auto&app=138&f=JPEG?w=706&h=500',
-					xq:'吾悦华府 4室2厅 北',
-					desc:'4室2厅 | 167.88㎡ | 北',
-					tag:['精装修','满两年'],
-					jg:'267万',
-					pf:'14,123平',
-					tb:'购物方便',
-					img_desc:'龙泉驿.龙泉驿城区.吾悦华府'
-				}],
-				qfList:[{
-					topimg:'https://img0.baidu.com/it/u=634487430,759018191&fm=253&fmt=auto&app=138&f=PNG?w=500&h=624',
-					xq:'蓝光COCO时代',
-					desc:'建面 114-150㎡ | 居室 3/4居',
-					tag:['车位充足'],
-					jg:'22000元/平',
-					pf:'',
-					tb:'价格便宜',
-					img_desc:'成华.建设路'
-				},{
-					topimg:'https://img2.baidu.com/it/u=994536320,3021696314&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=469',
-					xq:'中建天府公馆',
-					desc:'建面 112-175㎡ | 居室 3/4居',
-					tag:['地铁沿线','公交直达'],
-					jg:'18657元/平',
-					pf:'',
-					tb:'交通便利',
-					img_desc:'高新.中德'
-				},{
-					topimg:'https://img0.baidu.com/it/u=2070214458,2701972502&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=375',
-					xq:'云锦安缦',
-					desc:'建面 89-183㎡ | 居室 3/4居',
-					tag:['近主干道','成熟商圈'],
-					jg:'9000元/平',
-					pf:'',
-					tb:'生活便利',
-					img_desc:'邛崃.邛崃'
-				},{
-					topimg:'https://img1.baidu.com/it/u=2814036066,1476234322&fm=253&fmt=auto&app=138&f=JPEG?w=900&h=500',
-					xq:'中港东湖壹号',
-					desc:'建面 130-196㎡ | 居室 3/4居',
-					tag:['车位充足','绿化率高'],
-					jg:'25500元/平',
-					pf:'',
-					tb:'环境宜人',
-					img_desc:'锦江.攀成钢'
-				}],
-				zfList:[{
-					topimg:'https://img1.baidu.com/it/u=3653071121,775553595&fm=253&fmt=auto&app=138&f=JPEG?w=667&h=500',
-					xq:'整租.华润时光里 1室1厅1卫',
-					desc:'34㎡ | 南',
-					tag:['有电梯','0中介费'],
-					jg:'1750元/月',
-					pf:'',
-					tb:'总价相比周边楼盘略低',
-					img_desc:'高新.远大'
-				},{
-					topimg:'https://img1.baidu.com/it/u=92933899,1838803026&fm=253&fmt=auto&app=138&f=JPEG?w=667&h=500',
-					xq:'整租.朗诗未来家 3室2厅1卫',
-					desc:'86㎡ | 东南',
-					tag:['有电梯','随时看房'],
-					jg:'1900元/月',
-					pf:'',
-					tb:'交通便利',
-					img_desc:'郫都.红光'
-				},{
-					topimg:'https://img2.baidu.com/it/u=3072132046,1437652939&fm=253&fmt=auto&app=138&f=JPEG?w=667&h=500',
-					xq:'整租.金茂礼都 1室1厅1卫',
-					desc:'48㎡ | 东南',
-					tag:['有电梯','民用水电'],
-					jg:'3200元/月',
-					pf:'',
-					tb:'生活便利',
-					img_desc:'武侯.华西'
-				},{
-					topimg:'https://img0.baidu.com/it/u=674205505,2834695954&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500',
-					xq:'整租.世贸城一期 2室1厅1卫',
-					desc:'84㎡ | 东南',
-					tag:['有电梯','民用水电'],
-					jg:'1800元/月',
-					pf:'',
-					tb:'环境宜人',
-					img_desc:'龙泉驿.大面'
-				}],
-				status:'more',
-				qfshow:false,
-				clfshow:true,
-				zfshow:false,
-				// 是否选中对应goodsTab下标
-				goodsTabIndex: 0,
-				// goodsTab固定位置
-				goodsTabTop: 0,
-				// 是否开启固定
-				isFixedGoodsTab: false,
-				// 刚进入页面tab与顶部的距离
-				goodsTabOffSetTop: 0,
-				//回到顶部组件
-				return_top:0,
-				//当前选择标签
-				dq_tag:'推荐'
-			}
-		},
-		async mounted() {
-			//获取目标元素距离顶部的距离
-			const query = uni.createSelectorQuery().in(this);
-			query.select('.tag_list').boundingClientRect(data=>{
-				  this.goodsTabOffSetTop = data.top;
-			}).exec()
-		},
-		//监听页面滚动
-		onPageScroll(e){
-			if (parseInt(e.scrollTop) > this.goodsTabOffSetTop) {
-				this.isFixedGoodsTab = true;
-			} else {
-				this.isFixedGoodsTab = false;
-			}
-			this.$refs.returnTop.topData(e.scrollTop);
-		},
-		onLoad(option) {
-			if(option.cityname){
-				this.address=option.cityname
-			}
-		},
-		onShow() {
-			// #ifdef MP-WEIXIN
-				const selectedCity = citySelector.getCity(); // 选择城市后返回城市信息对象，若未选择返回null
-				if(selectedCity){
-					this.address=selectedCity.name
+import { address } from '../../common/getlocation.js';
+const citySelector = requirePlugin('citySelector');
+export default {
+	data() {
+		return {
+			grInfo:null,
+			phoneNumber:'15209343404',
+			tabsIndex: 0,
+			tabs: ['推荐', '二手房', '新房', '租房'],
+			address: '北京',
+			from:null,
+			imgList:[
+				{
+					src:require('../../static/mine/fyfb.png'),
+					text:'房源录入'
+				},
+				{
+					src:require('../../static/mine/fytj.png'),
+					text:'房源推荐'
+				},
+				{
+					src:require('../../static/mine/csfy.png'),
+					text:'在售房源'
+				},
+				{
+					src:require('../../static/mine/yth.png'),
+					text:'一体化'
 				}
-			// #endif
-			this.http.get('/wxPayInfo/order/update/fww/vip').then(res=>{
-				console.log(res)
-			})
-		},
-		onUnload() {
-			// #ifdef MP-WEIXIN
-				// 页面卸载时清空插件数据，防止再次进入页面，getCity返回的是上次的结果
-				citySelector.clearCity();
-			// #endif
-		},
-		async created() {
-			// #ifdef MP-WEIXIN
-				await this.getAddress();
-			// #endif
-			// #ifdef APP-PLUS
-				await uni.getLocation({
-						type: 'gcj02',
-						geocode:true,
-						success: res=> {
-							if(res.address&&res.address.city){
-								this.address=res.address.city.split('市')[0];
-							}
-						},
-						fail:err=>{
-							uni.showModal({
-								title:'调用地图失败',
-								content:JSON.stringify(err),
-								confirmText:'确定',
-								showCancel:false
+			],
+			tabList:[
+				{
+					src:require('../../static/mine/sign.png'),
+					text:'贺卡制作',
+				},
+				{
+					src:require('../../static/mine/lrjs.png'),
+					text:'利润计算',
+				},
+				{
+					src:require('../../static/mine/map.png'),
+					text:'地图找房',
+				},
+				{
+					src:require('../../static/mine/message.png'),
+					text:'常见问题',
+				}
+			],
+			selectList:[
+				{
+					text:'区域'
+				},
+				{
+					text:'价格'
+				},
+				{
+					text:'房型'
+				},
+				{
+					text:'更多'
+				},
+				{
+					text:'排序'
+				}
+			],
+			selectArr:[
+				{
+					text:'区域'
+				},
+				{
+					text:'价格'
+				},
+				{
+					text:'房型'
+				},
+				{
+					text:'更多'
+				},
+				{
+					text:'排序'
+				}
+			],
+			//区域
+			qy:[
+				{text:'区域',selected:true},{text:'地铁',selected:false}
+			],
+			qyArr:[
+				{text:'不限',selected:true},
+				{text:'锦江',selected:false},
+				{text:'金牛',selected:false},
+				{text:'武侯',selected:false},
+				{text:'成华',selected:false},
+				{text:'青羊',selected:false},
+				{text:'双流',selected:false},
+				{text:'龙泉',selected:false},
+				{text:'温江',selected:false},
+				{text:'郫都',selected:false},
+				{text:'新都',selected:false},
+			],
+			scrollTop: 0,
+			// 是否开启固定
+			isFixedGoodsTab: false,
+			//是否打开了popup界面
+			popupShow:true,
+			// 刚进入页面tab与顶部的距离
+			goodsTabOffSetTop: 0,
+		};
+	},
+	async onLoad(opt) {
+		console.log('首页：',opt)
+	},
+	async onShow() {
+		// #ifdef MP-WEIXIN
+			const selectedCity = citySelector.getCity(); // 选择城市后返回城市信息对象，若未选择返回null
+			if(selectedCity){
+				this.address=selectedCity.name
+			}
+			//登录
+			//微信小程序 自动登录
+			await uni.login({
+			  onlyAuthorize:true,
+			  provider: 'weixin', //使用微信登录
+			  success: async(loginRes)=>{
+					if(loginRes.errMsg==='login:ok'&&loginRes.code){
+						//openid存在则不调用接口
+						if(!this.$store.getters['moduleLogin/getOpenid']){
+							//根据code获取openid 
+							await this.$http.post('/zt/gr/getOpenidByJscode',{code:loginRes.code}).then(async res=>{
+								this.$store.commit('moduleLogin/setOpenid',res.openid);
+								await this.$com.wxLogin();
+								if(this.$store.getters['moduleGrInfo/getGrInfo']){
+									this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
+									// const url = encodeURIComponent(`https://www.fangwinwin.com.cn/ii/#/third-login-wx-xcx?openid=${this.$store.getters['moduleLogin/getOpenid']}`);
+									// uni.navigateTo({
+									// 	url:`/pages/subPackages/webview-page/webview-page?url=${url}`
+									// })
+								}
 							})
 						}
-				})
-			// #endif
-			//PC还是移动端
-			this.$fww.deviceType().then(res=>{
-				if(res&&res=='PC'){
-					this.goodsList=this.goodsList.concat(this.goodsList)
-					this.goodsList=this.goodsList.concat(this.goodsList)
+						// else{
+						// 	const url = encodeURIComponent(`https://www.fangwinwin.com.cn/ii/#/third-login-wx-xcx?openid=${this.$store.getters['moduleLogin/getOpenid']}`);
+						// 	uni.navigateTo({
+						// 		url:`/pages/subPackages/webview-page/webview-page?url=${url}`
+						// 	})
+						// }
+					}
+			  },
+				fail:async()=>{
+					await this.$com.hideLoading();
+				}
+			});
+			// if(this.$store.getters['moduleLogin/getAutoLogin']){
+			// 	this.$store.commit('moduleLogin/setAutoLogin',false);
+			// 	await this.$com.wxLogin();
+			// }
+		// #endif
+		
+	},
+	onUnload() {
+		// #ifdef MP-WEIXIN
+			// 页面卸载时清空插件数据，防止再次进入页面，getCity返回的是上次的结果
+			citySelector.clearCity();
+		// #endif
+	},
+	async created() {
+		// #ifdef MP-WEIXIN
+			await this.getAddress();
+		// #endif
+	},
+	async mounted() {
+		//获取目标元素距离顶部的距离
+		// const query = uni.createSelectorQuery().in(this);
+		// query.select('.selectlsit').boundingClientRect(data=>{
+		// 	  this.goodsTabOffSetTop = data.top;
+		// }).exec()
+	},
+	//监听页面滚动
+	onPageScroll(e){
+		if (parseInt(e.scrollTop) > this.goodsTabOffSetTop) {
+			this.isFixedGoodsTab = true;
+		} else {
+			this.isFixedGoodsTab = false;
+		}
+		this.$refs.returnTop.topData(e.scrollTop);
+	},
+	methods: {
+		makeCard(){
+			uni.navigateTo({
+			  url: "/pages/subPackages/luckycard/luckycard",
+			});
+		},
+		callPhone(){
+			uni.makePhoneCall({
+				phoneNumber:this.phoneNumber,
+				success: () => {
+					
 				}
 			})
-			//H5获取定位 高德地图api
-			// #ifdef H5
-			if(!this.$route.query.cityname){
-				const res = await this.myRequest({
-					url: '/v3/ip?key=194fa485ea9bfa884114523a1d5d6c10'
+		},
+		handleContact(e){
+			console.log(e.detail.path)
+			console.log(e.detail.query)
+		},
+		tabClick(text){
+			if(text=='利润计算'){
+				this.goCalculatorFn()
+			}else if(text=='地图找房'){
+				uni.navigateTo({
+					url:'/pages/subPackages/maphouse/maphouse'
+				})
+			}else if(text=='常见问题'){
+				uni.navigateTo({
+				  url: "/pages/subPackages/txim/txim",
 				});
-				if(res.data.city){
-					this.address=res.data.city.split('市')[0];
-				}
-			}
-			// #endif
-		},
-		watch:{
-			address(nval,oval){
-				this.address=nval
-			},
-			tagList(nval,oval){
-				this.tagList=nval
+			}else if(text=='贺卡制作'){
+				uni.navigateTo({
+				  url: "/pages/subPackages/luckycard/luckycard",
+				});
 			}
 		},
-		
-		onReachBottom() {
-			this.status='loading'
-			setTimeout(()=>{
-				if(this.dq_tag=='商品房'){
-					let qfList=[{
-						topimg:'https://img0.baidu.com/it/u=634487430,759018191&fm=253&fmt=auto&app=138&f=PNG?w=500&h=624',
-						xq:'蓝光COCO时代',
-						desc:'建面 114-150㎡ | 居室 3/4居',
-						tag:['车位充足'],
-						jg:'22000元/平',
-						pf:'',
-						tb:'总价相比周边楼盘略低',
-						img_desc:'成华.建设路'
-					},{
-						topimg:'https://img2.baidu.com/it/u=994536320,3021696314&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=469',
-						xq:'中建天府公馆',
-						desc:'建面 112-175㎡ | 居室 3/4居',
-						tag:['地铁沿线','公交直达'],
-						jg:'18657元/平',
-						pf:'',
-						tb:'交通便利',
-						img_desc:'高新.中德'
-					},{
-						topimg:'https://img0.baidu.com/it/u=2070214458,2701972502&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=375',
-						xq:'云锦安缦',
-						desc:'建面 89-183㎡ | 居室 3/4居',
-						tag:['近主干道','成熟商圈'],
-						jg:'9000元/平',
-						pf:'',
-						tb:'生活便利',
-						img_desc:'邛崃.邛崃'
-					},{
-						topimg:'https://img1.baidu.com/it/u=2814036066,1476234322&fm=253&fmt=auto&app=138&f=JPEG?w=900&h=500',
-						xq:'中港东湖壹号',
-						desc:'建面 130-196㎡ | 居室 3/4居',
-						tag:['车位充足','绿化率高'],
-						jg:'25500元/平',
-						pf:'',
-						tb:'环境宜人',
-						img_desc:'锦江.攀成钢'
-					}]
-					this.qfList=this.qfList.concat(qfList)
-				}else if(this.dq_tag=='租房'){
-					let zfList=[{
-							topimg:'https://img1.baidu.com/it/u=3653071121,775553595&fm=253&fmt=auto&app=138&f=JPEG?w=667&h=500',
-							xq:'整租.华润时光里 1室1厅1卫',
-							desc:'34㎡ | 南',
-							tag:['有电梯','0中介费'],
-							jg:'1750元/月',
-							pf:'',
-							tb:'总价相比周边楼盘略低',
-							img_desc:'高新.远大'
-						},{
-							topimg:'https://img1.baidu.com/it/u=92933899,1838803026&fm=253&fmt=auto&app=138&f=JPEG?w=667&h=500',
-							xq:'整租.朗诗未来家 3室2厅1卫',
-							desc:'86㎡ | 东南',
-							tag:['有电梯','随时看房'],
-							jg:'1900元/月',
-							pf:'',
-							tb:'交通便利',
-							img_desc:'郫都.红光'
-						},{
-							topimg:'https://img2.baidu.com/it/u=3072132046,1437652939&fm=253&fmt=auto&app=138&f=JPEG?w=667&h=500',
-							xq:'整租.金茂礼都 1室1厅1卫',
-							desc:'48㎡ | 东南',
-							tag:['有电梯','民用水电'],
-							jg:'3200元/月',
-							pf:'',
-							tb:'生活便利',
-							img_desc:'武侯.华西'
-						},{
-							topimg:'https://img0.baidu.com/it/u=674205505,2834695954&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500',
-							xq:'整租.世贸城一期 2室1厅1卫',
-							desc:'84㎡ | 东南',
-							tag:['有电梯','民用水电'],
-							jg:'1800元/月',
-							pf:'',
-							tb:'环境宜人',
-							img_desc:'龙泉驿.大面'
-						}]
-					this.zfList=this.zfList.concat(zfList)
-				}else{
-					let goodsList=[{
-							topimg:'http://t14.baidu.com/it/u=1366779119,4191593008&fm=224&app=112&f=JPEG?w=500&h=500',
-							xq:'花香龙都 2室2厅 南',
-							desc:'2室2厅 | 87.77㎡ | 南',
-							tag:['满五年','近地铁'],
-							jg:'110万',
-							pf:'12,369/平',
-							tb:'总价低于同小区同户型7%',
-							img_desc:'龙泉驿.龙泉驿城区.花香龙都'
-						},{
-							topimg:'https://img2.baidu.com/it/u=3378468643,4044557562&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=666',
-							xq:'皇冠国际 3室2厅 西',
-							desc:'3室2厅 | 96.66㎡ | 西',
-							tag:['满两年','近地铁'],
-							jg:'137万',
-							pf:'13,129/平',
-							tb:'学区房',
-							img_desc:'龙泉驿.龙泉驿城区.皇冠国际'
-						},{
-							topimg:'https://img0.baidu.com/it/u=3306343941,3190370667&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=317',
-							xq:'果壳里的城 2室2厅 东',
-							desc:'1室1厅 | 53.44㎡ | 东',
-							tag:['精装修','近地铁'],
-							jg:'89万',
-							pf:'16,259/平',
-							tb:'视野采光好',
-							img_desc:'龙泉驿.龙泉驿城区.果壳里的城'
-						},{
-							topimg:'https://img1.baidu.com/it/u=967534851,4199191342&fm=253&fmt=auto&app=138&f=JPEG?w=706&h=500',
-							xq:'吾悦华府 4室2厅 北',
-							desc:'4室2厅 | 167.88㎡ | 北',
-							tag:['精装修','满两年'],
-							jg:'267万',
-							pf:'14,123平',
-							tb:'购物方便',
-							img_desc:'龙泉驿.龙泉驿城区.吾悦华府'
-						}]
-					this.goodsList=this.goodsList.concat(goodsList)
-				}
-			},2000)
-		},
-		methods: {
-			//打开webview
-			openWebView(){
+		imgClick(text){
+			console.log(456,this.grInfo)
+			if(text=='一体化'){
 				//第一步给出提示 选择对应城市 以便进行单点登录
-				uni.showModal({
-					title:'提示',
-					content:'即将跳转一体化界面,请注意左上角定位城市是否与您想登录的一体化地址相同,如若不同,请选择对应城市在登录!',
-					success: (res) => {
-						if(res.confirm){
-							//第二步 获取用户当前信息
-							if(uni.getStorageSync('uni-id-pages-userInfo')){
-								let grqch=uni.getStorageSync('uni-id-pages-userInfo').grInfo.grqch
-								let zjhm=uni.getStorageSync('uni-id-pages-userInfo').grInfo.zjhm
-								let zjlb=uni.getStorageSync('uni-id-pages-userInfo').grInfo.zjlb
-								let lxdh=uni.getStorageSync('uni-id-pages-userInfo').grInfo.lxdh
-								let DLSHI=this.address
-								const url = encodeURIComponent(`https://www.fangwinwin.com.cn/ii/#/third-login-wx-xcx?grqch=${grqch}&zjhm=${zjhm}&zjlb=${zjlb}&lxdh=${lxdh}&DLSHI=${DLSHI}`);
-								console.log(url)
-								uni.navigateTo({
-									url:`/pages/webview-page/webview-page?url=${url}`
-								})
-							}else{
-								uni.navigateTo({
-									url:'/uni_modules/uni-id-pages/pages/login/login-withoutpwd'
-								})
-							}
-						}
-					}
-				})
-			},
-			//查看房屋
-			nativeViewFloor(){
-				console.log(546)
+				//第二步 获取用户当前信息
+				// let grqch=this.grInfo.grqch
+				// let zjhm=this.grInfo.zjhm
+				// let zjlb=this.grInfo.zjlb
+				// let yddhhm=this.grInfo.yddhhm
+				// // let DLSHI=this.address
+				// console.log(grqch,zjhm,yddhhm,zjlb)
+				// uni.showModal({
+				// 	title:'提示',
+				// 	content:'即将跳转一体化界面,请注意左上角定位城市是否与您想登录的一体化地址相同,如若不同,请选择对应城市在登录!',
+				// 	success: (res) => {
+				// 		if(res.confirm){
+				const url = encodeURIComponent(`https://www.fangwinwin.com.cn/ii/#/third-login-wx-xcx?openid=${this.$store.getters['moduleLogin/getOpenid']}`);
+				//const url = encodeURIComponent(`https://www.fangwinwin.com.cn/ii/#/`);
+				console.log(url)
 				uni.navigateTo({
-					url:'/pages/viewfloor/viewfloor'
+					url:`/pages/subPackages/webview-page/webview-page?url=${url}`
 				})
-			},
-			//点击标签
-			clickTag(index,item){
-				this.dq_tag=item.text
-				this.tagList.forEach((v,m)=>{
-					if(m==index){
-						Vue.set(this.tagList[m],'type','primary')
-					}else{
-						Vue.set(this.tagList[m],'type','default')
-					}
-				})
-				if(this.dq_tag=='商品房'){
-					this.qfshow=true
-					this.clfshow=false
-					this.zfshow=false
-					//PC还是移动端
-					this.$fww.deviceType().then(res=>{
-						if(res&&res=='PC'){
-							this.qfList=this.qfList.concat(this.qfList)
-							this.qfList=this.qfList.concat(this.qfList)
-						}
-					})
-				}else if(this.dq_tag=='租房'){
-					this.qfshow=false
-					this.clfshow=false
-					this.zfshow=true
-					//PC还是移动端
-					this.$fww.deviceType().then(res=>{
-						if(res&&res=='PC'){
-							this.zfList=this.zfList.concat(this.zfList)
-							this.zfList=this.zfList.concat(this.zfList)
-						}
-					})
-				}else{
-					this.qfshow=false
-					this.clfshow=true
-					this.zfshow=false
-					//PC还是移动端
-					this.$fww.deviceType().then(res=>{
-						if(res&&res=='PC'){
-							this.goodsList=this.goodsList.concat(this.goodsList)
-							this.goodsList=this.goodsList.concat(this.goodsList)
-						}
-					})
-				}
-			},
-			inputDialogToggle() {
-				uni.redirectTo({
-					url:'/pages/selectcity/selectcity?dqcity='+this.address,
-				})
-			},
-			//获取定位
-			getAddress() {
-				address()
-				.then(res => {
-					this.address = res.result.ad_info.city.split('市')[0];
-				})
-				.catch(err => {
-					this.address = '北京';
-				});
-			},
-			//打开城市选择器
-			openMap(){
-				const key = 'XNHBZ-E6BC4-ODNUZ-X5ER5-BFIYK-UVBGW'; // 使用在腾讯位置服务申请的key
-				const referer = '幸福智能'; // 调用插件的app的名称
-				const hotCitys = ''; // 用户自定义的的热门城市
+				// 		}
+				// 	}
+				// })
+			}else if(text=='房源录入'){
 				uni.navigateTo({
-				  url: `plugin://citySelector/index?key=${key}&referer=${referer}&hotCitys=${hotCitys}`,
+					url:'/uni_modules/uni-datetime-picker/pages/releaseHouse/releaseHouse'
+				})
+			}else if(text=='在售房源'){
+				uni.navigateTo({
+					url:'/pages/subPackages/searchHouse/searchHouse'
 				})
 			}
-		}
+		},
+		selectClick(text){
+			this.popupShow=false
+			this.selectArr.forEach(v=>{
+				if(v.text==text){
+					v.selected=true
+				}else{
+					v.selected=false
+				}
+			})
+			this.$forceUpdate()
+			this.$refs.popup.open()
+		},
+		qyClick(text,arr){
+			arr.forEach(v=>{
+				if(v.text==text){
+					v.selected=true
+				}else{
+					v.selected=false
+				}
+			})
+			this.$forceUpdate()
+		},
+		popupSure(){
+			this.popupShow=true
+			this.$refs.popup.close()
+		},
+		search() {
+			uni.navigateTo({
+				url:'/pages/subPackages/search/search'
+			})
+		},
+		scan() {
+			// this.$util.scan().then(res => {
+			// 	this.$com.showModal(JSON.stringify(res))
+			// }).catch(err => {
+			// 	this.$com.showModal(JSON.stringify(err))
+			// });
+			// 允许从相机和相册扫码
+			uni.scanCode({
+				success:  (res)=> {
+					this.$com.showModal('条码类型：' + res.scanType);
+					this.$com.showModal('条码内容：' + res.result);
+				}
+			});
+		},
+		tabChange(e) {
+			console.log(e)
+		},
+		//获取定位
+		getAddress() {
+			address()
+			.then(res => {
+				this.address = res.result.ad_info.city.split('市')[0];
+				this.$store.commit('moduleLogin/setCity',this.address);
+			})
+			.catch(err => {
+				this.address = '北京';
+				this.$store.commit('moduleLogin/setCity',this.address);
+			});
+		},
+		//打开城市选择器
+		openMap(){
+			const key = 'MQ3BZ-V4T64-RO4UG-KLK6U-O75Y6-I2FRI'; // 使用在腾讯位置服务申请的key
+			const referer = '喜乐屋'; // 调用插件的app的名称
+			const hotCitys = ''; // 用户自定义的的热门城市
+			uni.navigateTo({
+			  url: `plugin://citySelector/index?key=${key}&referer=${referer}&hotCitys=${hotCitys}`,
+			})
+		},
+		//goCalculatorFn
+		goCalculatorFn(){
+			uni.navigateTo({
+			  url: `/pages/subPackages/calculator/calculator?type=seller`,
+			})
+		},
 	}
+};
 </script>
 
 <style lang="scss" scoped>
-	.container {
-		padding: 16px;
+.view-search {
+	flex: 1;
+}
+.fww-search {
+	background-color: $primary;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: nowrap;
+	.view-scan {
+		min-width: 50px;
 		display: flex;
 		justify-content: center;
-		flex-wrap: wrap;
-		background-color: #eeeeee;
-		.search{
-			width: 80%;
-			height: 72rpx;
-			border-radius: 36rpx;
-			padding: 0 36rpx;
-			display: flex;
-			background-color: #ffffff;
-			.city{
-				display: block;
-				width: auto;
-				padding-right: 16rpx;
-				height: 72rpx;
-				line-height: 72rpx;
-				text-align: center;
-			}
-			.icon{
-				width: auto;
-				height: 72rpx;
+		align-items: center;
+	}
+}
+.imagelist{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: 144rpx;
+	background-color: #4baffe;
+	padding: 0 12px 8px 12px;
+	.wrap{
+		width:17.5%;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		.wrap_img{
+			width: 64rpx;
+			height:64rpx;
+			display: block;
+			margin-bottom: 8px;
+		}
+		.wrap_text{
+			display: block;
+			color:#ffffff;
+			font-weight: bold;
+			font-size: 13px;
+		}
+	}
+}
+.tablist{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	height: 144rpx;
+	padding-bottom: 8px;
+	padding-top: 8px;
+	.wrap{
+		width:17.5%;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		.wrap_img{
+			width: 64rpx;
+			height:64rpx;
+			display: block;
+			margin-bottom: 8px;
+		}
+		.wrap_text{
+			display: block;
+			color:#000000;
+			font-weight: 500;
+			font-size: 13px;
+		}
+	}
+}
+.btnlist{
+	display: flex;
+	justify-content: space-around;
+	padding: 16px 0;
+	.phone{
+		width:45%;
+		height: auto;
+		border-radius: 16px;
+		background-image: url(../../static/mine/phonebg.png);
+		background-size: cover;
+		.phone-content{
+			.phone-wrap{
 				display: flex;
-				justify-content: center;
-				align-items: center;
-				image{
-					width: 32rpx;
-					height: 32rpx;
-					display: block;
-				}
-			}
-			.placeholder{
-				width: auto;
-				padding-left: 10rpx;
-				display: block;
-				height: 72rpx;
-				line-height: 72rpx;
-				text-align: left;
-				color:#cccccc
-			}
-		}
-		.imagelist{
-			padding-top: 16px;
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			width: 100%;
-			height: 144rpx;
-			.wrap{
-				width:17.5%;
-				height: 100%;
-				display: flex;
-				flex-direction: column;
-				justify-content: center;
-				align-items: center;
-				.wrap_img{
-					width: 64rpx;
-					height:64rpx;
-					display: block;
-				}
-				.wrap_text{
-					display: block;
-					font-weight: 400;
-				}
-			}
-		}
-		.tag_list{
-			padding-top: 16px;
-			display: flex;
-			justify-content: flex-start;
-			align-items: center;
-			width: 100%;
-			height: 36px;
-			.tag_view{
-				margin-right: 24rpx;
-			}
-		}
-		.goods-tab-fixed{
-			position: fixed;
-			top: 0;
-			left:16px;
-			width: 100%;
-			height: 36px;
-			background-color: #eeeeee;
-			z-index: 999;
-		}
-		.goodslist{
-			width: 100%;
-			height: auto;
-			margin-top: 16px;
-			.item{
-				border-radius: 32rpx;
-				background-color: #ffffff;
-				height: auto;
-				margin-bottom: 16rpx;
-				position: relative;
-				.item_img{
-					width: 100%;
-					height: 144px;
-					display: block;
-					border-top-right-radius: 32rpx;
-					border-top-left-radius: 32rpx;
-				}
-				.img_desc {
+				.detail{
 					display: flex;
-					align-items: center;
-					position: absolute;
-					top: 120px;
-					overflow: hidden;
-					box-sizing: border-box;
-					color:#fff;
-					font-weight: bold;
-					width: 100%;
-					height: 26px;
-					line-height: 26px;
-					padding: 0 15px;
-					font-size: 14px;
-					z-index: 99;
-					.uni-ellipsis {
-						width: 100%;
-						overflow: hidden;
-						white-space: nowrap;
-						text-overflow: ellipsis;
-					}
+					flex-direction: column;
+					align-items: flex-start;
 				}
-				.item_wrap{
-					height: auto;
-					padding: 32rpx 26rpx 0 26rpx;
-					.item_xq{
-						display: block;
-						font-size: 16px;
-						font-weight: bold;
-					}
-					.item_desc{
-						display: block;
-						font-size: 12px;
-						color: #cccccc;
-						margin-top: 12rpx;
-					}
-					.item_tag{
-						margin-top: 12rpx;
-					}
-					.item_jgp{
-						width: 100%;
-						height: auto;
-						margin-top: 16rpx;
-						padding-bottom: 16rpx;
-						border-bottom: 1px solid #cccccc;
-						.item_jg{
-							font-size: 18px;
-							font-weight: bold;
-							color: red;
-						}
-						.item_p{
-							font-size: 12px;
-							color: #cccccc;
-							margin-left: 12rpx;
-						}
-					}
-					.item_comment{
-						font-size: 12px;
-						color: $uni-color-warning;
-						height: 36px;
-						text-align: center;
-						line-height: 36px;
-					}
-				}
+			}
+			.title{
+				font-size: 8px;
+				color: #fff;
+				text-align: center;
 			}
 		}
 	}
+	.weixin{
+		width:45%;
+		height: auto;
+		border-radius: 16px;
+		background-image: url(../../static/mine/weixinbg.png);
+		background-size: cover;
+		.phone-content{
+			.phone-wrap{
+				display: flex;
+				.detail{
+					display: flex;
+					flex-direction: column;
+					align-items: flex-start;
+				}
+			}
+			.title{
+				font-size: 8px;
+				color: #fff;
+				text-align: center;
+			}
+		}
+	}
+}
+.totallist{
+	height: 64px;
+	box-shadow: 5px 5px 5px #cccccc;
+	margin-bottom: 16px;
+	display: flex;
+	align-items: center;
+	padding: 12px;
+	.name{
+		width: 10%;
+		text-align: center;
+		color: #4baffe;
+		font-weight: bold;
+		font-family: SimSun,"宋体",sans-serif;
+		border-right: 1px solid #cccccc;
+		padding-right: 2%;
+	}
+	.number{
+		display: flex;
+		justify-content: space-around;
+		align-items: center;
+		width: 78%;
+		.item{
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			.item1{
+				color: red;
+				font-size: 13px;
+				margin-bottom: 6px;
+			}
+			.item2{
+				font-size: 13px;
+			}
+		}
+	}
+}
+.zn-house{
+	padding:16px 0;
+	font-family: SimSun,"宋体",sans-serif;
+	font-size: 18px;
+	font-weight: 600;
+}
+.zn-img{
+	width: 100%;
+	height: 100px;
+	position: relative;
+	padding-bottom: 16px;
+}
+.selectlsit{
+	display: flex;
+	justify-content: space-around;
+	padding-bottom: 16px;
+	.item{
+		display: flex;
+		align-items: center;
+		flex-direction: row;
+		justify-content: center;
+		.cont{
+			font-size: 14px;
+			margin-right: 8px;
+		}
+		.single{
+			width: 0px;
+			height: 0px;
+			border: 6px solid transparent;
+			border-top-color: #cccccc;
+			margin-top: 8px;
+		}
+	}
+}
+.goods-tab-fixed{
+	position: fixed;
+	top: 56px;
+	left:12px;
+	right: 12px;
+	background-color: #f5f5f5;
+	z-index: 999;
+	padding-top: 16px;
+}
+.fww-tabs {
+	background-color: #f5f5f5;
+	padding-bottom: 10px;
+}
+.view-item {
+	padding: 10px;
+	background-color: #fff;
+	border-radius: 5px;
+	.view-item-img {
+		width: 100%;
+		height: 180px;
+		overflow: hidden;
+		border-radius: 2px;
+	}
+	.view-item-title {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 18px;
+		padding: 10px 10px 5px;
+		font-weight: 600;
+	}
+	.view-item-chips {
+		display: flex;
+		justify-content: flex-start;
+		align-items: center;
+		flex-wrap: wrap;
+		padding: 0 10px;
+	}
+	.view-item-price {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		padding: 10px;
+		.view-item-price-l {
+			display: flex;
+			justify-content: flex-start;
+			align-items: flex-end;
+			.fh {
+				color: #999;
+				font-size: 14px;
+				line-height: 16px;
+				margin-right: -2px;
+			}
+			.jg {
+				font-size: 26px;
+				color: red;
+				letter-spacing: -1px;
+				font-weight: 500;
+				line-height: 26px;
+			}
+			.dw {
+				font-size: 16px;
+				line-height: 20px;
+				color: red;
+				margin-left: 5px;
+			}
+		}
+		.view-item-price-r {
+			font-size: 14px;
+			color: #999;
+		}
+	}
+	.view-item-des {
+		font-size: 14px;
+		color: #999;
+		text-indent: 15px;
+		line-height: 18px;
+		border-top: 1px solid #ddd;
+		padding: 10px 0 0;
+	}
+}
+.popup-wrap{
+	background-color: #fff;
+	.sellsit{
+		display: flex;
+		justify-content: space-around;
+		padding: 16px 0;
+		.item{
+			display: flex;
+			align-items: center;
+			flex-direction: row;
+			justify-content: center;
+			.cont{
+				font-size: 14px;
+				margin-right: 8px;
+			}
+			.select-cont{
+				color: #4baffe;
+			}
+			.single{
+				width: 0px;
+				height: 0px;
+				border: 6px solid transparent;
+				border-top-color: #cccccc;
+				margin-top: 8px;
+			}
+			.select-single{
+				width: 0px;
+				height: 0px;
+				border: 6px solid transparent;
+				border-bottom-color: #4baffe !important;
+				margin-top: -4px;
+			}
+		}
+	}
+	.content{
+		display: flex;
+		max-height: 400px;
+		.left{
+			width: 20%;
+			background-color: #dddddd;
+			padding-top: 16px;
+			.qy{
+				text-align: center;
+				padding: 12px 16px;
+			}
+			.qy-select{
+				background-color: #fff;
+				color: #4baffe;
+			}
+		}
+		.center{
+			width: 30%;
+			background-color: #eeeeee;
+			padding-top: 16px;
+			padding-bottom: 12px;
+			.qylist{
+				text-align: center;
+				padding: 12px 16px;
+			}
+			.qy-list-select{
+				background-color: #fff;
+				color: #4baffe;
+			}
+		}
+		.right{
+			width:50%;
+			padding-top: 16px;
+			display: flex;
+			.qydetail{
+				width: 70%;
+				text-align: center;
+				padding: 12px 16px;
+				color: #4baffe;
+			}
+			.sure{
+				width: 30%;
+				padding: 12px 16px;
+			}
+		}
+	}
+	.bottom{
+		padding: 12px 16px;
+		border-top: 1px solid #cccccc;
+		display: flex;
+		align-items: center;
+		.left{
+			width: 15%;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			.icon{
+				margin-bottom: 5px;
+			}
+			.title{
+				font-size: 12px;
+			}
+		}
+		.right{
+			width: 85%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			.btn{
+				background-color: #4baffe;
+				color: #fff;
+				font-size: 16px;
+				min-width: 250px;
+			}
+		}
+	}
+}
 </style>

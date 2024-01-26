@@ -36,7 +36,7 @@
 	}
 </script>
  
-<style lang="scss">
+<style lang="scss" scoped>
 	.top {
 		height: 80rpx;
 		width: 80rpx;

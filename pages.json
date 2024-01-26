@@ -3,461 +3,339 @@
 		{
 			"path": "pages/index/index",
 			"style": {
-				// #ifndef APP-PLUS
-				"enablePullDownRefresh": true,
-				// #endif
-				"navigationBarTextStyle": "black",
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/message/message",
+			"style": {
 				"navigationBarTitleText": "幸福智能",
-				"navigationBarBackgroundColor":"#ffffff",
-				"onReachBottomDistance": 150
+				"enablePullDownRefresh": false
 			}
 		},
 		{
-			"path": "pages/list/list",
+			"path": "pages/mine/mine",
 			"style": {
-				// #ifndef APP-PLUS
-				"enablePullDownRefresh": true,
-				// #endif
-				"navigationBarTextStyle": "black",
-				"navigationBarTitleText": "幸福智能",
-				"navigationBarBackgroundColor":"#ffffff"
-			}
-		},
-		{
-			"path": "pages/viewfloor/viewfloor",
-			"style": {
-				"enablePullDownRefresh": false,
-				"navigationBarTextStyle": "black",
-				"navigationBarTitleText": "查看房屋",
-				"navigationBarBackgroundColor":"#ffffff"
-			}
-		},
-		{
-			"path": "pages/ucenter/ucenter",
-			"style": {
-				"navigationStyle": "custom"
-			}
-		},
-		{
-			"path": "pages/uni-agree/uni-agree",
-			"style": {
-				"navigationStyle": "custom",
-				"app-plus": {
-					"popGesture": "none"
-				}
-			}
-		},
-		{
-			"path": "pages/ucenter/user-plus/user-plus",
-			"style": {
-				"navigationBarTitleText": "升级会员",
-				"enablePullDownRefresh": true
-			}
-		},
-		{
-			"path": "pages/ucenter/fpinfo/fapinfo",
-			"style": {
-				"navigationBarTitleText": "填写发票信息",
-				"enablePullDownRefresh": true
-			}
-		},
-		{
-			"path": "pages/ucenter/test/test",
-			"style": {
-				"navigationBarTitleText": "功能调试",
-				"enablePullDownRefresh": true
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
 			}
 		}
-		, {
-			"path": "pages/ucenter/about/about",
-			"style": {
-				"navigationBarTitleText": "关于我们",
-				"app-plus": {
-					"titleNView": {
-						"buttons": [{
-							"type": "share"
-						}]
-					}
-				}
-			}
-		},
+	],
+	"subPackages": [
 		{
-			"path": "pages/ucenter/invite/invite",
-			"style": {
-				"navigationBarTitleText": "我要推荐",
-				"enablePullDownRefresh": false
-			}
-		},
-		{
-			"path": "pages/ucenter/order/order",
-			"style": {
-				"navigationBarTitleText": "我的订单",
-				"enablePullDownRefresh": false
-			}
-		},
-		{
-			"path": "pages/ucenter/profit/profit",
-			"style": {
-				"navigationBarTitleText": "我的收益",
-				"enablePullDownRefresh": false
-			}
-		},
-		{
-			"path": "pages/ucenter/order/seefp",
-			"style": {
-				"navigationBarTitleText": "查看发票",
-				"enablePullDownRefresh": false
-			}
-		},
-		{
-			"path": "pages/ucenter/dwregister/dwregister",
-			"style": {
-				"navigationBarTitleText": "单位注册",
-				"enablePullDownRefresh": false
-			}
-		},
-		{
-			"path": "pages/ucenter/sh/list",
-			"style": {
-				"navigationBarTitleText": "审核列表",
-				"enablePullDownRefresh": false
-			}
-		},
-		{
-			  "path": "pages/webview-page/webview-page",
-			  "style": {
-			    "navigationBarTitleText": "Webview",
-				"enablePullDownRefresh": false
-			  }
-		}
-    ,{
-            "path" : "pages/selectcity/selectcity",
-            "style" :                                                                                    
-            {
-                "navigationBarTitleText": "选择城市",
-                "enablePullDownRefresh": false
-            }
-            
-        }
-    ],
-	"subPackages": [{
-			"root": "uni_modules/uni-feedback",
-			"pages": [{
-				"path": "pages/opendb-feedback/opendb-feedback",
-				"style": {
-					"navigationBarTitleText": "意见反馈",
-					"enablePullDownRefresh": false
-				}
-			}]
-		},
-		// {
-		// 	"root": "uni_modules/uni-im/pages",
-		// 	"pages": [{
-		// 			"path": "index/index",
-		// 			"style": {
-		// 				"navigationBarTitleText": "会话列表",
-		// 				"enablePullDownRefresh": false,
-		// 				"maxWidth": "900",
-		// 				"app-plus": {
-		// 					"titleNView": {
-		// 						"buttons": [{
-		// 							"color": "#999999",
-		// 							"colorPressed": "#111111",
-		// 							"float": "right",
-		// 							"text": "我的",
-		// 							"fontSize": 14,
-		// 							"onclick": "toLogin"
-		// 						}]
-		// 					}
-		// 				}
-		// 			}
-		// 		},
-		// 		{
-		// 			"path": "common/uni-im-code-pages/uni-im-code-pages",
-		// 			"style": {
-		// 				"navigationBarTitleText": "代码浏览",
-		// 				"enablePullDownRefresh": false
-		// 			}
-		// 		},
-		// 		{
-		// 			"path": "userList/userList",
-		// 			"style": {
-		// 				"navigationBarTitleText": "用户列表",
-		// 				"enablePullDownRefresh": false
-		// 			}
-		// 		},
-		// 		{
-		// 			"path": "chat/chat",
-		// 			"style": {
-		// 				"navigationBarTitleText": "",
-		// 				"enablePullDownRefresh": false,
-		// 				"app-plus": {
-		// 					"titleNView": {
-		// 						"buttons": [{
-		// 							"color": "#333",
-		// 							"colorPressed": "#111111",
-		// 							"float": "right",
-		// 							"text": "...",
-		// 							"fontSize": 26,
-		// 							"onclick": "more"
-		// 						}]
-		// 					}
-		// 				}
-		// 			}
-		// 		}, {
-		// 			"path": "common/video/video",
-		// 			"style": {
-		// 				"navigationBarTitleText": "",
-		// 				"enablePullDownRefresh": false,
-		// 				"navigationStyle": "custom"
-		// 			}
-
-		// 		},
-		// 		{
-		// 			"path": "group/info",
-		// 			"style": {
-		// 				"navigationBarTitleText": "群信息",
-		// 				"enablePullDownRefresh": false,
-		// 				"app-plus": {
-		// 					"titleNView": {
-		// 						"buttons": [{
-		// 							"color": "#333",
-		// 							"colorPressed": "#111111",
-		// 							"float": "right",
-		// 							"text": "管理",
-		// 							"fontSize": 16,
-		// 							"onclick": "more"
-		// 						}]
-		// 					}
-		// 				}
-		// 			}
-
-		// 		}, {
-		// 			"path": "contacts/systemNotice/systemNotice",
-		// 			"style": {
-		// 				"navigationBarTitleText": "",
-		// 				"enablePullDownRefresh": false
-		// 			}
-
-		// 		}, {
-		// 			"path": "contacts/contacts",
-		// 			"style": {
-		// 				"navigationBarTitleText": "通讯录",
-		// 				"enablePullDownRefresh": false
-		// 			}
-
-		// 		}, {
-		// 			"path": "contacts/addPeopleGroups/addPeopleGroups",
-		// 			"style": {
-		// 				"navigationStyle": "custom",
-		// 				"enablePullDownRefresh": false
-		// 			}
-
-		// 		}, {
-		// 			"path": "contacts/createGroup/createGroup",
-		// 			"style": {
-		// 				"navigationBarTitleText": "创建群聊",
-		// 				"enablePullDownRefresh": false
-		// 			}
-
-		// 		}, {
-		// 			"path": "group/groupQRCode",
-		// 			"style": {
-		// 				"navigationBarTitleText": "群聊二维码",
-		// 				"enablePullDownRefresh": false
-		// 			}
-
-		// 		}, {
-		// 			"path": "contacts/groupList/groupList",
-		// 			"style": {
-		// 				"navigationBarTitleText": "我的群聊",
-		// 				"enablePullDownRefresh": false
-		// 			}
-
-		// 		}, {
-		// 			"path": "chat/info",
-		// 			"style": {
-		// 				"navigationBarTitleText": "聊天设置",
-		// 				"enablePullDownRefresh": false
-		// 			}
-		// 		}
-		// 	]
-		// },
-		{
-			"root": "uni_modules/uni-id-pages/pages",
-			"pages": [{
-					"path": "userinfo/userinfo",
+			"root": "pages/subPackages",
+			"pages": [
+				{
+					"path": "login/login",
 					"style": {
-						"navigationBarTitleText": "个人资料"
+						"navigationBarTitleText": "登录",
+						"enablePullDownRefresh": false
 					}
 				},
 				{
-					"path": "userinfo/realname-verify/realname-verify",
+					"path": "login/authorize",
 					"style": {
-						"navigationBarTitleText": "实名认证"
+						"navigationBarTitleText": "首次登录",
+						"enablePullDownRefresh": false
 					}
 				},
 				{
-					"path": "userinfo/wxbind/wxbind",
+					"path": "login/bind",
 					"style": {
-						"navigationBarTitleText": "绑定资料"
-					}
-				},
-				{
-					"path": "userinfo/yhbind/yhbind",
-					"style": {
-						"navigationBarTitleText": "绑定银行卡"
-					}
-				},
-				{
-					"path": "login/login-withoutpwd"
-				},
-				{
-					"path": "agreement/agreement",
-					"style": {
-						"navigationBarTitleText": "用户注册协议及隐私条款"
-					}
-				},
-				{
-					"path": "login/login-withpwd"
-				},
-				{
-					"path": "userinfo/deactivate/deactivate",
-					"style": {
-						"navigationBarTitleText": "注销账号"
-					}
-				},
-				{
-					"path": "userinfo/bind-mobile/bind-mobile",
-					"style": {
-						"navigationBarTitleText": "绑定手机号码"
-					}
-				},
-				{
-					"path": "login/login-smscode",
-					"style": {
-						"navigationBarTitleText": "手机验证码登录"
+						"navigationBarTitleText": "首次登录",
+						"enablePullDownRefresh": false
 					}
 				},
 				{
 					"path": "register/register",
 					"style": {
-						"navigationBarTitleText": "注册"
+						"navigationBarTitleText": "实名认证",
+						"enablePullDownRefresh": false
 					}
 				},
 				{
-					"path": "retrieve/retrieve",
+					"path": "order/order",
 					"style": {
-						"navigationBarTitleText": "重置密码"
-					}
-				}, {
-					"path": "common/webview/webview",
-					"style": {
-						"enablePullDownRefresh": false,
-						"navigationBarTitleText": ""
-					}
-				}, {
-					"path": "userinfo/change_pwd/change_pwd",
-					"style": {
-						"enablePullDownRefresh": false,
-						"navigationBarTitleText": "修改密码"
-					}
-				}, 
-				{
-					"path": "userinfo/change_gender/change_gender",
-					"style": {
-						"enablePullDownRefresh": false,
-						"navigationBarTitleText": "修改性别"
-					}
-				}, {
-					"path": "retrieve/retrieve-by-email",
-					"style": {
-						"navigationBarTitleText": "通过邮箱重置密码"
+						"navigationBarTitleText": "我的订单",
+						"enablePullDownRefresh": false
 					}
 				},
 				{
-					"path": "userinfo/set-pwd/set-pwd",
+					"path": "luckycard/luckycard",
 					"style": {
+						"navigationBarTitleText": "贺卡制作",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "syt/syt",
+					"style": {
+						"navigationBarTitleText": "收银台",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "order/seefp",
+					"style": {
+						"navigationBarTitleText": "查看发票",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "unitregister/unitregister",
+					"style": {
+						"navigationBarTitleText": "单位注册",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					  "path": "webview-page/webview-page",
+					  "style": {
+					    "navigationBarTitleText": "Webview",
+						"navigationBarTextStyle": "black",
+						"navigationBarBackgroundColor":"#ffffff",
+						"enablePullDownRefresh": false
+					  }
+				},
+				{
+					"path": "myunit/myunit",
+					"style": {
+						"navigationBarTitleText": "我的单位",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "search/search",
+					"style": {
+						"navigationBarTitleText": "搜索",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "sh/list",
+					"style": {
+						"navigationBarTitleText": "审核列表",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "sh/dw",
+					"style": {
+						"navigationBarTitleText": "单位详情",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "about/about",
+					"style": {
+						"navigationBarTitleText": "关于我们",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "face/index",
+					"style": {
+						"navigationBarTitleText": "实名认证",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "face/face",
+					"style": {
+						"navigationBarTitleText": "实名认证",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "face/result",
+					"style": {
+						"navigationBarTitleText": "实名认证",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "service/service",
+					"style": {
+						"navigationBarTitleText": "VIP服务",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "recommend/recommend",
+					"style": {
+						"navigationBarTitleText": "我要推荐",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "recommend/bindCard",
+					"style": {
+						"navigationBarTitleText": "绑定银行卡",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "test/test",
+					"style": {
+						"navigationBarTitleText": "测试",
+						"enablePullDownRefresh": false
+					}
+				},{
+					"path" : "houseInfo/houseInfo",
+					"style" : {
+						"navigationBarTitleText": "房源发布",
+						"enablePullDownRefresh": false
+					}
+				},{
+					"path" : "feedback/feedback",
+					"style" : {
+						"navigationBarTitleText": "意见反馈",
+						"enablePullDownRefresh": false
+					}
+				},{
+					"path" : "collection/collection",
+					"style" : {
+						"navigationBarTitleText": "我的收藏",
+						"enablePullDownRefresh": false
+					}
+				},{
+					"path" : "agreement/index",
+					"style" : {
+						"navigationBarTitleText": " ",
+						"enablePullDownRefresh": false
+					}
+				},{
+					"path" : "calculator/calculator",
+					"style" : {
+						"navigationBarTitleText": "利润计算器",
+						"enablePullDownRefresh": false
+					}
+				},{
+					"path" : "releaseHouse/releaseHouse",
+					"style" : {
+						"navigationBarTitleText": "房源发布",
 						"enablePullDownRefresh": false,
-						"navigationBarTitleText": "设置密码"
+						"navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle":"black"
 					}
 				}
-				// #ifdef H5
-				,
-				{
-					"path": "userinfo/cropImage/cropImage"
-				}
-				// #endif
+				
+			    ,{
+                    "path" : "searchHouse/searchHouse",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
             ]
 		}
 	],
-	"globalStyle": {
-		// #ifdef H5
-		"h5": {
-			"titleNView": false
-		},
-		// #endif
-		"navigationBarTextStyle": "black",
-		"navigationBarTitleText": "幸福智能",
-		"navigationBarBackgroundColor": "#FFFFFF",
-		"backgroundColor": "#F8F8F8",
-		"enablePullDownRefresh": false,
-		// "maxWidth":375,
-		"rpxCalcMaxDeviceWidth": 375,
-		"rpxCalcBaseDeviceWidth": 375
-		// "rpxCalcIncludeWidth":0
-	},
-	"condition": {
-		// "list": [{
-		// 		"path": "pages/list/detail"
-		// 	}, {
-		// 		"path": "pages/list/list"
-		// 	},
-		// 	{
-		// 		"path": "pages/ucenter/settings/settings"
-		// 	}
-		// ],
-		// "current": 1
+	"preloadRule": {
+		"pages/index/index": {
+			"network": "all",
+			"packages": [
+				"pages/subPackages"
+			]
+		}
 	},
 	"permission": {
-		  "scope.userLocation": {
-		    "desc": "你的位置信息将用于小程序位置接口的效果展示"
-		  }
-		},
+		"scope.userLocation": {
+			"desc": "你的位置信息将用于小程序位置接口的效果展示"
+		}
+	},
 	"plugins": {
-		   "citySelector": {
-			  "version": "1.0.2",
-			  "provider": "wx63ffb7b7894e99ae"
-		  }
+		"citySelector": {
+			"version": "1.0.2",
+			"provider": "wx63ffb7b7894e99ae"
+		}
 	},
 	"requiredPrivateInfos": [
-	  "getLocation",
-	  "chooseLocation"
+		"getLocation",
+		"chooseLocation"
 	],
 	"tabBar": {
 		"color": "#7A7E83",
-		"selectedColor": "#3B94FF",
+		"selectedColor": "#4baffe",
 		"borderStyle": "black",
-		"backgroundColor": "#FFFFFF",
+		"backgroundColor": "#ffffff",
 		"list": [
-		{
-			"text":"首页",
-			"pagePath":"pages/index/index",
-			"iconPath":"static/tabbar/index.png",
-			"selectedIconPath":"static/tabbar/index-active.png"
+			{
+				"pagePath": "pages/index/index",
+				"iconPath": "static/tab/index.png",
+				"selectedIconPath": "static/tab/index-selected.png",
+				"text": "首页"
+			},
+			{
+				"pagePath": "pages/message/message",
+				"iconPath": "static/tab/message.png",
+				"selectedIconPath": "static/tab/message-selected.png",
+				"text": "AI智能"
+			},
+			{
+				"pagePath": "pages/mine/mine",
+				"iconPath": "static/tab/mine.png",
+				"selectedIconPath": "static/tab/mine-selected.png",
+				"text": "我的"
+			}
+		]
+	},
+	"globalStyle": {
+		//#ifdef H5
+		"navigationStyle": "custom",
+		//#endif
+		"navigationBarTextStyle": "white",
+		"navigationBarTitleText": "房稳稳",
+		"navigationBarBackgroundColor": "#4baffe",
+		"backgroundColor": "#F8F8F8",
+		"h5": {
+			"titleNView": true
 		},
-		{
-			"text":"问答",
-			"pagePath":"pages/list/list",
-			"iconPath":"static/tabbar/communication.png",
-			"selectedIconPath":"static/tabbar/communication-active.png"
+		"app-plus": {
+			"titleNView": true
 		},
-		{
-			"text":"个人中心",
-			"pagePath":"pages/ucenter/ucenter",
-			"iconPath":"static/tabbar/my.png",
-			"selectedIconPath":"static/tabbar/my-active.png"
+		"mp-weixin": {
+			"titleNView": true
 		}
+	},
+	"easycom": {
+		"autoscan": true,
+		"custom": {
+			"uni-col": "@/uni_modules/uni-row/components/uni-col/uni-col.vue",
+			"^fww-(.*)": "@/components/fww-$1/fww-$1.vue",
+			"^uni-list-(.*)": "@/uni_modules/uni-list/components/uni-list-$1/uni-list-$1.vue",
+			"^uni-forms-(.*)": "@/uni_modules/uni-forms/components/uni-forms-$1/uni-forms-$1.vue",
+			"^uni-(.*)": "@/uni_modules/uni-$1/components/uni-$1/uni-$1.vue"
+		}
+	},
+	"topWindow": {
+		"path": "window/top-window.vue",
+		"style": {
+			"height": "44px"
+		},
+		"matchMedia": {
+			"minWidth": 10000960
+		}
+	},
+	"leftWindow": {
+		"path": "window/left-window.vue",
+		"style": {
+			"width": "300px"
+		},
+		"matchMedia": {
+			"minWidth": 10000960
+		}
+	},
+	"condition" : { //模式配置，仅开发期间生效
+		"current": 0, //当前激活的模式(list 的索引项)
+		"list": [
+			{
+				"name": "", //模式名称
+				"path": "", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}
 		]
 	}
 }

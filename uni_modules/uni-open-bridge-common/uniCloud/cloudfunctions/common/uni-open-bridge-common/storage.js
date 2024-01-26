@@ -9,10 +9,8 @@ const {
 } = require('./uni-cloud-cache.js')
 
 const {
-  AppConfig
-} = require('./config.js')
-
-const appConfig = new AppConfig()
+  BridgeError
+} = require('./bridge-error.js')
 
 class Storage {
 
@@ -41,10 +39,17 @@ class Storage {
     await this.create(key).remove()
   }
 
+  // virtual
+  async update(key) {
+    this.validateKey(key)
+  }
+
   async ttl(key) {
     this.validateKey(key)
     // 后续考虑支持
   }
+
+  async fallback(key) {}
 
   getKeyString(key) {
     const keyArray = [Storage.Prefix]
@@ -85,49 +90,22 @@ class Storage {
         key: keyString
       }]
     }
-    if (fallback !== null) {
-      const fallbackFunction = fallback || this.fallback
-      if (fallbackFunction) {
-        options.fallback = async () => {
-          return await fallbackFunction(key)
+
+    const _this = this
+    return new CacheKeyCascade({
+      ...options,
+      fallback: async function() {
+        if (fallback) {
+          return fallback(key)
+        } else if (_this.fallback) {
+          return _this.fallback(key)
         }
       }
-    }
-    return new CacheKeyCascade(options)
+    })
   }
 }
 Storage.Prefix = "uni-id"
 
-const Factory = {
-
-  async Get(T, key, fallback) {
-    Factory.FixOldKey(key)
-    return await Factory.MakeUnique(T).get(key, fallback)
-  },
-
-  async Set(T, key, value, expiresIn) {
-    Factory.FixOldKey(key)
-    await Factory.MakeUnique(T).set(key, value, expiresIn)
-  },
-
-  async Remove(T, key) {
-    Factory.FixOldKey(key)
-    await Factory.MakeUnique(T).remove(key)
-  },
-
-  FixOldKey(key) {
-    key.appid = appConfig.get(key.dcloudAppid, key.platform).appid
-    if (!key.provider) {
-      key.provider = key.platform
-    }
-  },
-
-  MakeUnique(T) {
-    return new T()
-  }
-}
-
 module.exports = {
-  Storage,
-  Factory
+  Storage
 };

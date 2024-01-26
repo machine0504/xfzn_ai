@@ -121,7 +121,9 @@
 		initVueI18n
 	} from '@dcloudio/uni-i18n'
 	import messages from './i18n/index.js'
-	let t = null
+	const {
+		t
+	} = initVueI18n(messages)
 
 	export default {
 		name: 'UniDatetimePicker',
@@ -397,10 +399,11 @@
 			}
 		},
 		created() {
-			if(!t) {
-				const  vueI18n = initVueI18n(messages)
-				t = vueI18n.t
-			}
+			// if (this.form && this.formItem) {
+			// 	this.$watch('formItem.errMsg', (newVal) => {
+			// 		this.localMsg = newVal
+			// 	})
+			// }
 		},
 		mounted() {
 			this.platform()
@@ -539,8 +542,8 @@
 						}
 					}
 				}
-
-
+				
+				
 				this.$emit('change', value)
 				this.$emit('input', value)
 				this.$emit('update:modelValue', value)
@@ -782,7 +785,7 @@
 
 <style lang="scss">
 	$uni-primary: #007aff !default;
-
+	
 	.uni-date {
 		/* #ifndef APP-NVUE */
 		width: 100%;

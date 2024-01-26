@@ -1,23 +1,15 @@
-	// 文件路径：/store/index.js
-	import uniIm from '@/uni_modules/uni-im/common/store'
+import Vue from 'vue'
+import Vuex from 'vuex'
 
-	// #ifndef VUE3
-	import Vue from 'vue'
-	import Vuex from 'vuex'
-	Vue.use(Vuex)
-	const store = new Vuex.Store({
-		modules: {
-			uniIm
-		},
-		strict: true
-	})
-	// #endif
-	// #ifdef VUE3
-	import {createStore} from 'vuex'
-	const store = createStore({
-		modules: {
-			uniIm
-		}
-	})
-	// #endif
-	export default store
+import moduleLogin from '@/store/modules/login.js'
+import moduleGrInfo from '@/store/modules/grInfo.js'
+import moduleFace from '@/store/modules/face.js'
+
+Vue.use(Vuex)
+export default new Vuex.Store({
+	modules:{
+		moduleLogin,
+		moduleGrInfo,
+		moduleFace
+	}
+})
