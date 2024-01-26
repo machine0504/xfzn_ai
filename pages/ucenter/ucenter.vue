@@ -89,6 +89,16 @@
 						"icon": "info"
 					},
 					// {
+					// 	"title": '审核列表',
+					// 	"to": '/pages/ucenter/sh/list',
+					// 	"icon": "settings-filled"
+					// },
+					// {
+					// 	"title":"新增单位",
+					// 	"to": '/pages/ucenter/dwregister/dwregister',
+					// 	"icon": "staff"
+					// },
+					// {
 					// 	"title": '功能调试',
 					// 	"to": '/pages/ucenter/test/test',
 					// 	"icon": "gear-filled"
@@ -130,6 +140,11 @@
 							"icon": "wallet"
 						},
 						{
+							"title":"新增单位",
+							"to": '/pages/ucenter/dwregister/dwregister',
+							"icon": "staff"
+						},
+						{
 							"title":"个人信息",
 							"to": '/uni_modules/uni-id-pages/pages/userinfo/userinfo',
 							"icon": "compose"
@@ -145,6 +160,11 @@
 						"title": '关于我们',
 						"to": '/pages/ucenter/about/about',
 						"icon": "info"
+					},					
+					{
+						"title": '审核列表',
+						"to": '/pages/ucenter/sh/list',
+						"icon": "settings-filled"
 					},
 					// {
 					// 	"title": '功能调试',

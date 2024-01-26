@@ -110,6 +110,20 @@
 			}
 		},
 		{
+			"path": "pages/ucenter/dwregister/dwregister",
+			"style": {
+				"navigationBarTitleText": "单位注册",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/ucenter/sh/list",
+			"style": {
+				"navigationBarTitleText": "审核列表",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
 			  "path": "pages/webview-page/webview-page",
 			  "style": {
 			    "navigationBarTitleText": "Webview",
@@ -384,7 +398,7 @@
 		},
 		// #endif
 		"navigationBarTextStyle": "black",
-		"navigationBarTitleText": "幸福认知智能",
+		"navigationBarTitleText": "幸福智能",
 		"navigationBarBackgroundColor": "#FFFFFF",
 		"backgroundColor": "#F8F8F8",
 		"enablePullDownRefresh": false,

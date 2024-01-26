@@ -115,7 +115,7 @@
 								},
 								"yxdz":this.yxdz,
 								"vipLevel":this.vipLevel,
-								"openId":uni.getStorageSync('uni-id-pages-userInfo').grInfo.zw
+								"openId":uni.getStorageSync('uni-id-pages-userInfo').grInfo.dlzh
 							}).then(res=>{
 								//微信支付
 								uni.requestPayment({
@@ -217,7 +217,7 @@
 						this.http.put('/wxPayInfo/create/chat/vip/order',{
 							"yxdz":this.yxdz,
 							"vipLevel":this.vipLevel,
-							"openId":uni.getStorageSync('uni-id-pages-userInfo').grInfo.zw
+							"openId":uni.getStorageSync('uni-id-pages-userInfo').grInfo.dlzh
 						}).then(res=>{
 							//微信支付
 							uni.requestPayment({
