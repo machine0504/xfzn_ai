@@ -23,7 +23,7 @@
 			  <view class="order-kp" v-if="item.invoicestatus=='1'" @click="seeFp(item.dh)">
 			  	查看发票
 			  </view>
-			  <view class="order-mkp" v-else  @click="seeFp(item.dh)">
+			  <view class="order-mkp" v-else>
 			  	暂未开票
 			  </view>
 			</view>

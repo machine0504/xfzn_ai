@@ -82,8 +82,8 @@
 		<fww-popup ref="popup" @success="paySuccessFn" @fail="payFailFn"></fww-popup>
 		<!-- btn -->
 		<view class="btn-view uni-px-7 fixed-bottom" :style="{'--fixed-bottom':btnBottom}">
-			<button v-if="vipinfo.isvip=='1'" class="fww-btn-primary" type="primary" @click="goPayFn">去续费</button>
-			<button v-else class="fww-btn-primary" type="primary" @click="goPayFn">去开通</button>
+			<button v-if="vipinfo.isvip=='1'" class="fww-btn-primary" type="primary" @click="goPayFn">立即续费</button>
+			<button v-else class="fww-btn-primary" type="primary" @click="goPayFn">立即开通</button>
 		</view>
 	</view>
 </template>
@@ -155,9 +155,36 @@
 				// }
 				// await this.$refs.popup.open({type:'invoice',data:orderObj});
 				//目前下单不直接开票
-				await uni.navigateTo({
-					url:`/pages/subPackages/syt/syt?vipLevel=${JSON.stringify(this.vipList[this.selectedIndex])}`
-				})	
+				// await uni.navigateTo({
+				// 	url:`/pages/subPackages/syt/syt?vipLevel=${JSON.stringify(this.vipList[this.selectedIndex])}`
+				// })	
+				let orderObj={}
+				orderObj={
+					vipLevel:this.vipList[this.selectedIndex],
+					openid:this.$store.getters['moduleLogin/getOpenid'],
+					paytype:'wxpay'
+				}
+				await this.$api.createVipOrder(orderObj,{method:'POST'}).then(async order=>{
+					await this.$util.pay(order).then(async res=>{
+						await uni.showModal({
+							title:'提示',
+							content:res,
+							showCancel:false,
+							success: (res) => {
+								if(res.confirm){
+									uni.switchTab({
+										url:'/pages/mine/mine'
+									})
+								}
+							}
+						})
+					}).catch(err=>{
+						uni.showToast({
+							title:err,
+							icon:'error',
+						})
+					})
+				})
 			},
 			//支付成功
 			async paySuccessFn(data){

@@ -1,18 +1,19 @@
 {
-	"pages": [{
+	"pages": [
+		{
 			"path": "pages/index/index",
 			"style": {
 				"navigationBarTitleText": "",
 				"enablePullDownRefresh": false
 			}
 		},
-		{
-			"path": "pages/message/message",
-			"style": {
-				"navigationBarTitleText": "幸福智能",
-				"enablePullDownRefresh": false
-			}
-		},
+		// {
+		// 	"path": "pages/message/message",
+		// 	"style": {
+		// 		"navigationBarTitleText": "幸福智能",
+		// 		"enablePullDownRefresh": false
+		// 	}
+		// },
 		{
 			"path": "pages/mine/mine",
 			"style": {
@@ -21,222 +22,245 @@
 			}
 		}
 	],
-	"subPackages": [{
-		"root": "pages/subPackages",
-		"pages": [{
-				"path": "login/login",
-				"style": {
-					"navigationBarTitleText": "登录",
-					"enablePullDownRefresh": false
+	"subPackages": [
+		{
+			"root": "pages/subPackages",
+			"pages": [
+				{
+					"path": "login/login",
+					"style": {
+						"navigationBarTitleText": "登录",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "login/authorize",
+					"style": {
+						"navigationBarTitleText": "首次登录",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "login/bind",
+					"style": {
+						"navigationBarTitleText": "首次登录",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "register/register",
+					"style": {
+						"navigationBarTitleText": "实名认证",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "order/order",
+					"style": {
+						"navigationBarTitleText": "我的订单",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "luckycard/luckycard",
+					"style": {
+						"navigationBarTitleText": "贺卡制作",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "cardlist/cardlist",
+					"style": {
+						"navigationBarTitleText": "我的制作",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "cardlist/cardimg",
+					"style": {
+						"navigationBarTitleText": "效果展示",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "record/record",
+					"style": {
+						"navigationBarTitleText": "语音识别",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "imgupload/imgupload",
+					"style": {
+						"navigationBarTitleText": "图像识别",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "syt/syt",
+					"style": {
+						"navigationBarTitleText": "收银台",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "order/seefp",
+					"style": {
+						"navigationBarTitleText": "查看发票",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "unitregister/unitregister",
+					"style": {
+						"navigationBarTitleText": "单位注册",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					  "path": "webview-page/webview-page",
+					  "style": {
+					    "navigationBarTitleText": "Webview",
+						"navigationBarTextStyle": "black",
+						"navigationBarBackgroundColor":"#ffffff",
+						"enablePullDownRefresh": false
+					  }
+				},
+				{
+					"path": "myunit/myunit",
+					"style": {
+						"navigationBarTitleText": "我的单位",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "search/search",
+					"style": {
+						"navigationBarTitleText": "搜索",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "sh/list",
+					"style": {
+						"navigationBarTitleText": "审核列表",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "sh/dw",
+					"style": {
+						"navigationBarTitleText": "单位详情",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "about/about",
+					"style": {
+						"navigationBarTitleText": "关于我们",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "face/index",
+					"style": {
+						"navigationBarTitleText": "实名认证",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "face/face",
+					"style": {
+						"navigationBarTitleText": "实名认证",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "face/result",
+					"style": {
+						"navigationBarTitleText": "实名认证",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "service/service",
+					"style": {
+						"navigationBarTitleText": "VIP服务",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "recommend/recommend",
+					"style": {
+						"navigationBarTitleText": "我要推荐",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "recommend/bindCard",
+					"style": {
+						"navigationBarTitleText": "绑定银行卡",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "test/test",
+					"style": {
+						"navigationBarTitleText": "测试",
+						"enablePullDownRefresh": false
+					}
+				},{
+					"path" : "houseInfo/houseInfo",
+					"style" : {
+						"navigationBarTitleText": "房源发布",
+						"enablePullDownRefresh": false
+					}
+				},{
+					"path" : "feedback/feedback",
+					"style" : {
+						"navigationBarTitleText": "意见反馈",
+						"enablePullDownRefresh": false
+					}
+				},{
+					"path" : "collection/collection",
+					"style" : {
+						"navigationBarTitleText": "我的收藏",
+						"enablePullDownRefresh": false
+					}
+				},{
+					"path" : "agreement/index",
+					"style" : {
+						"navigationBarTitleText": " ",
+						"enablePullDownRefresh": false
+					}
+				},{
+					"path" : "calculator/calculator",
+					"style" : {
+						"navigationBarTitleText": "利润计算器",
+						"enablePullDownRefresh": false
+					}
+				},{
+					"path" : "releaseHouse/releaseHouse",
+					"style" : {
+						"navigationBarTitleText": "房源发布",
+						"enablePullDownRefresh": false,
+						"navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle":"black"
+					}
 				}
-			},
-			{
-				"path": "login/authorize",
-				"style": {
-					"navigationBarTitleText": "首次登录",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "login/bind",
-				"style": {
-					"navigationBarTitleText": "首次登录",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "register/register",
-				"style": {
-					"navigationBarTitleText": "实名认证",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "order/order",
-				"style": {
-					"navigationBarTitleText": "我的订单",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "luckycard/luckycard",
-				"style": {
-					"navigationBarTitleText": "贺卡制作",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "syt/syt",
-				"style": {
-					"navigationBarTitleText": "收银台",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "order/seefp",
-				"style": {
-					"navigationBarTitleText": "查看发票",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "unitregister/unitregister",
-				"style": {
-					"navigationBarTitleText": "单位注册",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "webview-page/webview-page",
-				"style": {
-					"navigationBarTitleText": "Webview",
-					"navigationBarTextStyle": "black",
-					"navigationBarBackgroundColor": "#ffffff",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "myunit/myunit",
-				"style": {
-					"navigationBarTitleText": "我的单位",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "search/search",
-				"style": {
-					"navigationBarTitleText": "搜索",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "sh/list",
-				"style": {
-					"navigationBarTitleText": "审核列表",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "sh/dw",
-				"style": {
-					"navigationBarTitleText": "单位详情",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "about/about",
-				"style": {
-					"navigationBarTitleText": "关于我们",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "face/index",
-				"style": {
-					"navigationBarTitleText": "实名认证",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "face/face",
-				"style": {
-					"navigationBarTitleText": "实名认证",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "face/result",
-				"style": {
-					"navigationBarTitleText": "实名认证",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "service/service",
-				"style": {
-					"navigationBarTitleText": "VIP服务",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "recommend/recommend",
-				"style": {
-					"navigationBarTitleText": "我要推荐",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "recommend/bindCard",
-				"style": {
-					"navigationBarTitleText": "绑定银行卡",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "test/test",
-				"style": {
-					"navigationBarTitleText": "测试",
-					"enablePullDownRefresh": false
-				}
-			}, {
-				"path": "houseInfo/houseInfo",
-				"style": {
-					"navigationBarTitleText": "房源发布",
-					"enablePullDownRefresh": false
-				}
-			}, {
-				"path": "feedback/feedback",
-				"style": {
-					"navigationBarTitleText": "意见反馈",
-					"enablePullDownRefresh": false
-				}
-			}, {
-				"path": "collection/collection",
-				"style": {
-					"navigationBarTitleText": "我的收藏",
-					"enablePullDownRefresh": false
-				}
-			}, {
-				"path": "agreement/index",
-				"style": {
-					"navigationBarTitleText": " ",
-					"enablePullDownRefresh": false
-				}
-			}, {
-				"path": "calculator/calculator",
-				"style": {
-					"navigationBarTitleText": "利润计算器",
-					"enablePullDownRefresh": false
-				}
-			}, {
-				"path": "releaseHouse/releaseHouse",
-				"style": {
-					"navigationBarTitleText": "房源发布",
-					"enablePullDownRefresh": false,
-					"navigationBarBackgroundColor": "#fff",
-					"navigationBarTextStyle": "black"
-				}
-			}, {
-				"path": "searchHouse/searchHouse",
-				"style": {
-					"navigationBarTitleText": "",
-					"enablePullDownRefresh": false
-				}
-			}, {
-				"path": "myModel/model",
-				"style": {
-					"navigationBarTitleText": "模型",
-					"enablePullDownRefresh": false
-				}
-			}, {
-				"path": "myModel/index",
-				"style": {
-					"navigationBarTitleText": "",
-					"enablePullDownRefresh": false
-				}
-			}
-		]
-	}],
+				
+			    ,{
+                    "path" : "searchHouse/searchHouse",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
+            ]
+		}
+	],
 	"preloadRule": {
 		"pages/index/index": {
 			"network": "all",
@@ -265,18 +289,19 @@
 		"selectedColor": "#4baffe",
 		"borderStyle": "black",
 		"backgroundColor": "#ffffff",
-		"list": [{
+		"list": [
+			{
 				"pagePath": "pages/index/index",
 				"iconPath": "static/tab/index.png",
 				"selectedIconPath": "static/tab/index-selected.png",
 				"text": "首页"
 			},
-			{
-				"pagePath": "pages/message/message",
-				"iconPath": "static/tab/message.png",
-				"selectedIconPath": "static/tab/message-selected.png",
-				"text": "AI智能"
-			},
+			// {
+			// 	"pagePath": "pages/message/message",
+			// 	"iconPath": "static/tab/message.png",
+			// 	"selectedIconPath": "static/tab/message-selected.png",
+			// 	"text": "AI智能"
+			// },
 			{
 				"pagePath": "pages/mine/mine",
 				"iconPath": "static/tab/mine.png",
@@ -310,8 +335,7 @@
 			"^fww-(.*)": "@/components/fww-$1/fww-$1.vue",
 			"^uni-list-(.*)": "@/uni_modules/uni-list/components/uni-list-$1/uni-list-$1.vue",
 			"^uni-forms-(.*)": "@/uni_modules/uni-forms/components/uni-forms-$1/uni-forms-$1.vue",
-			"^uni-(.*)": "@/uni_modules/uni-$1/components/uni-$1/uni-$1.vue",
-			"^model-com-(.*)": "@/pages/subPackages/myModel/model-com-$1.vue"
+			"^uni-(.*)": "@/uni_modules/uni-$1/components/uni-$1/uni-$1.vue"
 		}
 	},
 	"topWindow": {
@@ -332,12 +356,14 @@
 			"minWidth": 10000960
 		}
 	},
-	"condition": { //模式配置，仅开发期间生效
+	"condition" : { //模式配置，仅开发期间生效
 		"current": 0, //当前激活的模式(list 的索引项)
-		"list": [{
-			"name": "", //模式名称
-			"path": "", //启动页面，必选
-			"query": "" //启动参数，在页面的onLoad函数里面得到
-		}]
+		"list": [
+			{
+				"name": "", //模式名称
+				"path": "", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}
+		]
 	}
 }

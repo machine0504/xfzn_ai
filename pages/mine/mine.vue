@@ -96,15 +96,15 @@
 					<view class="services-item">
 						<view class="item-view" @click="goOrder">
 							<view class="img com">
-								<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/wdbj.png" mode="scaleToFill"></image>
+								<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/wddd.png" mode="scaleToFill"></image>
 							</view>
 							<text class="uni-mt-2">我的订单</text>
 						</view>
 					</view>
 					<view class="services-item">
-						<view class="item-view" @click="test">
+						<view class="item-view" @click="goCardList">
 							<view class="img com">
-								<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/wdsc.png" mode="scaleToFill"></image>
+								<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/wdzz.png" mode="scaleToFill"></image>
 							</view>
 							<text class="uni-mt-2">我的制作</text>
 						</view>
@@ -112,7 +112,7 @@
 					<view class="services-item">
 						<view class="item-view" @click="goRecommendFn">
 							<view class="img com">
-								<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/wdtj.png" mode="scaleToFill"></image>
+								<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/fxzq.png" mode="scaleToFill"></image>
 							</view>
 							<text class="uni-mt-2">分享赚钱</text>
 						</view>
@@ -201,6 +201,11 @@ export default {
 		})
 	},
 	methods:{
+		goCardList(){
+			uni.navigateTo({
+				url:'/pages/subPackages/cardlist/cardlist'
+			})
+		},
 		goAbout(){
 			uni.navigateTo({
 				url:'/pages/subPackages/about/about'
@@ -458,8 +463,8 @@ export default {
 		width: 28px;
 		height: 28px;
 		&.com{
-			width: 40px;
-			height: 40px;
+			width: 32px;
+			height: 32px;
 		}
 	}
 }

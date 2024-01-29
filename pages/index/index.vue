@@ -110,7 +110,7 @@
 				贺卡制作
 			</view>
 			<view class="zn-img" @click="makeCard">
-				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px"></image>
+				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px;border-radius: 8px;"></image>
 				<view class="" style="z-index: 1;top: 24px;position: absolute;left: 28px;color: #000;font-size: 18px;">
 					为您生成精美祝福贺卡
 				</view>
@@ -121,8 +121,8 @@
 			<view class="zn-house">
 				语音识别
 			</view>
-			<view class="zn-img">
-				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px"></image>
+			<view class="zn-img" @click="makeRecord">
+				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px;border-radius: 8px;"></image>
 				<view class="" style="z-index: 1;top: 24px;position: absolute;left: 28px;color: #000;font-size: 18px;">
 					通过声音识别宝宝情绪
 				</view>
@@ -133,8 +133,8 @@
 			<view class="zn-house">
 				关注儿童
 			</view>
-			<view class="zn-img">
-				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px"></image>
+			<view class="zn-img" @click="makeImg">
+				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px;border-radius: 8px;"></image>
 				<view class="" style="z-index: 1;top: 24px;position: absolute;left: 28px;color: #000;font-size: 18px;">
 					识别儿童是否盖被子
 				</view>
@@ -421,6 +421,16 @@ export default {
 		makeCard(){
 			uni.navigateTo({
 			  url: "/pages/subPackages/luckycard/luckycard",
+			});
+		},
+		makeRecord(){
+			uni.navigateTo({
+			  url: "/pages/subPackages/record/record",
+			});
+		},
+		makeImg(){
+			uni.navigateTo({
+			  url: "/pages/subPackages/imgupload/imgupload",
 			});
 		},
 		callPhone(){
@@ -737,6 +747,7 @@ export default {
 	height: 100px;
 	position: relative;
 	padding-bottom: 16px;
+	border-radius: 8px;
 }
 .selectlsit{
 	display: flex;
