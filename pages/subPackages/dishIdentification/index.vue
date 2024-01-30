@@ -83,13 +83,13 @@ export default {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	max-height: 600px;
 	.img-view{
 		width: 100%;
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		flex: 1;
+		max-height: 600px;
 		image{
 			width: 100%;
 			height: 100%;
