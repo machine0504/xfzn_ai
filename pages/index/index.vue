@@ -119,12 +119,12 @@
 				</view>
 			</view>
 			<view class="zn-house">
-				语音识别
+				健康饮食
 			</view>
-			<view class="zn-img" @click="makeRecord">
+			<view class="zn-img" @click="goDishIdentification">
 				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px;border-radius: 8px;"></image>
 				<view class="" style="z-index: 1;top: 24px;position: absolute;left: 28px;color: #000;font-size: 18px;">
-					通过声音识别宝宝情绪
+					菜品识别
 				</view>
 				<view class="" style="z-index: 1;top: 60px;position: absolute;left: 28px;color: #fff;">
 					立即查看 >
@@ -142,6 +142,18 @@
 					立即查看 >
 				</view>
 			</view>
+			<!-- <view class="zn-house">
+				我的AI模型
+			</view>
+			<view class="zn-img" @click="goModel">
+				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px;border-radius: 8px;"></image>
+				<view class="" style="z-index: 1;top: 24px;position: absolute;left: 28px;color: #000;font-size: 18px;">
+					训练自己的AI模型
+				</view>
+				<view class="" style="z-index: 1;top: 60px;position: absolute;left: 28px;color: #fff;">
+					立即训练 >
+				</view>
+			</view> -->
 <!-- 			<view class="" :class="{ 'goods-tab-fixed': isFixedGoodsTab&&popupShow }">
 				<view class="selectlsit">
 					<view class="item" v-for="(item,index) in selectList" :key="index" @click="selectClick(item.text)">
@@ -423,11 +435,6 @@ export default {
 			  url: "/pages/subPackages/luckycard/luckycard",
 			});
 		},
-		makeRecord(){
-			uni.navigateTo({
-			  url: "/pages/subPackages/record/record",
-			});
-		},
 		makeImg(){
 			uni.navigateTo({
 			  url: "/pages/subPackages/imgupload/imgupload",
@@ -572,6 +579,16 @@ export default {
 			  url: `/pages/subPackages/calculator/calculator?type=seller`,
 			})
 		},
+		goModel(){
+			uni.navigateTo({
+			  url: `/pages/subPackages/myModel/model`,
+			})
+		},
+		goDishIdentification(){
+			uni.navigateTo({
+			  url: `/pages/subPackages/dishIdentification/index`,
+			})
+		}	
 	}
 };
 </script>
