@@ -171,6 +171,15 @@ page{box-sizing: border-box;}
 	background: #e64340;
 	background-color: #e64340;
 }
+.button-hover[type=success]{
+	color: #fff;
+	background-color: initial;
+}
+.fww-btn-success[type=success]{
+	color: #fff;
+	background: #4cd964;
+	background-color: #4cd964;
+}
 .vip-service-card,.vip-service-card .uni-card{
 	margin: 0 !important;
 	padding: 0 !important;

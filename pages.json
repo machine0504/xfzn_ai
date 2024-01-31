@@ -1,6 +1,5 @@
 {
-	"pages": [
-		{
+	"pages": [{
 			"path": "pages/index/index",
 			"style": {
 				"navigationBarTitleText": "幸福智能",
@@ -255,19 +254,8 @@
 						"navigationBarTextStyle":"black"
 					}
 				}
-				
-			    ,{
-                    "path" : "searchHouse/searchHouse",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-            ]
-		}
-	],
+		]
+	}],
 	"preloadRule": {
 		"pages/index/index": {
 			"network": "all",
@@ -296,8 +284,7 @@
 		"selectedColor": "#4baffe",
 		"borderStyle": "black",
 		"backgroundColor": "#ffffff",
-		"list": [
-			{
+		"list": [{
 				"pagePath": "pages/index/index",
 				"iconPath": "static/tab/index.png",
 				"selectedIconPath": "static/tab/index-selected.png",
@@ -342,7 +329,8 @@
 			"^fww-(.*)": "@/components/fww-$1/fww-$1.vue",
 			"^uni-list-(.*)": "@/uni_modules/uni-list/components/uni-list-$1/uni-list-$1.vue",
 			"^uni-forms-(.*)": "@/uni_modules/uni-forms/components/uni-forms-$1/uni-forms-$1.vue",
-			"^uni-(.*)": "@/uni_modules/uni-$1/components/uni-$1/uni-$1.vue"
+			"^uni-(.*)": "@/uni_modules/uni-$1/components/uni-$1/uni-$1.vue",
+			"^model-com-(.*)": "@/pages/subPackages/myModel/model-com-$1.vue"
 		}
 	},
 	"topWindow": {
@@ -363,14 +351,12 @@
 			"minWidth": 10000960
 		}
 	},
-	"condition" : { //模式配置，仅开发期间生效
+	"condition": { //模式配置，仅开发期间生效
 		"current": 0, //当前激活的模式(list 的索引项)
-		"list": [
-			{
-				"name": "", //模式名称
-				"path": "", //启动页面，必选
-				"query": "" //启动参数，在页面的onLoad函数里面得到
-			}
-		]
+		"list": [{
+			"name": "", //模式名称
+			"path": "", //启动页面，必选
+			"query": "" //启动参数，在页面的onLoad函数里面得到
+		}]
 	}
 }
