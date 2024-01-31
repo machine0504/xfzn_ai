@@ -53,8 +53,8 @@ export default {
 	async onLoad(opt) {
 		console.log('接受的参数opt',opt)
 		await this.$com.showLoading();
-		if(opt.ywbh){
-			this.ywbh = opt.ywbh;
+		if(opt.ywbh||true){
+			this.ywbh = opt.ywbh||'2024013100078';
 			await this.getDetailFn();
 		}else{
 			await this.$com.hideLoading();
@@ -173,7 +173,12 @@ export default {
 		},
 		//获取详情
 		async getDetailFn(){
-			await this.$com.hideLoading();
+			await this.$http.post('/dish/info',{ywbh:this.ywbh}).then(async res=>{
+				this.imgsrc = res.zjlj;
+				this.dishResultData = res.zgnr.result;
+				this.isIdentification = false;
+				await this.$com.hideLoading();
+			})	
 		}
 	}
 };
