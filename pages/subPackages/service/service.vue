@@ -7,7 +7,7 @@
 					<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/avtar.png" mode="scaleToFill"></image>
 				</view>
 				<view class="user-text font-18">
-					{{grInfo.grqch}}
+					用户ID:{{grInfo.grxh}}
 				</view>
 			</view>
 			<view class="fww-user-r">

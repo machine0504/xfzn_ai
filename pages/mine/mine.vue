@@ -2,31 +2,11 @@
 	<view>
 		<!-- user -->
 		<view class="fww-user uni-px-13 uni-pb-5 sticky" :style="{'--sticky-top':'0px'}">
-			<view class="fww-user-l">
-				<template v-if="isLogin">
-					<view class="t">
-						{{grInfo.grqch}}
-					</view>
-					<view class="b">
-						<view class="b-l">
-							<text style="text-indent: -2px;">{{grInfo.dwInfo.dwlb}}</text>
-						</view>
-<!-- 						<view class="b-r" @click="goMyunit">
-							<text>点击切换</text>
-						</view> -->
-					</view>
-				</template>
-				<template v-else>
-					<view class="t"  @click="goLogin">
-						登录/注册
-					</view>
-				</template>
-			</view>
 			<view class="fww-user-r">
 				<view class="user-img">
 					<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/avtar.png" mode="scaleToFill"></image>
 				</view>
-				<template v-if="grInfo.grqch">
+<!-- 				<template v-if="grInfo.grqch">
 					<view class="user-span">
 						<text>已实名</text>
 					</view>
@@ -34,6 +14,26 @@
 				<template v-else>
 					<view class="user-span">
 						<text>未实名</text>
+					</view>
+				</template> -->
+			</view>
+			<view class="fww-user-l">
+				<template v-if="isLogin">
+					<view class="c" style="font-size: 14px;color: #fff;">
+						用户ID:{{grInfo.grxh}}
+					</view>
+<!-- 					<view class="b">
+						<view class="b-l">
+							<text style="text-indent: -2px;">{{grInfo.dwInfo.dwlb}}</text>
+						</view>
+						<view class="b-r" @click="goMyunit">
+							<text>点击切换</text>
+						</view>
+					</view> -->
+				</template>
+				<template v-else>
+					<view class="t"  @click="goLogin">
+						登录/注册
 					</view>
 				</template>
 			</view>
@@ -109,14 +109,14 @@
 							<text class="uni-mt-2">我的制作</text>
 						</view>
 					</view>
-					<view class="services-item">
+<!-- 					<view class="services-item">
 						<view class="item-view" @click="goRecommendFn">
 							<view class="img com">
 								<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/fxzq.png" mode="scaleToFill"></image>
 							</view>
 							<text class="uni-mt-2">分享赚钱</text>
 						</view>
-					</view>
+					</view> -->
 					
 				</view>
 			</view>
@@ -124,7 +124,7 @@
 		<!-- 系统 -->
 		<view class="sys-services uni-mx-7 uni-mb-5">
 			<uni-list class="fww-list-1">
-				<uni-list-item :ellipsis="1" link  @click="goFeedback">
+<!-- 				<uni-list-item :ellipsis="1" link  @click="goFeedback">
 					<template v-slot:body>
 						<uni-icons type="star" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">我的收藏</text>
@@ -147,7 +147,7 @@
 						<uni-icons type="compose" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">意见反馈</text>
 					</template>
-				</uni-list-item>
+				</uni-list-item> -->
 				<uni-list-item :ellipsis="1" link @click="goAbout">
 					<template v-slot:body>
 						<uni-icons type="phone-filled" style="margin-right: 8px;"></uni-icons>
