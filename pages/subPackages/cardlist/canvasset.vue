@@ -9,7 +9,8 @@
 	export default {
 		data() {
 			return {
-				imgurl: ''
+				imgurl: '',
+				zgmc:''
 			}
 		},
 		onShow() {
@@ -27,7 +28,7 @@
 							ctx.setFontSize(12) //设置字体大小，默认10
 							ctx.setFillStyle('#fff') //文字颜色：默认黑色
 							ctx.setTextAlign('center')//文本水平居中
-							ctx.fillText('名字', 68, 170); //文字内容、x坐标，y坐标
+							ctx.fillText(that.zgmc, 68, 170); //文字内容、x坐标，y坐标
 							// ctx.setFontSize(8) //设置字体大小，默认10
 							// ctx.fillText('2022-08-26').format("YYYY"), 190, 352); //文字内容、x坐标，y坐标
 							ctx.save(); //保存
@@ -50,6 +51,7 @@
 		},
 		onLoad(option) {
 			this.imgurl = option.imgurl
+			this.zgmc= option.zgmc
 		},
 		methods:{
 			saveFn(){
