@@ -10,7 +10,7 @@
 				  	<text class="product-time">{{timeStamp(item.cjsj)}}</text>
 				  </view>
 				  <view class="product-right">
-				  	<text :class="item.zt==1?'order-status':'order-nostatus'">{{item.zt==1?'已完成':'待制作'}}</text>
+				  	<text :class="item.zt==1?'order-status':'order-nostatus'">{{item.zt==1?'已完成':'进行中'}}</text>
 				  </view>
 			  </view>
 			</view>
@@ -40,7 +40,6 @@
 				pageSize:5,
 				pageNum:0,
 				status:'more',
-				
 			}
 		},
 		onReachBottom() {
@@ -83,6 +82,29 @@
 				}
 			})
 		},
+		onPullDownRefresh() {
+			this.$http.post('/business/greetingCard/getCard',{
+				pageSize:this.pageSize,
+				pageNum:this.pageNum
+			}).then(res=>{
+				uni.stopPullDownRefresh()
+				console.log(res)
+				if(res){
+					this.orderData=res.zjljs
+				}else{
+					uni.showModal({
+						title:'提示',
+						content:'暂无制作!',
+						showCancel:false,
+						success: (res1) => {
+							if(res1.confirm){
+								uni.navigateBack()
+							}
+						}
+					})
+				}
+			})
+		},
 		methods:{
 			//时间转化为标准的北京时间
 			timeStamp(data){
@@ -99,7 +121,7 @@
 				return m<10?'0'+m:m 
 			},
 			seeFn(imgurl){
-				//跳到查看发票页面
+				//跳到展示页面
 				uni.navigateTo({
 					url:`/pages/subPackages/cardlist/cardimg?imgurl=${imgurl}`
 				})
@@ -176,30 +198,18 @@
 			color: orange;
 			font-weight: bold;
 		}
-	  	.order-money{
-	  		font-size: 14px;
-	  		color: #e64340;
-	  	}
 	  }
 	}
 	.order-summary {
 	  display: flex;
-	  justify-content: space-around;
 	  align-items: center;
 	  padding: 8px 16px;
 	  .order-kp {
+		margin-left: 32px;
 	    font-size: 16px;
 	    color: #ffffff;
 		padding: 4px;
 		background-color: #4baffe;
-		text-align: center;
-		border-radius: 4px;
-	  }
-	  .order-mkp{
-		font-size: 16px;
-		color: #ffffff;
-		padding: 4px;
-		background-color: #e64340;
 		text-align: center;
 		border-radius: 4px;
 	  }

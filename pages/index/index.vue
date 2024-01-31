@@ -15,7 +15,6 @@
 				<text class="wrap_text">{{item.text}}</text>
 			</view>
 		</view> -->
-		<view class="main" style="padding: 0 12px;">
 			<!--tablist2 -->
 <!-- 			<view class="tablist">
 				<view class="wrap" v-for="(item,index) in tabList" :key="index" @click="tabClick(item.text)">
@@ -23,37 +22,6 @@
 		 			<text class="wrap_text">{{item.text}}</text>
 				</view>
 			</view> -->
-			<!-- btnlist -->
-			<view class="btnlist">
-				<button @click="callPhone" class="phone">
-					<view class="phone-content">
-						<view class="phone-wrap" style="margin-bottom: -30px;"> 
-							<uni-icons type="phone-filled" size="36" color="#fff" style="display: block;margin-top: -8px;"></uni-icons>
-							<view class="detail" style="margin-top: 8px;">
-								<text style="color: #fff;font-size: 14px;display: block;margin-bottom: -15px;">咨询电话</text>
-								<text style="color: #fff;font-size: 14px;display: block;">{{phoneNumber}}</text>
-							</view>
-						</view>
-						<view class="title">
-							工作时间:09:00-12:00 14:00-18:00
-						</view>
-					</view>
-				</button>
-				<button open-type="contact" bindcontact="handleContact" session-from="sessionFrom" class="weixin">
-					<view class="phone-content">
-						<view class="phone-wrap" style="margin-bottom: -30px;"> 
-							<uni-icons type="weixin" size="36" color="#fff" style="display: block;margin-top: -8px;"></uni-icons>
-							<view class="detail" style="margin-top: 8px;">
-								<text style="color: #fff;font-size: 14px;display: block;margin-bottom: -15px;">微信客服</text>
-								<text style="color: #fff;font-size: 14px;display: block;">点击跳转>></text>
-							</view>
-						</view>
-						<view class="title">
-							工作时间:09:00-12:00 14:00-18:00
-						</view>
-					</view>
-				</button>
-			</view>
 			<!-- totallist -->
 <!-- 			<view class="totallist">
 				<view class="name">
@@ -106,54 +74,59 @@
 					</swiper-item>
 				</swiper>
 			</view> -->
-			<view class="zn-house">
-				贺卡制作
-			</view>
-			<view class="zn-img" @click="makeCard">
-				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px;border-radius: 8px;"></image>
-				<view class="" style="z-index: 1;top: 24px;position: absolute;left: 28px;color: #000;font-size: 18px;">
-					为您生成精美祝福贺卡
+			<view class="main" style="padding: 0 12px;">
+				<!-- btnlist -->
+				<view class="btnlist">
+					<button @click="callPhone" class="phone">
+						<view class="phone-content">
+							<view class="phone-wrap" style="margin-bottom: -30px;"> 
+								<uni-icons type="phone-filled" size="36" color="#fff" style="display: block;margin-top: -8px;"></uni-icons>
+								<view class="detail" style="margin-top: 8px;">
+									<text style="color: #fff;font-size: 14px;display: block;margin-bottom: -15px;">咨询电话</text>
+									<text style="color: #fff;font-size: 14px;display: block;">{{phoneNumber}}</text>
+								</view>
+							</view>
+							<view class="title">
+								工作时间:09:00-12:00 14:00-18:00
+							</view>
+						</view>
+					</button>
+					<button open-type="contact" bindcontact="handleContact" session-from="sessionFrom" class="weixin">
+						<view class="phone-content">
+							<view class="phone-wrap" style="margin-bottom: -30px;"> 
+								<uni-icons type="weixin" size="36" color="#fff" style="display: block;margin-top: -8px;"></uni-icons>
+								<view class="detail" style="margin-top: 8px;">
+									<text style="color: #fff;font-size: 14px;display: block;margin-bottom: -15px;">微信客服</text>
+									<text style="color: #fff;font-size: 14px;display: block;">点击跳转>></text>
+								</view>
+							</view>
+							<view class="title">
+								工作时间:09:00-12:00 14:00-18:00
+							</view>
+						</view>
+					</button>
 				</view>
-				<view class="" style="z-index: 1;top: 60px;position: absolute;left: 28px;color: #fff;">
-					立即查看 >
+				<!-- 标签 -->
+				<view class="tag-conetnt">
+					<view @click="selectTagFn(index)" class="tag-view" v-for="(item,index) in tagList" :key="index" :style="index==0?'':'margin-left: 16px;'">
+						<uni-tag :circle="true" :text="item.text" :type="item.select?'primary':''" size="small" />
+					</view>
 				</view>
-			</view>
-			<view class="zn-house">
-				健康饮食
-			</view>
-			<view class="zn-img" @click="goDishIdentification">
-				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px;border-radius: 8px;"></image>
-				<view class="" style="z-index: 1;top: 24px;position: absolute;left: 28px;color: #000;font-size: 18px;">
-					菜品识别
+<!-- 				<view class="zn-house">
+					贺卡制作
+				</view> -->
+				<view class="zn-img" @click="makeCard">
+					<image src="https://www.fangwinwin.com.cn/files/test/2024/01/29/2024012900043/1706511108818964.png" mode="scaleToFill" style="width:45%;height:200px;border-radius: 8px;"></image>
+<!-- 					<view class="" style="z-index: 1;top: 24px;position: absolute;left: 28px;color: #000;font-size: 18px;">
+						为您生成精美祝福贺卡
+					</view> -->
+					<view class="" style="z-index: 99;bottom: 48px;position: absolute;left: 8px;color: #fff;font-size: 14px;font-weight: 400;">
+						立即制作 >
+					</view>
+					<view class="" style="font-weight: 400;">
+						精美拜年贺卡生成
+					</view>
 				</view>
-				<view class="" style="z-index: 1;top: 60px;position: absolute;left: 28px;color: #fff;">
-					立即查看 >
-				</view>
-			</view>
-			<view class="zn-house">
-				关注儿童
-			</view>
-			<view class="zn-img" @click="makeImg">
-				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px;border-radius: 8px;"></image>
-				<view class="" style="z-index: 1;top: 24px;position: absolute;left: 28px;color: #000;font-size: 18px;">
-					识别儿童是否盖被子
-				</view>
-				<view class="" style="z-index: 1;top: 60px;position: absolute;left: 28px;color: #fff;">
-					立即查看 >
-				</view>
-			</view>
-			<!-- <view class="zn-house">
-				我的AI模型
-			</view>
-			<view class="zn-img" @click="goModel">
-				<image src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690757321118.jpg" mode="scaleToFill" style="width:100%;height:100px;border-radius: 8px;"></image>
-				<view class="" style="z-index: 1;top: 24px;position: absolute;left: 28px;color: #000;font-size: 18px;">
-					训练自己的AI模型
-				</view>
-				<view class="" style="z-index: 1;top: 60px;position: absolute;left: 28px;color: #fff;">
-					立即训练 >
-				</view>
-			</view> -->
 <!-- 			<view class="" :class="{ 'goods-tab-fixed': isFixedGoodsTab&&popupShow }">
 				<view class="selectlsit">
 					<view class="item" v-for="(item,index) in selectList" :key="index" @click="selectClick(item.text)">
@@ -350,6 +323,7 @@ export default {
 			popupShow:true,
 			// 刚进入页面tab与顶部的距离
 			goodsTabOffSetTop: 0,
+			tagList:[{text:'推荐',select:true},{text:'最新',select:false},{text:'热门',select:false},{text:'好评',select:false}]
 		};
 	},
 	async onLoad(opt) {
@@ -430,6 +404,16 @@ export default {
 		this.$refs.returnTop.topData(e.scrollTop);
 	},
 	methods: {
+		selectTagFn(index){
+			this.tagList.forEach((v,m)=>{
+				if(m==index){
+					v.select=true
+				}else{
+					v.select=false
+				}
+				this.$forceUpdate()
+			})
+		},
 		makeCard(){
 			uni.navigateTo({
 			  url: "/pages/subPackages/luckycard/luckycard",
@@ -753,6 +737,10 @@ export default {
 		}
 	}
 }
+.tag-conetnt{
+	display: flex;
+	padding: 16px 0;
+}
 .zn-house{
 	padding:16px 0;
 	font-family: SimSun,"宋体",sans-serif;
@@ -761,7 +749,7 @@ export default {
 }
 .zn-img{
 	width: 100%;
-	height: 100px;
+	height: auto;
 	position: relative;
 	padding-bottom: 16px;
 	border-radius: 8px;

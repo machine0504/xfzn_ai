@@ -1,16 +1,10 @@
 <template>
 	<view class="content">
-		<view class="">
-			<view class="wrap example-body">
-				<uni-icons type="image" size="80" v-if="!tempFilePaths"></uni-icons>
-				<image :src="imgbase64" mode="" style="width: 100%;height: 100%;" v-else></image>
-			</view>
-		</view>
-		<view class="" style="padding: 16px;">
+<!-- 		<view class="" style="padding: 16px;">
 			<uni-section title="1.请对生成的贺卡进行简短描述" type="line">
 				<view class="example-body">
 					<uni-easyinput trim="all" type="textarea" autoHeight v-model="textCard"
-						placeholder="请输入内容" maxlength="200"></uni-easyinput>
+						placeholder="请输入内容(仅支持中文和日常标点符号)" maxlength="200"></uni-easyinput>
 				</view>
 			</uni-section>
 			<uni-section title="2.请选择贺卡风格和尺寸" type="line">
@@ -21,11 +15,6 @@
 					<uni-data-select v-model="width_height" :localdata="widthAndheight"></uni-data-select>
 				</view>
 			</uni-section>
-<!-- 			<uni-section title="3.请选择贺卡生成的尺寸(宽x高)" type="line">
-				<view class="example-body">
-					<uni-data-select v-model="width_height" :localdata="widthAndheight"></uni-data-select>
-				</view>
-			</uni-section> -->
 			<uni-section title="3.请上传参考图(非必填项)" type="line">
 				<view class="example-body">
 					<uni-file-picker ref="uploadimg" limit="1" file-mediatype="image" @select="selectImg" @delete="deleteImg">
@@ -33,7 +22,52 @@
 				</view>
 			</uni-section>
 		</view>
-		<button class="fww-btn-primary" type="primary" @click="submit" style="width: 80%;margin-left: 10%;">开始制作</button>
+		<button class="fww-btn-primary" type="primary" @click="submit" style="width: 80%;margin-left: 10%;">开始制作</button> -->
+		<template v-if="textCard">
+			<view
+				class="web-quesition-answer"
+				:style="{ 'margin-bottom': index + 1 == web_select.length ? question_answer_bottom + 'px' : '8px' }"
+				v-for="(item, index) in web_select"
+				:key="index"
+			>
+				<view class="web-quesition" v-if="item.quesition">
+					<view class="web-quesition-content">
+						<text class="web-text-content">{{ item.quesition }}</text>
+					</view>
+					<view class="web-quesition-icon"><image src="../../../static/logo.png" mode="scaleToFill" style="width: 32px;height: 32px;"></image></view>
+				</view>
+				<view class="web-answer" :id="'item-' + index" v-if="item.answer">
+					<view class="web-answer-icon"><image src="../../../static/AI.png" mode="scaleToFill" style="width: 32px;height: 32px;"></image></view>
+					<view class="web-answer-content">
+						<text class="web-text-content" :user-select="true">{{ item.answer }}</text>
+					</view>
+				</view>
+				<view class="web-type" v-if="item.type=='input'">
+					<view class="tag-view" v-for="(item1,index1) in tagList" :key="index1" @click="selectFn(index1)">
+						<uni-tag :inverted="true" :text="item1.text" :type="item1.value?'primary':'default'"/>
+					</view>
+				</view>
+				<view class="web-type-img" v-if="item.type=='upload'">
+					<view class="example-body">
+						<uni-file-picker ref="uploadimg" limit="1" file-mediatype="image" @select="selectImg" @delete="deleteImg">
+						</uni-file-picker>
+					</view>
+				</view>
+				<button v-if="item.type=='submit'" class="fww-btn-primary" type="primary" @click="submit" style="width: 80%;margin-left: 10%;margin-top: 36px;">开始制作</button>
+				<button v-if="item.type=='submit'" type="warn" @click="cxFn" style="width: 80%;margin-left: 10%;margin-top: 18px;">重新制作</button>
+			</view>
+		</template>
+		<view class="bottom" v-if="inputShow">
+			<view class="bt-wrap">
+				<view class="bt-input">
+					<uni-easyinput trim="all" type="textarea" autoHeight v-model="textCard"
+						placeholder="请对生成的贺卡进行简单描述(仅支持输入中文和日常标点符号)" maxlength="180" :styles="input_style"></uni-easyinput>
+				</view>
+				<view class="bt-send" @click="sendText">
+					发送
+				</view>
+			</view>
+		</view>
 	</view>
 </template>
 
@@ -41,48 +75,56 @@
 	export default {
 		data() {
 			return {
-				styleArr: [{
-						value: "中国风",
-						text: "中国风"
-					},
+				inputShow:true,
+				question_answer_bottom: 56,
+				web_select:[],
+				input_style:{
+					backgroundColor:'#fff'
+				},
+				// tagList:['中国风','卡通画','古风','未来主义','概念艺术','赛博朋克','水彩画','动漫风','二次元'],
+				tagList: [
 					{
-						value: "卡通画",
-						text: "卡通画"
-					},
-					{
-						value: "古风",
+						value: false,
 						text: "古风"
 					},
 					{
-						value: "未来主义",
-						text: "未来主义"
+						value: false,
+						text: "中国风"
 					},
 					{
-						value: "概念艺术",
-						text: "概念艺术"
+						value: false,
+						text: "卡通画"
 					},
 					{
-						value: "赛博朋克",
-						text: "赛博朋克"
-					},
-					{
-						value: "水彩画",
+						value: false,
 						text: "水彩画"
 					},
 					{
-						value: "动漫风",
+						value: false,
 						text: "动漫风"
 					},
 					{
-						value: "二次元",
+						value: false,
 						text: "二次元"
 					},
+					{
+						value: false,
+						text: "未来主义"
+					},
+					{
+						value: false,
+						text: "概念艺术"
+					},
+					{
+						value: false,
+						text: "赛博朋克"
+					}
 				],
 				styleCard: '中国风',
 				widthAndheight:[
-					{value:"512x512",text:"512x512"},
-					{value:"640x360",text:"640x360"},
 					{value:"360x640",text:"360x640"},
+					{value:"640x360",text:"640x360"},
+					{value:"512x512",text:"512x512"},
 					{value:"1024x1024",text:"1024x1024"},
 					{value:"1280x720",text:"1280x720"},
 					{value:"720x1280",text:"720x1280"},
@@ -90,7 +132,8 @@
 					{value:"2560x1440",text:"2560x1440"},
 					{value:"1440x2560",text:"1440x2560"},
 				],
-				width_height:'512x512',
+				widthArr:[360,640,512,1024,1280,720,2048,2560,1440],
+				width_height:'360x640',
 				textCard: '',
 				tempFilePaths: '',
 				imgbase64:'',
@@ -110,6 +153,132 @@
 			})
 		},
 		methods: {
+			cxFn(){
+				this.textCard=''
+				this.inputShow=true
+				this.image=''
+				this.web_select=[]
+				this.tempFilePaths=''
+				this.width_height='360x640'
+				this.styleCard='中国风'
+				this.tagList=[
+					{
+						value: false,
+						text: "古风"
+					},
+					{
+						value: false,
+						text: "中国风"
+					},
+					{
+						value: false,
+						text: "卡通画"
+					},
+					{
+						value: false,
+						text: "水彩画"
+					},
+					{
+						value: false,
+						text: "动漫风"
+					},
+					{
+						value: false,
+						text: "二次元"
+					},
+					{
+						value: false,
+						text: "未来主义"
+					},
+					{
+						value: false,
+						text: "概念艺术"
+					},
+					{
+						value: false,
+						text: "赛博朋克"
+					}
+				]
+			},
+			findClosestValue(dataArray, target) {
+			    let closest = dataArray[0]; // 默认将第一个元素设为最接近的
+			    for (let i = 1; i < dataArray.length; i++) {
+			        const diff = Math.abs(target - dataArray[i]); // 计算当前元素与目标值的
+			        if (diff < Math.abs(target - closest)) { // 若差距更小则更新最接近的值
+			            closest = dataArray[i];
+			        }
+			    }
+			    return closest;
+			},
+			selectFn(index){
+				this.tagList.forEach((v,m)=>{
+					if(m==index){
+						v.value=true
+						this.styleCard=v.text
+					}else{
+						v.value=false
+					}
+				})
+				uni.showLoading({
+					title:'正在计算'
+				})
+				uni.getSystemInfo({
+					success: (res)=> {
+						let width=res.windowWidth
+						let height=res.windowHeight
+						//优先满足短边展示出来
+						let closest=this.findClosestValue(this.widthArr,width)
+						console.log(closest)
+						this.widthAndheight.forEach(v=>{
+							var widthFn=this.imgFn(v.value).width
+							if(widthFn==closest){
+								this.width_height=v.value
+							}
+						})
+						this.web_select.push({
+							answer:`已根据您的手机屏幕计算出最佳贺卡展示效果(${this.width_height})`
+						})
+						this.web_select.push({
+							answer:`请上传参考图(非必传)`,
+							type:'upload'
+						})
+						this.web_select.push({
+							answer:`确定信息无误,请点击立即制作`,
+							type:'submit'
+						})
+						uni.hideLoading()
+						this.$forceUpdate()
+					}
+				})
+			},
+			sendText(){
+				// this.textCard=this.regTextFn(this.textCard)
+				this.regTextFn(this.textCard).then(res=>{
+					this.textCard=res
+					if(this.textCard){
+						this.web_select.push({
+							quesition:this.textCard,
+							type:'input',
+							answer:'请选择贺卡风格'
+						})
+						this.inputShow=false
+					}
+				}).catch(err=>{
+					uni.showToast({
+						title:err,
+						icon:'error',
+						duration:3000
+					})
+				})
+				// if(this.textCard){
+				// 	this.web_select.push({
+				// 		quesition:this.textCard,
+				// 		type:'input',
+				// 		answer:'请选择贺卡风格'
+				// 	})
+				// 	this.inputShow=false
+				// }
+			},
 			selectImg(e) {
 				console.log(e)
 				if (e.tempFiles[0].size<(1024*1024*10)) {
@@ -154,9 +323,23 @@
 			},
 			//输入描述 正则校验
 			regTextFn(str){
-				var regex = /[^\u4e00-\u9fa5\w]/g;
-				var result = str.replace(regex, "");
-				return result
+				return new Promise((resolve,reject)=>{
+					if(/[a-zA-Z]/.test(str)){
+						reject('请不要输入英文') 
+					}else{
+						if(/\d/.test(str)){
+							reject('请不要输入数字') 
+						}else{
+							if(str.length>180){
+								reject('长度限制180')
+							}else{
+								var regex = /[^\u4E00-\u9FA5，？！；。,?!;.""“”]/g;
+								var result = str.replace(regex, "");
+								resolve(result) 
+							}
+						}
+					}
+				})
 			},
 			//处理图片尺寸
 			imgFn(widthAndheight){
@@ -175,8 +358,8 @@
 							console.log('图片的Base64:', base64Data);
 							// 如果需要将Base64格式的图片显示在页面上，可以将imgPath替换为Base64数据
 							// this.imgPath = base64Data;
+							// this.textCard=this.regTextFn(this.textCard)
 							if(this.textCard){
-								this.textCard=this.regTextFn(this.textCard)
 								let width=this.imgFn(this.width_height).width
 								let height=this.imgFn(this.width_height).height
 								console.log(this.textCard,width,height,this.styleCard)
@@ -190,12 +373,12 @@
 								}).then(response=>{
 									uni.showModal({
 										title:'提示',
-										content:'贺卡正在制作,稍后,请前往个人中心-我的制作查看',
+										content:'贺卡正在生成中,请稍等一分钟再查看',
 										showCancel:false,
 										success: (response1) => {
 											if(response1.confirm){
-												uni.switchTab({
-													url:'/pages/index/index'
+												uni.redirectTo({
+													url:'/pages/subPackages/cardlist/cardlist'
 												})
 											}
 										}
@@ -218,8 +401,9 @@
 						},
 					});
 				} else {
+					// this.textCard=this.regTextFn(this.textCard)
+					console.log(this.textCard)
 					if(this.textCard){
-						this.textCard=this.regTextFn(this.textCard)
 						let width=this.imgFn(this.width_height).width
 						let height=this.imgFn(this.width_height).height
 						console.log(this.textCard,width,height,this.styleCard)
@@ -233,12 +417,12 @@
 						}).then(response=>{
 							uni.showModal({
 								title:'提示',
-								content:'贺卡正在制作,稍后,请前往个人中心-我的制作查看',
+								content:'贺卡正在生成中,请稍等一分钟再查看',
 								showCancel:false,
 								success: (response1) => {
 									if(response1.confirm){
-										uni.switchTab({
-											url:'/pages/index/index'
+										uni.redirectTo({
+											url:'/pages/subPackages/cardlist/cardlist'
 										})
 									}
 								}
@@ -266,8 +450,98 @@
 		align-items: center;
 		flex-wrap: wrap;
 	}
-	.example-body {
-		padding: 10px;
-		padding-top: 0;
+	.content{
+		background-color: #eeeeee;
+		min-height: 100vh;
+		.web-quesition-answer {
+			margin-top: 16px;
+			// margin-bottom: 56px;
+			.web-quesition {
+				display: flex;
+				flex-direction: row;
+				flex-wrap: nowrap;
+				justify-content: flex-end;
+				.web-quesition-icon {
+					width: 15%;
+					display: flex;
+					justify-content: space-around;
+					align-items: center;
+				}
+				.web-quesition-content {
+					// width: 84%;
+					max-width: 80%;
+					margin-right: 1%;
+					// text-align: end;
+					color: #ffffff;
+					padding: 10px;
+					background-color: #2196f3;
+					border-radius: 5px;
+					.web-text-content {
+						display: block;
+					}
+				}
+			}
+			.web-answer {
+				display: flex;
+				flex-direction: row;
+				flex-wrap: nowrap;
+				margin-top: 8px;
+				.web-answer-icon {
+					width: 15%;
+					display: flex;
+					justify-content: space-around;
+					align-items: center;
+				}
+				.web-answer-content {
+					max-width: 80%;
+					margin-right: 1%;
+					// text-align: end;
+					padding: 10px;
+					background-color: #ffffff;
+					border-radius: 5px;
+					.web-text-content {
+						display: block;
+					}
+				}
+			}
+			.web-type{
+				display: flex;
+				flex-wrap: wrap;
+				.tag-view{
+					padding: 8px 16px;
+				}
+			}
+			.web-type-img{
+				width: 100%;
+				.example-body {
+					margin-right: 10px;
+					margin-top: 10px;
+					margin-left: 10px;
+					background-color: #fff;
+				}
+			}
+		}
+		.bottom{
+			position: fixed;
+			bottom: 0;
+			width: 100%;
+			.bt-wrap{
+				display: flex;
+				flex-wrap: nowrap;
+				height: auto;
+				.bt-input{
+					width: 80%;
+					height: 80px;
+				}
+				.bt-send{
+					width: 20%;
+					height: 80px;
+					text-align: center;
+					line-height: 80px;
+					color: #fff;
+					background-color: #4baffe;
+				}
+			}
+		}
 	}
 </style>

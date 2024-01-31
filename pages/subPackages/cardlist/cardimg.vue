@@ -1,15 +1,19 @@
 <template>
 	<view class="content">
-		<image :src="imgurl" mode="aspectFit" style="width: 100%;height: 100%;"></image>
+		<image :src="imgurl" mode="aspectFit" style="width: 100%;height: 100vh;"></image>
 		<view class="btn">
 			<view class="wrap">
 				<button class="save-btn" @click="saveFn">
 					<uni-icons type="download-filled" size="16" color="#ffffff" />保存本地
 				</button>
-				<button class="share-btn" open-type="share">
-					<uni-icons type="redo-filled" size="16" color="#ffffff" />分享好友
+				<button class="save-btn" @click="canvasFn">
+					<uni-icons type="download-filled" size="16" color="#ffffff" />编辑文字
 				</button>
+<!-- 				<button class="share-btn" open-type="share">
+					<uni-icons type="redo-filled" size="16" color="#ffffff" />分享好友
+				</button> -->
 			</view>
+			<!-- <canvas style="width: 100vw; height: 100vh;" canvas-id="firstCanvas" id="firstCanvas"></canvas> -->
 		</view>
 	</view>
 </template>
@@ -22,13 +26,46 @@
 			}
 		},
 		onShow() {
-
+			console.log(11)
 		},
 		onLoad(option) {
 			this.imgurl = option.imgurl
 		},
 		methods:{
+			canvasFn(){
+				uni.navigateTo({
+					url:`/pages/subPackages/cardlist/canvasset?imgurl=${this.imgurl}`
+				})
+			},
 			saveFn(){
+				// let that =this
+				// uni.getImageInfo({
+				// 	src:that.imgurl,
+				// 	success: (res) => {
+				// 		console.log(res)
+				// 		var ctx = uni.createCanvasContext("firstCanvas") // 使用画布创建上下文 图片
+				// 		ctx.drawImage(res.path, 0, 0, 300,423) // 设置图片坐标及大小，括号里面的分别是（图片路径，x坐标，y坐标，width，height）
+				// 		ctx.setFontSize(12) //设置字体大小，默认10
+				// 		ctx.setFillStyle('#fff') //文字颜色：默认黑色
+				// 		ctx.setTextAlign('center')//文本水平居中
+				// 		ctx.fillText('名字', 68, 170); //文字内容、x坐标，y坐标
+				// 		// ctx.setFontSize(8) //设置字体大小，默认10
+				// 		// ctx.fillText('2022-08-26').format("YYYY"), 190, 352); //文字内容、x坐标，y坐标
+				// 		ctx.save(); //保存
+				// 		ctx.draw() //绘制
+				// 		uni.canvasToTempFilePath({
+				// 			destWidth:300,
+				// 			destHeight:423,
+				// 			canvasId:'firstCanvas',
+				// 			success: (res1) => {
+				// 				console.log(res1)
+				// 			},
+				// 			fail: (err1) => {
+				// 				console.log(err1)
+				// 			}
+				// 		})
+				// 	}
+				// })
 				uni.downloadFile({
 					url:this.imgurl,
 					success: (res) => {
@@ -100,6 +137,7 @@
 	.content {
 		width: 100vw;
 		height: 100vh;
+		background-color: #000;
 		.btn{
 			position: fixed;
 			bottom: 36px;

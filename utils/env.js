@@ -6,7 +6,7 @@ const _this = Vue.prototype;
  * @author 王小天
  */
 const ENV = {
-	appVersion:'1.1.3',
+	appVersion:'1.0.6',
 	is_APP:false,
 	is_Ios:false,
 	is_Android:false,
