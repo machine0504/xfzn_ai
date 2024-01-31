@@ -115,18 +115,27 @@
 <!-- 				<view class="zn-house">
 					贺卡制作
 				</view> -->
-				<view class="zn-img" @click="makeCard">
-					<image src="https://www.fangwinwin.com.cn/files/test/2024/01/29/2024012900043/1706511108818964.png" mode="scaleToFill" style="width:45%;height:200px;border-radius: 8px;"></image>
-<!-- 					<view class="" style="z-index: 1;top: 24px;position: absolute;left: 28px;color: #000;font-size: 18px;">
-						为您生成精美祝福贺卡
-					</view> -->
-					<view class="" style="z-index: 99;bottom: 48px;position: absolute;left: 8px;color: #fff;font-size: 14px;font-weight: 400;">
-						立即制作 >
+				<view class="menu-views">
+					<view class="zn-img" @click="makeCard">
+						<image src="https://www.fangwinwin.com.cn/files/test/2024/01/29/2024012900043/1706511108818964.png" mode="scaleToFill" style="width:100%;height:200px;border-radius: 8px;"></image>
+						<view class="" style="z-index: 99;bottom: 48px;position: absolute;right: 8px;color: #fff;font-size: 14px;font-weight: 400;">
+							立即制作 >
+						</view>
+						<view class="center" style="font-weight: 400;text-align: center;">
+							精美拜年贺卡生成
+						</view>
 					</view>
-					<view class="" style="font-weight: 400;">
-						精美拜年贺卡生成
+					<view class="zn-img" @click="goDishIdentification">
+						<image src="https://www.fangwinwin.com.cn/files/test/2024/01/31/2024013100073/1706686748061886.png" mode="scaleToFill" style="width:100%;height:200px;border-radius: 8px;"></image>
+						<view class="" style="z-index: 99;bottom: 48px;position: absolute;right: 8px;color: #fff;font-size: 14px;font-weight: 400;">
+							立即识别 >
+						</view>
+						<view class="center" style="font-weight: 400;text-align: center;">
+							菜品识别
+						</view>
 					</view>
 				</view>
+				
 <!-- 			<view class="" :class="{ 'goods-tab-fixed': isFixedGoodsTab&&popupShow }">
 				<view class="selectlsit">
 					<view class="item" v-for="(item,index) in selectList" :key="index" @click="selectClick(item.text)">
@@ -747,12 +756,19 @@ export default {
 	font-size: 18px;
 	font-weight: 600;
 }
+.menu-views{
+	display: flex;
+	justify-content: flex-start;
+	align-items: flex-start;
+	flex-wrap: wrap;
+}
 .zn-img{
-	width: 100%;
+	width: calc(50% - 20px);;
 	height: auto;
 	position: relative;
 	padding-bottom: 16px;
 	border-radius: 8px;
+	margin:5px 10px 10px;
 }
 .selectlsit{
 	display: flex;

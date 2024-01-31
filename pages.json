@@ -253,6 +253,12 @@
 						"navigationBarBackgroundColor": "#fff",
 						"navigationBarTextStyle":"black"
 					}
+				},{
+					"path" : "dishIdentification/index",
+					"style" : {
+						"navigationBarTitleText": "菜品识别",
+						"enablePullDownRefresh": false
+					}
 				}
 		]
 	}],

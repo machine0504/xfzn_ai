@@ -155,6 +155,7 @@ export default {
 					url:res.zjlj
 				})
 			}).catch(async err=>{
+				console.log(779,err)
 				this.isIdentification = false;
 				await this.$com.showToast('上传图片失败')
 			})
@@ -172,7 +173,12 @@ export default {
 		},
 		//获取详情
 		async getDetailFn(){
-			await this.$com.hideLoading();
+			await this.$http.post('/dish/info',{ywbh:this.ywbh}).then(async res=>{
+				this.imgsrc = res.zjlj;
+				this.dishResultData = res.zgnr.result;
+				this.isIdentification = false;
+				await this.$com.hideLoading();
+			})	
 		}
 	}
 };
