@@ -134,6 +134,15 @@
 							菜品识别
 						</view>
 					</view>
+					<view class="zn-img" @click="goCoverQuilt">
+						<image src="https://www.fangwinwin.com.cn/files/test/2024/01/31/2024013100096/1706690569402262.png" mode="scaleToFill" style="width:100%;height:200px;border-radius: 8px;"></image>
+						<view class="" style="z-index: 99;bottom: 48px;position: absolute;right: 8px;color: #fff;font-size: 14px;font-weight: 400;">
+							立即体验 >
+						</view>
+						<view class="center" style="font-weight: 400;text-align: center;">
+							盖被子
+						</view>
+					</view>
 				</view>
 				
 <!-- 			<view class="" :class="{ 'goods-tab-fixed': isFixedGoodsTab&&popupShow }">
@@ -346,38 +355,38 @@ export default {
 			}
 			//登录
 			//微信小程序 自动登录
-			await uni.login({
-			  onlyAuthorize:true,
-			  provider: 'weixin', //使用微信登录
-			  success: async(loginRes)=>{
-					if(loginRes.errMsg==='login:ok'&&loginRes.code){
-						//openid存在则不调用接口
-						if(!this.$store.getters['moduleLogin/getOpenid']){
-							//根据code获取openid 
-							await this.$http.post('/zt/gr/getOpenidByJscode',{code:loginRes.code}).then(async res=>{
-								this.$store.commit('moduleLogin/setOpenid',res.openid);
-								await this.$com.wxLogin();
-								if(this.$store.getters['moduleGrInfo/getGrInfo']){
-									this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
-									// const url = encodeURIComponent(`https://www.fangwinwin.com.cn/ii/#/third-login-wx-xcx?openid=${this.$store.getters['moduleLogin/getOpenid']}`);
-									// uni.navigateTo({
-									// 	url:`/pages/subPackages/webview-page/webview-page?url=${url}`
-									// })
-								}
-							})
-						}
-						// else{
-						// 	const url = encodeURIComponent(`https://www.fangwinwin.com.cn/ii/#/third-login-wx-xcx?openid=${this.$store.getters['moduleLogin/getOpenid']}`);
-						// 	uni.navigateTo({
-						// 		url:`/pages/subPackages/webview-page/webview-page?url=${url}`
-						// 	})
-						// }
-					}
-			  },
-				fail:async()=>{
-					await this.$com.hideLoading();
-				}
-			});
+			// await uni.login({
+			//   onlyAuthorize:true,
+			//   provider: 'weixin', //使用微信登录
+			//   success: async(loginRes)=>{
+			// 		if(loginRes.errMsg==='login:ok'&&loginRes.code){
+			// 			//openid存在则不调用接口
+			// 			if(!this.$store.getters['moduleLogin/getOpenid']){
+			// 				//根据code获取openid 
+			// 				await this.$http.post('/zt/gr/getOpenidByJscode',{code:loginRes.code}).then(async res=>{
+			// 					this.$store.commit('moduleLogin/setOpenid',res.openid);
+			// 					await this.$com.wxLogin();
+			// 					if(this.$store.getters['moduleGrInfo/getGrInfo']){
+			// 						this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
+			// 						// const url = encodeURIComponent(`https://www.fangwinwin.com.cn/ii/#/third-login-wx-xcx?openid=${this.$store.getters['moduleLogin/getOpenid']}`);
+			// 						// uni.navigateTo({
+			// 						// 	url:`/pages/subPackages/webview-page/webview-page?url=${url}`
+			// 						// })
+			// 					}
+			// 				})
+			// 			}
+			// 			// else{
+			// 			// 	const url = encodeURIComponent(`https://www.fangwinwin.com.cn/ii/#/third-login-wx-xcx?openid=${this.$store.getters['moduleLogin/getOpenid']}`);
+			// 			// 	uni.navigateTo({
+			// 			// 		url:`/pages/subPackages/webview-page/webview-page?url=${url}`
+			// 			// 	})
+			// 			// }
+			// 		}
+			//   },
+			// 	fail:async()=>{
+			// 		await this.$com.hideLoading();
+			// 	}
+			// });
 			// if(this.$store.getters['moduleLogin/getAutoLogin']){
 			// 	this.$store.commit('moduleLogin/setAutoLogin',false);
 			// 	await this.$com.wxLogin();
@@ -581,7 +590,12 @@ export default {
 			uni.navigateTo({
 			  url: `/pages/subPackages/dishIdentification/index`,
 			})
-		}	
+		},
+		goCoverQuilt(){
+			uni.navigateTo({
+			  url: `/pages/subPackages/coverQuilt/index`,
+			})
+		}
 	}
 };
 </script>
