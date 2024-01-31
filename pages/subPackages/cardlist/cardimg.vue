@@ -22,7 +22,8 @@
 	export default {
 		data() {
 			return {
-				imgurl: ''
+				imgurl: '',
+				zgmc:''
 			}
 		},
 		onShow() {
@@ -30,11 +31,12 @@
 		},
 		onLoad(option) {
 			this.imgurl = option.imgurl
+			this.zgmc=option.zgmc
 		},
 		methods:{
 			canvasFn(){
 				uni.navigateTo({
-					url:`/pages/subPackages/cardlist/canvasset?imgurl=${this.imgurl}`
+					url:`/pages/subPackages/cardlist/canvasset?imgurl=${this.imgurl}&zgmc=${this.zgmc}`
 				})
 			},
 			saveFn(){

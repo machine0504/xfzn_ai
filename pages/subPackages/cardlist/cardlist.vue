@@ -18,7 +18,7 @@
 				<view class="">
 					<text class="order-ywbh">业务编号：{{item.ywbh}}</text>
 				</view>
-			  <view class="order-kp" v-if="item.zt==1" @click="seeFn(item.zjlj)">
+			  <view class="order-kp" v-if="item.zt==1" @click="seeFn(item.zjlj,item.zgmc)">
 			  	查看
 			  </view>
 			</view>
@@ -120,10 +120,10 @@
 			addFn(m){
 				return m<10?'0'+m:m 
 			},
-			seeFn(imgurl){
+			seeFn(imgurl,zgmc){
 				//跳到展示页面
 				uni.navigateTo({
-					url:`/pages/subPackages/cardlist/cardimg?imgurl=${imgurl}`
+					url:`/pages/subPackages/cardlist/cardimg?imgurl=${imgurl}&zgmc=${zgmc}`
 				})
 			}
 		}
