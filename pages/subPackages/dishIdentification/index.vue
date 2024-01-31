@@ -1,28 +1,33 @@
 <template>
 	<view class="page-view">
 		<view class="img-result-view">
-			<view class="img-view" @click="previewImage">
-				<image :src="imgsrc" mode="aspectFit"></image>
+			<view class="img-view" :class="{'scan-animation':isIdentification&&imgsrc}">
+				<image v-if="imgsrc" class="dish-image" :src="imgsrc" mode="heightFix" @click="previewImage"></image>
+				<uni-icons v-else type="image" size="100" color="#999" v-if=""></uni-icons>
 			</view>
 			<view class="result-view">
-				<view class="result-item">
-					<text class="t">识别结果</text>
+				<view class="result-title">
+					<text>识别结果:</text>
 				</view>
 				<view class="result-item">
 					<view class="l" style="font-weight: 500;">菜品名称</view>
 					<view class="r" style="font-weight: 500;">热量(大卡/100g)</view>
 				</view>
 				<view class="result-item">
-					<view class="l">佳肴</view>
-					<view class="r">500 <image src="@/static/kll.png" mode="scaleToFill"></image></view>
+					<view class="l">{{dishResultData[0].name&&dishResultData[0].name!='非菜'?dishResultData[0].name:'未知'}}</view>
+					<view class="r">{{dishResultData[0].has_calorie?dishResultData[0].calorie:'未知'}} <image src="@/static/kll.png" mode="scaleToFill"></image></view>
+				</view>
+				<view class="result-description">
+					<view class="t">描述:<text style="color: #999;font-size: 12px;">(来自百度百科)</text></view>
+					<view class="b">{{dishResultData[0].baike_info.description?dishResultData[0].baike_info.description:'暂无描述'}}</view>
 				</view>
 			</view>
 		</view>
 		<view class="btns-view">
-			<button class="fww-btn-primary btn-item" type="primary" @click="chooseImage">
+			<button class="fww-btn-primary btn-item" type="primary" :disabled="isIdentification" @click="chooseImage">
 				<uni-icons type="upload" size="18" color="#ffffff" style="margin-right: 2px;"/> 上传菜品
 			</button>
-			<button class="fww-btn-success btn-item" type="success">
+			<button class="fww-btn-success btn-item" type="success" open-type="share" v-if="!isIdentification&&ywbh">
 				<uni-icons type="redo" size="18" color="#ffffff" style="margin-right: 2px;"/> 分享好友
 			</button>
 		</view>
@@ -33,32 +38,141 @@
 export default {
 	data() {
 		return {
-			imgsrc:'https://img.zcool.cn/community/01c26957a43b820000012e7e8a9e2d.jpg@1280w_1l_2o_100sh.jpg',
+			imgsrc:'',
+			ywbh:'',
+			dishResultData:[],
+			isIdentification:false
 		};
+	},
+	onShareAppMessage(){
+		return{
+			title:'幸福智能-菜品识别',
+			path:`/pages/subPackages/dishIdentification/index?ywbh=${this.ywbh}`
+		}
+	},
+	async onLoad(opt) {
+		console.log('接受的参数opt',opt)
+		await this.$com.showLoading();
+		if(opt.ywbh){
+			this.ywbh = opt.ywbh;
+			await this.getDetailFn();
+		}else{
+			await this.$com.hideLoading();
+		}
 	},
 	methods:{
 		chooseImage(){
-			console.log(123)
+			if(this.isIdentification){
+				this.$com.showToast('正在识别菜品')
+				return false
+			}
+			this.$com.showLoading()
+			//选择图片
 			uni.chooseImage({
 				count:1,
 				extension:['jpg','png','bmp'],
 				success:(res)=>{
-					if(res.tempFiles&&res.tempFiles[0]){
-						let file = res.tempFiles[0];
-						if(file.size>4194304){
-							console.log(file.size,4194304,file.size>4194304)
-							this.$com.showToast('图片大小不能超过4M')
+					console.log('选择图片:',res)
+					if(!res.tempFilePaths||!res.tempFilePaths[0]){
+						this.$com.hideLoading()
+						this.$com.showToast('获取图片失败')
+						return false
+					}
+					let size = res.tempFiles[0].size;
+					if(size>1024*1024*4){
+						this.$com.hideLoading()
+						this.$com.showToast('图片大小不能大于4M')
+						return false
+					}
+					//获取图片信息
+					uni.getImageInfo({
+						src:res.tempFilePaths[0],
+						success:(re)=>{
+							console.log('获取图片信息:',re)
+							if(re.width<15||re.width>4096||re.height<15||re.height>4096){
+								this.$com.hideLoading()
+								this.$com.showToast('图片尺寸应在15-4096像素之间')
+								return false
+							}
+							//转换为base64
+							uni.getFileSystemManager().readFile({
+								filePath: re.path,
+								encoding: 'base64',
+								success: async(r) => {
+									console.log('转换为base64:',r)
+									await this.uploadFn({
+										imgdata:r.data,
+										suffix:re.type,
+										path:re.path
+									})
+								},
+								fail: () => {
+									this.$com.hideLoading()
+									this.$com.showToast('图片转换失败')
+									return false
+								},
+							})	
+						},
+						fail:()=>{
+							this.$com.hideLoading()
+							this.$com.showToast('获取图片信息失败')
 							return false
 						}
-						this.imgsrc = file.path;
-					}
+					})	
+				},
+				fail:()=>{
+					this.$com.hideLoading()
+					this.$com.showToast('获取图片失败')
+					return false
 				}
 			})
 		},
 		previewImage(){
-			uni.previewImage({
-				urls:[this.imgsrc]
+			console.log('预览图片',this.imgsrc,this.ywbh)
+			if(this.isIdentification){
+				this.$com.showToast('正在识别菜品')
+				return false
+			}
+			if(this.imgsrc&&this.ywbh){
+				uni.previewImage({
+					urls:[this.imgsrc]
+				})
+			}
+		},
+		//上传图片
+		async uploadFn(data){
+			this.ywbh = '';
+			this.dishResultData = [];
+			this.imgsrc = data.path;
+			await this.$com.hideLoading();
+			this.isIdentification = true;
+			await this.$http.post('/dish/upload',{...data,...{}},{noLoad:true,noHandle:true}).then(async res=>{
+				console.log(res)
+				this.ywbh = res.ywbh;
+				await this.dishSubmitFn({
+					ywbh:res.ywbh,
+					ywdyxh:res.ywdyxh,
+					url:res.zjlj
+				})
+			}).catch(async err=>{
+				this.isIdentification = false;
+				await this.$com.showToast('上传图片失败')
 			})
+		},
+		//识别
+		async dishSubmitFn(data){
+			this.isIdentification = true;
+			await this.$http.post('/dish/submit',{...data,...{}},{noLoad:true,noHandle:true}).then(async res=>{
+				this.dishResultData = res.data.result;
+				this.isIdentification = false;
+			}).catch(async err=>{
+				this.isIdentification = false;
+				await this.$com.showToast('识别菜品失败')
+			})
+		},
+		//获取详情
+		async getDetailFn(){
+			await this.$com.hideLoading();
 		}
 	}
 };
@@ -67,9 +181,8 @@ export default {
 <style lang="scss" scoped>
 .page-view {
 	width: 100%;
-	height: 100vh;
+	min-height: 100vh;
 	position: relative;
-	overflow: hidden;
 	padding:10px;
 	box-sizing: border-box;
 	display: flex;
@@ -83,18 +196,19 @@ export default {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
+	padding-bottom: 66px;
 	.img-view{
 		width: 100%;
+		height: 45vh;
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		flex: 1;
-		max-height: 600px;
+		position: relative;
 		image{
 			width: 100%;
 			height: 100%;
 			border-radius: 4px;
-		}
+		}		
 	}
 	.result-view{
 		width: 100%;
@@ -102,24 +216,22 @@ export default {
 		background-color: #fff;
 		border-radius: 4px;
 		box-sizing: border-box;
-		min-height: 140px;
 		margin-top: 20px;
+		.result-title{
+			font-size: 18px;
+			color: $success;
+		}
 		.result-item{
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
-			.t{
-				font-size: 18px;
-				color: $primary;
-				line-height: 40px;
-			}
+			min-height: 30px;
 			.l{
 				flex: 1;
 				margin-right: 8px;
 				display: flex;
 				justify-content: center;
 				align-items: center;
-				min-height: 40px;
 			}
 			.r{
 				flex: 1;
@@ -127,7 +239,6 @@ export default {
 				display: flex;
 				justify-content: center;
 				align-items: center;
-				min-height: 40px;
 				flex-wrap: nowrap;
 				image{
 					width: 20px;
@@ -136,18 +247,65 @@ export default {
 				}
 			}
 		}
+		.result-description{
+			.t{
+				font-size: 16px;
+				color: $primary;
+				line-height: 30px;
+			}
+			.b{
+				text-indent: 20px;
+				font-size: 14px;
+				line-height: 18px;
+			}
+		}
 	}
 }
 .btns-view{
-	width: 100%;
-	padding-top: 10px;
+	position: fixed;
+	bottom:0;
+	left: 0;
+	right: 0;
+	padding: 10px 0;
+	background-color: #fff;
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	margin-top: 15px;
 	.btn-item{
 		flex: 1;
 		margin: 0 10px;
 	}
+}
+.dish-image{
+	position: relative;
+	&::after{
+		content: "点击查看原图";
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		background: rgba(0,0,0,0.5);
+		color: #fff;
+		padding: 2px 5px;
+		font-size: 12px;
+		border-radius: 2px;
+	}
+}
+.scan-animation{
+	position: relative;
+	&::after{
+		content: "";
+		position: absolute;
+		left: 8px;
+		right: 8px;
+		top: 1%;
+		height: 1px;
+		background-color: $success;
+		box-shadow: 0 0 4px 2px $success;
+		animation: scanAnimation 2.6s cubic-bezier(0.49, 0.13, 0.51, 0.86) infinite alternate;
+	}
+}
+@keyframes scanAnimation{
+	0%{ top: 2%; }
+	100%{ top: 98%; }
 }
 </style>

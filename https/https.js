@@ -26,7 +26,7 @@ function requestFn(method,url,data,config){
 		}
 		// #ifdef MP-WEIXIN
 			const accountInfo = uni.getAccountInfoSync();
-			var baseUrl='https://www.fangwinwin.com.cn/iinew-ui'
+			var baseUrl='https://www.fangwinwin.com.cn:30999/iinew-ui'
 			// var baseUrl='https://3415001g53.goho.co/iinew-ui'
 			if(accountInfo.miniProgram.envVersion=='release'){
 				//小程序正式版
