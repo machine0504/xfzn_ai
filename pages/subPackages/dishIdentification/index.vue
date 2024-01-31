@@ -155,6 +155,7 @@ export default {
 					url:res.zjlj
 				})
 			}).catch(async err=>{
+				console.log(779,err)
 				this.isIdentification = false;
 				await this.$com.showToast('上传图片失败')
 			})
