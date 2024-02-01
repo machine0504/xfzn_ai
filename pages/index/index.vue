@@ -122,7 +122,16 @@
 							立即制作 >
 						</view>
 						<view class="center" style="font-weight: 400;text-align: center;">
-							精美拜年贺卡生成
+							贺卡生图(缪代旭)
+						</view>
+					</view>
+					<view class="zn-img" @click="makeCard">
+						<image src="https://www.fangwinwin.com.cn/files/test/2024/01/29/2024012900043/1706511108818964.png" mode="scaleToFill" style="width:100%;height:200px;border-radius: 8px;"></image>
+						<view class="" style="z-index: 99;bottom: 48px;position: absolute;right: 8px;color: #fff;font-size: 14px;font-weight: 400;">
+							立即成片 >
+						</view>
+						<view class="center" style="font-weight: 400;text-align: center;">
+							贺卡成片(李成洪)
 						</view>
 					</view>
 					<view class="zn-img" @click="goDishIdentification">
@@ -131,7 +140,7 @@
 							立即识别 >
 						</view>
 						<view class="center" style="font-weight: 400;text-align: center;">
-							菜品识别
+							菜品营养(王小天)
 						</view>
 					</view>
 					<view class="zn-img" @click="goCoverQuilt">
@@ -140,7 +149,7 @@
 							立即体验 >
 						</view>
 						<view class="center" style="font-weight: 400;text-align: center;">
-							盖被子
+							盖被子(王小天)
 						</view>
 					</view>
 				</view>
