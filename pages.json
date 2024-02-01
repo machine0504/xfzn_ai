@@ -267,7 +267,7 @@
 						"enablePullDownRefresh": false
 					}
 				},{
-					"path" : "video/index",
+					"path" : "video/video",
 					"style" : {
 						"navigationBarTitleText": "贺卡成片",
 						"enablePullDownRefresh": false
