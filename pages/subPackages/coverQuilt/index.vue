@@ -7,7 +7,7 @@
 			</view>
 			<view class="result-view">
 				<view class="result-title">
-					<text @click="cs">识别结果:</text>
+					<text>识别结果:</text>
 				</view>
 				<view class="result-item">
 					<view v-if="ywbh" style="display: flex;justify-content: center;align-items: center;width: 100%;">{{resultData[0].name}}</view>
@@ -55,16 +55,6 @@ export default {
 		}
 	},
 	methods:{
-		cs(){
-			let tmplIds = this.$store.getters['moduleLogin/getMsgTmplates'];
-			console.log(tmplIds)
-			uni.requestSubscribeMessage({
-				tmplIds:tmplIds,
-				success:r=>{
-					console.log(r)
-				}
-			})
-		},
 		chooseImage(){
 			if(this.isIdentification){
 				this.$com.showToast('正在识别图片')
