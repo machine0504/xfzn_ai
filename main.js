@@ -7,6 +7,10 @@ import Https from "./https/https.js";
 import Apis from "./https/apis.js";
 import Common from './common/index.js';
 
+Vue.prototype.$onLaunched = new Promise(resolve => {
+	Vue.prototype.$isResolve = resolve
+})
+
 //引入returnTop组件
 import returnTop from './components/returnTop/returnTop.vue';
 Vue.component('u-returnTop',returnTop)

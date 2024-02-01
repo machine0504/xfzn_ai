@@ -259,6 +259,12 @@
 						"navigationBarTitleText": "菜品识别",
 						"enablePullDownRefresh": false
 					}
+				},{
+					"path" : "coverQuilt/index",
+					"style" : {
+						"navigationBarTitleText": "盖被子",
+						"enablePullDownRefresh": false
+					}
 				}
 		]
 	}],

@@ -14,18 +14,19 @@
 					<view class="r" style="font-weight: 500;">热量(大卡/100g)</view>
 				</view>
 				<view class="result-item">
-					<view class="l">{{dishResultData[0].name&&dishResultData[0].name!='非菜'?dishResultData[0].name:'未知'}}</view>
-					<view class="r">{{dishResultData[0].has_calorie?dishResultData[0].calorie:'未知'}} <image src="@/static/kll.png" mode="scaleToFill"></image></view>
+					<view class="l">{{resultData[0].name&&resultData[0].name!='非菜'?resultData[0].name:'未知'}}</view>
+					<view class="r">{{resultData[0].has_calorie?resultData[0].calorie:'未知'}} <image src="@/static/kll.png" mode="scaleToFill"></image></view>
 				</view>
 				<view class="result-description">
 					<view class="t">描述:<text style="color: #999;font-size: 12px;">(来自百度百科)</text></view>
-					<view class="b">{{dishResultData[0].baike_info.description?dishResultData[0].baike_info.description:'暂无描述'}}</view>
+					<view class="b">{{resultData[0].baike_info.description?resultData[0].baike_info.description:'暂无描述'}}</view>
 				</view>
 			</view>
 		</view>
 		<view class="btns-view">
 			<button class="fww-btn-primary btn-item" type="primary" :disabled="isIdentification" @click="chooseImage">
-				<uni-icons type="upload" size="18" color="#ffffff" style="margin-right: 2px;"/> 上传菜品
+				<template v-if="isIdentification">正在识别</template>
+				<template v-else><uni-icons type="upload" size="18" color="#ffffff" style="margin-right: 2px;"/> 上传菜品</template>
 			</button>
 			<button class="fww-btn-success btn-item" type="success" open-type="share" v-if="!isIdentification&&ywbh">
 				<uni-icons type="redo" size="18" color="#ffffff" style="margin-right: 2px;"/> 分享好友
@@ -40,7 +41,7 @@ export default {
 		return {
 			imgsrc:'',
 			ywbh:'',
-			dishResultData:[],
+			resultData:[],
 			isIdentification:false
 		};
 	},
@@ -51,6 +52,7 @@ export default {
 		}
 	},
 	async onLoad(opt) {
+		await this.$onLaunched;
 		console.log('接受的参数opt',opt)
 		await this.$com.showLoading();
 		if(opt.ywbh){
@@ -142,7 +144,7 @@ export default {
 		//上传图片
 		async uploadFn(data){
 			this.ywbh = '';
-			this.dishResultData = [];
+			this.resultData = [];
 			this.imgsrc = data.path;
 			await this.$com.hideLoading();
 			this.isIdentification = true;
@@ -164,7 +166,7 @@ export default {
 		async dishSubmitFn(data){
 			this.isIdentification = true;
 			await this.$http.post('/dish/submit',{...data,...{}},{noLoad:true,noHandle:true}).then(async res=>{
-				this.dishResultData = res.data.result;
+				this.resultData = res.data.result;
 				this.isIdentification = false;
 			}).catch(async err=>{
 				this.isIdentification = false;
@@ -175,7 +177,7 @@ export default {
 		async getDetailFn(){
 			await this.$http.post('/dish/info',{ywbh:this.ywbh}).then(async res=>{
 				this.imgsrc = res.zjlj;
-				this.dishResultData = res.zgnr.result;
+				this.resultData = res.zgnr.result;
 				this.isIdentification = false;
 				await this.$com.hideLoading();
 			})	

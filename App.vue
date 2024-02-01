@@ -1,10 +1,28 @@
 <script>
 	import routingIntercept from '@/router/router.js'
 	export default {
-		onLaunch: function(opt) {
+		onLaunch: async function(opt) {
 			this.$util.initEnv();
 			routingIntercept();
-			console.log('启动参数:',uni.getLaunchOptionsSync())
+			//#ifdef MP-WEIXIN
+			await uni.login({
+			  onlyAuthorize:true,
+			  provider: 'weixin', //使用微信登录
+			  success: async(loginRes)=>{
+					if(loginRes.errMsg==='login:ok'&&loginRes.code){
+						//openid存在则不调用接口
+						await this.$http.post('/zt/gr/getOpenidByJscode',{code:loginRes.code}).then(async res=>{
+							this.$store.commit('moduleLogin/setOpenid',res.openid);
+							await this.$com.wxLogin();
+							this.$isResolve()
+						})	
+					}
+			  },
+				fail:async()=>{
+					await this.$com.hideLoading();
+				}
+			});
+			// #endif
 			console.log('App Launch')
 		},
 		onShow: function() {
