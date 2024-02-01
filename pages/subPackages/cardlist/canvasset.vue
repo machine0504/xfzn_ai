@@ -6,6 +6,8 @@
 		<canvas :style="{width: canvasWidth+'px',height: canvasHeight+'px'}" class="mycanvas" canvas-id="firstCanvas" id="firstCanvas"></canvas>
 		<movable-area :style="{width: canvasWidth+'px',height: canvasHeight+'px',left:(windowWidth-canvasWidth)/2}" class="mov-area">
 			<movable-view @change="movFn"  direction="all" damping="50" friction="0.5" scale="1.5" animation="ease" class="mov-view">
+				<uni-icons type="checkmarkempty" size="12" color="#fff"></uni-icons>
+				<uni-icons type="closeempty" size="12" color="#fff"></uni-icons>
 				<textarea auto-height v-model="zgmc" :style="{
 					width: width + 'px',
 					fontSize: fontSize + 'px',
@@ -90,8 +92,10 @@
 				this.ctx.font = `${fontSize}px YaHei`
 				
 				// 如果绘制的文本总宽度并没有超过最大宽度，那么直接绘制
+				console.log(this.ctx.measureText(tempText))
 				if (this.ctx.measureText(tempText).width +textLen * letterSpacing < this.width) {
-					this.ctx.fillText(tempText, 0, fontSize)
+					this.ctx.setFillStyle('#fff') //文字颜色：默认黑色
+					this.ctx.fillText(tempText, this.offsetx, this.offsety)
 					this.ctx.save(); //保存
 					this.ctx.draw()
 				} else {
@@ -127,13 +131,12 @@
 						strArray.push(tempStr)
 						tempStr = ''
 					}
-					
 					strArray.forEach((str, index) => {
 						// 逐行绘制，绘制的 y 坐标当前行行数加上字体大小加上行高近似的模拟
 						this.handleDrawOneLineText(str, (index + 1) * (fontSize + this.lineHeight))
 					})
-					
 					// 微信不使用 canvas 2d
+					this.ctx.save(); //保存
 					this.ctx.draw()
 				}
 			},
@@ -141,11 +144,8 @@
 					let tempStr = ''
 					for (let i = 0, len = str.length; i < len; i++) {
 						// 逐字绘制，每行的y不变，单个字符的x是前面绘制文本的宽度加上每个字符的间距和
-						this.ctx.fillText(
-							str[i],
-							i * this.letterSpacing + (this.ctx.measureText(tempStr).width),
-							y
-						)
+						this.ctx.fillText(str[i],this.offsetx+i * this.letterSpacing + (this.ctx.measureText(tempStr).width),y+this.offsety)
+						this.ctx.setFillStyle('#fff') //文字颜色：默认黑色
 						tempStr += str[i]
 					}
 				},

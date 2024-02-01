@@ -29,7 +29,8 @@
 		onShow() {
 			console.log(11)
 		},
-		onLoad(option) {
+		async onLoad(option) {
+			await this.$onLaunched
 			this.imgurl = option.imgurl
 			this.zgmc=option.zgmc
 		},
