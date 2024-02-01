@@ -47,8 +47,8 @@ export default {
 		await this.$onLaunched;
 		console.log('接受的参数opt',opt)
 		await this.$com.showLoading();
-		if(opt.ywbh){
-			this.ywbh = opt.ywbh;
+		if(opt.ywbh||true){
+			this.ywbh = opt.ywbh||2024020100002;
 			await this.getDetailFn();
 		}else{
 			await this.$com.hideLoading();
@@ -170,7 +170,7 @@ export default {
 		async getDetailFn(){
 			await this.$http.post('/business/coverQuilt/info',{ywbh:this.ywbh}).then(async res=>{
 				this.imgsrc = res.zjlj;
-				this.resultData = res.zgnr.result;
+				this.resultData = res.zgnr;
 				this.isIdentification = false;
 				await this.$com.hideLoading();
 			})	
