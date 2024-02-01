@@ -47,8 +47,8 @@ export default {
 		await this.$onLaunched;
 		console.log('接受的参数opt',opt)
 		await this.$com.showLoading();
-		if(opt.ywbh||true){
-			this.ywbh = opt.ywbh||2024020100002;
+		if(opt.ywbh){
+			this.ywbh = opt.ywbh;
 			await this.getDetailFn();
 		}else{
 			await this.$com.hideLoading();
