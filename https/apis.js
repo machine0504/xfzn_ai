@@ -77,4 +77,9 @@ export default {
 	 * @param {Object} config 配置object
 	 */
 	getOrderStatus:(data,config) => Http.get('/sfzj/member/status', data, config),
+	/**
+	 * 查询消息模板
+	 * @author 王小天
+	 */
+	queryMsgTmplates:(data,config) => Http.get('/message/queryMsgTmplates', data, config),
 }

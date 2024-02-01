@@ -10,7 +10,8 @@ export default {
 		xzqh:null,
 		xzqhVersion:'',
 		tempSelectList:null,
-		zdVersion:''
+		zdVersion:'',
+		msgTmplates:[]
 	},
 	getters: {
 		getxzqhVersion(state){
@@ -54,6 +55,9 @@ export default {
 		getAutoLogin(state){
 			return state.autoLogin;
 		},
+		getMsgTmplates(state){
+			return state.msgTmplates;
+		}
 	},
 	//同步
 	mutations: {
@@ -89,6 +93,9 @@ export default {
 		},
 		setAutoLogin(state,boolean){
 			state.autoLogin = boolean;
+		},
+		setMsgTmplates(state,data){
+			state.msgTmplates = data;
 		},
 	},
 	//异步

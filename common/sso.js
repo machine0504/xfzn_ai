@@ -86,7 +86,10 @@ export default {
 					await _this.$api.getLoginedUserInfo().then(async res1=>{
 						res1.userinfo.dqdwlb = res1.dwinfo.dwlb
 						store.commit('moduleGrInfo/setGrInfo',res1);
-					})
+						await _this.$api.queryMsgTmplates().then(async res=>{
+							await store.commit('moduleLogin/setMsgTmplates',res);
+						})
+					})	
 				}
 			})
 		}
