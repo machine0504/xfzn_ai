@@ -780,7 +780,6 @@ export default {
 	width: calc(50% - 20px);;
 	height: auto;
 	position: relative;
-	padding-bottom: 16px;
 	border-radius: 8px;
 	margin:5px 10px 10px;
 }

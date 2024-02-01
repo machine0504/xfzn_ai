@@ -86,7 +86,27 @@ export default {
 					await _this.$api.getLoginedUserInfo().then(async res1=>{
 						res1.userinfo.dqdwlb = res1.dwinfo.dwlb
 						store.commit('moduleGrInfo/setGrInfo',res1);
-					})
+						await _this.$api.queryMsgTmplates().then(async res=>{
+							await store.commit('moduleLogin/setMsgTmplates',res);
+							if(res.length>0){
+								uni.getSetting({
+									withSubscriptions:true,
+								   success:async(re)=>{
+										let subscriptionsSetting = re.subscriptionsSetting;
+										console.log('订阅消息:',subscriptionsSetting,res)
+										res.some(async val=>{
+											if(!subscriptionsSetting[val]||subscriptionsSetting[val]!='accept'){
+												await _this.$com.showModal('为了您更好的体验服务,需要您订阅相关通知!').then(()=>{
+													uni.requestSubscribeMessage({tmplIds:res});
+												})
+												return true
+											}
+										})
+								   }
+								})
+							}
+						})
+					})	
 				}
 			})
 		}

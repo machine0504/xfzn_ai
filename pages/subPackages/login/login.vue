@@ -35,7 +35,7 @@
 					<checkbox-group style="margin-top: -3px;" @change="xyChangFn">
 						<checkbox class="l" value="1" color="#1E83FF"/>
 					</checkbox-group>
-					<text class="r">打勾表示您已阅读并同意以下协议《<text style="color:#4baffe">房稳稳用户服务协议</text>》、《<text style="color:#4baffe">房稳稳注册服务协议</text>》以及《<text style="color:#4baffe">房稳稳隐私政策</text>》</text>
+					<text class="r">打勾表示您已阅读并同意以下协议《<text style="color:#4baffe">幸福智能用户服务协议</text>》、《<text style="color:#4baffe">幸福智能注册服务协议</text>》以及《<text style="color:#4baffe">幸福智能隐私政策</text>》</text>
 				</view>
 				<view class="btn-view">
 					<button class="fww-btn-primary" type="primary" @click="loginFn">立即登录</button>

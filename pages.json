@@ -265,6 +265,12 @@
 						"navigationBarTitleText": "盖被子",
 						"enablePullDownRefresh": false
 					}
+				},{
+					"path" : "video/video",
+					"style" : {
+						"navigationBarTitleText": "贺卡成片",
+						"enablePullDownRefresh": false
+					}
 				}
 		]
 	}],
@@ -321,7 +327,7 @@
 		"navigationStyle": "custom",
 		//#endif
 		"navigationBarTextStyle": "white",
-		"navigationBarTitleText": "房稳稳",
+		"navigationBarTitleText": "幸福智能",
 		"navigationBarBackgroundColor": "#4baffe",
 		"backgroundColor": "#F8F8F8",
 		"h5": {
