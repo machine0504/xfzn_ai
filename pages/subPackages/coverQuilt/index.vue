@@ -60,7 +60,7 @@ export default {
 			console.log(tmplIds)
 			uni.requestSubscribeMessage({
 				tmplIds:tmplIds,
-				success(r){
+				success:r=>{
 					console.log(r)
 				}
 			})
