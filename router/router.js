@@ -17,7 +17,8 @@ export default function initApp( ) {
 			console.log('路由拦截')
 			let storageZdVersion=store.getters['moduleLogin/getzdVersion']?store.getters['moduleLogin/getzdVersion']:''
 			let storageXzqhVersion=store.getters['moduleLogin/getxzqhVersion']?store.getters['moduleLogin/getxzqhVersion']:''
-			if (storageZdVersion != zdVersion) {
+			//if (storageZdVersion != zdVersion) {
+			if (false) {
 				_this.$http.get('/dictionary/bzzdzAll').then(async res => {
 					let tempSelectList={}
 					res.forEach(val=>{
@@ -36,7 +37,8 @@ export default function initApp( ) {
 					store.commit('moduleLogin/setzdVersion',zdVersion);
 				})
 			}
-			if (storageXzqhVersion != xzqhVersion) {
+			//if (storageXzqhVersion != xzqhVersion) {
+			if (false) {
 				 _this.$http.post('/iinew/xzqh/getAllXzqh').then(resxz=>{
 					let sheng = []
 					let shi = []
