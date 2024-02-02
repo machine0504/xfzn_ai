@@ -125,7 +125,7 @@
 							贺卡生图(缪代旭)
 						</view>
 					</view>
-<!-- 					<view class="zn-img">
+					<view class="zn-img" @click="makeVideo">
 						<image src="https://www.fangwinwin.com.cn/files/test/2024/02/02/2024020200038/1706859197737820.png" mode="scaleToFill" style="width:100%;height:200px;border-radius: 8px;"></image>
 						<view class="" style="z-index: 99;bottom: 48px;position: absolute;right: 8px;color: #fff;font-size: 14px;font-weight: 400;">
 							立即成片 >
@@ -133,7 +133,7 @@
 						<view class="center" style="font-weight: 400;text-align: center;">
 							贺卡成片(李成洪)
 						</view>
-					</view> -->
+					</view>
 					<view class="zn-img" @click="goDishIdentification">
 						<image src="https://www.fangwinwin.com.cn/files/test/2024/01/31/2024013100073/1706686748061886.png" mode="scaleToFill" style="width:100%;height:200px;border-radius: 8px;"></image>
 						<view class="" style="z-index: 99;bottom: 48px;position: absolute;right: 8px;color: #fff;font-size: 14px;font-weight: 400;">
@@ -443,7 +443,12 @@ export default {
 		},
 		makeCard(){
 			uni.navigateTo({
-			  url: "/pages/subPackages/luckycard/luckycard",
+			  url: `/pages/subPackages/luckycard/luckycard?ywdyxh=30010280&ywxlxh=30010110`,
+			});
+		},
+		makeVideo(){
+			uni.navigateTo({
+			  url: `/pages/subPackages/video/video`,
 			});
 		},
 		makeImg(){

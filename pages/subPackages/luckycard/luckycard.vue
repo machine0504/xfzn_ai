@@ -137,20 +137,23 @@
 				textCard: '',
 				tempFilePaths: '',
 				imgbase64:'',
-				ywbh:'',
+				// ywbh:'',
+				ywdyxh:'',
+				ywxlxh:'',
 				image:''
 			};
 		},
-		onLoad() {
-
+		onLoad(option) {
+			this.ywdyxh=option.ywdyxh
+			this.ywxlxh=option.ywxlxh
 		},
 		onShow() {
-			this.$http.post('/iinew/business/getYwbh',{
-				llywmc:'AI创新新建',
-				ywxlxh:"30010110"
-			}).then(res=>{
-				this.ywbh=res.ywbh
-			})
+			// this.$http.post('/iinew/business/getYwbh',{
+			// 	llywmc:'AI创新新建',
+			// 	ywxlxh:"30010110"
+			// }).then(res=>{
+			// 	this.ywbh=res.ywbh
+			// })
 		},
 		methods: {
 			cxFn(){
@@ -368,7 +371,9 @@
 									style:this.styleCard,
 									width:width,
 									height:height,
-									ywbh:this.ywbh,
+									// ywbh:this.ywbh,
+									ywdyxh:this.ywdyxh,
+									ywxlxh:this.ywxlxh,
 									image:base64Data
 								}).then(response=>{
 									uni.showModal({
@@ -412,7 +417,9 @@
 							style:this.styleCard,
 							width:width,
 							height:height,
-							ywbh:this.ywbh,
+							// ywbh:this.ywbh,
+							ywdyxh:this.ywdyxh,
+							ywxlxh:this.ywxlxh,
 							image:this.image
 						}).then(response=>{
 							uni.showModal({
