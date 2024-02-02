@@ -32,6 +32,7 @@
 		async onLoad(option) {
 			await this.$onLaunched
 			this.imgurl = option.imgurl
+			console.log(this.imgurl)
 			this.zgmc=option.zgmc
 		},
 		methods:{

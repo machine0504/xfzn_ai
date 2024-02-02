@@ -206,8 +206,8 @@
 					// gradient.addColorStop("0.5","blue");
 					// gradient.addColorStop("1.0","red");
 					// this.ctx.fillStyle=gradient;
-					this.ctx.setTextAlign('center') //文本水平居中
-					this.ctx.fillText(tempText, this.offsetx + this.width / 2, this.offsety + this.textareaHeight + 16)
+					// this.ctx.setTextAlign('center') //文本水平居中
+					this.ctx.fillText(tempText, this.offsetx + (this.width-this.ctx.measureText(tempText).width)/2, this.offsety + this.textareaHeight + 16)
 					this.ctx.save(); //保存
 					this.ctx.draw()
 				} else {
@@ -257,8 +257,9 @@
 					// gradient.addColorStop("0.5","blue");
 					// gradient.addColorStop("1.0","red");
 					// this.ctx.fillStyle=gradient;
-					this.ctx.setTextAlign('center') //文本水平居中
-					this.ctx.fillText(str[i], this.offsetx + i * this.letterSpacing + (this.ctx.measureText(tempStr).width) + (this.width / 2), y + this.offsety + this.textareaHeight + 16)
+					// this.ctx.setTextAlign('center') //文本水平居中
+					console.log(str[i], this.offsetx + i * this.letterSpacing + (this.ctx.measureText(tempStr).width) + (this.width / 2), y + this.offsety + this.textareaHeight + 16)
+					this.ctx.fillText(str[i], this.offsetx + i * this.letterSpacing + (this.ctx.measureText(tempStr).width), y + this.offsety + this.textareaHeight + 16)
 					// this.ctx.setFillStyle('#fff') //文字颜色：默认黑色
 					tempStr += str[i]
 				}
@@ -425,8 +426,8 @@
 			z-index: 99;
 
 			.mov-view {
-				width: 100px;
-				height: 100px;
+				width: 150px;
+				height: 150px;
 
 				.mov-text {
 					font-weight: 500;
