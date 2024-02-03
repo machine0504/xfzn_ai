@@ -6,12 +6,12 @@
 				<button class="save-btn" @click="saveFn">
 					<uni-icons type="download-filled" size="16" color="#ffffff" />保存本地
 				</button>
-				<button class="save-btn" @click="canvasFn">
-					<uni-icons type="download-filled" size="16" color="#ffffff" />编辑文字
+				<button class="edit-btn" @click="canvasFn">
+					<uni-icons type="checkbox-filled" size="16" color="#ffffff" />编辑文字
 				</button>
-<!-- 				<button class="share-btn" open-type="share">
+				<button class="share-btn" open-type="share">
 					<uni-icons type="redo-filled" size="16" color="#ffffff" />分享好友
-				</button> -->
+				</button>
 			</view>
 			<!-- <canvas style="width: 100vw; height: 100vh;" canvas-id="firstCanvas" id="firstCanvas"></canvas> -->
 		</view>
@@ -32,6 +32,7 @@
 		async onLoad(option) {
 			await this.$onLaunched
 			this.imgurl = option.imgurl
+			console.log(this.imgurl)
 			this.zgmc=option.zgmc
 		},
 		methods:{
@@ -150,7 +151,7 @@
 				justify-content: space-around;
 				width: 100%;
 				.save-btn{
-					width: 150px;
+					width: 100px;
 					text-align: center;
 					line-height: 44px;
 					height: 44px;
@@ -158,9 +159,21 @@
 					background-color: #4baffe;
 					color: #fff;
 					font-weight: 400;
+					font-size: 14px;
+				}
+				.edit-btn{
+					width: 100px;
+					text-align: center;
+					line-height: 44px;
+					height: 44px;
+					border-radius: 22px;
+					background-color: #f0ad4e;
+					color: #fff;
+					font-weight: 400;
+					font-size: 14px;
 				}
 				.share-btn{
-					width: 150px;
+					width: 100px;
 					text-align: center;
 					line-height: 44px;
 					height: 44px;
@@ -168,6 +181,7 @@
 					background-color: #4cd964;
 					color: #fff;
 					font-weight: 400;
+					font-size: 14px;
 				}
 			}
 		}

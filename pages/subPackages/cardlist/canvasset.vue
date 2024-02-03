@@ -1,75 +1,113 @@
 <template>
 	<view class="content">
 		<view class="top-c">
-			<text class="top-c-text" @click="handleDrawText">保存</text>
+			<text class="top-c-text" @click="savefontsizeFn" style="margin-right: 12px;" v-if="!canvasShow">字体大小</text>
+			<text class="top-c-text" @click="savecolorFn" style="margin-right: 12px;" v-if="!canvasShow">字体颜色</text>
+			<text class="top-c-text" @click="editFn" style="margin-right: 12px;">重新编辑</text>
+			<text class="top-c-text" @click="saveFn" v-if="canvasShow">保存本地</text>
 		</view>
-		<canvas :style="{width: canvasWidth+'px',height: canvasHeight+'px'}" class="mycanvas" canvas-id="firstCanvas" id="firstCanvas"></canvas>
-		<movable-area :style="{width: canvasWidth+'px',height: canvasHeight+'px',left:(windowWidth-canvasWidth)/2}" class="mov-area">
-			<movable-view @change="movFn"  direction="all" damping="50" friction="0.5" scale="1.5" animation="ease" class="mov-view">
-				<uni-icons type="checkmarkempty" size="12" color="#fff"></uni-icons>
-				<uni-icons type="closeempty" size="12" color="#fff"></uni-icons>
-				<textarea auto-height v-model="zgmc" :style="{
+		<canvas :style="{width: canvasWidth+'px',height: canvasHeight+'px'}" class="mycanvas" canvas-id="firstCanvas"
+			id="firstCanvas" v-if="canvasShow"></canvas>
+		<image :style="{width: canvasWidth+'px',height: canvasHeight+'px'}" :src="imgurl" class="mycanvas" v-else>
+		</image>
+		<movable-area :style="{width: canvasWidth+'px',height: canvasHeight+'px',left:(windowWidth-canvasWidth)/2}"
+			class="mov-area">
+			<movable-view v-if="textareaShow" @change="movFn" :x="offsetx" :y="offsety" direction="all" damping="50"
+				friction="0.5" scale="1.5" animation="ease" class="mov-view">
+				<view class="" style="width: 100%;display: flex;justify-content: flex-end;">
+					<uni-icons @click="handleDrawText" type="checkmarkempty" size="16" color="#fff"
+						v-if="zgmc"></uni-icons>
+					<uni-icons v-if="zgmc" @click="deleteNr" type="closeempty" size="16" color="#fff"
+						style="margin-left: 12px;"></uni-icons>
+				</view>
+				<textarea ref="textdec" @input="textInput" auto-height v-model="zgmc" :style="{
 					width: width + 'px',
 					fontSize: fontSize + 'px',
 					lineHeight: fontSize + lineHeight + 'px',
-					letterSpacing: letterSpacing + 'px'
+					letterSpacing: letterSpacing + 'px',
+					color:textColor
 				}" class="mov-text"></textarea>
 			</movable-view>
 		</movable-area>
+		<view class="wrap-content" v-if="fontSizeShow">
+			<view class="wrap">
+				<view class="">
+					<view class="fontchange">文字大小</view>
+				</view>
+				<view class="" style="width: 100%;padding: 0 10px;">
+					<slider @change="sliderChange" :min="16" :max="24" :value="fontSize" :step="4"
+						activeColor="#4baffe" />
+					<view class="change-fontsize-box">
+						<text style="font-size: 14px;">最小</text>
+						<text style="font-size: 16px;">标准</text>
+						<text style="font-size: 18px;">最大</text>
+					</view>
+				</view>
+				<view class="" style="padding: 20px 10px;width: 100%;display: flex;justify-content: center;">
+					<button type="primary" @click="fontSubmit" style="background-color: #4baffe;width: 60%;">确定</button>
+				</view>
+			</view>
+		</view>
+		<picker-color :isShow="showPickerColor" :bottom="0" @callback='getPickerColor' />
 	</view>
 </template>
 
 <script>
+	import pickerColor from "@/components/helang-pickerColor/helang-pickerColor.vue"
 	export default {
 		data() {
 			return {
 				imgurl: '',
-				zgmc:'',
-				canvasWidth:360,
-				canvasHeight:640,
-				windowWidth:0,
-				offsetx:0,
-				offsety:0,
-				ctx:null,
+				zgmc: '',
+				canvasWidth: 360,
+				canvasHeight: 640,
+				offsetx: 0,
+				offsety: 0,
+				ctx: null,
 				//
-				width: 100,
-				fontSize: 14,
+				width: 150,
+				fontSize: 16,
 				lineHeight: 0,
 				letterSpacing: 0,
+				imgpath: '',
+				//
+				textColor: "#ffffff",
+				showPickerColor: false,
+				bottomPickerColor: 0,
+				//
+				fontSizeShow: false,
+				textareaShow: true,
+				textareaHeight: 0,
+				canvasShow: false
 			}
+		},
+		components: {
+			"picker-color": pickerColor,
 		},
 		onShow() {
 			uni.getSystemInfo({
-				success: (res)=> {
-					let width=res.windowWidth
-					this.windowWidth=width
-					let height=res.windowHeight
-					let that =this
+				success: (res) => {
+					console.log(res)
+					let width = res.windowWidth
+					this.offsetx = (width - this.width) / 2
+					let height = res.windowHeight
+					this.offsety = height / 2
+					let that = this
 					uni.getImageInfo({
-						src:that.imgurl,
+						src: that.imgurl,
 						success: (res) => {
 							console.log(res)
-							that.canvasWidth=res.width
-							that.canvasHeight=res.height
-							that.ctx = uni.createCanvasContext("firstCanvas") // 使用画布创建上下文 图片
-							that.ctx.drawImage(res.path, 0, 0, res.width,res.height) // 设置图片坐标及大小，括号里面的分别是（图片路径，x坐标，y坐标，width，height）
-							// ctx.setFontSize(12) //设置字体大小，默认10
-							// ctx.setFillStyle('#fff') //文字颜色：默认黑色
-							// ctx.setTextAlign('center')//文本水平居中
-							// ctx.fillText(that.zgmc, 68, 170); //文字内容、x坐标，y坐标
-							that.ctx.save(); //保存
-							that.ctx.draw() //绘制
-							uni.canvasToTempFilePath({
-								destWidth:300,
-								destHeight:423,
-								canvasId:'firstCanvas',
-								success: (res1) => {
-									console.log(res1)
-								},
-								fail: (err1) => {
-									console.log(err1)
-								}
-							})
+							that.imgpath = res.path
+							that.canvasWidth = res.width
+							that.canvasHeight = res.height
+							// that.ctx = uni.createCanvasContext("firstCanvas") // 使用画布创建上下文 图片
+							// that.ctx.drawImage(res.path, 0, 0, res.width,res.height) // 设置图片坐标及大小，括号里面的分别是（图片路径，x坐标，y坐标，width，height）
+							// // ctx.setFontSize(12) //设置字体大小，默认10
+							// // ctx.setFillStyle('#fff') //文字颜色：默认黑色
+							// // ctx.setTextAlign('center')//文本水平居中
+							// // ctx.fillText(that.zgmc, 68, 170); //文字内容、x坐标，y坐标
+							// that.ctx.save(); //保存
+							// that.ctx.draw() //绘制
 						}
 					})
 				}
@@ -77,25 +115,99 @@
 		},
 		onLoad(option) {
 			this.imgurl = option.imgurl
-			this.zgmc= option.zgmc
+			this.zgmc = option.zgmc
 		},
-		methods:{
+		onReady() {
+			uni.createSelectorQuery().selectAll('.mov-text').boundingClientRect(data => {
+				this.textareaHeight = data[0].height
+			}).exec()
+		},
+		methods: {
+			textInput(e) {
+				console.log(e)
+				// this.$nextTick()
+				// var input = this.$refs.textdec; // 获取输入框元素
+				// console.log('输入框的高度', input.offsetHeight); // 打印输入框的高度
+				uni.createSelectorQuery().selectAll('.mov-text').boundingClientRect(data => {
+					this.textareaHeight = data[0].height
+				}).exec()
+			},
+			editFn() {
+				uni.showModal({
+					title: '温馨提示',
+					content: '确定重新编辑',
+					success: (res) => {
+						if (res.confirm) {
+							this.canvasShow = false
+							// this.ctx = uni.createCanvasContext("firstCanvas") // 使用画布创建上下文 图片
+							// this.ctx.drawImage(this.imgpath, 0, 0, this.canvasWidth,this.canvasHeight) // 设置图片坐标及大小，括号里面的分别是（图片路径，x坐标，y坐标，width，height）
+							// this.ctx.setFillStyle(this.textColor) //文字颜色：默认白色
+							// this.ctx.setTextAlign('center')//文本水平居中
+							// this.ctx.fillText('', this.offsetx+this.width/2, this.offsety+this.textareaHeight+16)
+							// this.ctx.save(); //保存
+							// this.ctx.draw()
+							//展示输入框
+							this.textareaShow = true
+						}
+					}
+				})
+			},
+			savecolorFn() {
+				this.showPickerColor = true
+				this.fontSizeShow = false
+				console.log(this.showPickerColor)
+			},
+			savefontsizeFn() {
+				this.fontSizeShow = true
+				this.showPickerColor = false
+			},
+			sliderChange(e) {
+				console.log(e)
+				this.fontSize = e.detail.value
+				this.$forceUpdate()
+			},
+			fontSubmit() {
+				this.fontSizeShow = false
+			},
+			getPickerColor(color) {
+				/* 隐藏弹窗 */
+				this.showPickerColor = false;
+				/* 判断颜色值是否有效 */
+				if (color) {
+					this.textColor = color;
+					console.log('选择的颜色值是：' + color);
+				}
+			},
+			deleteNr() {
+				this.zgmc = ''
+			},
 			handleDrawText() {
+				this.canvasShow = true
+				this.textareaShow = false
 				// // 微信使用 canvas 2d
 				// this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height)
-				
 				// 多个连续空格只保留一个
 				let tempText = this.zgmc.replace(/(^\s*)|(\s*$)/g, ' ').replace(/ +/g, ' ')
 				console.log(tempText)
-				let { fontSize, letterSpacing  } = this
+				let {
+					fontSize,
+					letterSpacing
+				} = this
 				let textLen = tempText.length
-				this.ctx.font = `${fontSize}px YaHei`
-				
+				this.ctx = uni.createCanvasContext("firstCanvas") // 使用画布创建上下文 图片
+				this.ctx.font = `500 ${fontSize}px Verdana`
+				this.ctx.drawImage(this.imgpath, 0, 0, this.canvasWidth, this.canvasHeight)
 				// 如果绘制的文本总宽度并没有超过最大宽度，那么直接绘制
 				console.log(this.ctx.measureText(tempText))
-				if (this.ctx.measureText(tempText).width +textLen * letterSpacing < this.width) {
-					this.ctx.setFillStyle('#fff') //文字颜色：默认黑色
-					this.ctx.fillText(tempText, this.offsetx, this.offsety)
+				if (this.ctx.measureText(tempText).width + textLen * letterSpacing < this.width) {
+					this.ctx.setFillStyle(this.textColor) //文字颜色：默认白色
+					// var gradient=this.ctx.createLinearGradient(0,0,this.canvasWidth,0);
+					// gradient.addColorStop("0","magenta");
+					// gradient.addColorStop("0.5","blue");
+					// gradient.addColorStop("1.0","red");
+					// this.ctx.fillStyle=gradient;
+					// this.ctx.setTextAlign('center') //文本水平居中
+					this.ctx.fillText(tempText, this.offsetx + (this.width-this.ctx.measureText(tempText).width)/2, this.offsety + this.textareaHeight + 16)
 					this.ctx.save(); //保存
 					this.ctx.draw()
 				} else {
@@ -105,13 +217,8 @@
 						let currStr = tempText[i]
 						// 判断当前字符是否是换行符，如果是，那么新增下一行
 						let isWrap = !/\r?\n/.test(currStr)
-						if (
-							isWrap &&
-							(
-								this.ctx.measureText(tempStr + currStr).width +
-								(tempStr.length + 1) * letterSpacing
-							) < this.width
-						) {
+						if (isWrap && (this.ctx.measureText(tempStr + currStr).width + (tempStr.length + 1) *
+								letterSpacing) < this.width) {
 							// 如果不是换行符且当前绘制的文本宽度加字距小于最大宽度，直接当前行字符串直接拼接
 							tempStr += currStr
 						} else {
@@ -140,93 +247,108 @@
 					this.ctx.draw()
 				}
 			},
-				handleDrawOneLineText(str, y) {
-					let tempStr = ''
-					for (let i = 0, len = str.length; i < len; i++) {
-						// 逐字绘制，每行的y不变，单个字符的x是前面绘制文本的宽度加上每个字符的间距和
-						this.ctx.fillText(str[i],this.offsetx+i * this.letterSpacing + (this.ctx.measureText(tempStr).width),y+this.offsety)
-						this.ctx.setFillStyle('#fff') //文字颜色：默认黑色
-						tempStr += str[i]
-					}
-				},
-			movFn(e){
-				console.log(e)
-				this.offsetx=e.detail.x
-				this.offsety=e.detail.y
+			handleDrawOneLineText(str, y) {
+				let tempStr = ''
+				for (let i = 0, len = str.length; i < len; i++) {
+					// 逐字绘制，每行的y不变，单个字符的x是前面绘制文本的宽度加上每个字符的间距和
+					this.ctx.setFillStyle(this.textColor) //文字颜色：默认白色
+					// var gradient=this.ctx.createLinearGradient(0,0,this.canvasWidth,0);
+					// gradient.addColorStop("0","magenta");
+					// gradient.addColorStop("0.5","blue");
+					// gradient.addColorStop("1.0","red");
+					// this.ctx.fillStyle=gradient;
+					// this.ctx.setTextAlign('center') //文本水平居中
+					console.log(str[i], this.offsetx + i * this.letterSpacing + (this.ctx.measureText(tempStr).width) + (this.width / 2), y + this.offsety + this.textareaHeight + 16)
+					this.ctx.fillText(str[i], this.offsetx + i * this.letterSpacing + (this.ctx.measureText(tempStr).width), y + this.offsety + this.textareaHeight + 16)
+					// this.ctx.setFillStyle('#fff') //文字颜色：默认黑色
+					tempStr += str[i]
+				}
 			},
-			saveFn(){
-				let that =this
-				uni.getImageInfo({
-					src:that.imgurl,
-					success: (res) => {
-						console.log(res)
-						that.canvasWidth=res.width
-						that.canvasHeight=res.height
-						that.ctx.drawImage(res.path, 0, 0, res.width,res.height) // 设置图片坐标及大小，括号里面的分别是（图片路径，x坐标，y坐标，width，height）
-						that.ctx.font="30px Verdana";
-						var gradient=that.ctx.createLinearGradient(0,0,that.canvasWidth,0);
-						gradient.addColorStop("0","magenta");
-						gradient.addColorStop("0.5","blue");
-						gradient.addColorStop("1.0","red");
-						that.ctx.fillStyle=gradient;
-						
-						// 设置文本样式
-						// that.ctx.font = '16px Arial'; // 设置字体大小为16像素
-						// that.ctx.textAlign = 'left'; // 左对齐
-						// that.ctx.textBaseline = 'top'; // 基线与文本顶部对齐
-						
-						// that.ctx.setFontSize(16) //设置字体大小，默认10
-						// that.ctx.setFillStyle('#fff') //文字颜色：默认黑色
-						// that.ctx.setTextAlign('center')//文本水平居中
-		
-						that.ctx.fillText(that.zgmc, that.offsetx, that.offsety); //文字内容、x坐标，y坐标
-						that.ctx.save(); //保存
-						that.ctx.draw() //绘制
-						uni.canvasToTempFilePath({
-							destWidth:300,
-							destHeight:423,
-							canvasId:'firstCanvas',
-							success: (res1) => {
-								console.log(res1)
-							},
-							fail: (err1) => {
-								console.log(err1)
-							}
-						})
-					}
-				})
+			movFn(e) {
+				this.offsetx = e.detail.x
+				this.offsety = e.detail.y
 			},
-			shareFn(){
-				uni.downloadFile({
-					url:this.imgurl,
-					success: (res) => {
-						console.log(res)
-						wx.showShareImageMenu({
-							path:res.tempFilePath,
-							success: (res1) => {
-								uni.showToast({
-									title:'分享成功',
-									duration:1500
-								})
-								uni.navigateBack()
-							},
-							fail: (err1) => {
-								uni.showToast({
-									title:'分享失败',
-									icon:'error',
-									duration:1500
-								})
-							}
-						})
-					},
-					fail: (err) => {
-						uni.showToast({
-							title:'下载失败',
-							icon:'error',
-							duration:1500
-						})
-					}
-				})
+			saveFn() {
+				try {
+					uni.canvasToTempFilePath({
+						destWidth: this.canvasWidth,
+						destHeight: this.canvasHeight,
+						canvasId: 'firstCanvas',
+						success: (res1) => {
+							console.log(res1)
+							uni.getFileSystemManager().readFile({
+								filePath: res1.tempFilePath,
+								encoding: 'base64',
+								success: res2 => {
+									const tempFilePath = `${uni.env.USER_DATA_PATH}/hk.jpg`;
+									uni.getFileSystemManager().writeFile({
+										filePath: tempFilePath,
+										data: res2.data,
+										encoding: 'base64',
+										success: res3 => {
+											uni.saveImageToPhotosAlbum({
+												filePath: tempFilePath,
+												success: (res4) => {
+													uni.showToast({
+														title: '保存成功,请在相册查看',
+														icon: 'none',
+														duration: 3000
+													})
+													uni.switchTab({
+														url:'/pages/index/index'
+													})
+												},
+												fail: (err) => {
+													uni.showToast({
+														title: '保存失败',
+														icon: 'none'
+													})
+												}
+											})
+										}
+									})
+								}
+							})
+							// uni.downloadFile({
+							// 	url:res1.tempFilePath,
+							// 	success: (res2) => {
+							// 		console.log(res2)
+							// 		uni.saveImageToPhotosAlbum({
+							// 			filePath:res2.tempFilePath,
+							// 			success: (res3) => {
+							// 				uni.showToast({
+							// 					title:'保存成功',
+							// 					duration:1500
+							// 				})
+							// 				uni.navigateBack()
+							// 			},
+							// 			fail: (err3) => {
+							// 				uni.showToast({
+							// 					title:'保存失败',
+							// 					icon:'error',
+							// 					duration:1500
+							// 				})
+							// 			}
+							// 		})
+							// 	},
+							// 	fail: (err2) => {
+							// 		uni.showToast({
+							// 			title:err2
+							// 		})
+							// 	}
+							// })
+						},
+						fail: (err1) => {
+							uni.showToast({
+								title: err1
+							})
+						}
+					})
+				} catch (err) {
+					uni.showToast({
+						title: err
+					})
+				}
 			}
 		}
 	}
@@ -241,16 +363,50 @@
 		align-items: center;
 		flex-wrap: wrap;
 		flex-direction: column;
-		.top-c{
+
+		.wrap-content {
+			position: fixed;
+			bottom: 0;
+			left: 0;
+			z-index: 999;
+			width: 100%;
+			background-color: #fff;
+
+			.wrap {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				width: 100%;
+				padding: 5px;
+				box-sizing: border-box;
+
+				.fontchange {
+					font-size: 18px;
+					margin: 20px 0;
+				}
+
+				.change-fontsize-box {
+					margin: 10px 18px;
+					display: flex;
+					justify-content: space-between;
+					align-items: flex-end;
+				}
+			}
+		}
+
+		.top-c {
 			// width: 100%;
 			padding: 8px 16px;
 			height: auto;
 			display: flex;
 			justify-content: flex-end;
-			.top-c-text{
-				font-size: 14px;
+			flex-direction: row;
+
+			.top-c-text {
+				font-size: 12px;
 				color: #fff;
-				width: 44px;
+				width: 64px;
 				height: 32px;
 				line-height: 32px;
 				text-align: center;
@@ -259,31 +415,40 @@
 				border-radius: 16px;
 			}
 		}
-		.mycanvas{
+
+		.mycanvas {
 			position: relative;
 		}
-		.mov-area{
-			position: absolute;top: 48px;z-index: 99;
-			.mov-view{
-				width: 100px;
-				height: 100px;
-				.mov-text{
-					color: #fff;
-					font-weight: 400;
+
+		.mov-area {
+			position: absolute;
+			top: 48px;
+			z-index: 99;
+
+			.mov-view {
+				width: 150px;
+				height: 150px;
+
+				.mov-text {
+					font-weight: 500;
 					border: 1px dashed #fff;
-					word-break: break-all;
+					text-align: center;
+					// word-break: break-all;
 				}
 			}
 		}
-		.btn{
+
+		.btn {
 			position: fixed;
 			bottom: 36px;
 			width: 100%;
-			.wrap{
+
+			.wrap {
 				display: flex;
 				justify-content: space-around;
 				width: 100%;
-				.save-btn{
+
+				.save-btn {
 					width: 150px;
 					text-align: center;
 					line-height: 44px;
@@ -293,7 +458,8 @@
 					color: #fff;
 					font-weight: 400;
 				}
-				.share-btn{
+
+				.share-btn {
 					width: 150px;
 					text-align: center;
 					line-height: 44px;
