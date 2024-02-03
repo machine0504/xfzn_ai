@@ -16,7 +16,7 @@
 		{
 			"path": "pages/mine/mine",
 			"style": {
-				"navigationBarTitleText": "我的",
+				"navigationBarTitleText": "",
 				"enablePullDownRefresh": false
 			}
 		}
@@ -270,6 +270,13 @@
 					"style" : {
 						"navigationBarTitleText": "贺卡成片",
 						"enablePullDownRefresh": false
+					}
+				},{
+					"path" : "myAssets/index",
+					"style" : {
+						"navigationBarTitleText": "我的作品",
+						"enablePullDownRefresh": true,
+						"onReachBottomDistance":50
 					}
 				}
 		]
