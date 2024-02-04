@@ -280,6 +280,14 @@
 						"enablePullDownRefresh": true,
 						"onReachBottomDistance":50
 					}
+				},{
+					"path" :"video/videoedit",
+					"style" : {
+						"navigationBarTitleText": "成片预览",
+						"enablePullDownRefresh": false,
+						"navigationBarBackgroundColor": "#ffffff",
+						"navigationBarTextStyle": "black"
+					}
 				}
 		]
 	}],

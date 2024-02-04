@@ -32,7 +32,7 @@
 			</view>
 		</view>
 		<view class='video-bottom-button'>
-			<button>生成视频</button>
+			<button @click='createVideo'>生成视频</button>
 		</view>
 	</view>
 </template>
@@ -43,8 +43,14 @@
 			return {
 				stringlength:0,
 				str:'',
-				imglist:[]
+				imglist:[],
+				fileinfo:[]
 			}
+		},
+		async onLoad() {
+			  this.$http.post('/iinew/file/getZjlbByYwdyxh',{ywdyxh:"30010114"}).then(res=>{
+				  this.fileinfo = res
+			  })
 		},
 		methods: {
 			strdelete(){
@@ -52,37 +58,47 @@
 			},
 			
 			changefile(){
+				let that = this
 				uni.chooseImage({
 					sourceType: ['album', 'camera'], //从相册、相机
 					success: (chooseImageRes) => {
+						console.log(chooseImageRes)
 						const tempFilePaths = chooseImageRes.tempFilePaths;
-						const accountInfo = uni.getAccountInfoSync();
-						var httpurl='https://www.fangwinwin.com.cn:30999/iinew-ui/iinew/file/iinewUploadAndHd'
-						if(accountInfo.miniProgram.envVersion=='release'){
-							//小程序正式版
-							httpurl = 'https://www.fangwinwin.com.cn/iinew-ui/iinew/file/iinewUploadAndHd';
-						}
-						uni.uploadFile({
-							url: httpurl,
+						uni.getFileSystemManager().readFile({
 							filePath: tempFilePaths[0],
-							name: 'file',
-							header:{AITTUSERTOKEN:this.$store.getters['moduleLogin/getToken'],},
-							formData: {
-								'ywdyxh': '30010114',
-								'ywxlxh': '30010280',
-								'wjmc':'aaaa',
-								'ywbh':''
+							encoding: 'base64',
+							success: (base64Res) => {
+								let imgbase64 = 'data:image/jpeg;base64,' + base64Res.data;
+								console.log('图片的Base64:', this.imgbase64);
+								that.$http.post('/iinew/file/uploadAndCreateHd',{imgdata:imgbase64,ywdyxh:"30010114",ywxlxh:'30010280',wjmc:this.fileinfo[0].wjmc})
 							},
-							success: (uploadFileRes) => {
-								
-							}
-						});
+							fail: (err) => {
+								uni.showToast({
+									title: '转换Base64失败',
+									icon: 'none',
+									duration: 3000
+								})
+							},
+						})
+					
 					}
 				});
 				
 			},
 			select(e){
 				console.log(e)
+			},
+			createVideo(){
+				uni.redirectTo({
+					url:'/pages/subPackages/video/videoedit'
+				})
+				if(this.str.length == 0 ){
+					uni.showToast({
+						title:'请先填写视频文本描述!',
+						icon:'error',
+						duration:3000
+					})
+				}
 			}
 		}
 	}
