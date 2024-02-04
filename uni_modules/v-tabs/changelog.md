@@ -1,3 +1,16 @@
+### 2.1.5（2023-11-02）
+1.[修复]修复`change`和`v-model`绑定的值不同步
+2.[修复]暂时停用`activeFontSize`选项
+3.[修改]修改默认激活的文字不加粗
+## 2.1.4（2023-10-12）
+1. [修改]修改计算方式
+2. [新增]外部可以通过`this.$refs.tabs.update()`方法主动更新
+## 2.1.3（2023-09-11）
+1. [新增]支持自定义插槽模式，具体可以查看示例代码使用方式。[gitee demo](https://github.com/xfjpeter/uni-plugins/blob/3e2bd062163f664889122fd74b8bd6ccad6a97f1/pages/tabs/tabs.vue#L47C10-L50C16) 或 [github demo](https://github.com/xfjpeter/uni-plugins/blob/3e2bd062163f664889122fd74b8bd6ccad6a97f1/pages/tabs/tabs.vue#L47C10-L50C16)
+
+## 2.1.2（2023-06-12）
+1. [新增]添加`z-index`参数控制层级大小，默认1993
+2. [说明]以后该插件只更新`uni_modules`方式的，`zip`方式的不提供更新了
 ## 2.1.1（2022-09-16）
 1. 将插件更新为`uni_modules`方式
 ## 2.1.0（2022-08-12）
