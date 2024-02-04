@@ -29,6 +29,12 @@
 		onShow() {
 			console.log(11)
 		},
+		onShareAppMessage() {
+			return{
+				title:'幸福智能-贺卡生图',
+				path:`/pages/subPackages/cardlist/cardimg?imgurl=${this.imgurl}&zgmc=${this.zgmc}`
+			}
+		},
 		async onLoad(option) {
 			await this.$onLaunched
 			this.imgurl = option.imgurl
@@ -77,11 +83,16 @@
 						uni.saveImageToPhotosAlbum({
 							filePath:res.tempFilePath,
 							success: (res1) => {
-								uni.showToast({
-									title:'保存成功',
-									duration:1500
+								uni.showModal({
+									title:'温馨提示',
+									content:'保存成功,请在相册查看',
+									showCancel:false,
+									success: (response) => {
+										if(response.confirm){
+											uni.navigateBack()
+										}
+									}
 								})
-								uni.navigateBack()
 							},
 							fail: (err1) => {
 								uni.showToast({
@@ -101,38 +112,38 @@
 					}
 				})
 			},
-			shareFn(){
-				uni.downloadFile({
-					url:this.imgurl,
-					success: (res) => {
-						console.log(res)
-						wx.showShareImageMenu({
-							path:res.tempFilePath,
-							success: (res1) => {
-								uni.showToast({
-									title:'分享成功',
-									duration:1500
-								})
-								uni.navigateBack()
-							},
-							fail: (err1) => {
-								uni.showToast({
-									title:'分享失败',
-									icon:'error',
-									duration:1500
-								})
-							}
-						})
-					},
-					fail: (err) => {
-						uni.showToast({
-							title:'下载失败',
-							icon:'error',
-							duration:1500
-						})
-					}
-				})
-			}
+			// shareFn(){
+			// 	uni.downloadFile({
+			// 		url:this.imgurl,
+			// 		success: (res) => {
+			// 			console.log(res)
+			// 			wx.showShareImageMenu({
+			// 				path:res.tempFilePath,
+			// 				success: (res1) => {
+			// 					uni.showToast({
+			// 						title:'分享成功',
+			// 						duration:1500
+			// 					})
+			// 					uni.navigateBack()
+			// 				},
+			// 				fail: (err1) => {
+			// 					uni.showToast({
+			// 						title:'分享失败',
+			// 						icon:'error',
+			// 						duration:1500
+			// 					})
+			// 				}
+			// 			})
+			// 		},
+			// 		fail: (err) => {
+			// 			uni.showToast({
+			// 				title:'下载失败',
+			// 				icon:'error',
+			// 				duration:1500
+			// 			})
+			// 		}
+			// 	})
+			// }
 		}
 	}
 </script>

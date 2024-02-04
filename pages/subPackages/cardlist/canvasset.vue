@@ -3,7 +3,7 @@
 		<view class="top-c">
 			<text class="top-c-text" @click="savefontsizeFn" style="margin-right: 12px;" v-if="!canvasShow">字体大小</text>
 			<text class="top-c-text" @click="savecolorFn" style="margin-right: 12px;" v-if="!canvasShow">字体颜色</text>
-			<text class="top-c-text" @click="editFn" style="margin-right: 12px;">重新编辑</text>
+			<text class="top-c-text" @click="editFn" style="margin-right: 12px;" v-if="canvasShow">重新编辑</text>
 			<text class="top-c-text" @click="saveFn" v-if="canvasShow">保存本地</text>
 		</view>
 		<canvas :style="{width: canvasWidth+'px',height: canvasHeight+'px'}" class="mycanvas" canvas-id="firstCanvas"
@@ -15,9 +15,9 @@
 			<movable-view v-if="textareaShow" @change="movFn" :x="offsetx" :y="offsety" direction="all" damping="50"
 				friction="0.5" scale="1.5" animation="ease" class="mov-view">
 				<view class="" style="width: 100%;display: flex;justify-content: flex-end;">
-					<uni-icons @click="handleDrawText" type="checkmarkempty" size="16" color="#fff"
+					<uni-icons @click="handleDrawText" type="checkmarkempty" size="20" color="#fff"
 						v-if="zgmc"></uni-icons>
-					<uni-icons v-if="zgmc" @click="deleteNr" type="closeempty" size="16" color="#fff"
+					<uni-icons v-if="zgmc" @click="deleteNr" type="closeempty" size="20" color="#fff"
 						style="margin-left: 12px;"></uni-icons>
 				</view>
 				<textarea ref="textdec" @input="textInput" auto-height v-model="zgmc" :style="{
@@ -35,12 +35,14 @@
 					<view class="fontchange">文字大小</view>
 				</view>
 				<view class="" style="width: 100%;padding: 0 10px;">
-					<slider @change="sliderChange" :min="16" :max="24" :value="fontSize" :step="4"
+					<slider @change="sliderChange" :min="16" :max="32" :value="fontSize" :step="4"
 						activeColor="#4baffe" />
 					<view class="change-fontsize-box">
-						<text style="font-size: 14px;">最小</text>
-						<text style="font-size: 16px;">标准</text>
-						<text style="font-size: 18px;">最大</text>
+						<text style="font-size: 16px;">最小</text>
+						<text style="font-size: 20px;">偏小</text>
+						<text style="font-size: 24px;">标准</text>
+						<text style="font-size: 28px;">偏大</text>
+						<text style="font-size: 32px;">最大</text>
 					</view>
 				</view>
 				<view class="" style="padding: 20px 10px;width: 100%;display: flex;justify-content: center;">
@@ -188,14 +190,17 @@
 				// this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height)
 				// 多个连续空格只保留一个
 				let tempText = this.zgmc.replace(/(^\s*)|(\s*$)/g, ' ').replace(/ +/g, ' ')
+				tempText=tempText.replace(/\s/g, "")
 				console.log(tempText)
 				let {
-					fontSize,
 					letterSpacing
 				} = this
 				let textLen = tempText.length
 				this.ctx = uni.createCanvasContext("firstCanvas") // 使用画布创建上下文 图片
-				this.ctx.font = `500 ${fontSize}px Verdana`
+				// this.ctx.textAlign='left'
+				// this.ctx.textBaseline='middle'
+				this.ctx.font = `500 ${this.fontSize+4}px 黑体`
+				console.log(`500 ${this.fontSize+4}px 黑体`)
 				this.ctx.drawImage(this.imgpath, 0, 0, this.canvasWidth, this.canvasHeight)
 				// 如果绘制的文本总宽度并没有超过最大宽度，那么直接绘制
 				console.log(this.ctx.measureText(tempText))
@@ -240,7 +245,7 @@
 					}
 					strArray.forEach((str, index) => {
 						// 逐行绘制，绘制的 y 坐标当前行行数加上字体大小加上行高近似的模拟
-						this.handleDrawOneLineText(str, (index + 1) * (fontSize + this.lineHeight))
+						this.handleDrawOneLineText(str, (index + 1) * (this.fontSize + this.lineHeight))
 					})
 					// 微信不使用 canvas 2d
 					this.ctx.save(); //保存
@@ -248,6 +253,8 @@
 				}
 			},
 			handleDrawOneLineText(str, y) {
+				console.log(152,str)
+				str=str.replace(/\s/g, "")
 				let tempStr = ''
 				for (let i = 0, len = str.length; i < len; i++) {
 					// 逐字绘制，每行的y不变，单个字符的x是前面绘制文本的宽度加上每个字符的间距和
@@ -259,7 +266,7 @@
 					// this.ctx.fillStyle=gradient;
 					// this.ctx.setTextAlign('center') //文本水平居中
 					console.log(str[i], this.offsetx + i * this.letterSpacing + (this.ctx.measureText(tempStr).width) + (this.width / 2), y + this.offsety + this.textareaHeight + 16)
-					this.ctx.fillText(str[i], this.offsetx + i * this.letterSpacing + (this.ctx.measureText(tempStr).width), y + this.offsety + this.textareaHeight + 16)
+					this.ctx.fillText(str[i], this.offsetx + i * this.letterSpacing + (this.ctx.measureText(tempStr).width), y + this.offsety  + 16)
 					// this.ctx.setFillStyle('#fff') //文字颜色：默认黑色
 					tempStr += str[i]
 				}
@@ -289,13 +296,17 @@
 											uni.saveImageToPhotosAlbum({
 												filePath: tempFilePath,
 												success: (res4) => {
-													uni.showToast({
-														title: '保存成功,请在相册查看',
-														icon: 'none',
-														duration: 3000
-													})
-													uni.switchTab({
-														url:'/pages/index/index'
+													uni.showModal({
+														title:'温馨提示',
+														content:'保存成功,请在相册查看',
+														showCancel:false,
+														success: (response) => {
+															if(response.confirm){
+																uni.switchTab({
+																	url:'/pages/index/index'
+																})
+															}
+														}
 													})
 												},
 												fail: (err) => {
@@ -433,6 +444,7 @@
 					font-weight: 500;
 					border: 1px dashed #fff;
 					text-align: center;
+					box-sizing: border-box;
 					// word-break: break-all;
 				}
 			}

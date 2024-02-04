@@ -63,7 +63,7 @@
 				{
 					"path": "luckycard/luckycard",
 					"style": {
-						"navigationBarTitleText": "贺卡制作",
+						"navigationBarTitleText": "贺卡生图",
 						"enablePullDownRefresh": false
 					}
 				},
