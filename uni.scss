@@ -156,6 +156,9 @@ page{box-sizing: border-box;}
 		border-bottom: 1px solid #999;
 	}
 }
+button[type=primary]{
+	@include linearGradient(90deg,#4baffe,#1E83FF)
+}
 .button-hover[type=primary]{
 	color: #fff;
 	background-color: initial;

@@ -28,6 +28,7 @@ function requestFn(method,url,data,config){
 			const accountInfo = uni.getAccountInfoSync();
 			var baseUrl='https://www.fangwinwin.com.cn:30999/iinew-ui'
 			// var baseUrl='https://3415001g53.goho.co/iinew-ui'
+			//var baseUrl='http://192.168.1.2:8081/iinew-ui'
 			if(accountInfo.miniProgram.envVersion=='release'){
 				//小程序正式版
 				baseUrl = 'https://www.fangwinwin.com.cn/iinew-ui';
@@ -73,6 +74,7 @@ function requestFn(method,url,data,config){
 							}
 						}
 					})
+					reject()
 				}else{
 					if(!config.noLoad){
 						uni.hideLoading();
@@ -92,6 +94,7 @@ function requestFn(method,url,data,config){
 								}
 							}
 						})
+						reject()
 					}else if(res.data.content){
 						uni.showModal({
 							title:'提示',
@@ -99,6 +102,7 @@ function requestFn(method,url,data,config){
 							showCancel:false,
 							success: () => {}
 						})
+						reject()
 					}else if(res.data.message){
 						uni.showModal({
 							title:'提示',
@@ -106,6 +110,7 @@ function requestFn(method,url,data,config){
 							showCancel:false,
 							success: () => {}
 						})
+						reject()
 					}else{
 						uni.showModal({
 							title:'提示',
@@ -113,6 +118,7 @@ function requestFn(method,url,data,config){
 							showCancel:false,
 							success: () => {}
 						})
+						reject()
 					}
 				}
 			},
@@ -137,6 +143,7 @@ function requestFn(method,url,data,config){
 							duration:1500
 						})
 					}
+					reject()
 				}
 			},
 			complete: e => {}
@@ -155,6 +162,8 @@ export default {
 		return new Promise((resolve,reject)=>{
 			requestFn('POST',url,data,config).then(res=>{
 				resolve(res)
+			}).catch(err=>{
+				reject(err)
 			})
 		})
 	},
@@ -162,6 +171,8 @@ export default {
 		return new Promise((resolve,reject)=>{
 			requestFn('PUT',url,data,config).then(res=>{
 				resolve(res)
+			}).catch(err=>{
+				reject(err)
 			})
 		})
 	},
@@ -169,6 +180,8 @@ export default {
 		return new Promise((resolve,reject)=>{
 			requestFn('DELETE',url,data,config).then(res=>{
 				resolve(res)
+			}).catch(err=>{
+				reject(err)
 			})
 		})
 	},
@@ -183,6 +196,8 @@ export default {
 		return new Promise((resolve,reject)=>{
 			requestFn('GET',url,data,config).then(res=>{
 				resolve(res)
+			}).catch(err=>{
+				reject(err)
 			})
 		})
 	},

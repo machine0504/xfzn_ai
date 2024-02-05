@@ -602,12 +602,12 @@ export default {
 		},
 		goDishIdentification(){
 			uni.navigateTo({
-			  url: `/pages/subPackages/dishIdentification/index`,
+			  url: `/pages/subPackages/ai-Identification/index?ywdyxh=30010280&ywxlxh=30010113`,
 			})
 		},
 		goCoverQuilt(){
 			uni.navigateTo({
-			  url: `/pages/subPackages/coverQuilt/index`,
+			  url: `/pages/subPackages/ai-Identification/index?ywdyxh=30010280&ywxlxh=30010112`,
 			})
 		}
 	}

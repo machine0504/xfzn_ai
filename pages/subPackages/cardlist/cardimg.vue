@@ -1,5 +1,5 @@
 <template>
-	<view class="content">
+	<view class="content" v-if="isShow">
 		<image :src="imgurl" mode="aspectFit" style="width: 100%;height: 100vh;"></image>
 		<view class="btn">
 			<view class="wrap">
@@ -22,6 +22,7 @@
 	export default {
 		data() {
 			return {
+				isShow:false,
 				imgurl: '',
 				zgmc:''
 			}
@@ -37,9 +38,15 @@
 		},
 		async onLoad(option) {
 			await this.$onLaunched
-			this.imgurl = option.imgurl
-			console.log(this.imgurl)
-			this.zgmc=option.zgmc
+			//获取详情
+			await this.$http.post('/iinew/business/queryAiBusinessInfo',{ywbh:option.ywbh}).then(async res=>{
+				this.imgurl = res.zjlj;
+				this.zgmc = res.zgmc;
+				this.isShow = true;
+			})
+			// this.imgurl = option.imgurl
+			// console.log(this.imgurl)
+			// this.zgmc=option.zgmc
 		},
 		methods:{
 			canvasFn(){

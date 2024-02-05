@@ -101,22 +101,22 @@
 							<text class="uni-mt-2">我的订单</text>
 						</view>
 					</view>
-					<view class="services-item">
+					<!-- <view class="services-item">
 						<view class="item-view" @click="goCardList">
 							<view class="img com">
 								<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/wdzz.png" mode="scaleToFill"></image>
 							</view>
 							<text class="uni-mt-2">我的制作</text>
 						</view>
-					</view>
-					<!-- <view class="services-item">
+					</view> -->
+					<view class="services-item">
 						<view class="item-view" @click="goMyAssets">
 							<view class="img com">
 								<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/asstes.png" mode="scaleToFill"></image>
 							</view>
 							<text class="uni-mt-2">我的作品</text>
 						</view>
-					</view> -->
+					</view>
 <!-- 					<view class="services-item">
 						<view class="item-view" @click="goRecommendFn">
 							<view class="img com">

@@ -288,6 +288,12 @@
 						"navigationBarBackgroundColor": "#ffffff",
 						"navigationBarTextStyle": "black"
 					}
+				},{
+					"path" :"ai-Identification/index",
+					"style" : {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
 				}
 		]
 	}],
