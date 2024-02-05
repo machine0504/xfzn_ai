@@ -25,24 +25,51 @@
 
 		</view>
 		<view class='video-image'>
-			<view class='video-input-title'>上传视频内容图片</view>
-			<view class='video-input-file'>
-				<view class='video-input-file-add' @click='changefile'>
-					<view class='video-input-file-image'>
+			<view class='video-image-title'>上传视频内容图片</view>
+			<view class='video-image-file'>
+				<view class='video-image-file-add' @click='changefile'>
+					<view class='video-image-file-image'>
 						<image src="../../../static/add.jpg" mode="scaleToFill" style="width: 39rpx;height: 38rpx;">
 						</image>
 					</view>
-					<view class='video-input-file-text'>
+					<view class='video-image-file-text'>
 						点击上传参考图
 					</view>
 				</view>
 				<view v-for='(item,index) in imglist' :key='item.uuid' class='imgage-list-item'>
 					<view @click='deleteimage(index)' class='deleteimage'><uni-icons type="closeempty" size="16"
 							color="#ffffff" /></view>
-					<image :src="item.zjlj" mode="scaleToFill"></image>
+					<image @click='viewImage(index)' :src="item.zjlj" mode="scaleToFill"></image>
 				</view>
 
 
+			</view>
+		</view>
+		<view class='video-image'>
+			<view class='video-image-title'>
+				数字人物选择
+				<!-- <button class="save-btn" @click="viewNumberPeople">
+					放大
+				</button> -->
+			</view>
+			<view class='video-image-file'>
+				<view @click=changeImageIndex(0) :class="{'seletedImage':imageIndex==0}" class='video-image-file-add' >
+					<view class='video-shuzi-text'>
+						无
+					</view>
+				</view>
+				<view @click=changeImageIndex(2)  :class="{'seletedImage':imageIndex==2}"  class='imgage-list-item'>
+					<image src="../../../static/shuzi/chaner.png" mode="scaleToFill"></image>
+				</view>
+				<view @click=changeImageIndex(4)  :class="{'seletedImage':imageIndex==4}"  class='imgage-list-item'>
+					<image src="../../../static/shuzi/guanguan.png" mode="scaleToFill"></image>
+				</view>
+				<view @click=changeImageIndex(5)  :class="{'seletedImage':imageIndex==5}"  class='imgage-list-item'>
+					<image src="../../../static/shuzi/jiale.png" mode="scaleToFill"></image>
+				</view>
+				<view @click=changeImageIndex(3)  :class="{'seletedImage':imageIndex==3}"  class='imgage-list-item'>
+					<image src="../../../static/shuzi/xiaoyao.png" mode="scaleToFill"></image>
+				</view>
 			</view>
 		</view>
 		<view class='video-bottom-button'>
@@ -63,7 +90,8 @@
 				data: [],
 				strList: [{
 					str: ''
-				}]
+				}],
+				imageIndex:0,
 			}
 		},
 		async onLoad() {
@@ -74,6 +102,26 @@
 			})
 		},
 		methods: {
+			viewNumberPeople(){
+				uni.previewImage({
+				    urls: [
+						    '../../../static/shuzi/chaner.png',
+							'../../../static/shuzi/guanguan.png',
+							'../../../static/shuzi/jiale.png',
+							'../../../static/shuzi/xiaoyao.png',
+						],
+				    current: 0
+				})
+			},
+			viewImage(index){
+				uni.previewImage({
+				    urls: [this.imglist[index].zjlj],
+				    current: 0
+				})
+			},
+			changeImageIndex(index){
+				this.imageIndex = index
+			},
 			deleteimage(index) {
 
 				this.$http.get('/iinew/file/delete?wjxh=' + this.imglist[index].wjxh)
@@ -173,8 +221,12 @@
 						duration: -1,
 						resolution: [
 							720, 1280
-						]
+						],
+						digitalHumanId:''
 					}
+				}
+				if(this.imageIndex!=0){
+					data.config.digitalHumanId = this.imageIndex
 				}
 				this.strList.forEach(item => {
 					data.source.structs.push({
@@ -214,185 +266,208 @@
 </script>
 
 <style lang="scss" scoped>
-	.video-page {
-		background: #ffffff;
+.video-page {
+	background: #ffffff;
+	width: 100vw;
+	min-height: 100vh;
+	position: relative;
+	padding-bottom: 120rpx;
+	padding-top: 20rpx;
+
+	.video-title {
+		height: 90rpx;
 		width: 100vw;
-		min-height: 100vh;
-		position: relative;
-		padding-bottom: 120rpx;
-		padding-top: 20rpx;
+		display: flex;
+		align-items: center;
 
-		.video-title {
-			height: 90rpx;
-			width: 100vw;
-			display: flex;
-			align-items: center;
+		padding-left: 22rpx;
+		padding-right: 22rpx;
+		margin-top: 10rpx;
 
-			padding-left: 22rpx;
-			padding-right: 22rpx;
-			margin-top: 10rpx;
-
-			.video-title-btn {
-				width: 124rpx;
-				height: 49rpx;
-				background: #f2f2f2;
-				color: #333333;
-				border-radius: 20rpx;
-				font-size: 22rpx;
-				text-align: center;
-				line-height: 49rpx;
+		.video-title-btn {
+			width: 124rpx;
+			height: 49rpx;
+			background: #f2f2f2;
+			color: #333333;
+			border-radius: 20rpx;
+			font-size: 22rpx;
+			text-align: center;
+			line-height: 49rpx;
 
 
-			}
 		}
+	}
 
-		.video-input {
-			padding-left: 22rpx;
-			padding-right: 22rpx;
-			
+	.video-input {
+		padding-left: 22rpx;
+		padding-right: 22rpx;
+		
 
-			.video-input-title {
-				font-size: 22rpx;
-				color: #0b0b0b;
-				margin-top: 20rpx;
-			}
-
-			.video-input-info {
-				width: 100%;
-				position: relative;
-
-				textarea {
-					padding-left: 20rpx;
-					padding-right: 20rpx;
-					padding-top: 28rpx;
-					padding-bottom: 28rpx;
-					box-sizing: border-box;
-					height: 252rpx;
-					width: 100%;
-					background: #f5f6fa;
-					margin-top: 20rpx;
-					border-radius: 10rpx;
-					color: #000000;
-					font-size: 22rpx;
-				}
-
-				.video-input-icon {
-					position: absolute;
-					bottom: 28rpx;
-					right: 20rpx;
-					font-size: 20rpx;
-					height: 30rpx;
-					display: flex;
-					align-items: center;
-					color: #5b5b5b;
-					z-index: 10000;
-				}
-
-				.video-input-icon-text {
-					margin-left: 16rpx;
-					margin-right: 16rpx;
-				}
-			}
-		}
-
-		.video-bottom-button {
-			position: fixed;
-			bottom: 100rpx;
-			height: 80rpx;
-			padding-left: 60rpx;
-			padding-right: 60rpx;
-			width: 100%;
-			box-sizing: border-box;
-
-			button {
-				height: 100%;
-				width: 100%;
-				text-align: center;
-				background: #8974ff;
-				border-radius: 20rpx;
-				color: #ffffff;
-				font-size: 28rpx;
-				line-height: 80rpx;
-				letter-spacing: 2rpx;
-			}
-		}
-
-		.video-image {
-			padding-left: 22rpx;
-			padding-right: 22rpx;
+		.video-input-title {
+			font-size: 22rpx;
+			color: #0b0b0b;
 			margin-top: 20rpx;
+		}
 
-			.video-input-title {
-				font-size: 22rpx;
-				color: #0b0b0b;
-			}
+		.video-input-info {
+			width: 100%;
+			position: relative;
 
-			.video-input-file {
-				padding-top: 10rpx;
+			textarea {
+				padding-left: 20rpx;
+				padding-right: 20rpx;
+				padding-top: 28rpx;
 				padding-bottom: 28rpx;
+				box-sizing: border-box;
+				height: 252rpx;
 				width: 100%;
+				background: #f5f6fa;
 				margin-top: 20rpx;
 				border-radius: 10rpx;
 				color: #000000;
 				font-size: 22rpx;
+			}
+
+			.video-input-icon {
+				position: absolute;
+				bottom: 28rpx;
+				right: 20rpx;
+				font-size: 20rpx;
+				height: 30rpx;
 				display: flex;
-				flex-wrap: wrap;
+				align-items: center;
+				color: #5b5b5b;
+				z-index: 10000;
+			}
 
-				.imgage-list-item {
-					width: 200rpx;
-					height: 200rpx;
-					background: #f5f6fa;
-					margin-right: 10rpx;
-					margin-bottom: 10rpx;
-					position: relative;
-
-					image {
-						width: 100%;
-						height: 100%;
-					}
-
-				}
-
-				.video-input-file-add {
-					padding-top: 50rpx;
-					box-sizing: border-box;
-					width: 200rpx;
-					height: 200rpx;
-					background: #f5f6fa;
-					border-radius: 10rpx;
-					margin-right: 10rpx;
-
-
-					.video-input-file-image {
-						width: 100%;
-						height: 50rpx;
-						justify-content: center;
-						display: flex;
-						align-items: center;
-					}
-
-					.video-input-file-text {
-						color: #9a9a99;
-						font-size: 20rpx;
-						width: 100%;
-						text-align: center;
-						margin-top: 10rpx;
-					}
-				}
+			.video-input-icon-text {
+				margin-left: 16rpx;
+				margin-right: 16rpx;
 			}
 		}
 	}
 
-	.deleteimage {
-		width: 40rpx;
-		height: 40rpx;
-		background: #f56c6c;
-		border-radius: 50%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		position: absolute;
-		right: 0px;
-		z-index: 10000;
+	.video-bottom-button {
+		position: fixed;
+		bottom: 100rpx;
+		height: 80rpx;
+		padding-left: 60rpx;
+		padding-right: 60rpx;
+		width: 100%;
+		box-sizing: border-box;
+
+		button {
+			height: 100%;
+			width: 100%;
+			text-align: center;
+			background: #8974ff;
+			border-radius: 20rpx;
+			color: #ffffff;
+			font-size: 28rpx;
+			line-height: 80rpx;
+			letter-spacing: 2rpx;
+		}
 	}
+
+	.video-image {
+		padding-left: 22rpx;
+		padding-right: 22rpx;
+		margin-top: 20rpx;
+
+		.video-image-title {
+			font-size: 22rpx;
+			color: #0b0b0b;
+			display: flex;
+			justify-content: flex-start;
+			button{
+				width: 80rpx;
+				height: 36rpx;
+				background: #8974ff;
+				color:#ffffff;
+				font-size: 22rpx;
+				text-align: center;
+				line-height: 36rpx;
+				float: left;
+				margin-left: 10rpx;
+			}
+		}
+
+		.video-image-file {
+			padding-top: 10rpx;
+			padding-bottom: 28rpx;
+			width: 100%;
+			margin-top: 20rpx;
+			border-radius: 10rpx;
+			color: #000000;
+			font-size: 22rpx;
+			display: flex;
+			flex-wrap: wrap;
+
+			.imgage-list-item {
+				width: 200rpx;
+				height: 200rpx;
+				background: #f5f6fa;
+				margin-right: 10rpx;
+				margin-bottom: 10rpx;
+				position: relative;
+                box-sizing: border-box;
+				image {
+					width: 100%;
+					height: 100%;
+				}
+
+			}
+
+			.video-image-file-add {
+				padding-top: 50rpx;
+				box-sizing: border-box;
+				width: 200rpx;
+				height: 200rpx;
+				background: #f5f6fa;
+				border-radius: 10rpx;
+				margin-right: 10rpx;
+
+
+				.video-image-file-image {
+					width: 100%;
+					height: 50rpx;
+					justify-content: center;
+					display: flex;
+					align-items: center;
+				}
+  
+				.video-image-file-text {
+					color: #9a9a99;
+					font-size: 20rpx;
+					width: 100%;
+					text-align: center;
+					margin-top: 10rpx;
+				}
+			}
+		}
+	}
+}
+
+.deleteimage {
+	width: 40rpx;
+	height: 40rpx;
+	background: #f56c6c;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: absolute;
+	right: 0px;
+	z-index: 10000;
+}
+.video-shuzi-text{
+	color: #3e3e3e;
+	font-size: 40rpx;
+	width: 100%;
+	text-align: center;
+	margin-top: 10rpx;
+}
+.seletedImage{
+	border: 2px solid #8974ff;
+}
 </style>
