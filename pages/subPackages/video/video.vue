@@ -31,7 +31,8 @@
 						点击上传参考图
 					</view>
 				</view>
-				<view v-for='item in imglist' :key='item.uuid' class='imgage-list-item'>
+				<view v-for='(item,index) in imglist' :key='item.uuid' class='imgage-list-item'>
+					<view @click='deleteimage(index)' class='deleteimage'><uni-icons type="closeempty" size="16" color="#ffffff" /></view>
 					<image :src="item.zjlj" mode="scaleToFill" ></image>
 				</view>
 				
@@ -65,8 +66,13 @@
 			  })
 		},
 		methods: {
+			deleteimage(index){
+				
+				this.$http.get('/iinew/file/delete?wjxh='+this.imglist[index].wjxh)
+				this.imglist.splice(index,1)
+			},
 			addstr(){
-				this.strList.push({str:''})
+				this.imglist.push({str:''})
 			},
 			strdelete(index){
 				this.strList.splice(index,1)
@@ -149,8 +155,7 @@
 					        productType: "video",
 					        duration: -1,
 					        resolution: [
-					            1280,
-					            720
+					            720,1280
 					        ]
 					    }
 				}
@@ -304,6 +309,7 @@
 				background: #f5f6fa ;
 				margin-right: 10rpx;
 				margin-bottom: 10rpx;
+				position: relative;
 				image{
 					width: 100%;
 					height: 100%;
@@ -339,5 +345,16 @@
 	}
 }
 
-
+.deleteimage{
+	width: 40rpx;
+	height: 40rpx;
+	background: #f56c6c;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: absolute;
+	right: 0px;
+	z-index: 10000;
+}
 </style>

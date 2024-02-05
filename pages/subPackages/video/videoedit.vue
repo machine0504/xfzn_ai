@@ -5,8 +5,8 @@
                 <video class='video' id="myVideo" :src="videosrc"
                     @timeupdate='changeVideo' @error="videoErrorCallback"  ></video>
 				<view id="draggable-element" :style="{ left: boxleft + 'px' ,top:boxtop+'px'}"  v-if='showtext' class='text-box'>
-					<view class='text-content'> {{danmuValue}}
-					    <view class='down-icon' @touchstart="onTouchStart" @touchmove="onTouchMove" @touchend="onTouchEnd"><uni-icons type="circle-filled" size="16" color="#ffffff" /></view>
+					<view v-if='showtext' class='text-content'> {{danmuValue}}
+					    <view v-if='showtext' class='down-icon' @touchstart="onTouchStart" @touchmove="onTouchMove" @touchend="onTouchEnd"><uni-icons type="circle-filled" size="16" color="#ffffff" /></view>
 					</view>
 				   
 				</view>
@@ -14,7 +14,7 @@
             <!-- #ifndef MP-ALIPAY -->
             <view class=" input-box">
                 <input v-model="danmuValue" class="uni-input" type="text" placeholder="输入文本" />
-				<button @click="sendDanmu" >添加</button>
+				<button @click="strinfoshow" >添加</button>
 				<button  class='delete' @click="deleteSTR" type='warn' >删除</button>
                 
             </view>
@@ -99,7 +99,7 @@ export default {
 			this.danmuValue = ''
 			this.showtext = false
 		},
-        sendDanmu: function() {
+        strinfoshow: function() {
 			this.showtext = true
            
         },
@@ -119,7 +119,7 @@ export default {
             return '#' + rgb.join('')
         },
 		changeVideo(e){
-			this.showtext = true
+			
 			console.log(e)
 		},
 		
