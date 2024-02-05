@@ -81,7 +81,7 @@ export default {
 						ywxlxh:'30010114'
 					},
 					hasLoadDone:false,
-					viewPath:'',
+					viewPath:'/pages/subPackages/video/videoedit',
 					list:[]
 				},
 				{
@@ -159,6 +159,8 @@ export default {
 		},
 		viewFn(item){
 			if(item.zt==1){
+				console.log(this.tabIndex)
+				console.log(this.asstesData[this.tabIndex].viewPath)
 				uni.navigateTo({
 				  url: `${this.asstesData[this.tabIndex].viewPath}?ywbh=${item.ywbh}`,
 				})

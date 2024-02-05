@@ -4,19 +4,24 @@
 			<view class='video-title-btn'>贺卡成片</view>
 		</view>
 		<view class='video-input'>
-			<view class='video-input-title'>视频文本描述</view>
-			<view  class='video-input-info'>
-				<textarea  v-model='str' maxlength='200' placeholder-style="color:#5b5b5b;font-size:22rpx" placeholder="请输入视频描述" />
-				<view class='video-input-icon'>
-					<text >{{str.length }}/200</text>
-					<text  class='video-input-icon-text'>|</text>
-					<view @click="strdelete"><image   src="../../../static/laji.jpg" mode="scaleToFill" style="width: 23rpx;height: 22rpx;"></image></view>
-					
+			<button class="save-btn" @click="addstr">
+						<uni-icons type="plusempty" size="16" color="#ffffff" />添加台词段落
+			</button>
+			<view v-for="(item,index) in strList"  :key='item.str'>
+				<view class='video-input-title'>台词段落{{index+1}}</view>
+				<view  class='video-input-info'>
+					<textarea  v-model='item.str' maxlength='200' placeholder-style="color:#5b5b5b;font-size:22rpx" placeholder="请输入视频描述" />
+					<view class='video-input-icon'>
+						<text >{{item.str.length }}/200</text>
+						<text  class='video-input-icon-text'>|</text>
+						<view @click="strdelete(index)"><image   src="../../../static/laji.jpg" mode="scaleToFill" style="width: 23rpx;height: 22rpx;"></image></view>
+					</view>
 				</view>
 			</view>
+			
 		</view>
 		<view class='video-image'>
-			<view class='video-input-title'>上传视频参考图</view>
+			<view class='video-input-title'>上传视频内容图片</view>
 			<view class='video-input-file' >
 				<view class='video-input-file-add' @click='changefile'>
 					<view class='video-input-file-image'>
@@ -26,7 +31,9 @@
 						点击上传参考图
 					</view>
 				</view>
-				<view v-for='item in imglist' :key='item.uuid' class='imgage-list-item'></view>
+				<view v-for='item in imglist' :key='item.uuid' class='imgage-list-item'>
+					<image :src="item.zjlj" mode="scaleToFill" ></image>
+				</view>
 				
 				
 			</view>
@@ -44,7 +51,12 @@
 				stringlength:0,
 				str:'',
 				imglist:[],
-				fileinfo:[]
+				fileinfo:[],
+				ywbh:'',
+				data:[],
+				strList:[{
+					str:''
+				}]
 			}
 		},
 		async onLoad() {
@@ -53,24 +65,29 @@
 			  })
 		},
 		methods: {
-			strdelete(){
-				this.str = ''
+			addstr(){
+				this.strList.push({str:''})
 			},
-			
+			strdelete(index){
+				this.strList.splice(index,1)
+			},
+			async fileinfoUpload(data){
+				let res = await this.$http.post('/iinew/file/uploadAndCreateHd',{ywbh:this.ywbh,suffix: "jpeg",imgdata:data,ywdyxh:"30010280",ywxlxh:'30010114',wjmc:this.fileinfo[0].wjmc})
+				this.ywbh = res.ywbh
+				this.imglist.push(res)
+			},
 			changefile(){
 				let that = this
 				uni.chooseImage({
 					sourceType: ['album', 'camera'], //从相册、相机
 					success: (chooseImageRes) => {
-						console.log(chooseImageRes)
 						const tempFilePaths = chooseImageRes.tempFilePaths;
 						uni.getFileSystemManager().readFile({
 							filePath: tempFilePaths[0],
 							encoding: 'base64',
 							success: (base64Res) => {
-								let imgbase64 = 'data:image/jpeg;base64,' + base64Res.data;
-								console.log('图片的Base64:', this.imgbase64);
-								that.$http.post('/iinew/file/uploadAndCreateHd',{imgdata:imgbase64,ywdyxh:"30010114",ywxlxh:'30010280',wjmc:this.fileinfo[0].wjmc})
+								let imgbase64 =  base64Res.data;
+								that.fileinfoUpload(imgbase64)
 							},
 							fail: (err) => {
 								uni.showToast({
@@ -85,20 +102,88 @@
 				});
 				
 			},
-			select(e){
-				console.log(e)
-			},
+			
 			createVideo(){
-				uni.redirectTo({
-					url:'/pages/subPackages/video/videoedit'
+				// uni.navigateTo({
+				// 	url:'/pages/subPackages/video/videoedit'
+				// })
+				// return false
+				let isstr = true
+				let errorinfo
+				this.strList.forEach((item,index)=>{
+					if(item.str.length<20){
+						isstr = false
+						
+					}
 				})
-				if(this.str.length == 0 ){
-					uni.showToast({
-						title:'请先填写视频文本描述!',
-						icon:'error',
-						duration:3000
+				if(!isstr ){
+					uni.showModal({
+						title:'提示',
+						content:'每段台词文本需大于二十个字!',
+						showCancel:false,
+						success: (response1) => {
+							
+						}
 					})
+					return false
 				}
+				if(this.imglist.lenght<1){
+					uni.showModal({
+						title:'提示',
+						content:'需要至少一张图片!',
+						showCancel:false,
+						success: (response1) => {
+							
+						}
+					})
+					return false
+				}
+				let data = {
+					ywbh:this.ywbh,
+					ywdyxh:30010280,
+					ywxlxh:'30010114',
+					source:{
+					 structs:[]	
+					},
+					config: {
+					        productType: "video",
+					        duration: -1,
+					        resolution: [
+					            1280,
+					            720
+					        ]
+					    }
+				}
+				this.strList.forEach(item=>{
+					data.source.structs.push({
+						type: "text",
+						text: item.str
+					})
+				})
+				this.imglist.forEach(item=>{
+					data.source.structs.push({
+						type: "image",
+						mediaSource: {
+						    type: 3,
+						    url: item.zjlj
+						}
+					})
+				})
+				this.$http.post('/business/toVideo/createByTextImg',{...data}).then(res=>{
+					uni.showModal({
+						title:'提示',
+						content:'视频正在生成中,请稍等一分钟再查看',
+						showCancel:false,
+						success: (response1) => {
+							if(response1.confirm){
+								uni.redirectTo({
+									url:'/pages/subPackages/myAssets/index'
+								})
+							}
+						}
+					})
+				})
+				
 			}
 		}
 	}
@@ -107,9 +192,10 @@
 <style lang="scss" scoped>
 .video-page{
 	background: #ffffff;
-	height: 100vh;
 	width: 100vw;
+	min-height: 100vh;
 	position: relative;
+	padding-bottom: 120rpx;
 	.video-title{
 		height: 90rpx;
 		width: 100vw;
@@ -118,6 +204,7 @@
 		 box-shadow: 0px -5px 10px rgba(0, 0, 0, 0.3);
 		 padding-left: 22rpx;
 		 padding-right: 22rpx;
+		 margin-top: 10rpx;
 		.video-title-btn{
 			width: 124rpx;
 			height: 49rpx;
@@ -174,8 +261,8 @@
 		}
 	}
     .video-bottom-button{
-		 position: absolute;
-		 bottom: 245rpx;
+		 position: fixed;
+		 bottom: 100rpx;
 		 height: 80rpx;
 		 padding-left: 60rpx;
 		 padding-right: 60rpx;
@@ -217,6 +304,10 @@
 				background: #f5f6fa ;
 				margin-right: 10rpx;
 				margin-bottom: 10rpx;
+				image{
+					width: 100%;
+					height: 100%;
+				}
 				
 			}
 			.video-input-file-add{
