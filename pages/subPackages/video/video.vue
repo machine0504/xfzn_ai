@@ -1,42 +1,48 @@
 <template>
 	<view class='video-page'>
-		<view class='video-title'>
+		<!-- <view class='video-title'>
 			<view class='video-title-btn'>贺卡成片</view>
-		</view>
+		</view> -->
 		<view class='video-input'>
 			<button class="save-btn" @click="addstr">
-						<uni-icons type="plusempty" size="16" color="#ffffff" />添加台词段落
+				<uni-icons type="plusempty" size="16" color="#ffffff" />添加台词段落
 			</button>
-			<view v-for="(item,index) in strList"  :key='item.str'>
+			<view v-for="(item,index) in strList" :key='item.str'>
 				<view class='video-input-title'>台词段落{{index+1}}</view>
-				<view  class='video-input-info'>
-					<textarea  v-model='item.str' maxlength='200' placeholder-style="color:#5b5b5b;font-size:22rpx" placeholder="请输入视频描述" />
+				<view class='video-input-info'>
+					<textarea v-model='item.str' maxlength='200' placeholder-style="color:#5b5b5b;font-size:22rpx"
+						placeholder="请输入视频描述" />
 					<view class='video-input-icon'>
-						<text >{{item.str.length }}/200</text>
-						<text  class='video-input-icon-text'>|</text>
-						<view @click="strdelete(index)"><image   src="../../../static/laji.jpg" mode="scaleToFill" style="width: 23rpx;height: 22rpx;"></image></view>
+						<text>{{item.str.length }}/200</text>
+						<text class='video-input-icon-text'>|</text>
+						<view @click="strdelete(index)">
+							<image src="../../../static/laji.jpg" mode="scaleToFill"
+								style="width: 23rpx;height: 22rpx;"></image>
+						</view>
 					</view>
 				</view>
 			</view>
-			
+
 		</view>
 		<view class='video-image'>
 			<view class='video-input-title'>上传视频内容图片</view>
-			<view class='video-input-file' >
+			<view class='video-input-file'>
 				<view class='video-input-file-add' @click='changefile'>
 					<view class='video-input-file-image'>
-						<image src="../../../static/add.jpg" mode="scaleToFill" style="width: 39rpx;height: 38rpx;"></image>
+						<image src="../../../static/add.jpg" mode="scaleToFill" style="width: 39rpx;height: 38rpx;">
+						</image>
 					</view>
 					<view class='video-input-file-text'>
 						点击上传参考图
 					</view>
 				</view>
 				<view v-for='(item,index) in imglist' :key='item.uuid' class='imgage-list-item'>
-					<view @click='deleteimage(index)' class='deleteimage'><uni-icons type="closeempty" size="16" color="#ffffff" /></view>
-					<image :src="item.zjlj" mode="scaleToFill" ></image>
+					<view @click='deleteimage(index)' class='deleteimage'><uni-icons type="closeempty" size="16"
+							color="#ffffff" /></view>
+					<image :src="item.zjlj" mode="scaleToFill"></image>
 				</view>
-				
-				
+
+
 			</view>
 		</view>
 		<view class='video-bottom-button'>
@@ -49,40 +55,51 @@
 	export default {
 		data() {
 			return {
-				stringlength:0,
-				str:'',
-				imglist:[],
-				fileinfo:[],
-				ywbh:'',
-				data:[],
-				strList:[{
-					str:''
+				stringlength: 0,
+				str: '',
+				imglist: [],
+				fileinfo: [],
+				ywbh: '',
+				data: [],
+				strList: [{
+					str: ''
 				}]
 			}
 		},
 		async onLoad() {
-			  this.$http.post('/iinew/file/getZjlbByYwdyxh',{ywdyxh:"30010114"}).then(res=>{
-				  this.fileinfo = res
-			  })
+			this.$http.post('/iinew/file/getZjlbByYwdyxh', {
+				ywdyxh: "30010114"
+			}).then(res => {
+				this.fileinfo = res
+			})
 		},
 		methods: {
-			deleteimage(index){
-				
-				this.$http.get('/iinew/file/delete?wjxh='+this.imglist[index].wjxh)
-				this.imglist.splice(index,1)
+			deleteimage(index) {
+
+				this.$http.get('/iinew/file/delete?wjxh=' + this.imglist[index].wjxh)
+				this.imglist.splice(index, 1)
 			},
-			addstr(){
-				this.imglist.push({str:''})
+			addstr() {
+				this.strList.push({
+					str: ''
+				})
 			},
-			strdelete(index){
-				this.strList.splice(index,1)
+			strdelete(index) {
+				this.strList.splice(index, 1)
 			},
-			async fileinfoUpload(data){
-				let res = await this.$http.post('/iinew/file/uploadAndCreateHd',{ywbh:this.ywbh,suffix: "jpeg",imgdata:data,ywdyxh:"30010280",ywxlxh:'30010114',wjmc:this.fileinfo[0].wjmc})
+			async fileinfoUpload(data) {
+				let res = await this.$http.post('/iinew/file/uploadAndCreateHd', {
+					ywbh: this.ywbh,
+					suffix: "jpeg",
+					imgdata: data,
+					ywdyxh: "30010280",
+					ywxlxh: '30010114',
+					wjmc: this.fileinfo[0].wjmc
+				})
 				this.ywbh = res.ywbh
 				this.imglist.push(res)
 			},
-			changefile(){
+			changefile() {
 				let that = this
 				uni.chooseImage({
 					sourceType: ['album', 'camera'], //从相册、相机
@@ -92,7 +109,7 @@
 							filePath: tempFilePaths[0],
 							encoding: 'base64',
 							success: (base64Res) => {
-								let imgbase64 =  base64Res.data;
+								let imgbase64 = base64Res.data;
 								that.fileinfoUpload(imgbase64)
 							},
 							fail: (err) => {
@@ -103,258 +120,279 @@
 								})
 							},
 						})
-					
+
 					}
 				});
-				
+
 			},
-			
-			createVideo(){
+
+			createVideo() {
 				// uni.navigateTo({
 				// 	url:'/pages/subPackages/video/videoedit'
 				// })
 				// return false
 				let isstr = true
 				let errorinfo
-				this.strList.forEach((item,index)=>{
-					if(item.str.length<20){
+				this.strList.forEach((item, index) => {
+					if (item.str.length < 20) {
 						isstr = false
-						
+
 					}
 				})
-				if(!isstr ){
+				if (!isstr) {
 					uni.showModal({
-						title:'提示',
-						content:'每段台词文本需大于二十个字!',
-						showCancel:false,
+						title: '提示',
+						content: '每段台词文本需大于二十个字!',
+						showCancel: false,
 						success: (response1) => {
-							
+
 						}
 					})
 					return false
 				}
-				if(this.imglist.lenght<1){
+				if (this.imglist.lenght < 1) {
 					uni.showModal({
-						title:'提示',
-						content:'需要至少一张图片!',
-						showCancel:false,
+						title: '提示',
+						content: '需要至少一张图片!',
+						showCancel: false,
 						success: (response1) => {
-							
+
 						}
 					})
 					return false
 				}
 				let data = {
-					ywbh:this.ywbh,
-					ywdyxh:30010280,
-					ywxlxh:'30010114',
-					source:{
-					 structs:[]	
+					ywbh: this.ywbh,
+					ywdyxh: 30010280,
+					ywxlxh: '30010114',
+					source: {
+						structs: []
 					},
 					config: {
-					        productType: "video",
-					        duration: -1,
-					        resolution: [
-					            720,1280
-					        ]
-					    }
+						productType: "video",
+						duration: -1,
+						resolution: [
+							720, 1280
+						]
+					}
 				}
-				this.strList.forEach(item=>{
+				this.strList.forEach(item => {
 					data.source.structs.push({
 						type: "text",
 						text: item.str
 					})
 				})
-				this.imglist.forEach(item=>{
+				this.imglist.forEach(item => {
 					data.source.structs.push({
 						type: "image",
 						mediaSource: {
-						    type: 3,
-						    url: item.zjlj
+							type: 3,
+							url: item.zjlj
 						}
 					})
 				})
-				this.$http.post('/business/toVideo/createByTextImg',{...data}).then(res=>{
+				this.$http.post('/business/toVideo/createByTextImg', {
+					...data
+				}).then(res => {
 					uni.showModal({
-						title:'提示',
-						content:'视频正在生成中,请稍等一分钟再查看',
-						showCancel:false,
+						title: '提示',
+						content: '视频正在生成中,请稍等一分钟再查看',
+						showCancel: false,
 						success: (response1) => {
-							if(response1.confirm){
+							if (response1.confirm) {
 								uni.redirectTo({
-									url:'/pages/subPackages/myAssets/index'
+									url: '/pages/subPackages/myAssets/index'
 								})
 							}
 						}
 					})
 				})
-				
+
 			}
 		}
 	}
 </script>
 
 <style lang="scss" scoped>
-.video-page{
-	background: #ffffff;
-	width: 100vw;
-	min-height: 100vh;
-	position: relative;
-	padding-bottom: 120rpx;
-	.video-title{
-		height: 90rpx;
+	.video-page {
+		background: #ffffff;
 		width: 100vw;
-		display: flex;
-		align-items: center;
-		 box-shadow: 0px -5px 10px rgba(0, 0, 0, 0.3);
-		 padding-left: 22rpx;
-		 padding-right: 22rpx;
-		 margin-top: 10rpx;
-		.video-title-btn{
-			width: 124rpx;
-			height: 49rpx;
-			background: #f2f2f2;
-			color: #333333;
-			border-radius: 20rpx;
-			font-size: 22rpx;
-			text-align: center;
-			line-height: 49rpx;
-		
+		min-height: 100vh;
+		position: relative;
+		padding-bottom: 120rpx;
+		padding-top: 20rpx;
+
+		.video-title {
+			height: 90rpx;
+			width: 100vw;
+			display: flex;
+			align-items: center;
+
+			padding-left: 22rpx;
+			padding-right: 22rpx;
+			margin-top: 10rpx;
+
+			.video-title-btn {
+				width: 124rpx;
+				height: 49rpx;
+				background: #f2f2f2;
+				color: #333333;
+				border-radius: 20rpx;
+				font-size: 22rpx;
+				text-align: center;
+				line-height: 49rpx;
+
+
+			}
+		}
+
+		.video-input {
+			padding-left: 22rpx;
+			padding-right: 22rpx;
 			
-		}
-	}
-	.video-input{
-		padding-left: 22rpx;
-		padding-right: 22rpx;
-		margin-top: 20rpx;
-		.video-input-title{
-			font-size:22rpx;
-			color: #0b0b0b;
-		}
-		.video-input-info{
-			width: 100%;
-			position: relative;
-			textarea{
-				padding-left: 20rpx;
-				padding-right: 20rpx;
-				padding-top: 28rpx;
-				padding-bottom: 28rpx;
-				box-sizing: border-box;
-				height: 252rpx;
+
+			.video-input-title {
+				font-size: 22rpx;
+				color: #0b0b0b;
+				margin-top: 20rpx;
+			}
+
+			.video-input-info {
 				width: 100%;
-				background: #f5f6fa;
+				position: relative;
+
+				textarea {
+					padding-left: 20rpx;
+					padding-right: 20rpx;
+					padding-top: 28rpx;
+					padding-bottom: 28rpx;
+					box-sizing: border-box;
+					height: 252rpx;
+					width: 100%;
+					background: #f5f6fa;
+					margin-top: 20rpx;
+					border-radius: 10rpx;
+					color: #000000;
+					font-size: 22rpx;
+				}
+
+				.video-input-icon {
+					position: absolute;
+					bottom: 28rpx;
+					right: 20rpx;
+					font-size: 20rpx;
+					height: 30rpx;
+					display: flex;
+					align-items: center;
+					color: #5b5b5b;
+					z-index: 10000;
+				}
+
+				.video-input-icon-text {
+					margin-left: 16rpx;
+					margin-right: 16rpx;
+				}
+			}
+		}
+
+		.video-bottom-button {
+			position: fixed;
+			bottom: 100rpx;
+			height: 80rpx;
+			padding-left: 60rpx;
+			padding-right: 60rpx;
+			width: 100%;
+			box-sizing: border-box;
+
+			button {
+				height: 100%;
+				width: 100%;
+				text-align: center;
+				background: #8974ff;
+				border-radius: 20rpx;
+				color: #ffffff;
+				font-size: 28rpx;
+				line-height: 80rpx;
+				letter-spacing: 2rpx;
+			}
+		}
+
+		.video-image {
+			padding-left: 22rpx;
+			padding-right: 22rpx;
+			margin-top: 20rpx;
+
+			.video-input-title {
+				font-size: 22rpx;
+				color: #0b0b0b;
+			}
+
+			.video-input-file {
+				padding-top: 10rpx;
+				padding-bottom: 28rpx;
+				width: 100%;
 				margin-top: 20rpx;
 				border-radius: 10rpx;
 				color: #000000;
 				font-size: 22rpx;
-			}
-			.video-input-icon{
-				position: absolute;
-				bottom: 28rpx;
-				right: 20rpx;
-				font-size: 20rpx;
-				height: 30rpx;
 				display: flex;
-				align-items: center;
-				color: #5b5b5b;
-				z-index: 10000;
-			}
-			.video-input-icon-text{
-				margin-left: 16rpx;
-				margin-right: 16rpx;
-			}
-		}
-	}
-    .video-bottom-button{
-		 position: fixed;
-		 bottom: 100rpx;
-		 height: 80rpx;
-		 padding-left: 60rpx;
-		 padding-right: 60rpx;
-		 width: 100%;
-		 box-sizing: border-box;
-		 button{
-			height: 100%;
-			 width: 100%;
-			 text-align: center;
-			 background: #8974ff;
-			 border-radius: 20rpx;
-			 color:#ffffff;
-			 font-size: 28rpx;
-			 line-height: 80rpx;
-			 letter-spacing: 2rpx;
-		 }
-	 }
-    .video-image{
-		padding-left: 22rpx;
-		padding-right: 22rpx;
-		margin-top: 20rpx;
-		.video-input-title{
-			font-size:22rpx;
-			color: #0b0b0b;
-		}
-		.video-input-file{
-			padding-top: 10rpx;
-			padding-bottom: 28rpx;
-			width: 100%;
-			margin-top: 20rpx;
-			border-radius: 10rpx;
-			color: #000000;
-			font-size: 22rpx;
-			display: flex;
-			flex-wrap: wrap;
-			.imgage-list-item{
-				width: 200rpx;
-				height: 200rpx;
-				background: #f5f6fa ;
-				margin-right: 10rpx;
-				margin-bottom: 10rpx;
-				position: relative;
-				image{
-					width: 100%;
-					height: 100%;
-				}
-				
-			}
-			.video-input-file-add{
-				padding-top: 50rpx;
-				box-sizing: border-box;
-				width: 200rpx;
-				height: 200rpx;
-				background: #f5f6fa ;
-				border-radius: 10rpx;
-				margin-right: 10rpx;
-				
-				
-				.video-input-file-image{
-					width: 100%;
-					height:50rpx;
-					justify-content: center;
-					display: flex;
-					align-items: center;
-				}
-				.video-input-file-text{
-					color: #9a9a99;
-					font-size: 20rpx;
-					width: 100%;
-					text-align: center;
-					margin-top: 10rpx;
-				}
-			}
-		}
-	}
-}
+				flex-wrap: wrap;
 
-.deleteimage{
-	width: 40rpx;
-	height: 40rpx;
-	background: #f56c6c;
-	border-radius: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	position: absolute;
-	right: 0px;
-	z-index: 10000;
-}
+				.imgage-list-item {
+					width: 200rpx;
+					height: 200rpx;
+					background: #f5f6fa;
+					margin-right: 10rpx;
+					margin-bottom: 10rpx;
+					position: relative;
+
+					image {
+						width: 100%;
+						height: 100%;
+					}
+
+				}
+
+				.video-input-file-add {
+					padding-top: 50rpx;
+					box-sizing: border-box;
+					width: 200rpx;
+					height: 200rpx;
+					background: #f5f6fa;
+					border-radius: 10rpx;
+					margin-right: 10rpx;
+
+
+					.video-input-file-image {
+						width: 100%;
+						height: 50rpx;
+						justify-content: center;
+						display: flex;
+						align-items: center;
+					}
+
+					.video-input-file-text {
+						color: #9a9a99;
+						font-size: 20rpx;
+						width: 100%;
+						text-align: center;
+						margin-top: 10rpx;
+					}
+				}
+			}
+		}
+	}
+
+	.deleteimage {
+		width: 40rpx;
+		height: 40rpx;
+		background: #f56c6c;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		position: absolute;
+		right: 0px;
+		z-index: 10000;
+	}
 </style>
