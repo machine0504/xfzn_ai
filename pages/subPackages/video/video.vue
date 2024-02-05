@@ -59,16 +59,16 @@
 					</view>
 				</view>
 				<view @click=changeImageIndex(2)  :class="{'seletedImage':imageIndex==2}"  class='imgage-list-item'>
-					<image src="../../../static/shuzi/chaner.png" mode="scaleToFill"></image>
+					<image src="../../../static/shuzi/chaner.jpg" mode="scaleToFill"></image>
 				</view>
 				<view @click=changeImageIndex(4)  :class="{'seletedImage':imageIndex==4}"  class='imgage-list-item'>
-					<image src="../../../static/shuzi/guanguan.png" mode="scaleToFill"></image>
+					<image src="../../../static/shuzi/guanguan.jpg" mode="scaleToFill"></image>
 				</view>
 				<view @click=changeImageIndex(5)  :class="{'seletedImage':imageIndex==5}"  class='imgage-list-item'>
-					<image src="../../../static/shuzi/jiale.png" mode="scaleToFill"></image>
+					<image src="../../../static/shuzi/jiale.jpg" mode="scaleToFill"></image>
 				</view>
 				<view @click=changeImageIndex(3)  :class="{'seletedImage':imageIndex==3}"  class='imgage-list-item'>
-					<image src="../../../static/shuzi/xiaoyao.png" mode="scaleToFill"></image>
+					<image src="../../../static/shuzi/xiaoyao.jpg" mode="scaleToFill"></image>
 				</view>
 			</view>
 		</view>
