@@ -383,7 +383,7 @@
 										success: (response1) => {
 											if(response1.confirm){
 												uni.redirectTo({
-													url:'/pages/subPackages/cardlist/cardlist'
+													url:'/pages/subPackages/myAssets/index'
 												})
 											}
 										}
@@ -429,7 +429,7 @@
 								success: (response1) => {
 									if(response1.confirm){
 										uni.redirectTo({
-											url:'/pages/subPackages/cardlist/cardlist'
+											url:'/pages/subPackages/myAssets/index'
 										})
 									}
 								}
