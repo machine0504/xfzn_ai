@@ -23,7 +23,7 @@
 			</uni-section>
 		</view>
 		<button class="fww-btn-primary" type="primary" @click="submit" style="width: 80%;margin-left: 10%;">开始制作</button> -->
-		<template v-if="textCard">
+		<template>
 			<view
 				class="web-quesition-answer"
 				:style="{ 'margin-bottom': index + 1 == web_select.length ? question_answer_bottom + 'px' : '8px' }"
@@ -53,8 +53,8 @@
 						</uni-file-picker>
 					</view>
 				</view>
-				<button v-if="item.type=='submit'" class="fww-btn-primary" type="primary" @click="submit" style="width: 80%;margin-left: 10%;margin-top: 36px;">开始制作</button>
-				<button v-if="item.type=='submit'" type="warn" @click="cxFn" style="width: 80%;margin-left: 10%;margin-top: 18px;">重新制作</button>
+				<button v-if="item.type=='submit'" @click="submit" style="width: 80%;margin-left: 10%;margin-top: 36px;background-color: #4baffe;color: #fff;">开始制作</button>
+				<button v-if="item.type=='submit'" @click="cxFn" style="width: 80%;margin-left: 10%;margin-top: 18px;background-color: #dd524d ;color: #fff;margin-bottom: 18px;">重新制作</button>
 			</view>
 		</template>
 		<view class="bottom" v-if="inputShow">
@@ -77,16 +77,16 @@
 			return {
 				inputShow:true,
 				question_answer_bottom: 56,
-				web_select:[],
+				web_select:[{
+					answer:'欢迎你!'
+				},{
+					answer:'请在下方对所想生成的贺卡做一个简短描述,我们将通过AI为您制作精美贺卡!'
+				}],
 				input_style:{
 					backgroundColor:'#fff'
 				},
 				// tagList:['中国风','卡通画','古风','未来主义','概念艺术','赛博朋克','水彩画','动漫风','二次元'],
 				tagList: [
-					{
-						value: false,
-						text: "古风"
-					},
 					{
 						value: false,
 						text: "中国风"
@@ -106,6 +106,10 @@
 					{
 						value: false,
 						text: "二次元"
+					},
+					{
+						value: false,
+						text: "古风"
 					},
 					{
 						value: false,
@@ -140,7 +144,8 @@
 				// ywbh:'',
 				ywdyxh:'',
 				ywxlxh:'',
-				image:''
+				image:'',
+				firstClickTag:true
 			};
 		},
 		onLoad(option) {
@@ -160,15 +165,16 @@
 				this.textCard=''
 				this.inputShow=true
 				this.image=''
-				this.web_select=[]
+				this.web_select=[{
+					answer:'欢迎你!'
+				},{
+					answer:'请在下方对所想生成的贺卡做一个简短描述,我们将通过AI为您制作精美贺卡!'
+				}]
 				this.tempFilePaths=''
 				this.width_height='360x640'
 				this.styleCard='中国风'
+				this.firstClickTag=true
 				this.tagList=[
-					{
-						value: false,
-						text: "古风"
-					},
 					{
 						value: false,
 						text: "中国风"
@@ -188,6 +194,10 @@
 					{
 						value: false,
 						text: "二次元"
+					},
+					{
+						value: false,
+						text: "古风"
 					},
 					{
 						value: false,
@@ -222,37 +232,43 @@
 						v.value=false
 					}
 				})
-				uni.showLoading({
-					title:'正在计算'
-				})
-				uni.getSystemInfo({
-					success: (res)=> {
-						let width=res.windowWidth
-						let height=res.windowHeight
-						//优先满足短边展示出来
-						let closest=this.findClosestValue(this.widthArr,width)
-						console.log(closest)
-						this.widthAndheight.forEach(v=>{
-							var widthFn=this.imgFn(v.value).width
-							if(widthFn==closest){
-								this.width_height=v.value
+				if(this.firstClickTag){
+					this.firstClickTag=false
+					uni.showLoading({
+						title:'正在计算'
+					})
+					let timer=setTimeout(()=>{
+						clearTimeout(timer)
+						uni.getSystemInfo({
+							success: (res)=> {
+								let width=res.windowWidth
+								let height=res.windowHeight
+								//优先满足短边展示出来
+								let closest=this.findClosestValue(this.widthArr,width)
+								console.log(closest)
+								this.widthAndheight.forEach(v=>{
+									var widthFn=this.imgFn(v.value).width
+									if(widthFn==closest){
+										this.width_height=v.value
+									}
+								})
+								this.web_select.push({
+									answer:`已根据您的手机屏幕计算出最佳贺卡展示效果(${this.width_height})`
+								})
+								this.web_select.push({
+									answer:`请上传参考图(非必传)`,
+									type:'upload'
+								})
+								this.web_select.push({
+									answer:`确定信息无误,请点击开始制作`,
+									type:'submit'
+								})
+								uni.hideLoading()
+								this.$forceUpdate()
 							}
 						})
-						this.web_select.push({
-							answer:`已根据您的手机屏幕计算出最佳贺卡展示效果(${this.width_height})`
-						})
-						this.web_select.push({
-							answer:`请上传参考图(非必传)`,
-							type:'upload'
-						})
-						this.web_select.push({
-							answer:`确定信息无误,请点击立即制作`,
-							type:'submit'
-						})
-						uni.hideLoading()
-						this.$forceUpdate()
-					}
-				})
+					},2000)
+				}
 			},
 			sendText(){
 				// this.textCard=this.regTextFn(this.textCard)
@@ -461,7 +477,7 @@
 		background-color: #eeeeee;
 		min-height: 100vh;
 		.web-quesition-answer {
-			margin-top: 16px;
+			padding-top: 16px;
 			// margin-bottom: 56px;
 			.web-quesition {
 				display: flex;
@@ -547,6 +563,7 @@
 					line-height: 80px;
 					color: #fff;
 					background-color: #4baffe;
+					border: 5px;
 				}
 			}
 		}
