@@ -222,11 +222,11 @@
 						resolution: [
 							720, 1280
 						],
-						digitalHumanId:''
+						
 					}
 				}
-				if(this.imageIndex!=0){
-					data.config.digitalHumanId = this.imageIndex
+				if(this.imageIndex!=0||this.imageIndex!='0'){
+					 data.config.digitalHumanId  = this.imageIndex
 				}
 				this.strList.forEach(item => {
 					data.source.structs.push({
