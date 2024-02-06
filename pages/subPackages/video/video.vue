@@ -59,16 +59,16 @@
 					</view>
 				</view>
 				<view @click=changeImageIndex(2)  :class="{'seletedImage':imageIndex==2}"  class='imgage-list-item-people'>
-					<image src="../../../static/shuzi/chaner.webp" mode="scaleToFill"></image>
+					<image src="../../../static/shuzi/chaner.jpeg" mode="scaleToFill"></image>
 				</view>
 				<view @click=changeImageIndex(4)  :class="{'seletedImage':imageIndex==4}"  class='imgage-list-item-people'>
-					<image src="../../../static/shuzi/guanguan.webp" mode="scaleToFill"></image>
+					<image src="../../../static/shuzi/guanguan.jpeg" mode="scaleToFill"></image>
 				</view>
 				<view @click=changeImageIndex(5)  :class="{'seletedImage':imageIndex==5}"  class='imgage-list-item-people'>
-					<image src="../../../static/shuzi/jiale.webp" mode="scaleToFill"></image>
+					<image src="../../../static/shuzi/jiale.jpeg" mode="scaleToFill"></image>
 				</view>
 				<view @click=changeImageIndex(3)  :class="{'seletedImage':imageIndex==3}"  class='imgage-list-item-people'>
-					<image src="../../../static/shuzi/xiaoyao.webp" mode="scaleToFill"></image>
+					<image src="../../../static/shuzi/xiaoyao.jpeg" mode="scaleToFill"></image>
 				</view>
 			</view>
 		</view>
@@ -222,11 +222,11 @@
 						resolution: [
 							720, 1280
 						],
-						digitalHumanId:''
+						
 					}
 				}
-				if(this.imageIndex!=0){
-					data.config.digitalHumanId = this.imageIndex
+				if(this.imageIndex!=0||this.imageIndex!='0'){
+					 data.config.digitalHumanId  = this.imageIndex
 				}
 				this.strList.forEach(item => {
 					data.source.structs.push({
