@@ -53,22 +53,22 @@
 				</button> -->
 			</view>
 			<view class='video-image-file'>
-				<view @click=changeImageIndex(0) :class="{'seletedImage':imageIndex==0}" class='video-image-file-add' >
+				<view @click=changeImageIndex(0) :class="{'seletedImage':imageIndex==0}" class='video-image-file-add-people' >
 					<view class='video-shuzi-text'>
 						无
 					</view>
 				</view>
-				<view @click=changeImageIndex(2)  :class="{'seletedImage':imageIndex==2}"  class='imgage-list-item'>
-					<image src="../../../static/shuzi/chaner.jpg" mode="scaleToFill"></image>
+				<view @click=changeImageIndex(2)  :class="{'seletedImage':imageIndex==2}"  class='imgage-list-item-people'>
+					<image src="../../../static/shuzi/chaner.webp" mode="scaleToFill"></image>
 				</view>
-				<view @click=changeImageIndex(4)  :class="{'seletedImage':imageIndex==4}"  class='imgage-list-item'>
-					<image src="../../../static/shuzi/guanguan.jpg" mode="scaleToFill"></image>
+				<view @click=changeImageIndex(4)  :class="{'seletedImage':imageIndex==4}"  class='imgage-list-item-people'>
+					<image src="../../../static/shuzi/guanguan.webp" mode="scaleToFill"></image>
 				</view>
-				<view @click=changeImageIndex(5)  :class="{'seletedImage':imageIndex==5}"  class='imgage-list-item'>
-					<image src="../../../static/shuzi/jiale.jpg" mode="scaleToFill"></image>
+				<view @click=changeImageIndex(5)  :class="{'seletedImage':imageIndex==5}"  class='imgage-list-item-people'>
+					<image src="../../../static/shuzi/jiale.webp" mode="scaleToFill"></image>
 				</view>
-				<view @click=changeImageIndex(3)  :class="{'seletedImage':imageIndex==3}"  class='imgage-list-item'>
-					<image src="../../../static/shuzi/xiaoyao.jpg" mode="scaleToFill"></image>
+				<view @click=changeImageIndex(3)  :class="{'seletedImage':imageIndex==3}"  class='imgage-list-item-people'>
+					<image src="../../../static/shuzi/xiaoyao.webp" mode="scaleToFill"></image>
 				</view>
 			</view>
 		</view>
@@ -417,6 +417,20 @@
 				}
 
 			}
+			.imgage-list-item-people {
+				width: 130rpx;
+				height: 200rpx;
+				background: #f5f6fa;
+				margin-right: 10rpx;
+				margin-bottom: 10rpx;
+				position: relative;
+			    box-sizing: border-box;
+				image {
+					width: 100%;
+					height: 100%;
+				}
+			
+			}
 
 			.video-image-file-add {
 				padding-top: 50rpx;
@@ -436,6 +450,32 @@
 					align-items: center;
 				}
   
+				.video-image-file-text {
+					color: #9a9a99;
+					font-size: 20rpx;
+					width: 100%;
+					text-align: center;
+					margin-top: 10rpx;
+				}
+			}
+			.video-image-file-add-people {
+				padding-top: 50rpx;
+				box-sizing: border-box;
+				width: 130rpx;
+				height: 200rpx;
+				background: #f5f6fa;
+				border-radius: 10rpx;
+				margin-right: 10rpx;
+			
+			
+				.video-image-file-image {
+					width: 100%;
+					height: 50rpx;
+					justify-content: center;
+					display: flex;
+					align-items: center;
+				}
+			  
 				.video-image-file-text {
 					color: #9a9a99;
 					font-size: 20rpx;
