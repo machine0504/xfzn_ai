@@ -17,9 +17,9 @@
 							<view class="r-i">
 								<view class="r-i-l">
 									<view><text>{{item.hdmc}}</text></view>							
-									<template v-if="item.zt==-1"><view style="color: #dd524d;font-size: 14px;"><text>(已失效)</text></view></template>
-									<template v-if="item.zt==0"><view style="color: #4baffe;font-size: 14px;"><text>(正在生成...)</text></view></template>
-									<template v-if="item.zt==1"><view style="color: #4cd964;font-size: 14px;"><text>(已完成)</text></view></template>
+									<template v-if="item.zt==-1"><view style="color: #dd524d;font-size: 14px;letter-spacing: 0;"><text>(已失效)</text></view></template>
+									<template v-if="item.zt==0"><view style="color: #4baffe;font-size: 14px;letter-spacing: 0;"><text>(正在生成...)</text></view></template>
+									<template v-if="item.zt==1"><view style="color: #4cd964;font-size: 14px;letter-spacing: 0;"><text>(已完成)</text></view></template>
 								</view>
 								<view class="r-i-r" v-if="item.zt==1">
 									<view class="btn-view" @click="viewFn(item)">
