@@ -60,8 +60,8 @@
 		<view class="bottom" v-if="inputShow">
 			<view class="bt-wrap">
 				<view class="bt-input">
-					<uni-easyinput trim="all" type="textarea" autoHeight v-model="textCard"
-						placeholder="请对生成的贺卡进行简单描述(仅支持输入中文和日常标点符号)" maxlength="180" :styles="input_style"></uni-easyinput>
+					<uni-easyinput class="myinput" trim="all" type="textarea" autoHeight v-model="textCard"
+					 placeholderStyle="font-size: 18px;color:#5b5b5b" placeholder="请对生成的贺卡进行简单描述(仅支持输入中文和日常标点符号)" maxlength="180" :styles="input_style"></uni-easyinput>
 				</view>
 				<view class="bt-send" @click="sendText">
 					发送
@@ -83,7 +83,7 @@
 					answer:'请在下方对所想生成的贺卡做一个简短描述,我们将通过AI为您制作精美贺卡!'
 				}],
 				input_style:{
-					backgroundColor:'#fff'
+					backgroundColor:'#fff',
 				},
 				// tagList:['中国风','卡通画','古风','未来主义','概念艺术','赛博朋克','水彩画','动漫风','二次元'],
 				tagList: [
@@ -554,16 +554,23 @@
 				height: auto;
 				.bt-input{
 					width: 80%;
-					height: 80px;
+					height: 100px;
+					.uni-easyinput__content-textarea{
+						font-size: 18px !important;
+					}
+					.myinput{
+						font-size: 18px !important;
+					}
 				}
 				.bt-send{
 					width: 20%;
-					height: 80px;
+					height: 100px;
 					text-align: center;
-					line-height: 80px;
+					line-height: 100px;
+					font-size: 18px;
 					color: #fff;
 					background-color: #4baffe;
-					border: 5px;
+					border-radius: 5px;
 				}
 			}
 		}
