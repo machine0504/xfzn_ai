@@ -166,7 +166,7 @@
 				this.inputShow=true
 				this.image=''
 				this.web_select=[{
-					answer:'欢迎你!'
+					answer:'欢迎您!'
 				},{
 					answer:'请在下方对所想生成的贺卡做一个简短描述,我们将通过AI为您制作精美贺卡!'
 				}]
