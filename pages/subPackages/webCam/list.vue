@@ -124,8 +124,11 @@ export default {
 		//添加设备
 		addDevice(){
 			uni.navigateTo({
-				url:'/pages/subPackages/webCam/authorize'
+				url:'/pages/subPackages/webCam/uqrcode'
 			})
+			// uni.navigateTo({
+			// 	url:'/pages/subPackages/webCam/authorize'
+			// })
 		},
 		//获取设备列表
 		async getDeviceList(data={},config={}){

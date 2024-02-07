@@ -32,10 +32,10 @@
 		<view class="btns-view">
 			<button class="fww-btn-primary btn-item" type="primary" :disabled="isIdentification" @click="chooseImage">
 				<template v-if="isIdentification">正在识别</template>
-				<template v-else><uni-icons type="upload" size="18" color="#ffffff" style="margin-right: 2px;"/> 上传图片</template>
+				<template v-else><uni-icons type="upload" size="18" color="#ffffff" style="margin-right: 2px;line-height: 16px;"/> 上传图片</template>
 			</button>
 			<button class="fww-btn-success btn-item" type="success" open-type="share" v-if="!isIdentification&&ywbh">
-				<uni-icons type="redo" size="18" color="#ffffff" style="margin-right: 2px;"/> 分享好友
+				<uni-icons type="redo" size="18" color="#ffffff" style="margin-right: 2px;;line-height: 16px;"/> 分享好友
 			</button>
 		</view>
 	</view>
@@ -224,7 +224,7 @@ export default {
 	width: 100%;
 	min-height: 100vh;
 	position: relative;
-	padding:10px;
+	padding:10px 10px 60px;
 	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
@@ -237,7 +237,6 @@ export default {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	padding-bottom: 66px;
 	.img-view{
 		width: 100%;
 		height: 45vh;
@@ -315,6 +314,7 @@ export default {
 	.btn-item{
 		flex: 1;
 		margin: 0 10px;
+		font-size: 16px;
 	}
 }
 .dish-image{

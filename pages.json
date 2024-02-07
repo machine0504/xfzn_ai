@@ -254,18 +254,6 @@
 						"navigationBarTextStyle":"black"
 					}
 				},{
-					"path" : "dishIdentification/index",
-					"style" : {
-						"navigationBarTitleText": "菜品识别",
-						"enablePullDownRefresh": false
-					}
-				},{
-					"path" : "coverQuilt/index",
-					"style" : {
-						"navigationBarTitleText": "盖被子",
-						"enablePullDownRefresh": false
-					}
-				},{
 					"path" : "video/video",
 					"style" : {
 						"navigationBarTitleText": "贺卡成片",
@@ -305,6 +293,12 @@
 					"path" :"webCam/authorize",
 					"style" : {
 						"navigationBarTitleText": "萤石服务授权",
+						"enablePullDownRefresh": false
+					}
+				},{
+					"path" :"webCam/uqrcode",
+					"style" : {
+						"navigationBarTitleText": "萤石授权",
 						"enablePullDownRefresh": false
 					}
 				}
