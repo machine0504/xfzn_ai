@@ -38,10 +38,10 @@
 			}
 		},
 		async onLoad(option) {
-			this.ywbh=option.ywbh
 			await this.$onLaunched
 			//获取详情
 			await this.$http.post('/iinew/business/queryAiBusinessInfo',{ywbh:option.ywbh}).then(async res=>{
+				this.ywbh=option.ywbh
 				this.imgurl = res.zjlj;
 				this.zgmc = res.zgmc;
 				this.isShow = true;
