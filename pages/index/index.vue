@@ -152,7 +152,7 @@
 							盖被子(王小天)
 						</view>
 					</view>
-<!-- 					<view class="zn-img" @click="goWebCam">
+					<view class="zn-img" @click="goWebCam">
 						<image src="https://www.fangwinwin.com.cn/files/prod/2024/02/06/2024020600002/1707185564190980.png" mode="scaleToFill" style="width:100%;height:200px;border-radius: 8px;"></image>
 						<view class="" style="z-index: 1;bottom: 48px;position: absolute;right: 8px;color: #fff;font-size: 14px;font-weight: 400;">
 							立即体验 >
@@ -160,7 +160,7 @@
 						<view class="center" style="font-weight: 400;text-align: center;">
 							摄像头(盖被子)
 						</view>
-					</view> -->
+					</view>
 				</view>
 				
 <!-- 			<view class="" :class="{ 'goods-tab-fixed': isFixedGoodsTab&&popupShow }">
