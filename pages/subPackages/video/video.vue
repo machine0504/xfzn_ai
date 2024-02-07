@@ -10,7 +10,7 @@
 			<view v-for="(item,index) in strList" :key='item.str'>
 				<view class='video-input-title'>台词段落{{index+1}}</view>
 				<view class='video-input-info'>
-					<textarea v-model='item.str' maxlength='200' placeholder-style="color:#5b5b5b;font-size:22rpx"
+					<textarea  v-model='item.str' maxlength='200' placeholder-style="color:#5b5b5b;font-size:22rpx"
 						placeholder="请输入视频描述" />
 					<view class='video-input-icon'>
 						<text>{{item.str.length }}/200</text>
@@ -25,7 +25,7 @@
 
 		</view>
 		<view class='video-image'>
-			<view class='video-image-title'>上传视频内容图片</view>
+			<view class='video-image-title'>上传参考图片</view>
 			<view class='video-image-file'>
 				<view class='video-image-file-add' @click='changefile'>
 					<view class='video-image-file-image'>
@@ -33,8 +33,10 @@
 						</image>
 					</view>
 					<view class='video-image-file-text'>
-						点击上传参考图
+						点击上传图片
 					</view>
+					
+					
 				</view>
 				<view v-for='(item,index) in imglist' :key='item.uuid' class='imgage-list-item'>
 					<view @click='deleteimage(index)' class='deleteimage'><uni-icons type="closeempty" size="16"
@@ -46,8 +48,33 @@
 			</view>
 		</view>
 		<view class='video-image'>
+			<view class='video-image-title'>上传片头(非必传)</view>
+			<view class='video-image-file'>
+				<view v-if="videoList.length<1" class='video-image-file-add' @click='changevideo'>
+					<view class='video-image-file-image'>
+						<image src="../../../static/add.jpg" mode="scaleToFill" style="width: 39rpx;height: 38rpx;">
+						</image>
+					</view>
+					<view class='video-image-file-text'>
+						点击上传视频
+					</view>
+					<view class='video-image-file-text'>
+						支持格式:mp4,mov
+					</view>
+				</view>
+				<view v-for='(item,index) in videoList' :key='item.uuid' class='imgage-list-item'>
+					<view @click='deletevideo' class='deleteimage'><uni-icons type="closeempty" size="16"
+							color="#ffffff" /></view>
+					<video class='video' id="myVideo" :src="videoList[0].zjlj"
+					     ></video>
+				</view>
+		
+		
+			</view>
+		</view>
+		<view class='video-image'>
 			<view class='video-image-title'>
-				数字人物选择
+				数字人物选择(非必选)
 				<!-- <button class="save-btn" @click="viewNumberPeople">
 					放大
 				</button> -->
@@ -92,6 +119,7 @@
 					str: ''
 				}],
 				imageIndex:0,
+				videoList:[]
 			}
 		},
 		async onLoad() {
@@ -102,6 +130,10 @@
 			})
 		},
 		methods: {
+			deletevideo(){
+				this.$http.get('/iinew/file/delete?wjxh=' + this.videoList[0].wjxh)
+				this.videoList = []
+			},
 			viewNumberPeople(){
 				uni.previewImage({
 				    urls: [
@@ -135,30 +167,90 @@
 			strdelete(index) {
 				this.strList.splice(index, 1)
 			},
-			async fileinfoUpload(data) {
-				let res = await this.$http.post('/iinew/file/uploadAndCreateHd', {
+			async fileinfoUpload(data,suffix,type) {
+				let fileinfo  = {
 					ywbh: this.ywbh,
-					suffix: "jpeg",
+					suffix:suffix ,
 					imgdata: data,
 					ywdyxh: "30010280",
 					ywxlxh: '30010114',
 					wjmc: this.fileinfo[0].wjmc
+				}
+				console.log(fileinfo)
+				let res = await this.$http.post('/iinew/file/uploadAndCreateHd', {
+					...fileinfo
 				})
 				this.ywbh = res.ywbh
-				this.imglist.push(res)
+				if(type=='video'){
+					console.log(res)
+					this.videoList.push(res)
+				}else{
+					this.imglist.push(res)
+				}
+				
+			},
+			changevideo(){
+				let that = this
+				let nameList = ['mp4','mov',]
+				uni.chooseVideo({
+					sourceType: ['album', 'camera'],
+					 extension:['mp4','mov'],//从相册、相机
+					success: (chooseImageRes) => {
+						const tempFilePaths = chooseImageRes.tempFilePath;
+						let suffix =  this.getFileName( tempFilePaths)
+						if(nameList.indexOf(suffix)<0){
+							this.$com.showToast('视频格式仅支持mp4和mov')
+							return false
+						}
+						if(chooseImageRes.size>1024*1024*50){
+							this.$com.hideLoading()
+							this.$com.showToast('视频片头不能大于50MB')
+							return false
+							return false
+						}
+					
+						uni.getFileSystemManager().readFile({
+							filePath: tempFilePaths,
+							encoding: 'base64',
+							success: (base64Res) => {
+								console.log(base64Res)
+								let imgbase64 = base64Res.data;
+								that.fileinfoUpload(imgbase64,suffix,'video')
+							},
+							fail: (err) => {
+								uni.showToast({
+									title: '转换Base64失败',
+									icon: 'none',
+									duration: 3000
+								})
+							},
+						})
+				
+					}
+				});
 			},
 			changefile() {
 				let that = this
+				let nameList = ['jpeg','png','gif','bmp','tiff','jpg']
 				uni.chooseImage({
 					sourceType: ['album', 'camera'], //从相册、相机
 					success: (chooseImageRes) => {
 						const tempFilePaths = chooseImageRes.tempFilePaths;
+						let suffix =  this.getFileName( tempFilePaths[0])
+						if(nameList.indexOf(suffix)<0){
+							uni.showToast({
+								title: '请上传图片!',
+								icon: 'none',
+								duration: 3000
+							})
+							return false
+						}
 						uni.getFileSystemManager().readFile({
 							filePath: tempFilePaths[0],
 							encoding: 'base64',
 							success: (base64Res) => {
 								let imgbase64 = base64Res.data;
-								that.fileinfoUpload(imgbase64)
+								that.fileinfoUpload(imgbase64,suffix,'image')
 							},
 							fail: (err) => {
 								uni.showToast({
@@ -173,12 +265,22 @@
 				});
 
 			},
+			getFileName(filename){
+				var parts = filename.split(".");
+				  
+				if (parts.length > 1) {
+				    return parts[parts.length - 1]; // 返回最后一部分作为后缀名
+				} else {
+				    return ""; // 如果没有点号或者只有一个点号则表示无后缀名
+				}
+			},
 
 			createVideo() {
 				// uni.navigateTo({
 				// 	url:'/pages/subPackages/video/videoedit'
 				// })
 				// return false
+			
 				let isstr = true
 				let errorinfo
 				this.strList.forEach((item, index) => {
@@ -243,6 +345,14 @@
 						}
 					})
 				})
+				if(this.videoList.length>0){
+					data.videoBegin = {
+						mediaSource : {
+							type:3,
+							url:this.videoList[0].zjlj
+						}
+					}
+				}
 				this.$http.post('/business/toVideo/createByTextImg', {
 					...data
 				}).then(res => {
@@ -412,6 +522,10 @@
 				position: relative;
                 box-sizing: border-box;
 				image {
+					width: 100%;
+					height: 100%;
+				}
+				video{
 					width: 100%;
 					height: 100%;
 				}
