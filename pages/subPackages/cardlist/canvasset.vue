@@ -3,6 +3,7 @@
 		<view class="top-c">
 			<text class="top-c-text" @click="savefontsizeFn" style="margin-right: 12px;" v-if="!canvasShow">字体大小</text>
 			<text class="top-c-text" @click="savecolorFn" style="margin-right: 12px;" v-if="!canvasShow">字体颜色</text>
+			<text class="top-c-text" @click="savewidthFn" style="margin-right: 12px;" v-if="!canvasShow">文本宽度</text>
 			<text class="top-c-text" @click="editFn" style="margin-right: 12px;" v-if="canvasShow">重新编辑</text>
 			<text class="top-c-text" @click="saveFn" v-if="canvasShow">保存本地</text>
 		</view>
@@ -13,11 +14,11 @@
 		<movable-area :style="{width: canvasWidth+'px',height: canvasHeight+'px',left:(windowWidth-canvasWidth)/2}"
 			class="mov-area">
 			<movable-view v-if="textareaShow" @change="movFn" :x="offsetx" :y="offsety" direction="all" damping="50"
-				friction="0.5" scale="1.5" animation="ease" class="mov-view">
-				<view class="" style="width: 100%;display: flex;justify-content: flex-end;">
-					<uni-icons @click="handleDrawText" type="checkmarkempty" size="20" color="#fff"
+				friction="0.5" animation="ease" class="mov-view">
+				<view :style="{width: width + 'px'}" class="iconwrap">
+					<uni-icons @click="handleDrawText" type="checkmarkempty" size="24" color="#fff"
 						v-if="zgmc"></uni-icons>
-					<uni-icons v-if="zgmc" @click="deleteNr" type="closeempty" size="20" color="#fff"
+					<uni-icons v-if="zgmc" @click="deleteNr" type="closeempty" size="24" color="#fff"
 						style="margin-left: 12px;"></uni-icons>
 				</view>
 				<textarea ref="textdec" @input="textInput" auto-height v-model="zgmc" :style="{
@@ -50,6 +51,27 @@
 				</view>
 			</view>
 		</view>
+		<view class="wrap-content" v-if="widthShow">
+			<view class="wrap">
+				<view class="">
+					<view class="fontchange">输入框宽度</view>
+				</view>
+				<view class="" style="width: 100%;padding: 0 10px;">
+					<slider @change="sliderChangeWidth" :min="100" :max="300" :value="width" :step="50"
+						activeColor="#4baffe" />
+					<view class="change-fontsize-box">
+						<text style="font-size: 16px;">最小</text>
+						<text style="font-size: 20px;">偏小</text>
+						<text style="font-size: 24px;">标准</text>
+						<text style="font-size: 28px;">偏大</text>
+						<text style="font-size: 32px;">最大</text>
+					</view>
+				</view>
+				<view class="" style="padding: 20px 10px;width: 100%;display: flex;justify-content: center;">
+					<button type="primary" @click="widthSubmit" style="background-color: #4baffe;width: 60%;">确定</button>
+				</view>
+			</view>
+		</view>
 		<picker-color :isShow="showPickerColor" :bottom="0" @callback='getPickerColor' />
 	</view>
 </template>
@@ -63,12 +85,16 @@
 				zgmc: '',
 				canvasWidth: 360,
 				canvasHeight: 640,
-				offsetx: 0,
-				offsety: 0,
+				old:{
+					offsetx:112,
+					offsety:362
+				},
+				offsetx: 120,
+				offsety: 250,
 				ctx: null,
 				//
 				width: 150,
-				fontSize: 16,
+				fontSize: 24,
 				lineHeight: 0,
 				letterSpacing: 0,
 				imgpath: '',
@@ -79,6 +105,7 @@
 				//
 				fontSizeShow: false,
 				textareaShow: true,
+				widthShow:false,
 				textareaHeight: 0,
 				canvasShow: false
 			}
@@ -91,9 +118,9 @@
 				success: (res) => {
 					console.log(res)
 					let width = res.windowWidth
-					this.offsetx = (width - this.width) / 2
+					
 					let height = res.windowHeight
-					this.offsety = height / 2
+					
 					let that = this
 					uni.getImageInfo({
 						src: that.imgurl,
@@ -102,14 +129,11 @@
 							that.imgpath = res.path
 							that.canvasWidth = res.width
 							that.canvasHeight = res.height
-							// that.ctx = uni.createCanvasContext("firstCanvas") // 使用画布创建上下文 图片
-							// that.ctx.drawImage(res.path, 0, 0, res.width,res.height) // 设置图片坐标及大小，括号里面的分别是（图片路径，x坐标，y坐标，width，height）
-							// // ctx.setFontSize(12) //设置字体大小，默认10
-							// // ctx.setFillStyle('#fff') //文字颜色：默认黑色
-							// // ctx.setTextAlign('center')//文本水平居中
-							// // ctx.fillText(that.zgmc, 68, 170); //文字内容、x坐标，y坐标
-							// that.ctx.save(); //保存
-							// that.ctx.draw() //绘制
+							that.old.offsetx = (that.canvasWidth - that.width) / 2
+							that.old.offsety = that.canvasHeight / 2
+							that.offsetx=that.old.offsetx
+							that.offsety=that.old.offsety
+							console.log(126,that.offsetx,that.offsety)
 						}
 					})
 				}
@@ -123,6 +147,13 @@
 			uni.createSelectorQuery().selectAll('.mov-text').boundingClientRect(data => {
 				this.textareaHeight = data[0].height
 			}).exec()
+		},
+		created() {
+			this.$nextTick(()=>{
+				this.offsetx=this.old.offsetx
+				this.offsety=this.old.offsety
+				console.log(125,this.offsetx,this.offsety)
+			})
 		},
 		methods: {
 			textInput(e) {
@@ -157,19 +188,46 @@
 			savecolorFn() {
 				this.showPickerColor = true
 				this.fontSizeShow = false
+				this.widthShow=false
 				console.log(this.showPickerColor)
+			},
+			savewidthFn(){
+				this.showPickerColor = false
+				this.fontSizeShow = false
+				this.widthShow=true
 			},
 			savefontsizeFn() {
 				this.fontSizeShow = true
 				this.showPickerColor = false
+				this.widthShow=false
 			},
 			sliderChange(e) {
 				console.log(e)
 				this.fontSize = e.detail.value
 				this.$forceUpdate()
 			},
+			sliderChangeWidth(e){
+				console.log(e)
+				this.width = e.detail.value
+			},
 			fontSubmit() {
 				this.fontSizeShow = false
+			},
+			widthSubmit(){
+				this.widthShow = false
+				let that=this
+					uni.getImageInfo({
+						src: that.imgurl,
+						success: (res) => {
+							that.$nextTick(()=>{
+								that.canvasWidth = res.width
+								that.old.offsetx = (that.canvasWidth - that.width) / 2
+								that.offsetx=that.old.offsetx
+								that.$forceUpdate()
+								console.log(127,that.offsetx,that.offsety)
+							})
+						}
+					})
 			},
 			getPickerColor(color) {
 				/* 隐藏弹窗 */
@@ -199,8 +257,8 @@
 				this.ctx = uni.createCanvasContext("firstCanvas") // 使用画布创建上下文 图片
 				// this.ctx.textAlign='left'
 				// this.ctx.textBaseline='middle'
-				this.ctx.font = `500 ${this.fontSize+4}px 黑体`
-				console.log(`500 ${this.fontSize+4}px 黑体`)
+				this.ctx.font = `500 ${this.fontSize}px 黑体`
+				console.log(`500 ${this.fontSize}px 黑体`)
 				this.ctx.drawImage(this.imgpath, 0, 0, this.canvasWidth, this.canvasHeight)
 				// 如果绘制的文本总宽度并没有超过最大宽度，那么直接绘制
 				console.log(this.ctx.measureText(tempText))
@@ -212,7 +270,7 @@
 					// gradient.addColorStop("1.0","red");
 					// this.ctx.fillStyle=gradient;
 					// this.ctx.setTextAlign('center') //文本水平居中
-					this.ctx.fillText(tempText, this.offsetx + (this.width-this.ctx.measureText(tempText).width)/2, this.offsety + this.textareaHeight + 16)
+					this.ctx.fillText(tempText, this.offsetx + (this.width-this.ctx.measureText(tempText).width)/2, this.offsety + this.textareaHeight + 24)
 					this.ctx.save(); //保存
 					this.ctx.draw()
 				} else {
@@ -222,8 +280,8 @@
 						let currStr = tempText[i]
 						// 判断当前字符是否是换行符，如果是，那么新增下一行
 						let isWrap = !/\r?\n/.test(currStr)
-						if (isWrap && (this.ctx.measureText(tempStr + currStr).width + (tempStr.length + 1) *
-								letterSpacing) < this.width) {
+						console.log('isWrap',isWrap,this.ctx.measureText(tempStr + currStr).width)
+						if (isWrap && (this.ctx.measureText(tempStr + currStr).width + (tempStr.length + 1) *letterSpacing) < this.width) {
 							// 如果不是换行符且当前绘制的文本宽度加字距小于最大宽度，直接当前行字符串直接拼接
 							tempStr += currStr
 						} else {
@@ -265,8 +323,8 @@
 					// gradient.addColorStop("1.0","red");
 					// this.ctx.fillStyle=gradient;
 					// this.ctx.setTextAlign('center') //文本水平居中
-					console.log(str[i], this.offsetx + i * this.letterSpacing + (this.ctx.measureText(tempStr).width) + (this.width / 2), y + this.offsety + this.textareaHeight + 16)
-					this.ctx.fillText(str[i], this.offsetx + i * this.letterSpacing + (this.ctx.measureText(tempStr).width), y + this.offsety  + 16)
+					console.log(str[i], this.offsetx + i * this.letterSpacing + (this.ctx.measureText(tempStr).width) + (this.width / 2), y + this.offsety + this.textareaHeight + 24)
+					this.ctx.fillText(str[i], this.offsetx + i * this.letterSpacing + (this.ctx.measureText(tempStr).width), y + this.offsety  + 24)
 					// this.ctx.setFillStyle('#fff') //文字颜色：默认黑色
 					tempStr += str[i]
 				}
@@ -439,7 +497,10 @@
 			.mov-view {
 				width: 150px;
 				height: 150px;
-
+				.iconwrap{
+					display: flex;
+					justify-content: center;
+				}
 				.mov-text {
 					font-weight: 500;
 					border: 1px dashed #fff;

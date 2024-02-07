@@ -25,9 +25,9 @@
 						<view class="invoice-tag" :class="{'active':zflxIndex===0}" @click="zflxFn(0)">
 							<text>个人支付</text>
 						</view>
-						<view class="invoice-tag" :class="{'active':zflxIndex===1}" @click="zflxFn(1)">
+<!-- 						<view class="invoice-tag" :class="{'active':zflxIndex===1}" @click="zflxFn(1)">
 							<text>对公支付</text>
-						</view>
+						</view> -->
 					</view>
 					<view class="invoice-item-tip">
 						<template v-if="zflxIndex===0">
@@ -55,9 +55,15 @@
 					<view class="invoice-item-form fww-forms">
 						<template v-if="fpttIndex===0">
 							<uni-forms ref="form0" :modelValue="formData0">
-								<view class="tip">
+<!-- 								<view class="tip">
 									<text>个人开票只需要填写用于接收电子发票邮件的邮箱地址,抬头信息会自动从您的实名信息获取!</text>
-								</view>
+								</view> -->
+								<uni-forms-item name="grqch">
+									<fww-input label="个人全称" type="textarea" v-model="formData0.grqch"></fww-input>
+								</uni-forms-item>
+								<uni-forms-item name="zjhm">
+									<fww-input label="身份证号码" type="textarea" v-model="formData0.zjhm"></fww-input>
+								</uni-forms-item>
 								<uni-forms-item name="yx">
 									<fww-input label="邮箱地址" v-model="formData0.yx" placeholder="用于接收电子发票邮件"></fww-input>
 								</uni-forms-item>
@@ -77,7 +83,7 @@
 							</uni-forms>
 						</template>
 					</view>
-					<template v-if="fpttIndex===1">
+<!-- 					<template v-if="fpttIndex===1">
 						<view class="invoice-item">
 							<uni-section title="选填信息" type="line" class="fww-section"></uni-section>
 							<fww-input label="单位地址" v-model="formData1.lxxxdz"></fww-input>
@@ -85,7 +91,7 @@
 							<fww-input label="开户银行" v-model="formData1.fkfyhmc"></fww-input>
 							<fww-input label="银行账号" v-model="formData1.fkfyhkh"></fww-input>
 						</view>
-					</template>
+					</template> -->
 				</view>
 			</scroll-view>
 		</view>
@@ -182,7 +188,7 @@ export default {
 		},
 		async fpttFn(index){
 			if(this.fpttIndex!==index){
-				await this.$com.showLoading();
+				// await this.$com.showLoading();
 				this.fpttIndex = index;
 				await this.formSetRules();
 			}

@@ -59,10 +59,22 @@
 		</template>
 		<view class="bottom" v-if="inputShow">
 			<view class="bt-wrap">
-				<view class="bt-input">
-					<uni-easyinput class="myinput" trim="all" type="textarea" autoHeight v-model="textCard"
-					 placeholderStyle="font-size: 18px;color:#5b5b5b" placeholder="请对生成的贺卡进行简单描述(仅支持输入中文和日常标点符号)" maxlength="180" :styles="input_style"></uni-easyinput>
-				</view>
+<!-- 				<view class="bt-input"> -->
+					<view class='video-input-info'>
+						<textarea v-model="textCard" maxlength="180" placeholder-style="color:#5b5b5b;font-size:18px"
+							placeholder="请对生成的贺卡进行简单描述(仅支持输入中文和日常标点符号)" />
+						<view class='video-input-icon'>
+							<text>{{textCard.length }}/180</text>
+							<text class='video-input-icon-text'>|</text>
+							<view @click="deleteText">
+								<image src="../../../static/laji.jpg" mode="scaleToFill"
+									style="width: 23rpx;height: 22rpx;"></image>
+							</view>
+						</view>
+					</view>
+<!-- 					<uni-easyinput class="myinput" trim="all" type="textarea" autoHeight v-model="textCard"
+					 placeholderStyle="font-size: 18px;color:#5b5b5b" placeholder="请对生成的贺卡进行简单描述(仅支持输入中文和日常标点符号)" maxlength="180" :styles="input_style"></uni-easyinput> -->
+<!-- 				</view> -->
 				<view class="bt-send" @click="sendText">
 					发送
 				</view>
@@ -78,7 +90,7 @@
 				inputShow:true,
 				question_answer_bottom: 56,
 				web_select:[{
-					answer:'欢迎你!'
+					answer:'欢迎使用,祝您新年快乐!'
 				},{
 					answer:'请在下方对所想生成的贺卡做一个简短描述,我们将通过AI为您制作精美贺卡!'
 				}],
@@ -161,12 +173,15 @@
 			// })
 		},
 		methods: {
+			deleteText(){
+				this.textCard=''
+			},
 			cxFn(){
 				this.textCard=''
 				this.inputShow=true
 				this.image=''
 				this.web_select=[{
-					answer:'欢迎你!'
+					answer:'欢迎使用,祝您新年快乐!'
 				},{
 					answer:'请在下方对所想生成的贺卡做一个简短描述,我们将通过AI为您制作精美贺卡!'
 				}]
@@ -272,6 +287,7 @@
 			},
 			sendText(){
 				// this.textCard=this.regTextFn(this.textCard)
+				this.textCard=this.textCard.replace(/\s+/g,'')
 				this.regTextFn(this.textCard).then(res=>{
 					this.textCard=res
 					if(this.textCard){
@@ -552,9 +568,46 @@
 				display: flex;
 				flex-wrap: nowrap;
 				height: auto;
+				.video-input-info {
+					width: 80%;
+					position: relative;
+				
+					textarea {
+						padding-left: 20rpx;
+						padding-right: 20rpx;
+						padding-top: 28rpx;
+						padding-bottom: 28rpx;
+						box-sizing: border-box;
+						height: 252rpx;
+						width: 100%;
+						background: #ffffff;
+						border-radius: 10rpx;
+						color: #000000;
+						font-size: 18px;
+					}
+				
+					.video-input-icon {
+						position: absolute;
+						bottom: 28rpx;
+						right: 20rpx;
+						font-size: 20rpx;
+						height: 30rpx;
+						display: flex;
+						align-items: center;
+						color: #5b5b5b;
+						z-index: 10000;
+					}
+				
+					.video-input-icon-text {
+						margin-left: 16rpx;
+						margin-right: 16rpx;
+					}
+				}
 				.bt-input{
 					width: 80%;
 					height: 100px;
+					background-color: #fff;
+					padding: 8px;
 					.uni-easyinput__content-textarea{
 						font-size: 18px !important;
 					}
@@ -564,9 +617,9 @@
 				}
 				.bt-send{
 					width: 20%;
-					height: 100px;
+					height: 252rpx;
 					text-align: center;
-					line-height: 100px;
+					line-height: 252rpx;
 					font-size: 18px;
 					color: #fff;
 					background-color: #4baffe;
