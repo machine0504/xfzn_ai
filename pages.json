@@ -294,6 +294,19 @@
 						"navigationBarTitleText": "",
 						"enablePullDownRefresh": false
 					}
+				},{
+					"path" :"webCam/list",
+					"style" : {
+						"navigationBarTitleText": "我的设备",
+						"enablePullDownRefresh": true,
+						"onReachBottomDistance":50
+					}
+				},{
+					"path" :"webCam/authorize",
+					"style" : {
+						"navigationBarTitleText": "萤石服务授权",
+						"enablePullDownRefresh": false
+					}
 				}
 		]
 	}],
