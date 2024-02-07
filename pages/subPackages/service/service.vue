@@ -158,6 +158,7 @@
 				// await uni.navigateTo({
 				// 	url:`/pages/subPackages/syt/syt?vipLevel=${JSON.stringify(this.vipList[this.selectedIndex])}`
 				// })	
+				
 				let orderObj={}
 				orderObj={
 					vipLevel:this.vipList[this.selectedIndex],
