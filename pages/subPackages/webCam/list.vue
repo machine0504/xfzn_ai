@@ -68,7 +68,7 @@ export default {
 			grInfo:{},
 			devicesList:[],
 			timer:null,
-			refreshTime:40000,
+			refreshTime:60000,
 			canLoop:false
 		};
 	},
