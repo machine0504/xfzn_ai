@@ -24,7 +24,8 @@
 			return {
 				isShow:false,
 				imgurl: '',
-				zgmc:''
+				zgmc:'',
+				ywbh:''
 			}
 		},
 		onShow() {
@@ -33,13 +34,14 @@
 		onShareAppMessage() {
 			return{
 				title:'幸福智能-贺卡生图',
-				path:`/pages/subPackages/cardlist/cardimg?imgurl=${this.imgurl}&zgmc=${this.zgmc}`
+				path:`/pages/subPackages/cardlist/cardimg?ywbh=${this.ywbh}`
 			}
 		},
 		async onLoad(option) {
 			await this.$onLaunched
 			//获取详情
 			await this.$http.post('/iinew/business/queryAiBusinessInfo',{ywbh:option.ywbh}).then(async res=>{
+				this.ywbh=option.ywbh
 				this.imgurl = res.zjlj;
 				this.zgmc = res.zgmc;
 				this.isShow = true;
