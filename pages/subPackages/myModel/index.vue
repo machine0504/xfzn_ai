@@ -24,7 +24,7 @@
 				<model-com-maintain v-else-if="indexType=='maintain'"></model-com-maintain>		
 			</scroll-view>
 		</view>
-		<view class="model-input" v-if="false">
+		<view class="model-input">
 			<view class="model-input-upload">
 				<uni-icons type="plus" size="32"></uni-icons>
 			</view>
