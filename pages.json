@@ -301,6 +301,18 @@
 						"navigationBarTitleText": "萤石授权",
 						"enablePullDownRefresh": false
 					}
+				},{
+					"path" :"myModel/model",
+					"style" : {
+						"navigationBarTitleText": "模型训练",
+						"enablePullDownRefresh": false
+					}
+				},{
+					"path" :"myModel/index",
+					"style" : {
+						"navigationBarTitleText": "我的模型",
+						"enablePullDownRefresh": false
+					}
 				}
 		]
 	}],
