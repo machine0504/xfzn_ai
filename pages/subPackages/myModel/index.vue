@@ -15,7 +15,7 @@
 		</view>
 		<view class="model-mode">
 			<scroll-view scroll-y="true" class="scroll-Y" @scrolltolower="lowerFn">
-				<model-com-acquisition v-if="indexType=='acquisition'"></model-com-acquisition>
+				<model-com-acquisition :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" @queryData="queryData" @createYwbh="createYwbh" v-if="indexType=='acquisition'"></model-com-acquisition>
 				<model-com-pretreatment v-else-if="indexType=='pretreatment'"></model-com-pretreatment>
 				<model-com-marking v-else-if="indexType=='marking'"></model-com-marking>
 				<model-com-training v-else-if="indexType=='training'"></model-com-training>
@@ -35,18 +35,32 @@
 				<button class="fww-btn-success model-input-btn" type="success">发送</button>
 			</view>
 		</view>
-		
+		<uni-popup ref="dialogInput" type="dialog">
+		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据集名称" :value="dataname"
+		    	placeholder="请输入数据集名称" @confirm="dialogInputConfirm"></uni-popup-dialog>
+		</uni-popup>
 	</view>
 </template>
 
 <script>
+	import uniPopupDialog from '@/uni_modules/uni-popup/components/uni-popup-dialog/uni-popup-dialog';
 export default {
+	components: {
+		uniPopupDialog
+	},
 	data() {
 		return {
-			indexType:'acquisition'
+			indexType:'acquisition',
+			ywbh:null,
+			ywxlxh:null,
+			dataname:'',
+			datalist:[]
 		};
 	},
 	methods:{
+		init(){
+			this.queryData()
+		},
 		modelBtnChange(type){
 			if(this.indexType!=type){
 				this.indexType = type;
@@ -54,7 +68,41 @@ export default {
 		},
 		lowerFn(e){
 			console.log(e)
-		}
+		},
+		createYwbh(){
+			console.log('11111')
+			this.$refs['dialogInput'].open()
+			// this.$http.post('/iinew/business/getYwbh',{llywmc:'AI创新新建',ywxlxh:this.ywxlxh}).then(res=>{
+				
+			// })
+		},
+		dialogInputConfirm(val) {
+			if(val==''||val==null||val==undefined){
+				return false
+			}
+			this.dataname = val
+				// 关闭窗口后，恢复默认内容
+				if(this.ywbh == null || this.ywbh==undefined ||this.ywbh == ''){
+					this.$http.post('/iinew/business/getYwbh',{llywmc:'AI创新新建',ywxlxh:this.ywxlxh}).then(res=>{
+						this.ywbh = res.ywbh
+						this.$http.post('/model/category/add',{ywbh:res.ywbh,zgmc:val}).then(wj=>{
+							this.$refs['dialogInput'].close()
+							this.$http.post('/model/application/createAppName',{ywbh:this.ywbh,zgmc:`${this.ywbh}小模型`,zgnr:'暂无'})
+							this.$http.post('/model/category/query',{ywbh:this.ywbh}).then(res=>{
+								this.datalist = res
+							})
+						})
+						
+					})
+				}
+				
+			
+		},
+		queryData(){
+			this.$http.post('/model/category/query',{ywbh:this.ywbh}).then(res=>{
+				this.datalist = res
+			})
+		},
 	}
 };
 </script>

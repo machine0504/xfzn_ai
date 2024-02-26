@@ -1,13 +1,16 @@
 <template>
 	<view class="com-view">
-		<view class="data-set">
+		<button class="save-btn" @click="addDataList">
+			<uni-icons type="plusempty" size="16" color="#ffffff" />添加数据分类
+		</button>
+		<view class="data-set" v-for='item in datalist' :key='item in item.zgxh'>
 			<view class="data-set-item data-set-item-name">
 				<view class="item-l">
 					<text>数据集名称:</text>
 				</view>
 				<view class="item-r">
-					<text>我的数据集001</text>
-					<text>修改</text>
+					<text>{{item.zgmc}}</text>
+					
 				</view>
 			</view>
 			<view class="data-set-item data-set-item-id">
@@ -15,7 +18,7 @@
 					<text>数据集ID:</text>
 				</view>
 				<view class="item-r">
-					<text>20240128</text>
+					<text>{{item.zgxh}}</text>
 				</view>
 			</view>
 			<view class="data-set-item data-set-item-type">
@@ -28,10 +31,10 @@
 			</view>
 			<view class="data-set-item data-set-item-mark">
 				<view class="item-l">
-					<text>标注状态:</text>
+					<text>已上传数据:</text>
 				</view>
 				<view class="item-r">
-					<text>46/50</text>
+					<text></text>
 				</view>
 			</view>
 			<view class="data-set-item data-set-item-btns">
@@ -45,62 +48,63 @@
 				</view>
 			</view>
 		</view>
-		<view class="data-set">
-			<view class="data-set-item data-set-item-name">
-				<view class="item-l">
-					<text>数据集名称:</text>
-				</view>
-				<view class="item-r">
-					<text>我的数据集001</text>
-					<text>修改</text>
-				</view>
-			</view>
-			<view class="data-set-item data-set-item-id">
-				<view class="item-l">
-					<text>数据集ID:</text>
-				</view>
-				<view class="item-r">
-					<text>20240128</text>
-				</view>
-			</view>
-			<view class="data-set-item data-set-item-type">
-				<view class="item-l">
-					<text>数据集类型:</text>
-				</view>
-				<view class="item-r">
-					<text>图片</text>
-				</view>
-			</view>
-			<view class="data-set-item data-set-item-mark">
-				<view class="item-l">
-					<text>标注状态:</text>
-				</view>
-				<view class="item-r">
-					<text>46/50</text>
-				</view>
-			</view>
-			<view class="data-set-item data-set-item-btns">
-				<view class="item-l">
-					<text>操作:</text>
-				</view>
-				<view class="item-r">
-					<text>注销</text>
-					<text>查看</text>
-					<text>导入</text>
-				</view>
-			</view>
-		</view>
+		<uni-popup ref="dialogInput" type="dialog">
+		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据集名称" :value="dataname"
+		    	placeholder="请输入数据集名称" @confirm="dialogInputConfirm"></uni-popup-dialog>
+		</uni-popup>
 	</view>
 </template>
 
 <script>
+import uniPopupDialog from '@/uni_modules/uni-popup/components/uni-popup-dialog/uni-popup-dialog';
 export default {
+	components: {
+		uniPopupDialog
+	},
 	data() {
 		return {
-			dataSet:[]
+			dataSet:[],
+			dataname:''
 		};
 	},
+	props:{
+		ywbh:{
+			type:String||Number||Object,
+			default:()=>{return null}
+		},
+		ywxlxh:{
+			type:String||Number||Object,
+			default:()=>{return null}
+		},
+		datalist:{
+			type:Array,
+			default:()=>{return []}
+		},
+	},
 	methods:{
+		addDataList(){
+			if(this.ywbh==null||this.ywbh==undefined||this.ywbh==''){
+				this.$emit('createYwbh')
+			}else{
+				this.$refs['dialogInput'].open()
+			}
+		},
+		dialogInputConfirm(val) {
+			if(val==''||val==null||val==undefined){
+				return false
+			}
+			// 关闭窗口后，恢复默认内容
+			this.$http.post('/model/category/add',{ywbh:this.ywbh,zgmc:val}).then(wj=>{
+				this.$refs['dialogInput'].close()
+				this.$emit('queryData')
+				
+			})
+						
+					
+				
+				
+			
+		},
 	}
 };
 </script>
@@ -134,5 +138,23 @@ export default {
 	justify-content: center;
 	align-items: center;
 	letter-spacing: 2px;
+}
+.model-button-query{
+	width: 80rpx;
+	text-align: center;
+	height: 100%;
+	line-height: 100%;
+	color: #33aef3;
+	font-size: 24rpx;
+	float: right;
+}
+.model-button-delete{
+	width: 60rpx;
+	text-align: center;
+	height: 100%;
+	line-height: 100%;
+	color: #f56c6c;
+	font-size: 24rpx;
+	float: right;
 }
 </style>

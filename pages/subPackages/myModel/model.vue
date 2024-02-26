@@ -75,7 +75,7 @@ export default {
 	data() {
 		return {
 			active:'图片模型',
-			modellist:[]
+			modellist:[{}]
 		};
 	},
 	methods:{
@@ -85,11 +85,35 @@ export default {
 			})
 		},
 		createModel(text){
-			let that = this
-			unloadlistfn('img',5,'/iinew',that)
-			return false
+			
+			
+			// this.$http.post('/iinew/business/getYwbh',{
+			//  	llywmc:'AI创新新建',
+			//  	ywxlxh:"30010110"
+			// }).then(res=>{
+			//  	this.ywbh=res.ywbh
+			// })
+			//unloadlistfn('img',5,'/iinew',that)
+			
 			if(text=='img'){
-				this.$http.post('/iinew/file/getZjlbByYwdyxh',{ywdyxh:"30010121"}).then(res)
+				uni.navigateTo({
+				  url: `/pages/subPackages/myModel/index?ywxlxh=${30010121}`,
+				})
+			}
+			if(text=='text'){
+				uni.navigateTo({
+				  url: `/pages/subPackages/myModel/index?ywxlxh=${30010120}`,
+				})
+			}
+			if(text=='sound'){
+				uni.navigateTo({
+				  url: `/pages/subPackages/myModel/index?ywxlxh=${ 30010122}`,
+				})
+			}
+			if(text=='video'){
+				uni.navigateTo({
+				  url: `/pages/subPackages/myModel/index?ywxlxh=${30010123}`,
+				})
 			}
 		}
 	}
