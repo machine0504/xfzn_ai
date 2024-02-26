@@ -1,15 +1,81 @@
 <template>
-	<view>
-		模型
-		<button class="fww-btn-primary" type="primary" @click="goAcquisitionFn">图片分类</button>
+	<view class='model-page'>
+		<view class=''></view>
+		<view class='model-class'>
+			<view @click="createModel('text')" class='model-class-item margin-class'>
+				<image src="../../../static/modelimg.jpg" mode="scaleToFill" style="width: 320rpx;height: 320rpx;">
+				</image>
+				<view class='model-item-css'>
+					<text>创建文本模型</text>
+				</view>
+			</view>
+			<view @click="createModel('img')" class='model-class-item'>
+				<image src="../../../static/mdeo_people.jpg" mode="scaleToFill" style="width: 320rpx;height: 320rpx;">
+				</image>
+				<view class='model-item-css'>创建图片模型</view>
+			</view>
+		</view>
+		<view class='model-class'>
+			<view @click="createModel('sound')" class='model-class-item margin-class'>
+				<image src="../../../static/shenyin.jpg" mode="scaleToFill" style="width: 320rpx;height: 320rpx;">
+				</image>
+				<view class='model-item-css'>
+					<text>创建声音模型</text>
+				</view>
+			</view>
+			<view @click="createModel('video')" class='model-class-item'>
+				<image src="../../../static/video.jpg" mode="scaleToFill" style="width: 320rpx;height: 320rpx;">
+				</image>
+				<view class='model-item-css'>创建视频模型</view>
+			</view>
+		</view>
+		<view class='model-list-title'>我的已有模型</view>
+		<view class='model-list-type'>
+			<view :class="{'active-button':active=='图片模型'}" class='model-list-button margin-class-button'>
+				图片模型
+			</view>
+			<view :class="{'active-button':active=='文本模型'}" class='model-list-button margin-class-button'>
+				文本模型
+			</view>
+			<view :class="{'active-button':active=='声音模型'}" class='model-list-button margin-class-button'>
+				声音模型
+			</view>
+			<view :class="{'active-button':active=='视频模型'}" class='model-list-button margin-class-button'>
+				视频模型
+			</view>
+		</view>
+		<view v-if='modellist.length>0' class='model-list-table'>
+		    <view class='model-table-item'>
+				<view class='model-table-tr'>
+					<view class='model-table-tr-icon'></view>
+					喵喵叫小模型-测试1
+				</view>
+				<view class='model-table-td'>
+					调试次数:1|上传数据量:200|通过率:80%
+				</view>
+				<view class='model-table-border'></view>
+				<view class='model-table-button'>
+					<view class='model-button-query'>查看</view>
+					<view class='model-button-delete'>删除</view>
+				</view>
+				
+			</view>
+		</view>
+		<view v-else class='model-list-info'>
+			<view class='model-info-item'><uni-icons type="gift" size="40" color="#333333" /></view>
+			<view class='model-info-item'>暂无已有{{active}}</view>
+			
+		</view>
 	</view>
 </template>
 
 <script>
+	import  unloadlistfn  from '../../../common/uploadlist.js';
 export default {
 	data() {
 		return {
-			
+			active:'图片模型',
+			modellist:[]
 		};
 	},
 	methods:{
@@ -17,11 +83,172 @@ export default {
 			uni.navigateTo({
 				url:'/pages/subPackages/myModel/index'
 			})
+		},
+		createModel(text){
+			let that = this
+			unloadlistfn('img',5,'/iinew',that)
+			return false
+			if(text=='img'){
+				this.$http.post('/iinew/file/getZjlbByYwdyxh',{ywdyxh:"30010121"}).then(res)
+			}
 		}
 	}
 };
 </script>
 
 <style lang="scss" scoped>
+.model-page{
+	padding-left: 30rpx;
+	padding-right: 30rpx;
+	background: #ffffff;
+	min-height: 100vh;
+}
+.model-class{
+    padding-top: 30rpx;
+	display: flex;
+	.model-class-item{
+		width: 320rpx;
+		height: 320rpx;
+		border-radius: 20rpx;
+		background: red;
+		position: relative;
+		
+		image{
+			border-radius: 20rpx;
+		}
+		.model-item-css{
+			width: 320rpx;
+			height: 320rpx;
+			position: absolute;
+			top: 0px;
+			left: 0px;
+			backdrop-filter: blur(2px);
+			z-index: 100;
+			border-radius: 20rpx;
+			font-size: 32rpx;
+			color: #ffffff;
+			
+			padding-top: 20rpx;
+			padding-left: 20rpx;
+			box-sizing: border-box;
+			
+		}
+	}
+	
+}
+.margin-class{
+	margin-right: 30rpx;
+}
+.margin-class-button{
+	margin-right: 15rpx;
+}
+.model-list-title{
+	font-size: 32rpx;
+	color: #0b0b0b;
+	display: flex;
+	justify-content: flex-start;
+	margin-top: 50rpx;
+	
+}
+.model-list-type{
+	height:30rpx;
+	display: flex;
+	margin-top: 20rpx;
+}
+.model-list-button{
+	width: 162rpx;
+	height: 60rpx;
+	background:#f2f2f2;
+	border-radius: 25rpx;
+	text-align: center;
+	line-height: 60rpx;
+	font-size: 22rpx;
+	color:#2c2c2c;
+	letter-spacing: 2rpx;
+}
+.active-button{
+	color:#ffffff;
+	background:#333333;
+}
+.model-list-info{
+	width: 100%;
+	
+	margin-top: 60rpx;
+	background: #f5f6fa;
+	height: 200rpx;
+	border-radius: 20rpx;
+	padding-top: 30rpx;
+	box-sizing: border-box;
+}
+.model-info-item{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	width: 100%;
+	opacity: 0.5;
+}
+.model-list-table{
+	margin-top: 60rpx;
+	.model-table-item{
+		width: 100%;
+		height: 200rpx;
+		box-shadow: 0px 2px 1px -1px  rgba(0, 0, 0, 0.2), 0px 1px 1px 0px  rgba(0, 0, 0, 0.14), 0px 1px 3px 0px  rgba(0, 0, 0, 0.12);
+		box-sizing: border-box;
+		padding: 30rpx;
+		position: relative;
+		.model-table-tr{
+			height: 40rpx;
+			display: flex;
+			font-size: 28rpx;
+			color: #575757;
+			.model-table-tr-icon{
+				width: 8rpx;
+				height: 32rpx;
+				background: #568dea;
+				margin-right: 10rpx;
+			}
+		}
+		.model-table-td{
+			font-size: 24rpx;
+			color:#000000;
+			font-weight: bold;
+			margin-top: 20rpx;
+		}
+		.model-table-border{
+			width: 100%;
+			height: 1rpx;
+			background: #efefef;
+			margin-top: 20rpx;
+			position: absolute;
+			bottom: 60rpx;
+			left: 0rpx;
+		}
+		.model-table-button{
+			height: 60rpx;
+			
+			margin-top: 40rpx;
+			
+			.model-button-query{
+				width: 80rpx;
+				text-align: center;
+				height: 100%;
+				line-height: 100%;
+				color: #33aef3;
+				font-size: 24rpx;
+				float: right;
+			}
+			.model-button-delete{
+				width: 60rpx;
+				text-align: center;
+				height: 100%;
+				line-height: 100%;
+				color: #f56c6c;
+				font-size: 24rpx;
+				float: right;
+			}
+		}
+	}
+}
 
 </style>
