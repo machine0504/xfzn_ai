@@ -2,9 +2,9 @@
 	<view class="container">
 		<view class="content">
 			<view class="tools-view uni-pa-8">
-				<view class="tools-view-item" @click="addDevice">
+				<view class="tools-view-item" @click="openPopup">
 					<image src="@/static/webCam/sxt_primary.png" style="width: 30px;height: 30px;margin-bottom: 2px;"></image>
-					<text class="tools-view-item-text">萤石摄像头授权</text>
+					<text class="tools-view-item-text">添加设备</text>
 				</view>
 			</view>
 			<view class="devices-view uni-mt-2">
@@ -32,7 +32,7 @@
 							<view class="devices-view-text uni-px-5">
 								<view class="l"><text class="l-text">{{device.deviceName}}</text></view>
 								<view class="r">
-									<uni-icons type="more-filled" size="34" color="#777"></uni-icons>
+									<uni-icons type="more-filled" size="34" color="#777" @click="inspectFn(device)"></uni-icons>
 								</view>
 							</view>
 						</view>
@@ -57,6 +57,47 @@
 				</view>
 			</view>
 		</view>
+		<uni-popup ref="popup" background-color="transparent" :is-mask-click="true">
+			<view class="popup-content-container">
+				<view class="popup-content-content">
+					<view class="popup-content-list">
+						<view class="popup-content-item" @click="addDevice('ezviz')">
+							<view class="popup-content-item-t">
+								<image class="img" src="@/static/webCam/ezviz.svg" style="width: 160px;height: 30px;"></image>
+							</view>
+							<view class="popup-content-item-b">
+								<view class="popup-content-item-b-title">
+									萤石(海康威视)设备授权
+								</view>
+								<view class="popup-content-item-b-tips">
+									(需支持萤石协议)
+								</view>
+							</view>
+						</view>
+						<view class="popup-content-item" @click="addDevice('tplink')">
+							<view class="popup-content-item-t">
+								<image class="img" src="@/static/webCam/tplink.png" style="width: 160px;height: 30px;"></image>
+							</view>
+							<view class="popup-content-item-b">
+								<view class="popup-content-item-b-title">
+									TP-LINK设备添加
+								</view>
+							</view>
+						</view>
+						<view class="popup-content-item" @click="addDevice('360')">
+							<view class="popup-content-item-t">
+								<image class="img" src="@/static/webCam/360.png" style="width: 160px;height: 30px;"></image>
+							</view>
+							<view class="popup-content-item-b">
+								<view class="popup-content-item-b-title">
+									360设备添加
+								</view>
+							</view>
+						</view>
+					</view>
+				</view>
+			</view>		
+		</uni-popup>
 	</view>
 </template>
 
@@ -81,7 +122,8 @@ export default {
 	},
 	async onShow() {
 		console.log('onShow')
-		await this.$com.showLoading('获取设备列表');
+		await this.$com.showLoading('更新设备列表');
+		this.$refs.popup.close();
 		this.canLoop = true;
 		this.isLogin = this.$store.getters['moduleLogin/getLogin'];
 		this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
@@ -121,21 +163,33 @@ export default {
 		}
 	},
 	methods:{
+		//打开弹框
+		openPopup(){
+			this.$refs.popup.open('center');
+		},
 		//添加设备
-		addDevice(){
-			uni.navigateTo({
-				url:'/pages/subPackages/webCam/uqrcode'
-			})
-			// uni.navigateTo({
-			// 	url:'/pages/subPackages/webCam/authorize'
-			// })
+		addDevice(type){
+			if(type==='ezviz'){
+				uni.navigateTo({
+					url:'/pages/subPackages/webCam/uqrcode'
+				})
+				return false;
+			}else if(type==='tplink'){
+				console.log('tplink')
+				this.$com.showToast('正在开发中!')
+				return false;
+			}else if(type==='360'){
+				console.log('360')
+				this.$com.showToast('正在开发中!')
+				return false;
+			}
 		},
 		//获取设备列表
 		async getDeviceList(data={},config={}){
 			if(this.timer){
-				clearTimeout(this.timer);
+				await clearTimeout(this.timer);
 			}
-			await this.$http.post(`/business/camera/listDevice`,{state:this.grInfo.grxh},{noLoad:true,...config}).then(async res=>{
+			await this.$http.post(`/business/camera/listDevice?timestamp=${this.$util.uuid()}`,{state:this.grInfo.grxh},{noLoad:true,...config}).then(async res=>{
 				if(!this.canLoop){
 					return false;
 				}
@@ -146,6 +200,9 @@ export default {
 				this.isFirst = false;
 				await this.$com.hideLoading();
 				if(this.devicesList.length>0){
+					if(this.timer){
+						await clearTimeout(this.timer);
+					}
 					this.timer = setTimeout(async()=>{
 						if(this.timer){
 							clearTimeout(this.timer);
@@ -158,6 +215,9 @@ export default {
 				this.isFirst = false;
 				if(!this.canLoop){
 					return false;
+				}
+				if(this.timer){
+					await clearTimeout(this.timer);
 				}
 				this.timer = setTimeout(async()=>{
 					if(this.timer){
@@ -190,6 +250,13 @@ export default {
 					console.log('打开成功：',res)
 				}
 			})	
+		},
+		//识别测试
+		async inspectFn(device,config={}){
+			console.log(device)
+			await this.$http.post('/business/camera/inspect',{state:this.grInfo.grxh,deviceSerial:device.deviceSerial,channelNo:device.channelNo,isSave:false},{noLoad:true,...config}).then(res=>{
+				console.log('识别结果:',res)
+			})
 		}
 	}
 };
@@ -327,5 +394,73 @@ export default {
 		}
 	}
 }
-
+.popup-content-container{
+	width: 92vw;
+	height: 72vh;
+	min-width: 300px;
+	max-width: 600px;
+	margin-top: -5vh;
+	overflow: hidden;
+	box-sizing: border-box;
+	background-color: #eee;
+	border-radius: 4px;
+	.popup-content-content{
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		overflow-y: scroll;
+		box-sizing: border-box;
+		padding: 8px;
+		.popup-content-list{
+			width: 100%;
+			min-height: 100%;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: center;
+			box-sizing: border-box;
+			.popup-content-item{
+				width: 100%;
+				box-sizing: border-box;
+				margin-bottom: 20px;
+				display: flex;
+				flex-direction: column;
+				justify-content: flex-start;
+				align-items: center;
+				padding: 10px;
+				background-color: #fff;
+				border-radius: 4px;
+				&:last-child{
+					margin-bottom: 0;
+				}
+				.popup-content-item-t{
+					margin-bottom: 10px;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					min-height: 60px;
+					.img{
+						min-width: 60px;
+						width: 60px;
+						height: 60px;
+						margin: 0 5px;
+					}
+				}
+				.popup-content-item-b{
+					flex: 1;
+					display: flex;
+					flex-direction: column;
+					justify-content: center;
+					align-items: center;
+					.popup-content-item-b-title{
+						font-size: 18px;
+					}
+					.popup-content-item-b-tips{
+						font-size: 14px;
+					}
+				}
+			}
+		}
+	}
+}
 </style>

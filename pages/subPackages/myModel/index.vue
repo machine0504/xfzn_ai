@@ -35,6 +35,7 @@
 				<button class="fww-btn-success model-input-btn" type="success">发送</button>
 			</view>
 		</view>
+		
 	</view>
 </template>
 
