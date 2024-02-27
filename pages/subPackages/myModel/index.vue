@@ -54,8 +54,18 @@ export default {
 			ywbh:null,
 			ywxlxh:null,
 			dataname:'',
-			datalist:[]
+			datalist:[{}]
 		};
+	},
+	onLoad(option) {
+		if(option.ywbh&&option.ywbh!=null){
+			this.init()
+		}else{
+			this.ywxlxh=option.ywxlxh
+		}
+	
+		
+		
 	},
 	methods:{
 		init(){

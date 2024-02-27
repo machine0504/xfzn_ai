@@ -42,9 +42,9 @@
 					<text>操作:</text>
 				</view>
 				<view class="item-r">
-					<text>注销</text>
-					<text>查看</text>
-					<text>导入</text>
+					<text class='model-button-delete' @click='deletList'>注销</text>
+					<text class='model-button-query'>查看</text>
+					<text class='model-button-query' @click='changeImg'>导入</text>
 				</view>
 			</view>
 		</view>
@@ -57,6 +57,7 @@
 
 <script>
 import uniPopupDialog from '@/uni_modules/uni-popup/components/uni-popup-dialog/uni-popup-dialog';
+import  unloadlistfn  from '../../../common/uploadlist.js';
 export default {
 	components: {
 		uniPopupDialog
@@ -100,10 +101,21 @@ export default {
 				
 			})
 						
-					
+			
 				
 				
 			
+		},
+		unloadData(){
+			unloadlistfn('img',5,'/iinew',that)
+		},
+		deletList(){
+			this.$emit('queryData')
+		},
+		changeImg(){
+			let that = this
+			let file =  unloadlistfn('img',5,'/iinew',that)
+			console.log(file)
 		},
 	}
 };
@@ -140,21 +152,21 @@ export default {
 	letter-spacing: 2px;
 }
 .model-button-query{
-	width: 80rpx;
+	width: 70rpx;
 	text-align: center;
 	height: 100%;
 	line-height: 100%;
 	color: #33aef3;
-	font-size: 24rpx;
+	font-size: 30rpx;
 	float: right;
 }
 .model-button-delete{
-	width: 60rpx;
+	width: 70rpx;
 	text-align: center;
 	height: 100%;
 	line-height: 100%;
 	color: #f56c6c;
-	font-size: 24rpx;
+	font-size: 30rpx;
 	float: right;
 }
 </style>

@@ -75,7 +75,7 @@ export default {
 	data() {
 		return {
 			active:'图片模型',
-			modellist:[{}]
+			modellist:[]
 		};
 	},
 	methods:{
