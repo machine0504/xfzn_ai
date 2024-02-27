@@ -2,6 +2,7 @@
 
 
 	 const unloadlistfn = (filetype,fileMaxLength,url,that)=>{
+		 let files = []
 		if(filetype=='img'){
 			uni.chooseImage({
 				sourceType: ['album', 'camera'],//从相册、相机
@@ -18,6 +19,8 @@
 								fileListBase64.push(base64Res.data)
 								if(filList.length == fileListBase64.length){
 									base64Http(fileListBase64,url,that)
+									files = fileListBase64
+									return files
 								}
 							},
 							fail: (err) => {
