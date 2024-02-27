@@ -57,10 +57,27 @@
 export default {
 	data() {
 		return {
-			trainingList: [{cjsj:'2024-02-27 11:45:01',sfqy:0},{cjsj:'2024-02-27 11:45:02',sfqy:1},{cjsj:'2024-02-27 11:45:03',sfqy:2},{cjsj:'2024-02-27 11:45:04',sfqy:-1},{cjsj:'2024-02-27 11:45:05',sfqy:2}]
+			trainingList: [],
+			pageData:{
+				pageNum:1,
+				pageSize:10,
+				pageTotal:0,
+			}
 		};
 	},
-	methods: {}
+	async created() {
+		this.pageData.pageNum = 1;
+		await this.getTrainingList();
+	},
+	methods: {
+		async getTrainingList(){
+			await this.$com.showLoading();
+			await this.$http.post('/model/application/queryTrainList',{ywbh:'2024022700014',...this.pageData}).then(async res=>{
+				this.trainingList = res;
+				this.trainingList = [{cjsj:'2024-02-27 16:36:01',sfqy:2},{cjsj:'2024-02-27 16:36:01',sfqy:2},{cjsj:'2024-02-27 16:36:01',sfqy:2},{cjsj:'2024-02-27 16:36:01',sfqy:2},{cjsj:'2024-02-27 16:36:01',sfqy:2}];
+			})
+		}
+	}
 };
 </script>
 

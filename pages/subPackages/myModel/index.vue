@@ -18,7 +18,7 @@
 				<model-com-acquisition :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" @queryData="queryData" @createYwbh="createYwbh" v-if="indexType=='acquisition'"></model-com-acquisition>
 				<model-com-pretreatment v-else-if="indexType=='pretreatment'"></model-com-pretreatment>
 				<model-com-marking v-else-if="indexType=='marking'"></model-com-marking>
-				<model-com-training v-else-if="indexType=='training'"></model-com-training>
+				<model-com-training ref="trainingRef" v-else-if="indexType=='training'"></model-com-training>
 				<model-com-evaluation v-else-if="indexType=='evaluation'"></model-com-evaluation>
 				<model-com-deployment v-else-if="indexType=='deployment'"></model-com-deployment>
 				<model-com-maintain v-else-if="indexType=='maintain'"></model-com-maintain>		
@@ -27,6 +27,9 @@
 		<view class="model-input">
 			<template v-if="indexType=='training'">
 				<button class="fww-btn-primary" type="primary" style="width: 100%;" disabled>开始训练</button>
+			</template>
+			<template v-else-if="indexType=='evaluation'">
+				<button class="fww-btn-primary" type="primary" style="width: 100%;">上传图片</button>
 			</template>
 			<template v-else>
 				<view class="model-input-upload">
@@ -81,8 +84,14 @@ export default {
 				this.indexType = type;
 			}
 		},
-		lowerFn(e){
-			console.log(e)
+		async lowerFn(e){
+			if(this.indexType=='training'){
+				let trainingRef =  this.$refs.trainingRef;
+				if(trainingRef){
+					trainingRef.pageData.pageNum++;
+					await trainingRef.getTrainingList();
+				}
+			}
 		},
 		createYwbh(){
 			console.log('11111')
