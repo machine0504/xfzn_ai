@@ -25,15 +25,20 @@
 			</scroll-view>
 		</view>
 		<view class="model-input">
-			<view class="model-input-upload">
-				<uni-icons type="plus" size="32"></uni-icons>
-			</view>
-			<view class="model-input-input">
-				<input class="uni-input input-input" placeholder="请输入" />
-			</view>
-			<view class="model-input-send">
-				<button class="fww-btn-success model-input-btn" type="success">发送</button>
-			</view>
+			<template v-if="indexType=='training'">
+				<button class="fww-btn-primary" type="primary" style="width: 100%;" disabled>开始训练</button>
+			</template>
+			<template v-else>
+				<view class="model-input-upload">
+					<uni-icons type="plus" size="32"></uni-icons>
+				</view>
+				<view class="model-input-input">
+					<input class="uni-input input-input" placeholder="请输入" />
+				</view>
+				<view class="model-input-send">
+					<button class="fww-btn-success model-input-btn" type="success">发送</button>
+				</view>
+			</template>
 		</view>
 		<uni-popup ref="dialogInput" type="dialog">
 		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据集名称" :value="dataname"
@@ -173,6 +178,7 @@ export default {
 	display: flex;
 	justify-content: flex-start;
 	align-items: center;
+	padding-top: 7px;
 	.model-input-input{
 		flex:1;
 		.input-input{
