@@ -24,14 +24,14 @@
 				<model-com-maintain v-else-if="indexType=='maintain'"></model-com-maintain>		
 			</scroll-view>
 		</view>
-		<view v-if="ywxlxh == '30010120'" class="model-input">
+		<view class="model-input">
 			<template v-if="indexType=='training'">
 				<button class="fww-btn-primary" type="primary" style="width: 100%;" :disabled="!canTrainingBtn" @click="trainingFn">开始训练</button>
 			</template>
 			<template v-else-if="indexType=='evaluation'">
 				<button class="fww-btn-primary" type="primary" style="width: 100%;">上传图片</button>
 			</template>
-			<template v-else>
+			<template v-if="false">
 				<view class="model-input-upload">
 					<uni-icons type="plus" size="32"></uni-icons>
 				</view>
