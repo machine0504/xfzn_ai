@@ -46,7 +46,7 @@
 		
 		methods: {
 			init(){
-				this.$http.post('/iinew/file/queryFile',{pageNum:1,pageSize:20,ywbh:this.ywbh,zgxh:this.zgxh}).then(res=>{
+				this.$http.post('/iinew/file/queryFile',{pageNum:1,pageSize:20,ywbh:this.ywbh,shm:this.zgxh}).then(res=>{
 					this.imglist = res
 				})
 			},
@@ -68,7 +68,7 @@
 	padding-right: 30rpx;
 	background: #ffffff;
 	min-height: 100vh;
-	padding-bottom: 50rpx;
+	padding-bottom: 100rpx;
 }
 .model-title{
 	padding-left: 22rpx;

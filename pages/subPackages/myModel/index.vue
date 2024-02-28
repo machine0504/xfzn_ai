@@ -62,7 +62,7 @@ export default {
 			ywbh:null,
 			ywxlxh:null,
 			dataname:'',
-			datalist:[{}],
+			datalist:[],
 			canTrainingBtn:false
 		};
 	},

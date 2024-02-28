@@ -40,7 +40,7 @@
 					<text>操作:</text>
 				</view>
 				<view class="item-r">
-					<text class='model-button-query'>查看</text>
+					<text class='model-button-query' @click='queryImgList(item)'>查看</text>
 				</view>
 			</view>
 		</view>
@@ -70,7 +70,11 @@ export default {
 		},
 	},
 	methods:{
-		
+		queryImgList(item){
+			uni.navigateTo({
+			  url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}`,
+			})
+		},
 	}
 };
 </script>
