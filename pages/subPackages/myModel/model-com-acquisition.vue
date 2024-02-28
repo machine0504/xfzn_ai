@@ -6,7 +6,7 @@
 		<view class="data-set" v-for='item in datalist' >
 			<view class="data-set-item data-set-item-name">
 				<view class="item-l">
-					<text>数据集名称:</text>
+					<text>数据分类名称:</text>
 				</view>
 				<view class="item-r">
 					<text>{{item.zgmc}}</text>
@@ -15,7 +15,7 @@
 			</view>
 			<view class="data-set-item data-set-item-id">
 				<view class="item-l">
-					<text>数据集ID:</text>
+					<text>数据分类ID:</text>
 				</view>
 				<view class="item-r">
 					<text>{{item.zgxh}}</text>
@@ -23,7 +23,7 @@
 			</view>
 			<view class="data-set-item data-set-item-type">
 				<view class="item-l">
-					<text>数据集类型:</text>
+					<text>数据分类类型:</text>
 				</view>
 				<view class="item-r">
 					<text>{{type}}</text>
@@ -130,7 +130,7 @@ export default {
 			
 			 let imgList =  await newUploadList.changeFile('img',5)
 			 let Base64List = await newUploadList.fileToBase64(imgList)
-			 newUploadList.httpUpFile('/addDataSetsV3',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
+			 let data = await newUploadList.httpUpFile('/addDataSetsV3',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
 			
 		},
 	}

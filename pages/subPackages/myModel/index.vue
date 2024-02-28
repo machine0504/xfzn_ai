@@ -16,15 +16,15 @@
 		<view class="model-mode">
 			<scroll-view scroll-y="true" class="scroll-Y" @scrolltolower="lowerFn">
 				<model-com-acquisition :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" @queryData="queryData" @createYwbh="createYwbh" v-if="indexType=='acquisition'"></model-com-acquisition>
-				<model-com-pretreatment v-else-if="indexType=='pretreatment'"></model-com-pretreatment>
-				<model-com-marking v-else-if="indexType=='marking'"></model-com-marking>
+				<model-com-pretreatment :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" v-else-if="indexType=='pretreatment'"></model-com-pretreatment>
+				<model-com-marking v-else-if="indexType=='marking'" :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh"></model-com-marking>
 				<model-com-training ref="trainingRef" v-else-if="indexType=='training'" :ywbh="ywbh" :ywxlxh="ywxlxh" @canTraining="canTrainingFn"></model-com-training>
 				<model-com-evaluation v-else-if="indexType=='evaluation'"></model-com-evaluation>
 				<model-com-deployment v-else-if="indexType=='deployment'"></model-com-deployment>
 				<model-com-maintain v-else-if="indexType=='maintain'"></model-com-maintain>		
 			</scroll-view>
 		</view>
-		<view class="model-input">
+		<view v-if="ywxlxh == '30010120'" class="model-input">
 			<template v-if="indexType=='training'">
 				<button class="fww-btn-primary" type="primary" style="width: 100%;" :disabled="!canTrainingBtn" @click="trainingFn">开始训练</button>
 			</template>
