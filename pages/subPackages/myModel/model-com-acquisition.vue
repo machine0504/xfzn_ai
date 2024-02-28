@@ -42,8 +42,8 @@
 					<text>操作:</text>
 				</view>
 				<view class="item-r">
-					<text class='model-button-delete' @click='deletList'>注销</text>
-					<text class='model-button-query'>查看</text>
+					<text class='model-button-delete' @click='deletList(item)'>注销</text>
+					<text class='model-button-query' @click='queryImgList(item)'>查看</text>
 					<text class='model-button-query' @click='changeImg(item)'>导入</text>
 				</view>
 			</view>
@@ -116,21 +116,26 @@ export default {
 				this.$emit('queryData')
 				
 			})
-						
-			
-				
-				
-			
 		},
-	
-		deletList(){
+		deletList(item){
+			this.$http.post('/model/category/del',{zgxh:item.zgxh}).then(wj=>{
+				this.$emit('queryData')
+				
+			})
 			this.$emit('queryData')
 		},
+		queryImgList(item){
+			uni.navigateTo({
+			  url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}`,
+			})
+		},
 		async changeImg(item){
-			
-			 let imgList =  await newUploadList.changeFile('img',5)
-			 let Base64List = await newUploadList.fileToBase64(imgList)
-			 let data = await newUploadList.httpUpFile('/addDataSetsV3',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
+			 uni.showLoading({ })
+			let imgList =  await newUploadList.changeFile('img',5)
+			let Base64List = await newUploadList.fileToBase64(imgList)
+			uni.showLoading({ })
+			let data = await newUploadList.httpUpFile('/addDataSetsV3',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
+			this.$emit('queryData')
 			
 		},
 	}

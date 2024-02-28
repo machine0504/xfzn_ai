@@ -55,7 +55,9 @@
 				</view>
 				<view class='model-table-border'></view>
 				<view class='model-table-button'>
+					
 					<view class='model-button-query' @click='goDetail(item)'>查看</view>
+					<view class='model-button-query' @click='changeName(item)'>修改</view>
 					<view class='model-button-delete'>删除</view>
 				</view>
 				
@@ -65,17 +67,27 @@
 			<view class='model-info-item'><uni-icons type="gift" size="40" color="#333333" /></view>
 			<view class='model-info-item'>暂无已有{{active}}</view>
 		</view>
+		<uni-popup ref="dialogInput" type="dialog">
+		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据集名称" :value="modelName"
+		    	placeholder="请输入数据集名称" @confirm="dialogInputConfirm"></uni-popup-dialog>
+		</uni-popup>
 	</view>
 </template>
 
 <script>
+import uniPopupDialog from '@/uni_modules/uni-popup/components/uni-popup-dialog/uni-popup-dialog';
 export default {
 	data() {
 		return {
 			active:'图片分类',
 			modellist:[],
-			ywxlxh:'30010121'
+			ywxlxh:'30010121',
+			modelName:'',
+			ywbh:null,
 		};
+	},
+	components: {
+		uniPopupDialog
 	},
 	onLoad(option) {
 		this.queryModel()
@@ -86,7 +98,16 @@ export default {
 				url:'/pages/subPackages/myModel/index'
 			})
 		},
+		changeName(item){
+			this.ywbh = item.ywbh
+			this.$refs['dialogInput'].open()
+		},
 		createModel(text){
+			if(text=='text'){
+				uni.navigateTo({
+				  url: `/pages/subPackages/myModel/modelFileUpload?ywxlxh=${30010120}`,
+				})
+			}
 			if(text!='img'){
 				this.$com.showToast('目前仅开放图片小模型,更多内容尽请期待!')
 				return false
@@ -138,6 +159,17 @@ export default {
 			}
 			this.queryModel()
 		},
+		dialogInputConfirm(val) {
+			if(val==''||val==null||val==undefined){
+				return false
+			}
+			this.modelName = val
+			this.$http.post('/model/application/upAppName',{ywbh:this.ywbh,zgmc:val,zgnr:'暂无'}).then(res=>{
+				this.queryModel()
+			})
+				
+			
+		},
 	}
 };
 </script>
@@ -178,6 +210,7 @@ export default {
 			padding-top: 20rpx;
 			padding-left: 20rpx;
 			box-sizing: border-box;
+			z-index: 2;
 			
 		}
 	}
@@ -277,7 +310,7 @@ export default {
 			margin-top: 40rpx;
 			
 			.model-button-query{
-				width: 80rpx;
+				width: 60rpx;
 				text-align: center;
 				height: 100%;
 				line-height: 100%;

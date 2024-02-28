@@ -316,7 +316,18 @@
 						"enablePullDownRefresh": false
 					}
 				}
-		]
+		    ,{
+                    "path" : "myModel/modelFileUpload",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "文件操作",
+                    "enablePullDownRefresh": false,
+                    "navigationBarBackgroundColor": "#ffffff",
+                    "navigationBarTextStyle": "black"
+                }
+                
+                }
+            ]
 	}],
 	"preloadRule": {
 		"pages/index/index": {
