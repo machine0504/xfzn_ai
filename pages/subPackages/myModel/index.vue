@@ -18,7 +18,7 @@
 				<model-com-acquisition :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" @queryData="queryData" @createYwbh="createYwbh" v-if="indexType=='acquisition'"></model-com-acquisition>
 				<model-com-pretreatment v-else-if="indexType=='pretreatment'"></model-com-pretreatment>
 				<model-com-marking v-else-if="indexType=='marking'"></model-com-marking>
-				<model-com-training ref="trainingRef" v-else-if="indexType=='training'"></model-com-training>
+				<model-com-training ref="trainingRef" v-else-if="indexType=='training'" :ywbh="ywbh" :ywxlxh="ywxlxh" @canTraining="canTrainingFn"></model-com-training>
 				<model-com-evaluation v-else-if="indexType=='evaluation'"></model-com-evaluation>
 				<model-com-deployment v-else-if="indexType=='deployment'"></model-com-deployment>
 				<model-com-maintain v-else-if="indexType=='maintain'"></model-com-maintain>		
@@ -26,7 +26,7 @@
 		</view>
 		<view class="model-input">
 			<template v-if="indexType=='training'">
-				<button class="fww-btn-primary" type="primary" style="width: 100%;" disabled>开始训练</button>
+				<button class="fww-btn-primary" type="primary" style="width: 100%;" :disabled="!canTrainingBtn" @click="trainingFn">开始训练</button>
 			</template>
 			<template v-else-if="indexType=='evaluation'">
 				<button class="fww-btn-primary" type="primary" style="width: 100%;">上传图片</button>
@@ -62,7 +62,8 @@ export default {
 			ywbh:null,
 			ywxlxh:null,
 			dataname:'',
-			datalist:[{}]
+			datalist:[{}],
+			canTrainingBtn:false
 		};
 	},
 	onLoad(option) {
@@ -129,6 +130,19 @@ export default {
 				this.datalist = res
 			})
 		},
+		//是否可以训练
+		canTrainingFn(boolean){
+			this.canTrainingBtn = boolean;
+		},
+		//开始训练
+		async trainingFn(){
+			if(this.indexType=='training'){
+				let trainingRef =  this.$refs.trainingRef;
+				if(trainingRef){
+					await trainingRef.trainingFn();
+				}
+			}
+		}
 	}
 };
 </script>

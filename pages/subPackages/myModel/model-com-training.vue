@@ -65,6 +65,16 @@ export default {
 			}
 		};
 	},
+	props:{
+		ywbh:{
+			type:String||Number,
+			default:''
+		},
+		ywxlxh:{
+			type:String||Number,
+			default:''
+		},
+	},
 	async created() {
 		this.pageData.pageNum = 1;
 		await this.getTrainingList();
@@ -72,9 +82,34 @@ export default {
 	methods: {
 		async getTrainingList(){
 			await this.$com.showLoading();
-			await this.$http.post('/model/application/queryTrainList',{ywbh:'2024022700014',...this.pageData}).then(async res=>{
-				this.trainingList = res;
-				this.trainingList = [{cjsj:'2024-02-27 16:36:01',sfqy:2},{cjsj:'2024-02-27 16:36:01',sfqy:2},{cjsj:'2024-02-27 16:36:01',sfqy:2},{cjsj:'2024-02-27 16:36:01',sfqy:2},{cjsj:'2024-02-27 16:36:01',sfqy:2}];
+			this.$emit('canTraining',false)
+			await this.$http.post('/model/application/queryTrainList',{ywbh:this.ywbh,...this.pageData},{noLoad:true}).then(async res=>{
+				if(this.pageData.pageNum === 1){
+					this.trainingList = res.reverse();
+				}else{
+					this.trainingList = [...this.trainingList,...res.reverse()];
+				}
+				await this.$com.hideLoading();
+				if(this.trainingList.length===0){
+					this.$emit('canTraining',true);
+					return false
+				}
+				if(this.trainingList.length>0&&(this.trainingList[0].sfqy===2||this.trainingList[0].sfqy===-1)){
+					this.$emit('canTraining',true);
+					return false
+				}	
+			}).catch(async err=>{
+				await this.$com.hideLoading();
+			})
+		},
+		//开始训练
+		async trainingFn(){
+			await this.$com.showLoading();
+			this.pageData.pageNum = 1;
+			await this.$http.post('/model/application/submitTrain',{ywbh:this.ywbh},{noLoad:true}).then(async res=>{
+				await this.getTrainingList();
+			}).catch(async err=>{
+				await this.$com.hideLoading();
 			})
 		}
 	}
