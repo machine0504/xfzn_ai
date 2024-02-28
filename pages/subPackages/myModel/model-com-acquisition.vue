@@ -3,7 +3,7 @@
 		<button class="save-btn" @click="addDataList">
 			<uni-icons type="plusempty" size="16" color="#ffffff" />添加数据分类
 		</button>
-		<view class="data-set" v-for='item in datalist' :key='item in item.zgxh'>
+		<view class="data-set" v-for='item in datalist' >
 			<view class="data-set-item data-set-item-name">
 				<view class="item-l">
 					<text>数据集名称:</text>
@@ -26,7 +26,7 @@
 					<text>数据集类型:</text>
 				</view>
 				<view class="item-r">
-					<text>图片</text>
+					<text>{{type}}</text>
 				</view>
 			</view>
 			<view class="data-set-item data-set-item-mark">
@@ -34,7 +34,7 @@
 					<text>已上传数据:</text>
 				</view>
 				<view class="item-r">
-					<text></text>
+					<text>{{item.datalist}}</text>
 				</view>
 			</view>
 			<view class="data-set-item data-set-item-btns">
@@ -44,7 +44,7 @@
 				<view class="item-r">
 					<text class='model-button-delete' @click='deletList'>注销</text>
 					<text class='model-button-query'>查看</text>
-					<text class='model-button-query' @click='changeImg'>导入</text>
+					<text class='model-button-query' @click='changeImg(item)'>导入</text>
 				</view>
 			</view>
 		</view>
@@ -58,6 +58,7 @@
 <script>
 import uniPopupDialog from '@/uni_modules/uni-popup/components/uni-popup-dialog/uni-popup-dialog';
 import  unloadlistfn  from '../../../common/uploadlist.js';
+import  newUploadList  from '../../../common/newUploadList.js';
 export default {
 	components: {
 		uniPopupDialog
@@ -65,7 +66,8 @@ export default {
 	data() {
 		return {
 			dataSet:[],
-			dataname:''
+			dataname:'',
+			type:'图片'
 		};
 	},
 	props:{
@@ -81,6 +83,20 @@ export default {
 			type:Array,
 			default:()=>{return []}
 		},
+	},
+	onLoad() {
+		if(this.ywxlxh == '30010121'){
+			this.type = '图片'
+		}
+		if(this.ywxlxh == '30010120'){
+			this.type = '文本'
+		}
+		if(this.ywxlxh == '30010122'){
+			this.type = '声音'
+		}
+		if(this.ywxlxh == '30010123'){
+			this.type = '视频'
+		}
 	},
 	methods:{
 		addDataList(){
@@ -106,16 +122,16 @@ export default {
 				
 			
 		},
-		unloadData(){
-			unloadlistfn('img',5,'/iinew',that)
-		},
+	
 		deletList(){
 			this.$emit('queryData')
 		},
-		changeImg(){
-			let that = this
-			let file =  unloadlistfn('img',5,'/iinew',that)
-			console.log(file)
+		async changeImg(item){
+			
+			 let imgList =  await newUploadList.changeFile('img',5)
+			 let Base64List = await newUploadList.fileToBase64(imgList)
+			 newUploadList.httpUpFile('/addDataSetsV3',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
+			
 		},
 	}
 };

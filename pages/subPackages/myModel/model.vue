@@ -1,6 +1,5 @@
 <template>
 	<view class='model-page'>
-		<view class=''></view>
 		<view class='model-class'>
 			<view @click="createModel('text')" class='model-class-item margin-class'>
 				<image src="../../../static/modelimg.jpg" mode="scaleToFill" style="width: 320rpx;height: 320rpx;">
@@ -31,31 +30,32 @@
 		</view>
 		<view class='model-list-title'>我的已有模型</view>
 		<view class='model-list-type'>
-			<view :class="{'active-button':active=='图片模型'}" class='model-list-button margin-class-button'>
+			<view @click="changeActive('图片分类')" :class="{'active-button':active=='图片分类'}" class='model-list-button margin-class-button'>
 				图片模型
 			</view>
-			<view :class="{'active-button':active=='文本模型'}" class='model-list-button margin-class-button'>
+			<view  @click="changeActive('文本分类')" :class="{'active-button':active=='文本分类'}" class='model-list-button margin-class-button'>
 				文本模型
 			</view>
-			<view :class="{'active-button':active=='声音模型'}" class='model-list-button margin-class-button'>
+			<view   @click="changeActive('声音分类')" :class="{'active-button':active=='声音分类'}" class='model-list-button margin-class-button'>
 				声音模型
 			</view>
-			<view :class="{'active-button':active=='视频模型'}" class='model-list-button margin-class-button'>
+			<view   @click="changeActive('视频分类')" :class="{'active-button':active=='视频分类'}" class='model-list-button margin-class-button'>
 				视频模型
 			</view>
 		</view>
-		<view v-if='modellist.length>0' class='model-list-table'>
-		    <view class='model-table-item'>
+		<view v-if='modellist.length&&modellist.length>0' class='model-list-table'>
+		    <view v-for='item in modellist' class='model-table-item'>
 				<view class='model-table-tr'>
 					<view class='model-table-tr-icon'></view>
-					喵喵叫小模型-测试1
+					{{item.zgmc}}
 				</view>
 				<view class='model-table-td'>
-					调试次数:1|上传数据量:200|通过率:80%
+					<!-- 调试次数:1|上传数据量:200|通过率:80% -->
+					创建时间:{{item.cjsj}}
 				</view>
 				<view class='model-table-border'></view>
 				<view class='model-table-button'>
-					<view class='model-button-query'>查看</view>
+					<view class='model-button-query' @click='goDetail(item)'>查看</view>
 					<view class='model-button-delete'>删除</view>
 				</view>
 				
@@ -64,19 +64,21 @@
 		<view v-else class='model-list-info'>
 			<view class='model-info-item'><uni-icons type="gift" size="40" color="#333333" /></view>
 			<view class='model-info-item'>暂无已有{{active}}</view>
-			
 		</view>
 	</view>
 </template>
 
 <script>
-	import  unloadlistfn  from '../../../common/uploadlist.js';
 export default {
 	data() {
 		return {
-			active:'图片模型',
-			modellist:[]
+			active:'图片分类',
+			modellist:[],
+			ywxlxh:'30010121'
 		};
+	},
+	onLoad(option) {
+		this.queryModel()
 	},
 	methods:{
 		goAcquisitionFn(){
@@ -85,16 +87,10 @@ export default {
 			})
 		},
 		createModel(text){
-			
-			
-			// this.$http.post('/iinew/business/getYwbh',{
-			//  	llywmc:'AI创新新建',
-			//  	ywxlxh:"30010110"
-			// }).then(res=>{
-			//  	this.ywbh=res.ywbh
-			// })
-			//unloadlistfn('img',5,'/iinew',that)
-			
+			if(text!='img'){
+				this.$com.showToast('目前仅开放图片小模型,更多内容尽请期待!')
+				return false
+			}
 			if(text=='img'){
 				uni.navigateTo({
 				  url: `/pages/subPackages/myModel/index?ywxlxh=${30010121}`,
@@ -115,7 +111,33 @@ export default {
 				  url: `/pages/subPackages/myModel/index?ywxlxh=${30010123}`,
 				})
 			}
-		}
+		},
+		queryModel(){
+			this.$http.post('/model/application/queryModelApp',{pageNum:1,pageSize:20,ywxlxh:this.ywxlxh}).then(res=>{
+				this.modellist = res
+			})
+		},
+		goDetail(item){
+			uni.navigateTo({
+			  url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${item.ywbh}`,
+			})
+		},
+		changeActive(text){
+			this.active = text
+			if(text == '图片分类'){
+				this.ywxlxh = '30010121'
+			}
+			if(text == '文本分类'){
+				this.ywxlxh  = '30010120'
+			}
+			if(text == '声音分类'){
+				this.ywxlxh  = '30010122'
+			}
+			if(text == '视频分类'){
+				this.ywxlxh  = '30010123'
+			}
+			this.queryModel()
+		},
 	}
 };
 </script>
@@ -126,6 +148,7 @@ export default {
 	padding-right: 30rpx;
 	background: #ffffff;
 	min-height: 100vh;
+	padding-bottom: 50rpx;
 }
 .model-class{
     padding-top: 30rpx;

@@ -67,6 +67,8 @@ export default {
 	},
 	onLoad(option) {
 		if(option.ywbh&&option.ywbh!=null){
+			this.ywbh= option.ywbh
+			this.ywxlxh=option.ywxlxh
 			this.init()
 		}else{
 			this.ywxlxh=option.ywxlxh
