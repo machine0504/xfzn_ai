@@ -15,7 +15,7 @@
 		</view>
 		<view class="model-mode">
 			<scroll-view scroll-y="true" class="scroll-Y" @scrolltolower="lowerFn">
-				<model-com-acquisition :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" @queryData="queryData" @createYwbh="createYwbh" v-if="indexType=='acquisition'"></model-com-acquisition>
+				<model-com-acquisition :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" @queryData="queryData"  v-if="indexType=='acquisition'"></model-com-acquisition>
 				<model-com-pretreatment :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" v-else-if="indexType=='pretreatment'"></model-com-pretreatment>
 				<model-com-marking v-else-if="indexType=='marking'" :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh"></model-com-marking>
 				<model-com-training ref="trainingRef" v-else-if="indexType=='training'" :ywbh="ywbh" :ywxlxh="ywxlxh" @canTraining="canTrainingFn"></model-com-training>
@@ -68,8 +68,6 @@ export default {
 			this.ywbh= option.ywbh
 			this.ywxlxh=option.ywxlxh
 			this.init()
-		}else{
-			this.ywxlxh=option.ywxlxh
 		}
 	},
 	methods:{
@@ -90,35 +88,10 @@ export default {
 				}
 			}
 		},
-		createYwbh(){
-			console.log('11111')
+		createModelClass(){
 			this.$refs['dialogInput'].open()
-			// this.$http.post('/iinew/business/getYwbh',{llywmc:'AI创新新建',ywxlxh:this.ywxlxh}).then(res=>{
-				
-			// })
 		},
-		dialogInputConfirm(val) {
-			if(val==''||val==null||val==undefined){
-				return false
-			}
-			this.dataname = val
-				// 关闭窗口后，恢复默认内容
-				if(this.ywbh == null || this.ywbh==undefined ||this.ywbh == ''){
-					this.$http.post('/iinew/business/getYwbh',{llywmc:'AI创新新建',ywxlxh:this.ywxlxh}).then(res=>{
-						this.ywbh = res.ywbh
-						this.$http.post('/model/category/add',{ywbh:res.ywbh,zgmc:val}).then(wj=>{
-							this.$refs['dialogInput'].close()
-							this.$http.post('/model/application/createAppName',{ywbh:this.ywbh,zgmc:`${this.ywbh}小应用`,zgnr:'暂无'})
-							this.$http.post('/model/category/query',{ywbh:this.ywbh}).then(res=>{
-								this.datalist = res
-							})
-						})
-						
-					})
-				}
-				
-			
-		},
+		dialogInputConfirm(val) {},
 		queryData(){
 			this.$http.post('/model/category/query',{ywbh:this.ywbh}).then(res=>{
 				this.datalist = res

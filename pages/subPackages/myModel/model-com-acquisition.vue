@@ -100,11 +100,7 @@ export default {
 	},
 	methods:{
 		addDataList(){
-			if(this.ywbh==null||this.ywbh==undefined||this.ywbh==''){
-				this.$emit('createYwbh')
-			}else{
-				this.$refs['dialogInput'].open()
-			}
+			this.$refs['dialogInput'].open()
 		},
 		dialogInputConfirm(val) {
 			if(val==''||val==null||val==undefined){
