@@ -49,8 +49,8 @@
 			</view>
 		</view>
 		<uni-popup ref="dialogInput" type="dialog">
-		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据集名称" :value="dataname"
-		    	placeholder="请输入数据集名称" @confirm="dialogInputConfirm"></uni-popup-dialog>
+		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据分类名称" :value="dataname"
+		    	placeholder="请输入数据分类名称" @confirm="dialogInputConfirm"></uni-popup-dialog>
 		</uni-popup>
 	</view>
 </template>

@@ -5,13 +5,13 @@
 				<image src="../../../static/modelimg.jpg" mode="scaleToFill" style="width: 320rpx;height: 320rpx;">
 				</image>
 				<view class='model-item-css'>
-					<text>创建文本模型</text>
+					<text>文本分类</text>
 				</view>
 			</view>
 			<view @click="createModel('img')" class='model-class-item'>
 				<image src="../../../static/mdeo_people.jpg" mode="scaleToFill" style="width: 320rpx;height: 320rpx;">
 				</image>
-				<view class='model-item-css'>创建图片模型</view>
+				<view class='model-item-css'>图片分类</view>
 			</view>
 		</view>
 		<view class='model-class'>
@@ -19,35 +19,35 @@
 				<image src="../../../static/shenyin.jpg" mode="scaleToFill" style="width: 320rpx;height: 320rpx;">
 				</image>
 				<view class='model-item-css'>
-					<text>创建声音模型</text>
+					<text>声音分类</text>
 				</view>
 			</view>
 			<view @click="createModel('video')" class='model-class-item'>
 				<image src="../../../static/video.jpg" mode="scaleToFill" style="width: 320rpx;height: 320rpx;">
 				</image>
-				<view class='model-item-css'>创建视频模型</view>
+				<view class='model-item-css'>视频分类</view>
 			</view>
 		</view>
-		<view class='model-list-title'>我的已有模型</view>
+		<view class='model-list-title'>我的已有应用</view>
 		<view class='model-list-type'>
 			<view @click="changeActive('图片分类')" :class="{'active-button':active=='图片分类'}" class='model-list-button margin-class-button'>
-				图片模型
+				图片分类
 			</view>
 			<view  @click="changeActive('文本分类')" :class="{'active-button':active=='文本分类'}" class='model-list-button margin-class-button'>
-				文本模型
+				文本分类
 			</view>
 			<view   @click="changeActive('声音分类')" :class="{'active-button':active=='声音分类'}" class='model-list-button margin-class-button'>
-				声音模型
+				声音分类
 			</view>
 			<view   @click="changeActive('视频分类')" :class="{'active-button':active=='视频分类'}" class='model-list-button margin-class-button'>
-				视频模型
+				视频分类
 			</view>
 		</view>
 		<view v-if='modellist.length&&modellist.length>0' class='model-list-table'>
 		    <view v-for='item in modellist' class='model-table-item'>
 				<view class='model-table-tr'>
 					<view class='model-table-tr-icon'></view>
-					{{item.zgmc}}
+					{{item.zgmc}}<view class='changebutton' @click='changeName(item)'>(修改名称)</view>
 				</view>
 				<view class='model-table-td'>
 					<!-- 调试次数:1|上传数据量:200|通过率:80% -->
@@ -57,7 +57,7 @@
 				<view class='model-table-button'>
 					
 					<view class='model-button-query' @click='goDetail(item)'>查看</view>
-					<view class='model-button-query' @click='changeName(item)'>修改</view>
+					
 					<view class='model-button-delete'>删除</view>
 				</view>
 				
@@ -68,8 +68,13 @@
 			<view class='model-info-item'>暂无已有{{active}}</view>
 		</view>
 		<uni-popup ref="dialogInput" type="dialog">
-		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据集名称" :value="modelName"
-		    	placeholder="请输入数据集名称" @confirm="dialogInputConfirm"></uni-popup-dialog>
+		    <uni-popup-dialog ref="inputClose"  mode="input" title="模型名称" :value="modelName"
+		    	placeholder="请输入模型名称" @confirm="dialogInputConfirm"></uni-popup-dialog>
+		</uni-popup>
+		
+		<uni-popup ref="ModelInput" type="dialog">
+		    <uni-popup-dialog ref="inputClose"  mode="input" title="模型名称" 
+		    	placeholder="请输入模型名称" @confirm="ModelConfirm"></uni-popup-dialog>
 		</uni-popup>
 	</view>
 </template>
@@ -103,35 +108,24 @@ export default {
 			this.$refs['dialogInput'].open()
 		},
 		createModel(text){
-			if(text=='text'){
-				uni.navigateTo({
-				  url: `/pages/subPackages/myModel/modelFileUpload?ywxlxh=${30010120}`,
-				})
-			}
 			if(text!='img'){
 				this.$com.showToast('目前仅开放图片小模型,更多内容尽请期待!')
 				return false
 			}
-			if(text=='img'){
-				uni.navigateTo({
-				  url: `/pages/subPackages/myModel/index?ywxlxh=${30010121}`,
-				})
-			}
-			if(text=='text'){
-				uni.navigateTo({
-				  url: `/pages/subPackages/myModel/index?ywxlxh=${30010120}`,
-				})
-			}
-			if(text=='sound'){
-				uni.navigateTo({
-				  url: `/pages/subPackages/myModel/index?ywxlxh=${ 30010122}`,
-				})
-			}
-			if(text=='video'){
-				uni.navigateTo({
-				  url: `/pages/subPackages/myModel/index?ywxlxh=${30010123}`,
-				})
-			}
+		    if(text == 'img'){
+		    	this.ywxlxh = '30010121'
+		    }
+		    if(text == 'text'){
+		    	this.ywxlxh  = '30010120'
+		    }
+		    if(text == 'sound'){
+		    	this.ywxlxh  = '30010122'
+		    }
+		    if(text == 'video'){
+		    	this.ywxlxh  = '30010123'
+		    }
+			this.$refs['ModelInput'].open()
+		
 		},
 		queryModel(){
 			this.$http.post('/model/application/queryModelApp',{pageNum:1,pageSize:20,ywxlxh:this.ywxlxh}).then(res=>{
@@ -169,6 +163,20 @@ export default {
 			})
 				
 			
+		},
+		ModelConfirm(val){
+			if(val==''||val==null||val==undefined){
+				return false
+			}
+			let name = val
+			this.$http.post('/iinew/business/getYwbh',{llywmc:'AI创新新建',ywxlxh:this.ywxlxh}).then(res=>{
+				let Createywbh = res.ywbh
+				this.$http.post('/model/application/createAppName',{ywbh: Createywbh,zgmc:name,zgnr:'暂无'}).then(name=>{
+					uni.navigateTo({
+					  url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${Createywbh}`,
+					})
+				})
+			})
 		},
 	}
 };
@@ -330,5 +338,14 @@ export default {
 		}
 	}
 }
-
+.changebutton{
+	width: 140rpx;
+	text-align: center;
+	height: 100%;
+	line-height: 100%;
+	color: #33aef3;
+	font-size: 24rpx;
+	float: right;
+	margin-left: 5rpx;
+}
 </style>

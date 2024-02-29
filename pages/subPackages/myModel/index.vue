@@ -1,7 +1,7 @@
 <template>
 	<view class="model-view">
 		<view class="model-title">
-			<text>当前模型: </text>
+			<text>当前应用: </text>
 			<text style="color: #4baffe;"> 图像分类-我的模型1</text>
 		</view>
 		<view class="model-btns">
@@ -108,7 +108,7 @@ export default {
 						this.ywbh = res.ywbh
 						this.$http.post('/model/category/add',{ywbh:res.ywbh,zgmc:val}).then(wj=>{
 							this.$refs['dialogInput'].close()
-							this.$http.post('/model/application/createAppName',{ywbh:this.ywbh,zgmc:`${this.ywbh}小模型`,zgnr:'暂无'})
+							this.$http.post('/model/application/createAppName',{ywbh:this.ywbh,zgmc:`${this.ywbh}小应用`,zgnr:'暂无'})
 							this.$http.post('/model/category/query',{ywbh:this.ywbh}).then(res=>{
 								this.datalist = res
 							})
