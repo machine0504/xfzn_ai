@@ -14,11 +14,11 @@
 					</view>
 					<view class="training-item">
 						<view class="l">开始时间:</view>
-						<view class="r">{{item.cjsj}}</view>
+						<view class="r">{{item.cjsj?item.cjsj:''}}</view>
 					</view>
 					<view class="training-item">
 						<view class="l">结束时间:</view>
-						<view class="r">{{item.jssj}}</view>
+						<view class="r">{{item.jssj?item.jssj:''}}</view>
 					</view>
 					<template v-if="item.sfqy===2">
 						<view class="training-item">
