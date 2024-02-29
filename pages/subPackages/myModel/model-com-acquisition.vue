@@ -127,7 +127,7 @@ export default {
 		},
 		async changeImg(item){
 			 uni.showLoading({ })
-			let imgList =  await newUploadList.changeFile('img',5)
+			let imgList =  await newUploadList.changeFile('img',27)
 			let Base64List = await newUploadList.fileToBase64(imgList)
 			uni.showLoading({ })
 			let data = await newUploadList.httpUpFile('/addDataSetsV3',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})

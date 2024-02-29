@@ -68,13 +68,13 @@
 			<view class='model-info-item'>暂无已有{{active}}</view>
 		</view>
 		<uni-popup ref="dialogInput" type="dialog">
-		    <uni-popup-dialog ref="inputClose"  mode="input" title="模型名称" :value="modelName"
-		    	placeholder="请输入模型名称" @confirm="dialogInputConfirm"></uni-popup-dialog>
+		    <uni-popup-dialog ref="inputClose"  mode="input" title="应用名称" :value="modelName"
+		    	placeholder="请输入应用名称" @confirm="dialogInputConfirm"></uni-popup-dialog>
 		</uni-popup>
 		
 		<uni-popup ref="ModelInput" type="dialog">
-		    <uni-popup-dialog ref="inputClose"  mode="input" title="模型名称" 
-		    	placeholder="请输入模型名称" @confirm="ModelConfirm"></uni-popup-dialog>
+		    <uni-popup-dialog ref="inputClose"  mode="input" title="应用名称" 
+		    	placeholder="请输入应用名称" @confirm="ModelConfirm"></uni-popup-dialog>
 		</uni-popup>
 	</view>
 </template>
