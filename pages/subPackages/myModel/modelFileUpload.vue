@@ -1,0 +1,154 @@
+<template>
+	<view  class='model-page'>
+		<view class='model-title'>{{zgmc}}</view>
+		<view class='video-image'>
+			<view class='video-image-file'>
+				<view v-for='(item,index) in imglist' :key='item.wjmc' class='imgage-list-item'>
+					<view @click='deleteimage(index)' class='deleteimage'><uni-icons type="closeempty" size="16"
+							color="#ffffff" /></view>
+					<image @click='viewImage(index)' :src="item.zjlj" mode="scaleToFill"></image>
+				</view>
+			</view>
+			
+		</view>
+		<view class='video-bottom-button'>
+			<button @click='addData'>添加图片</button>
+		</view>
+	</view>
+	
+</template>
+
+<script>
+	import  newUploadList  from '../../../common/newUploadList.js';
+	export default {
+		data() {
+			return {
+				imglist:[],
+				ywbh:null,
+				zgxh:null,
+				zgmc:null,
+			}
+		},
+		onLoad(option) {
+			if(option.ywbh&&option.ywbh!=null){
+				this.ywbh= option.ywbh
+				this.zgxh=option.zgxh
+				this.zgmc=option.zgmc
+				this.init()
+			}
+		
+			
+			
+		},
+	
+		
+		methods: {
+			init(){
+				this.$http.post('/iinew/file/queryFile',{pageNum:1,pageSize:20,ywbh:this.ywbh,shm:this.zgxh}).then(res=>{
+					this.imglist = res
+				})
+			},
+			viewImage(index){
+				uni.previewImage({
+				    urls: [this.imglist[index].zjlj],
+				    current: 0
+				})
+			},
+			async addData(){
+				
+				let imgList =  await newUploadList.changeFile('img',5)
+				uni.showLoading({ })
+				let Base64List = await newUploadList.fileToBase64(imgList)
+				uni.showLoading({ })
+				let data = await newUploadList.httpUpFile('/addDataSetsV3',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
+				this.init()
+			},
+		}
+	}
+</script>
+
+<style lang="scss" scoped>
+.model-page{
+	padding-left: 30rpx;
+	padding-right: 30rpx;
+	background: #ffffff;
+	min-height: 100vh;
+	padding-bottom: 100rpx;
+}
+.model-title{
+	padding-left: 22rpx;
+	font-size: 32rpx;
+	color: #0b0b0b;
+	display: flex;
+	justify-content: flex-start;
+	
+	
+}
+.video-image {
+		padding-left: 22rpx;
+		padding-right: 22rpx;
+		margin-top: 20rpx;
+		.imgage-list-item {
+			width: 200rpx;
+			height: 200rpx;
+			background: #f5f6fa;
+			margin-right: 10rpx;
+			margin-bottom: 10rpx;
+			position: relative;
+		    box-sizing: border-box;
+			image {
+				width: 100%;
+				height: 100%;
+			}
+			video{
+				width: 100%;
+				height: 100%;
+			}
+		
+		}
+}
+.deleteimage {
+	width: 40rpx;
+	height: 40rpx;
+	background: #f56c6c;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: absolute;
+	right: 0px;
+	z-index: 10000;
+}
+.video-image-file {
+			padding-top: 10rpx;
+			padding-bottom: 28rpx;
+			width: 100%;
+			margin-top: 20rpx;
+			border-radius: 10rpx;
+			color: #000000;
+			font-size: 22rpx;
+			display: flex;
+			flex-wrap: wrap;}
+			
+.video-bottom-button {
+		position: fixed;
+		bottom: 100rpx;
+		height: 80rpx;
+		padding-left: 60rpx;
+		padding-right: 60rpx;
+		width: 100%;
+		box-sizing: border-box;
+
+		button {
+			height: 100%;
+			width: 100%;
+			text-align: center;
+			background: #8974ff;
+			border-radius: 20rpx;
+			color: #ffffff;
+			font-size: 28rpx;
+			line-height: 80rpx;
+			letter-spacing: 2rpx;
+		}
+	}
+</style>

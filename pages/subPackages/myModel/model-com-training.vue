@@ -18,9 +18,13 @@
 					</view>
 					<view class="training-item">
 						<view class="l">结束时间:</view>
-						<view class="r">2024-02-27 10:23:26</view>
+						<view class="r">{{item.jssj}}</view>
 					</view>
 					<template v-if="item.sfqy===2">
+						<view class="training-item">
+							<view class="l">模型ID:</view>
+							<view class="r">{{item.zgnr}}</view>
+						</view>
 						<view class="training-result-item">
 							<view class="training-item">
 								<view></view>
@@ -28,16 +32,9 @@
 								<view></view>
 							</view>
 							<view class="training-item">
-								<view class="l">准确率:</view>
-								<view class="r">
-									<text class="xlwc">89%</text>
-								</view>
-							</view>
-							<view class="training-item">
-								<view class="l">错误率:</view>
-								<view class="r">
-									<text class="xlsb">11%</text>
-								</view>
+								<view class="l"></view>
+								<view class="c">{{item.shm}}</view>
+								<view class="r"></view>
 							</view>
 						</view>
 					</template>
@@ -58,6 +55,7 @@ export default {
 	data() {
 		return {
 			trainingList: [],
+			canLoadMore:true,
 			pageData:{
 				pageNum:1,
 				pageSize:10,
@@ -65,16 +63,61 @@ export default {
 			}
 		};
 	},
+	props:{
+		ywbh:{
+			type:String||Number,
+			default:''
+		},
+		ywxlxh:{
+			type:String||Number,
+			default:''
+		},
+	},
 	async created() {
-		this.pageData.pageNum = 1;
-		await this.getTrainingList();
+		if(this.canLoadMore){
+			this.pageData.pageNum = 1;
+			await this.getTrainingList();
+		}
 	},
 	methods: {
 		async getTrainingList(){
 			await this.$com.showLoading();
-			await this.$http.post('/model/application/queryTrainList',{ywbh:'2024022700014',...this.pageData}).then(async res=>{
-				this.trainingList = res;
-				this.trainingList = [{cjsj:'2024-02-27 16:36:01',sfqy:2},{cjsj:'2024-02-27 16:36:01',sfqy:2},{cjsj:'2024-02-27 16:36:01',sfqy:2},{cjsj:'2024-02-27 16:36:01',sfqy:2},{cjsj:'2024-02-27 16:36:01',sfqy:2}];
+			this.$emit('canTraining',false)
+			await this.$http.post('/model/application/queryTrainList',{ywbh:this.ywbh,...this.pageData},{noLoad:true}).then(async res=>{
+				if(this.pageData.pageNum === 1){
+					this.trainingList = [];
+					setTimeout(()=>{
+						this.trainingList = res;
+					},0)
+				}else{
+					this.trainingList = [...this.trainingList,...res];
+				}
+				if(res.length==0){
+					this.canLoadMore = false;
+				}else{
+					this.canLoadMore = true;
+				}
+				await this.$com.hideLoading();
+				if(this.trainingList.length===0){
+					this.$emit('canTraining',true);
+					return false
+				}
+				if(this.trainingList.length>0&&(this.trainingList[0].sfqy===2||this.trainingList[0].sfqy===-1)){
+					this.$emit('canTraining',true);
+					return false
+				}	
+			}).catch(async err=>{
+				await this.$com.hideLoading();
+			})
+		},
+		//开始训练
+		async trainingFn(){
+			await this.$com.showLoading();
+			this.pageData.pageNum = 1;
+			await this.$http.post('/model/application/submitTrain',{ywbh:this.ywbh},{noLoad:true}).then(async res=>{
+				await this.getTrainingList();
+			}).catch(async err=>{
+				await this.$com.hideLoading();
 			})
 		}
 	}

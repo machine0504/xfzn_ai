@@ -16,22 +16,19 @@
 		<view class="model-mode">
 			<scroll-view scroll-y="true" class="scroll-Y" @scrolltolower="lowerFn">
 				<model-com-acquisition :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" @queryData="queryData" @createYwbh="createYwbh" v-if="indexType=='acquisition'"></model-com-acquisition>
-				<model-com-pretreatment v-else-if="indexType=='pretreatment'"></model-com-pretreatment>
-				<model-com-marking v-else-if="indexType=='marking'"></model-com-marking>
-				<model-com-training ref="trainingRef" v-else-if="indexType=='training'"></model-com-training>
-				<model-com-evaluation v-else-if="indexType=='evaluation'"></model-com-evaluation>
-				<model-com-deployment v-else-if="indexType=='deployment'"></model-com-deployment>
-				<model-com-maintain v-else-if="indexType=='maintain'"></model-com-maintain>		
+				<model-com-pretreatment :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" v-else-if="indexType=='pretreatment'"></model-com-pretreatment>
+				<model-com-marking v-else-if="indexType=='marking'" :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh"></model-com-marking>
+				<model-com-training ref="trainingRef" v-else-if="indexType=='training'" :ywbh="ywbh" :ywxlxh="ywxlxh" @canTraining="canTrainingFn"></model-com-training>
+				<model-com-evaluation ref="evaluationRef" v-else-if="indexType=='evaluation'" :ywbh="ywbh" :ywxlxh="ywxlxh" ></model-com-evaluation>
+				<model-com-deployment ref="deploymentRef" v-else-if="indexType=='deployment'" :ywbh="ywbh" :ywxlxh="ywxlxh" ></model-com-deployment>
+				<model-com-maintain ref="maintainRef" v-else-if="indexType=='maintain'" :ywbh="ywbh" :ywxlxh="ywxlxh" ></model-com-maintain>		
 			</scroll-view>
 		</view>
 		<view class="model-input">
 			<template v-if="indexType=='training'">
-				<button class="fww-btn-primary" type="primary" style="width: 100%;" disabled>开始训练</button>
+				<button class="fww-btn-primary" type="primary" style="width: 100%;" :disabled="!canTrainingBtn" @click="trainingFn">开始训练</button>
 			</template>
-			<template v-else-if="indexType=='evaluation'">
-				<button class="fww-btn-primary" type="primary" style="width: 100%;">上传图片</button>
-			</template>
-			<template v-else>
+			<template v-if="false">
 				<view class="model-input-upload">
 					<uni-icons type="plus" size="32"></uni-icons>
 				</view>
@@ -62,7 +59,8 @@ export default {
 			ywbh:null,
 			ywxlxh:null,
 			dataname:'',
-			datalist:[{}]
+			datalist:[],
+			canTrainingBtn:false,
 		};
 	},
 	onLoad(option) {
@@ -73,9 +71,6 @@ export default {
 		}else{
 			this.ywxlxh=option.ywxlxh
 		}
-	
-		
-		
 	},
 	methods:{
 		init(){
@@ -89,7 +84,7 @@ export default {
 		async lowerFn(e){
 			if(this.indexType=='training'){
 				let trainingRef =  this.$refs.trainingRef;
-				if(trainingRef){
+				if(trainingRef&&trainingRef.canLoadMore){
 					trainingRef.pageData.pageNum++;
 					await trainingRef.getTrainingList();
 				}
@@ -129,6 +124,19 @@ export default {
 				this.datalist = res
 			})
 		},
+		//是否可以训练
+		canTrainingFn(boolean){
+			this.canTrainingBtn = boolean;
+		},
+		//开始训练
+		async trainingFn(){
+			if(this.indexType=='training'){
+				let trainingRef =  this.$refs.trainingRef;
+				if(trainingRef){
+					await trainingRef.trainingFn();
+				}
+			}
+		}
 	}
 };
 </script>
