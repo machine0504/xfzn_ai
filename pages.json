@@ -302,6 +302,12 @@
 						"enablePullDownRefresh": false
 					}
 				},{
+					"path" :"webCam/tplink",
+					"style" : {
+						"navigationBarTitleText": "TP-LINK",
+						"enablePullDownRefresh": false
+					}
+				},{
 					"path" :"myModel/model",
 					"style" : {
 						"navigationBarTitleText": "模型训练",
