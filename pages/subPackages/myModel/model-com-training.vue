@@ -88,9 +88,25 @@ export default {
 					this.trainingList = [];
 					setTimeout(()=>{
 						this.trainingList = res;
+						if(this.trainingList.length===0){
+							this.$emit('canTraining',true);
+							return false
+						}
+						if(this.trainingList.length>0&&(this.trainingList[0].sfqy===2||this.trainingList[0].sfqy===-1)){
+							this.$emit('canTraining',true);
+							return false
+						}	
 					},0)
 				}else{
 					this.trainingList = [...this.trainingList,...res];
+					if(this.trainingList.length===0){
+						this.$emit('canTraining',true);
+						return false
+					}
+					if(this.trainingList.length>0&&(this.trainingList[0].sfqy===2||this.trainingList[0].sfqy===-1)){
+						this.$emit('canTraining',true);
+						return false
+					}	
 				}
 				if(res.length==0){
 					this.canLoadMore = false;
@@ -98,14 +114,7 @@ export default {
 					this.canLoadMore = true;
 				}
 				await this.$com.hideLoading();
-				if(this.trainingList.length===0){
-					this.$emit('canTraining',true);
-					return false
-				}
-				if(this.trainingList.length>0&&(this.trainingList[0].sfqy===2||this.trainingList[0].sfqy===-1)){
-					this.$emit('canTraining',true);
-					return false
-				}	
+				
 			}).catch(async err=>{
 				await this.$com.hideLoading();
 			})

@@ -128,9 +128,9 @@ export default {
 		this.isLogin = this.$store.getters['moduleLogin/getLogin'];
 		this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
 		if(!this.isLogin){
-			if(this.store.getters['moduleLogin/getToken']){
+			if(this.$store.getters['moduleLogin/getToken']){
 				await this.$com.autoLogin();
-			}else if(this.store.getters['moduleLogin/getOpenid']){
+			}else if(this.$store.getters['moduleLogin/getOpenid']){
 				await this.$com.wxLogin();
 			}
 		}

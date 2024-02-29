@@ -18,9 +18,13 @@
 					</view>
 					<view class="training-item">
 						<view class="l">结束时间:</view>
-						<view class="r">2024-02-27 10:23:26</view>
+						<view class="r">{{item.jssj}}</view>
 					</view>
 					<template v-if="item.sfqy===2">
+						<view class="training-item">
+							<view class="l">模型ID:</view>
+							<view class="r">{{item.zgnr}}</view>
+						</view>
 						<view class="training-result-item">
 							<view class="training-item">
 								<view></view>
@@ -28,16 +32,9 @@
 								<view></view>
 							</view>
 							<view class="training-item">
-								<view class="l">准确率:</view>
-								<view class="r">
-									<text class="xlwc">89%</text>
-								</view>
-							</view>
-							<view class="training-item">
-								<view class="l">错误率:</view>
-								<view class="r">
-									<text class="xlsb">11%</text>
-								</view>
+								<view class="l"></view>
+								<view class="c">{{item.shm}}</view>
+								<view class="r"></view>
 							</view>
 						</view>
 					</template>
@@ -58,6 +55,7 @@ export default {
 	data() {
 		return {
 			trainingList: [],
+			canLoadMore:true,
 			pageData:{
 				pageNum:1,
 				pageSize:10,
@@ -76,8 +74,10 @@ export default {
 		},
 	},
 	async created() {
-		this.pageData.pageNum = 1;
-		await this.getTrainingList();
+		if(this.canLoadMore){
+			this.pageData.pageNum = 1;
+			await this.getTrainingList();
+		}
 	},
 	methods: {
 		async getTrainingList(){
@@ -85,9 +85,17 @@ export default {
 			this.$emit('canTraining',false)
 			await this.$http.post('/model/application/queryTrainList',{ywbh:this.ywbh,...this.pageData},{noLoad:true}).then(async res=>{
 				if(this.pageData.pageNum === 1){
-					this.trainingList = res.reverse();
+					this.trainingList = [];
+					setTimeout(()=>{
+						this.trainingList = res;
+					},0)
 				}else{
-					this.trainingList = [...this.trainingList,...res.reverse()];
+					this.trainingList = [...this.trainingList,...res];
+				}
+				if(res.length==0){
+					this.canLoadMore = false;
+				}else{
+					this.canLoadMore = true;
 				}
 				await this.$com.hideLoading();
 				if(this.trainingList.length===0){
