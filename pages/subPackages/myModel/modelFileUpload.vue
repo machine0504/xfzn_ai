@@ -40,9 +40,7 @@
 			
 			
 		},
-		viewImage(index){
-			
-		},
+	
 		
 		methods: {
 			init(){
@@ -50,9 +48,16 @@
 					this.imglist = res
 				})
 			},
+			viewImage(index){
+				uni.previewImage({
+				    urls: [this.imglist[index].zjlj],
+				    current: 0
+				})
+			},
 			async addData(){
-				uni.showLoading({ })
+				
 				let imgList =  await newUploadList.changeFile('img',5)
+				uni.showLoading({ })
 				let Base64List = await newUploadList.fileToBase64(imgList)
 				uni.showLoading({ })
 				let data = await newUploadList.httpUpFile('/addDataSetsV3',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
