@@ -84,7 +84,7 @@
 								</view>
 							</view>
 						</view>
-						<view class="popup-content-item" @click="addDevice('360')">
+<!-- 						<view class="popup-content-item" @click="addDevice('360')">
 							<view class="popup-content-item-t">
 								<image class="img" src="@/static/webCam/360.png" style="width: 160px;height: 30px;"></image>
 							</view>
@@ -93,7 +93,7 @@
 									360设备添加
 								</view>
 							</view>
-						</view>
+						</view> -->
 					</view>
 				</view>
 			</view>		
@@ -175,8 +175,9 @@ export default {
 				})
 				return false;
 			}else if(type==='tplink'){
-				console.log('tplink')
-				this.$com.showToast('正在开发中!')
+				uni.navigateTo({
+					url:'/pages/subPackages/webCam/tplink'
+				})
 				return false;
 			}else if(type==='360'){
 				console.log('360')

@@ -49,8 +49,8 @@
 			</view>
 		</view>
 		<uni-popup ref="dialogInput" type="dialog">
-		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据集名称" :value="dataname"
-		    	placeholder="请输入数据集名称" @confirm="dialogInputConfirm"></uni-popup-dialog>
+		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据分类名称" :value="dataname"
+		    	placeholder="请输入数据分类名称" @confirm="dialogInputConfirm"></uni-popup-dialog>
 		</uni-popup>
 	</view>
 </template>
@@ -100,11 +100,7 @@ export default {
 	},
 	methods:{
 		addDataList(){
-			if(this.ywbh==null||this.ywbh==undefined||this.ywbh==''){
-				this.$emit('createYwbh')
-			}else{
-				this.$refs['dialogInput'].open()
-			}
+			this.$refs['dialogInput'].open()
 		},
 		dialogInputConfirm(val) {
 			if(val==''||val==null||val==undefined){
@@ -131,7 +127,7 @@ export default {
 		},
 		async changeImg(item){
 			 uni.showLoading({ })
-			let imgList =  await newUploadList.changeFile('img',5)
+			let imgList =  await newUploadList.changeFile('img',27)
 			let Base64List = await newUploadList.fileToBase64(imgList)
 			uni.showLoading({ })
 			let data = await newUploadList.httpUpFile('/addDataSetsV3',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
