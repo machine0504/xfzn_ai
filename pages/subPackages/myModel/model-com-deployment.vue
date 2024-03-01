@@ -46,14 +46,14 @@
 				<text>暂无可用模型</text>
 			</view>
 		</template>
-		<uni-popup ref="popup" background-color="transparent" :is-mask-click="true">
+		<uni-popup ref="popup" background-color="transparent" :is-mask-click="false">
 			<view class="popup-content-container">
 				<view class="popup-content-title">
 					<view style="flex: 1; white-space: nowrap;display: flex;justify-content: center;align-items: center;">模型ID:{{predictionData.modelId}}</view>
 				</view>
 				<view class="popup-content-content">
 					<view class="popup-content-image">
-						<image class="img" mode="heightFix" :src="predictionData.inputData" @click="previewImage(predictionData.inputData)"></image>
+						<image class="img" :src="predictionData.inputData" @click="previewImage(predictionData.inputData)"></image>
 					</view>
 					<view class="popup-content-result">
 						<view class="popup-content-result-t">预测结果</view>
@@ -271,7 +271,7 @@ export default {
 
 .popup-content-container{
 	width: 92vw;
-	height: 87vh;
+	height: 72vh;
 	min-width: 300px;
 	max-width: 600px;
 	margin-top: -5vh;
@@ -305,16 +305,22 @@ export default {
 		.popup-content-image{
 			flex: 1;
 			position: relative;
-			.img::after{
-				content: "点击查看原图";
-				position: absolute;
-				right: 0;
-				bottom: 0;
-				background: rgba(0,0,0,0.5);
-				color: #fff;
-				padding: 2px 5px;
-				font-size: 12px;
-				border-radius: 2px;
+			width: 100%;
+			box-sizing: border-box;
+			.img{
+				width: 100%;
+				height: 100%;
+				&::after{
+					content: "点击查看原图";
+					position: absolute;
+					right: 0;
+					bottom: 0;
+					background: rgba(0,0,0,0.5);
+					color: #fff;
+					padding: 2px 5px;
+					font-size: 12px;
+					border-radius: 2px;
+				}
 			}
 		}
 		.popup-content-result{
