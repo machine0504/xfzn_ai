@@ -1,5 +1,7 @@
 <template>
-	<view  class='model-page'>
+	<view  class='model-page'  >
+		<scroll-view   scroll-y="true" class="scroll-Y" 
+							 @scroll="onScrollToLower">
 		<view class='model-title'>{{zgmc}}</view>
 		<view class='video-image'>
 			<view class='video-image-file'>
@@ -14,6 +16,7 @@
 		<view class='video-bottom-button'>
 			<button @click='addData'>添加图片</button>
 		</view>
+		</scroll-view>
 	</view>
 	
 </template>
@@ -27,6 +30,9 @@
 				ywbh:null,
 				zgxh:null,
 				zgmc:null,
+				pageNum:1,
+				pageSize:30,
+				ToLower:true,
 			}
 		},
 		onLoad(option) {
@@ -44,7 +50,7 @@
 		
 		methods: {
 			init(){
-				this.$http.post('/iinew/file/queryFile',{pageNum:1,pageSize:20,ywbh:this.ywbh,shm:this.zgxh}).then(res=>{
+				this.$http.post('/iinew/file/queryFile',{pageNum:this.pageNum,pageSize:this.pageSize,ywbh:this.ywbh,shm:this.zgxh}).then(res=>{
 					this.imglist = res
 				})
 			},
@@ -54,15 +60,35 @@
 				    current: 0
 				})
 			},
+			onScrollToLower(e){
+				if(this.ToLower){
+					uni.showLoading({ })
+					this.ToLower = false
+					this.pageNum = this.pageNum + 1
+					this.$http.post('/iinew/file/queryFile',{pageNum:this.pageNum,pageSize:this.pageSize,ywbh:this.ywbh,shm:this.zgxh}).then(res=>{
+						this.ToLower = true
+						this.imglist = [...this.imglist,...res]
+						if(res.length<1){
+							this.ToLower = false
+						}
+					})
+				
+				}
+			},
 			async addData(){
 				
-				let imgList =  await newUploadList.changeFile('img',5)
+				let imgList =  await newUploadList.changeFile('img',27)
 				uni.showLoading({ })
 				let Base64List = await newUploadList.fileToBase64(imgList)
 				uni.showLoading({ })
 				let data = await newUploadList.httpUpFile('/addDataSetsV3',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
 				this.init()
 			},
+			async deleteimage(index){
+				uni.showLoading({ })
+				 await newUploadList.httpUpFile('/delDataSets ',{classification:this.zgxh+'', ywbh:this.ywbh,filenames:[this.imglist[index].wjmc] })
+				this.init()
+			}
 		}
 	}
 </script>
@@ -72,8 +98,9 @@
 	padding-left: 30rpx;
 	padding-right: 30rpx;
 	background: #ffffff;
-	min-height: 100vh;
-	padding-bottom: 100rpx;
+	height: 100vh;
+	
+	overflow: hidden;
 }
 .model-title{
 	padding-left: 22rpx;
@@ -150,5 +177,9 @@
 			line-height: 80rpx;
 			letter-spacing: 2rpx;
 		}
+	}
+	.scroll-Y{
+		height: 95vh;
+		padding-bottom: 130rpx;
 	}
 </style>

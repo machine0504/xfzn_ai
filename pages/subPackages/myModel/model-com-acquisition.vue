@@ -23,7 +23,7 @@
 			</view>
 			<view class="data-set-item data-set-item-type">
 				<view class="item-l">
-					<text>数据分类类型:</text>
+					<text>数据集类型:</text>
 				</view>
 				<view class="item-r">
 					<text>{{type}}</text>
@@ -31,7 +31,7 @@
 			</view>
 			<view class="data-set-item data-set-item-mark">
 				<view class="item-l">
-					<text>已上传数据:</text>
+					<text>已上传数据量:</text>
 				</view>
 				<view class="item-r">
 					<text>{{item.datalist}}</text>
@@ -44,7 +44,7 @@
 				<view class="item-r">
 					<text class='model-button-delete' @click='deletList(item)'>注销</text>
 					<text class='model-button-query' @click='queryImgList(item)'>查看</text>
-					<text class='model-button-query' @click='changeImg(item)'>导入</text>
+					<text class='model-button-query' @click='changeImg(item)'>上传</text>
 				</view>
 			</view>
 		</view>
