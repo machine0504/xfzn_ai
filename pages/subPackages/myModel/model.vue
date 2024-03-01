@@ -44,7 +44,7 @@
 			</view>
 		</view>
 		<view v-if='modellist.length&&modellist.length>0' class='model-list-table'>
-		    <view v-for='item in modellist' class='model-table-item'>
+		    <view v-for='(item,index) in modellist' :key="item.zgmc" class='model-table-item'>
 				<view class='model-table-tr'>
 					<view class='model-table-tr-icon'></view>
 					{{item.zgmc}}<view class='changebutton' @click='changeName(item)'>(修改名称)</view>
@@ -134,7 +134,7 @@ export default {
 		},
 		goDetail(item){
 			uni.navigateTo({
-			  url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${item.ywbh}`,
+			  url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${item.ywbh}&zgmc=${item.zgmc}`,
 			})
 		},
 		changeActive(text){
@@ -173,7 +173,7 @@ export default {
 				let Createywbh = res.ywbh
 				this.$http.post('/model/application/createAppName',{ywbh: Createywbh,zgmc:name,zgnr:'暂无'}).then(name=>{
 					uni.navigateTo({
-					  url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${Createywbh}`,
+					  url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${Createywbh}&zgmc=${val}`,
 					})
 				})
 			})

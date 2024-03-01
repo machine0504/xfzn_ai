@@ -3,7 +3,7 @@
 		<button class="save-btn" @click="addDataList">
 			<uni-icons type="plusempty" size="16" color="#ffffff" />添加数据分类
 		</button>
-		<view class="data-set" v-for='item in datalist' >
+		<view class="data-set" v-for='item in datalist' :key="item.zgxh">
 			<view class="data-set-item data-set-item-name">
 				<view class="item-l">
 					<text>数据分类名称:</text>

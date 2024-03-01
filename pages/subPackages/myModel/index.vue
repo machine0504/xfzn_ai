@@ -2,7 +2,7 @@
 	<view class="model-view">
 		<view class="model-title">
 			<text>当前应用: </text>
-			<text style="color: #4baffe;"> 图像分类-我的模型1</text>
+			<text style="color: #4baffe;"> 图像分类-{{zgmc}}</text>
 		</view>
 		<view class="model-btns">
 			<view class="model-btn" :class="{'active':indexType=='acquisition'}" @click="modelBtnChange('acquisition')"><text>采集</text></view>
@@ -61,12 +61,14 @@ export default {
 			dataname:'',
 			datalist:[],
 			canTrainingBtn:false,
+			zgmc:null,
 		};
 	},
 	onLoad(option) {
 		if(option.ywbh&&option.ywbh!=null){
 			this.ywbh= option.ywbh
 			this.ywxlxh=option.ywxlxh
+			this.zgmc = option.zgmc
 			this.init()
 		}
 	},
