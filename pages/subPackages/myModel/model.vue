@@ -58,7 +58,7 @@
 					
 					<view class='model-button-query' @click='goDetail(item)'>查看</view>
 					
-					<view class='model-button-delete'>删除</view>
+					<!-- <view class='model-button-delete'>删除</view> -->
 				</view>
 				
 			</view>
