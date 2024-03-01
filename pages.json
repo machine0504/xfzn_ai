@@ -311,9 +311,7 @@
 					"path" :"myModel/model",
 					"style" : {
 						"navigationBarTitleText": "应用训练",
-						"enablePullDownRefresh": false,
-						"navigationBarBackgroundColor": "#ffffff",
-						"navigationBarTextStyle": "black"
+						"enablePullDownRefresh": false
 					}
 				},{
 					"path" :"myModel/index",
