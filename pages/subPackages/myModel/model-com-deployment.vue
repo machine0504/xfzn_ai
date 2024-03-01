@@ -34,7 +34,7 @@
 					<view class="training-item btn-item">
 						<view class="l"></view>
 						<view class="r">
-							<button class="fww-btn-primary model-input-btn" type="primary"  @click="predictionFn(item)">预测</button>
+							<button class="fww-btn-primary model-input-btn" type="primary" style="min-width: 85px;"  @click="predictionFn(item)">预测</button>
 						</view>
 					</view>	
 				</view>	
@@ -49,21 +49,20 @@
 		<uni-popup ref="popup" background-color="transparent" :is-mask-click="true">
 			<view class="popup-content-container">
 				<view class="popup-content-title">
-					<view></view>
-					<view>预测模型</view>
-					<view></view>
+					<view style="flex: 1; white-space: nowrap;display: flex;justify-content: center;align-items: center;">模型ID:{{predictionData.modelId}}</view>
 				</view>
 				<view class="popup-content-content">
 					<view class="popup-content-image">
-						<image class="img" :src="predictionData.inputData"></image>
+						<image class="img" mode="heightFix" :src="predictionData.inputData" @click="previewImage(predictionData.inputData)"></image>
 					</view>
 					<view class="popup-content-result">
 						<view class="popup-content-result-t">预测结果</view>
-						<view class="popup-content-result-t">{{predictionData.max_label}}</view>
+						<view class="popup-content-result-b">{{predictionData.max_label}}</view>
 					</view>
 				</view>
 				<view class="popup-content-btns">
-					<button class="fww-btn-primary model-input-btn" type="primary"  @click="predictionFn(item)">预测</button>
+					<button class="fww-btn-error model-input-btn" style="flex: 1;" type="error" @click="closePopupFn">关闭</button>
+					<button class="fww-btn-primary model-input-btn" style="flex: 2;" type="primary"  @click="predictionFn(predictionData)">重新预测</button>
 				</view>
 			</view>		
 		</uni-popup>
@@ -82,8 +81,9 @@ export default {
 				pageTotal:0,
 			},
 			predictionData:{
-				inputData: "https://u113409-8015-ff46004b.westx.seetacloud.com:8443/download/2024022900012_exe/401d3544-b6d1-4e0a-9944-28b7a8edc422.jpeg",
-				max_label: "没盖"
+				inputData: "",
+				max_label: "",
+				modelId:''
 			}
 		};
 	},
@@ -125,10 +125,12 @@ export default {
 				await this.$com.hideLoading();
 			})
 		},
+		//关闭弹框
+		closePopupFn(){
+			this.$refs.popup.close();
+		},
 		//预测
 		async predictionFn(item){
-			// this.$refs.popup.open('center');
-			// return false
 			await this.$com.showLoading();
 			let accountInfo = uni.getAccountInfoSync();
 			let url = '';
@@ -159,6 +161,8 @@ export default {
 							console.log(filePath)
 							await this.$http.post('/model/application/prediction',{ywbh:this.ywbh,modelId:item.zgnr,filePath:filePath},{noLoad:false}).then(async r=>{
 								this.predictionData = r;
+								this.predictionData.zgnr = item.zgnr;
+								this.predictionData.modelId = item.zgnr;
 								await this.$com.hideLoading();
 								this.$refs.popup.open('center');
 							}).catch(async err=>{
@@ -176,7 +180,16 @@ export default {
 					return false
 				}
 			})
-		}
+		},
+		//预览图片
+		previewImage(imgsrc){
+			if(!imgsrc){
+				return false;
+			}
+			uni.previewImage({
+				urls:[imgsrc]
+			})
+		},
 	}
 };
 </script>
@@ -255,16 +268,7 @@ export default {
 		}
 	}
 }
-.model-input-btn{
-	height: 35px;
-	font-size: 14px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	letter-spacing: 2px;
-	min-width: 60px;
-	margin: 0 5px;
-}
+
 .popup-content-container{
 	width: 92vw;
 	height: 87vh;
@@ -280,6 +284,9 @@ export default {
 	justify-content: flex-start;
 	align-items: flex-start;
 	.popup-content-title{
+		width: 100%;
+		box-sizing: border-box;
+		line-height: 40px;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -291,11 +298,66 @@ export default {
 		overflow-y: scroll;
 		box-sizing: border-box;
 		padding: 8px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		.popup-content-image{
+			flex: 1;
+			position: relative;
+			.img::after{
+				content: "点击查看原图";
+				position: absolute;
+				right: 0;
+				bottom: 0;
+				background: rgba(0,0,0,0.5);
+				color: #fff;
+				padding: 2px 5px;
+				font-size: 12px;
+				border-radius: 2px;
+			}
+		}
+		.popup-content-result{
+			margin-top: 20px;
+			min-height: 80px;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: center;
+			.popup-content-result-t{
+				display: flex;
+				justify-content: center;
+				align-content: center;
+				line-height: 40px;
+				font-size: 18px;
+				color: #4cd964;
+				margin-bottom: 10px;
+			}
+			.popup-content-result-b{
+				display: flex;
+				justify-content: center;
+				align-content: center;
+				line-height: 20px;
+			}
+		}
 	}
 	.popup-content-btns{
+		width: 100%;
+		box-sizing: border-box;
+		min-height: 50px;
 		display: flex;
 		justify-content: center;
 		align-items: center;
 	}
+}
+.model-input-btn{
+	height: 40px;
+	font-size: 16px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	letter-spacing: 2px;
+	width: 100%;
+	margin: 0 5px;
 }
 </style>

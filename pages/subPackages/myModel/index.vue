@@ -104,9 +104,39 @@ export default {
 		//开始训练
 		async trainingFn(){
 			if(this.indexType=='training'){
-				let trainingRef =  this.$refs.trainingRef;
-				if(trainingRef){
-					await trainingRef.trainingFn();
+				let canNext = true;
+				if(this.datalist.length>1){
+					this.datalist.some(val=>{
+						if(val.datalist<5){
+							canNext = false;
+							return true
+						}
+					})
+				}else{
+					await this.$com.showModal('训练模型至少需要有两个分类!').then(res=>{
+						this.indexType = 'acquisition';
+					})
+					return false
+				}
+				if(canNext){
+					let trainingRef =  this.$refs.trainingRef;
+					if(trainingRef){
+						if(trainingRef.trainingList.length<1){
+							await this.$com.showModal('采集的数据量越多且各分类下的数据量相对平衡时,模型的训练效果越好!',['暂不训练','开始训练']).then(async res=>{
+								if(res.btnIndex===1){
+									await trainingRef.trainingFn();
+								}
+							})
+						}else{
+							await trainingRef.trainingFn();
+						}
+					}else{
+						await this.$com.showToast('训练失败,请稍后重试!')
+					}
+				}else{
+					await this.$com.showModal('每个分类下至少5条数据!').then(res=>{
+						this.indexType = 'acquisition';
+					})
 				}
 			}
 		}
