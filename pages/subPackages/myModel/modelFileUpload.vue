@@ -76,7 +76,12 @@
 				}
 			},
 			async addData(){
-				
+				if(this.ywxlxh == '30010122'){
+					uni.navigateTo({
+					  url: `/pages/subPackages/myModel/soundView`,
+					})
+					return false
+				}
 				let imgList =  await newUploadList.changeFile('img',27)
 				uni.showLoading({ })
 				let Base64List = await newUploadList.fileToBase64(imgList)

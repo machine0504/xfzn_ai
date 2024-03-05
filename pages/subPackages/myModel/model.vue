@@ -108,8 +108,8 @@ export default {
 			this.$refs['dialogInput'].open()
 		},
 		createModel(text){
-			if(text!='img'){
-				this.$com.showToast('目前仅开放图片小模型,更多内容尽请期待!')
+			if(text!='img'&&text != 'sound'){
+				this.$com.showToast('目前仅开放图片和声音小模型,更多内容尽请期待!')
 				return false
 			}
 		    if(text == 'img'){
