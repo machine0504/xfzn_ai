@@ -2,7 +2,7 @@
 	<view class="model-view">
 		<view class="model-title">
 			<text>当前应用: </text>
-			<text style="color: #4baffe;"> 图像分类-{{zgmc}}</text>
+			<text style="color: #4baffe;"> {{type}}-{{zgmc}}</text>
 		</view>
 		<view class="model-btns">
 			<view class="model-btn" :class="{'active':indexType=='acquisition'}" @click="modelBtnChange('acquisition')"><text>采集</text></view>
@@ -62,6 +62,7 @@ export default {
 			datalist:[],
 			canTrainingBtn:false,
 			zgmc:null,
+			type:'图片分类'
 		};
 	},
 	onLoad(option) {
@@ -69,6 +70,20 @@ export default {
 			this.ywbh= option.ywbh
 			this.ywxlxh=option.ywxlxh
 			this.zgmc = option.zgmc
+			
+			if(this.ywxlxh == '30010121'){
+				this.ywxlxh = '图片分类'
+			}
+			if(this.ywxlxh == '30010120'){
+				this.ywxlxh  = '文本分类'
+			}
+			if(this.ywxlxh == '30010122'){
+				this.ywxlxh  = '声音分类'
+			}
+			if(this.ywxlxh == '30010123'){
+				this.ywxlxh  = '视频分类'
+			}
+			
 			this.init()
 		}
 	},

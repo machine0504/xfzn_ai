@@ -331,6 +331,15 @@
                 }
                 
                 }
+                ,{
+                    "path" : "myModel/soundView",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
             ]
 	}],
 	"preloadRule": {

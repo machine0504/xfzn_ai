@@ -2,6 +2,7 @@
 
 
 	 const unloadlistfn = (filetype,fileMaxLength,url,that,fzxh,ywbh)=>{
+		 console.log(filetype)
 		if(filetype=='img'){
 			uni.chooseImage({
 				sourceType: ['album', 'camera'],//从相册、相机
@@ -39,6 +40,16 @@
 			
 		}
 		if(filetype=='sound'){
+			console.log('333333')
+			uni.chooseVideo({
+			  sourceType: ['album', 'camera'],
+			  compressed: true,
+			  maxDuration: 60,
+			  camera: 'back',
+			  success: function(res) {
+			    
+			  }
+			});
 			
 		}
 	}
