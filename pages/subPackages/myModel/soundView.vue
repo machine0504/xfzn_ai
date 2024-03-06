@@ -41,6 +41,9 @@
 				})
 				uni.showLoading({ })
 				let data = await newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
+				uni.navigateTo({
+				  url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}`,
+				})
 			}
 		}
 	}
