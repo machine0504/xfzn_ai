@@ -126,20 +126,20 @@ export default {
 			})
 		},
 		async changeImg(item){
-			console.log(this.ywxlxh)
+			console.log(item)
 			let imgList = []
 			let sounds = []
 			if(this.ywxlxh == '30010121'){
 				imgList =  await newUploadList.changeFile('img',27)
 			}
 			if(this.ywxlxh == '30010122'){
-				uni.navigateTo({url: `/pages/subPackages/myModel/soundView`})
+				uni.navigateTo({url: `/pages/subPackages/myModel/soundView?zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}&ywxlxh=${this.ywxlxh}`})
 				return false
 			}
 			uni.showLoading({ })
 			let Base64List = await newUploadList.fileToBase64(imgList)
 			uni.showLoading({ })
-			let data = await newUploadList.httpUpFile('/addDataSetsV3',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
+			let data = await newUploadList.httpUpFile('/addDataSetsV2',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
 			this.$emit('queryData')
 			
 		},

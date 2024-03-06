@@ -1,29 +1,40 @@
 export default{
 	changeFile : (filetype,fileMaxLength)=>{
+		 
 		return new Promise(res=>{
 			if(filetype=='img'){
 				uni.chooseImage({
 					sourceType: ['album', 'camera'],//从相册、相机
 					count:fileMaxLength,
 					success: (chooseImageRes) => {
-					   let filList = chooseImageRes.tempFilePaths
-					   res(filList)
+						console.log(chooseImageRes)
+						let filList = []
+					    chooseImageRes.tempFilePaths.forEach(file=>{
+						let extensionMatch = file.match(/(\.[^.]+)$/); 
+						   filList.push({
+							   filecontent:file,
+							   filetype: extensionMatch ? extensionMatch[0].slice(1) : ''
+						   })
+					    })
+					    res(filList)
 					}
 				});
 			}
 		})
 	},
-	 fileToBase64 : (filelist)=>{
-		
-		let base64List = []
 	
+	fileToBase64 : (filelist)=>{
+		let base64List = []
 		return new Promise(res=>{
 			filelist.forEach(item=>{
 				uni.getFileSystemManager().readFile({
-					filePath:item,
+					filePath:item.filecontent,
 					encoding: 'base64',
 					success: (base64Res) => {
-						base64List.push(base64Res.data)
+						base64List.push({
+							filecontent:base64Res.data,
+							filetype:item.filetype
+						})
 						if(filelist.length == base64List.length){
 							res(base64List)
 						}
@@ -32,7 +43,7 @@ export default{
 			})
 		})
 	},
-	 httpUpFile : (url,data)=>{
+	httpUpFile : (url,data)=>{
 		return new Promise((resolve,reject)=>{
 		    // #ifdef MP-WEIXIN
 		    	const accountInfo = uni.getAccountInfoSync();

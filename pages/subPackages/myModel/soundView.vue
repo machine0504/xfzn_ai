@@ -7,15 +7,40 @@
 </template>
 
 <script>
+	import  newUploadList  from '../../../common/newUploadList.js';
 	export default {
 		data() {
 			return {
-				
+				ywbh:null,
+				zgxh:null,
+				zgmc:null,
+				ywxlxh:null,
 			}
 		},
+		onLoad(option) {
+			if(option.ywbh&&option.ywbh!=null){
+				this.ywbh= option.ywbh
+				this.zgxh=option.zgxh
+				this.zgmc=option.zgmc
+				this.ywxlxh = option.ywxlxh
+			}
+		
+			
+			
+		},
 		methods: {
-			handleMessage(e){
-				console.log('接收到的消息：' + JSON.parse(e.detail.data));
+			async handleMessage(e){
+				let Base64List = []
+				let files = JSON.parse(e.detail.data)
+				files.forEach(file=>{
+					let extensionMatch = file.name.match(/(\.[^.]+)$/);
+					Base64List.push({
+						filecontent:file.file,
+						filetype: extensionMatch ? extensionMatch[0].slice(1) : ''
+					})
+				})
+				uni.showLoading({ })
+				let data = await newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
 			}
 		}
 	}

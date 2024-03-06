@@ -72,16 +72,16 @@ export default {
 			this.zgmc = option.zgmc
 			
 			if(this.ywxlxh == '30010121'){
-				this.ywxlxh = '图片分类'
+				this.type = '图片分类'
 			}
 			if(this.ywxlxh == '30010120'){
-				this.ywxlxh  = '文本分类'
+				this.type  = '文本分类'
 			}
 			if(this.ywxlxh == '30010122'){
-				this.ywxlxh  = '声音分类'
+				this.type  = '声音分类'
 			}
 			if(this.ywxlxh == '30010123'){
-				this.ywxlxh  = '视频分类'
+				this.type  = '视频分类'
 			}
 			
 			this.init()

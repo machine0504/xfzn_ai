@@ -14,7 +14,7 @@
 			
 		</view>
 		<view class='video-bottom-button'>
-			<button @click='addData'>添加图片</button>
+			<button @click='addData'>添加{{type}}</button>
 		</view>
 		</scroll-view>
 	</view>
@@ -33,6 +33,8 @@
 				pageNum:1,
 				pageSize:30,
 				ToLower:true,
+				ywxlxh:null,
+				type:'图片'
 			}
 		},
 		onLoad(option) {
@@ -40,6 +42,19 @@
 				this.ywbh= option.ywbh
 				this.zgxh=option.zgxh
 				this.zgmc=option.zgmc
+				this.ywxlxh = option.ywxlxh
+				if(this.ywxlxh == '30010121'){
+					this.type = '图片'
+				}
+				if(this.ywxlxh == '30010120'){
+					this.type  = '文本'
+				}
+				if(this.ywxlxh == '30010122'){
+					this.type  = '声音'
+				}
+				if(this.ywxlxh == '30010123'){
+					this.type  = '视频'
+				}
 				this.init()
 			}
 		
@@ -78,7 +93,7 @@
 			async addData(){
 				if(this.ywxlxh == '30010122'){
 					uni.navigateTo({
-					  url: `/pages/subPackages/myModel/soundView`,
+					  url: `/pages/subPackages/myModel/soundView?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}`,
 					})
 					return false
 				}
@@ -86,7 +101,7 @@
 				uni.showLoading({ })
 				let Base64List = await newUploadList.fileToBase64(imgList)
 				uni.showLoading({ })
-				let data = await newUploadList.httpUpFile('/addDataSetsV3',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
+				let data = await newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
 				this.init()
 			},
 			async deleteimage(index){
