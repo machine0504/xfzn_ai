@@ -14,7 +14,11 @@
 			
 		</view>
 		<view v-if="ywxlxh == '30010122'" class='sound'>
-			<audio v-for='(item,index) in imglist' style="text-align: left" :src="item.src" :poster="current.poster" :name="current.name" :author="current.author" :action="audioAction" controls></audio>
+			<view  v-for='(item,index) in imglist' :key='item.wjmc'>
+				<free-audio  :audioId='item.wjmc' :audio='item.zjlj'></free-audio>
+			</view>
+			  
+			
 		</view>
 		
 		<view class='video-bottom-button'>
@@ -27,7 +31,9 @@
 
 <script>
 	import  newUploadList  from '../../../common/newUploadList.js';
+	import freeAudio from '@/components/chengpeng-audio/free-audio.vue'
 	export default {
+		components: {freeAudio},
 		data() {
 			return {
 				imglist:[],
@@ -69,6 +75,7 @@
 		
 		methods: {
 			init(){
+				
 				this.$http.post('/iinew/file/queryFile',{pageNum:this.pageNum,pageSize:this.pageSize,ywbh:this.ywbh,shm:this.zgxh}).then(res=>{
 					this.imglist = res
 				})
@@ -110,7 +117,7 @@
 			},
 			async deleteimage(index){
 				uni.showLoading({ })
-				await newUploadList.httpUpFile('/delDataSets ',{classification:this.zgxh+'', ywbh:this.ywbh,filenames:[{filename:this.imglist[index].wjmc,filetype:this.imglist[index].wjlb}] })
+				await newUploadList.httpUpFile('/delDataSetsV2 ',{classification:this.zgxh+'', ywbh:this.ywbh,filenames:[{filename:this.imglist[index].wjmc,filetype:this.imglist[index].wjlb}] })
 				this.init()
 			}
 		}

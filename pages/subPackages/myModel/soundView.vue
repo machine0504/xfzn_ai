@@ -33,7 +33,13 @@
 		methods: {
 			async handleMessage(e){
 				let Base64List = []
-				let files = JSON.parse(e.detail.data)
+				let files = []
+				e.detail.data.forEach(item=>{
+					let arr = JSON.parse(item)
+					files = [...files,...arr] 
+				})
+				//files = JSON.parse(e.detail.data)
+				
 				files.forEach(file=>{
 					let extensionMatch = file.name.match(/(\.[^.]+)$/);
 					Base64List.push({
@@ -41,19 +47,27 @@
 						filetype: extensionMatch ? extensionMatch[0].slice(1) : ''
 					})
 				})
-				uni.showLoading({ })
-				 newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List}).then(res=>{
-					 if(this.type == 'index'){
+			
+				
+				// uni.showModal({
+				// 	title:'提示',
+				// 	content:JSON.stringify({classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List}),
+				// 	showCancel:false,
+				// 	confirmText:'刷新登录',
+					
+				// })
+				newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List}).then(res=>{
+					if(this.type == 'index'){
 						 uni.redirectTo({
 						   url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}`,
 						 })
-					 }else{
+					}else{
 						 uni.redirectTo({
 						   url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}`,
 						 })
-					 }
+					}
 					 
-				 })
+				})
 				
 			}
 		}
