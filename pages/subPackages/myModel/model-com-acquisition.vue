@@ -26,7 +26,10 @@
 					<text>数据集类型:</text>
 				</view>
 				<view class="item-r">
-					<text>{{type}}</text>
+					<text v-if="ywxlxh == '30010121'">图片</text>
+					<text v-if="ywxlxh == '30010120'">文本</text>
+					<text v-if="ywxlxh == '30010122'">声音</text>
+					<text v-if="ywxlxh == '30010123'">视频</text>
 				</view>
 			</view>
 			<view class="data-set-item data-set-item-mark">
@@ -67,7 +70,7 @@ export default {
 		return {
 			dataSet:[],
 			dataname:'',
-			type:'图片'
+			listtype:''
 		};
 	},
 	props:{
@@ -86,16 +89,16 @@ export default {
 	},
 	onLoad() {
 		if(this.ywxlxh == '30010121'){
-			this.type = '图片'
+			this.listtype = '图片'
 		}
 		if(this.ywxlxh == '30010120'){
-			this.type = '文本'
+			this.listtype = '文本'
 		}
 		if(this.ywxlxh == '30010122'){
-			this.type = '声音'
+			this.listtype = '声音'
 		}
 		if(this.ywxlxh == '30010123'){
-			this.type = '视频'
+			this.listtype = '视频'
 		}
 	},
 	methods:{
@@ -133,7 +136,7 @@ export default {
 				imgList =  await newUploadList.changeFile('img',27)
 			}
 			if(this.ywxlxh == '30010122'){
-				uni.navigateTo({url: `/pages/subPackages/myModel/soundView?zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}&ywxlxh=${this.ywxlxh}`})
+				uni.navigateTo({url: `/pages/subPackages/myModel/soundView?zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}&ywxlxh=${this.ywxlxh}&type=index`})
 				return false
 			}
 			uni.showLoading({ })

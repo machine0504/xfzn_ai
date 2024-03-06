@@ -3,7 +3,7 @@
 		<scroll-view   scroll-y="true" class="scroll-Y" 
 							 @scroll="onScrollToLower">
 		<view class='model-title'>{{zgmc}}</view>
-		<view class='video-image'>
+		<view v-if="ywxlxh == '30010121'" class='video-image'>
 			<view class='video-image-file'>
 				<view v-for='(item,index) in imglist' :key='item.wjmc' class='imgage-list-item'>
 					<view @click='deleteimage(index)' class='deleteimage'><uni-icons type="closeempty" size="16"
@@ -13,6 +13,10 @@
 			</view>
 			
 		</view>
+		<view v-if="ywxlxh == '30010122'" class='sound'>
+			<audio v-for='(item,index) in imglist' style="text-align: left" :src="item.src" :poster="current.poster" :name="current.name" :author="current.author" :action="audioAction" controls></audio>
+		</view>
+		
 		<view class='video-bottom-button'>
 			<button @click='addData'>添加{{type}}</button>
 		</view>
@@ -93,7 +97,7 @@
 			async addData(){
 				if(this.ywxlxh == '30010122'){
 					uni.navigateTo({
-					  url: `/pages/subPackages/myModel/soundView?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}`,
+					  url: `/pages/subPackages/myModel/soundView?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}&type=file`,
 					})
 					return false
 				}
@@ -106,7 +110,7 @@
 			},
 			async deleteimage(index){
 				uni.showLoading({ })
-				 await newUploadList.httpUpFile('/delDataSets ',{classification:this.zgxh+'', ywbh:this.ywbh,filenames:[this.imglist[index].wjmc] })
+				await newUploadList.httpUpFile('/delDataSets ',{classification:this.zgxh+'', ywbh:this.ywbh,filenames:[{filename:this.imglist[index].wjmc,filetype:this.imglist[index].wjlb}] })
 				this.init()
 			}
 		}
@@ -200,6 +204,12 @@
 	}
 	.scroll-Y{
 		height: 95vh;
+		padding-bottom: 130rpx;
+	}
+	.sound{
+		padding-left: 22rpx;
+		padding-right: 22rpx;
+		margin-top: 20rpx;
 		padding-bottom: 130rpx;
 	}
 </style>

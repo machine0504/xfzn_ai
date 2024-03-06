@@ -15,6 +15,7 @@
 				zgxh:null,
 				zgmc:null,
 				ywxlxh:null,
+				type:'index'
 			}
 		},
 		onLoad(option) {
@@ -23,6 +24,7 @@
 				this.zgxh=option.zgxh
 				this.zgmc=option.zgmc
 				this.ywxlxh = option.ywxlxh
+				this.type = option.type
 			}
 		
 			
@@ -40,10 +42,19 @@
 					})
 				})
 				uni.showLoading({ })
-				let data = await newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
-				uni.navigateTo({
-				  url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}`,
-				})
+				 newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List}).then(res=>{
+					 if(this.type == 'index'){
+						 uni.redirectTo({
+						   url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}`,
+						 })
+					 }else{
+						 uni.redirectTo({
+						   url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}`,
+						 })
+					 }
+					 
+				 })
+				
 			}
 		}
 	}

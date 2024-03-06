@@ -47,7 +47,7 @@ export default{
 		return new Promise((resolve,reject)=>{
 		    // #ifdef MP-WEIXIN
 		    	const accountInfo = uni.getAccountInfoSync();
-		    	var baseUrl='https://u113409-8015-ff46004b.westx.seetacloud.com:8443'
+		    	var baseUrl='https://u113409-b670-67c3285d.westx.seetacloud.com:8443'
 		    	// var baseUrl='https://3415001g53.goho.co/iinew-ui'
 		    	//var baseUrl='http://192.168.1.2:8081/iinew-ui'
 		    	if(accountInfo.miniProgram.envVersion=='release'){
