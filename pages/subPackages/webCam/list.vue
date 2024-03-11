@@ -11,7 +11,7 @@
 				<view class="devices-view-title uni-px-8">
 					<text>我的设备</text>
 				</view>
-				<view class="devices-view-empty uni-mb-15"v-if="!isFirst&&devicesList.length<1">
+				<view class="devices-view-empty uni-mb-15" v-if="!isFirst&&devicesList.length<1">
 					<image src="@/static/webCam/sxt_wzc.png" style="width: 60px;height: 60px;margin-bottom: 5px;"></image>
 					<view style="color: #999;letter-spacing: 0.5px;">暂无授权设备</view>
 				</view>

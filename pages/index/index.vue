@@ -630,7 +630,7 @@ export default {
 		},
 		goWebCam(){
 			uni.navigateTo({
-			  url: `/pages/subPackages/webCam/list`,
+			  url: `/pages/subPackages/webCam/select_device`,
 			})
 		},
 		goMyModel(){

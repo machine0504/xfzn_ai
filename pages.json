@@ -285,7 +285,21 @@
 				},{
 					"path" :"webCam/list",
 					"style" : {
-						"navigationBarTitleText": "我的设备",
+						"navigationBarTitleText": "萤石设备",
+						"enablePullDownRefresh": true,
+						"onReachBottomDistance":50
+					}
+				},{
+					"path" :"webCam/tplist",
+					"style" : {
+						"navigationBarTitleText": "TP-LINK设备",
+						"enablePullDownRefresh": true,
+						"onReachBottomDistance":50
+					}
+				},{
+					"path" :"webCam/select_device",
+					"style" : {
+						"navigationBarTitleText": "选择设备",
 						"enablePullDownRefresh": true,
 						"onReachBottomDistance":50
 					}
