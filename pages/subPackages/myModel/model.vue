@@ -12,7 +12,7 @@
 					<view class='text-describe'>自动识别不同图片的含义</view>
 				</view>
 				<view class='model-class-item-button'>
-					<view class='create-button'>去创建</view>
+					<view class='create-button' @click="goCreate('图片应用')">去创建</view>
 				</view>
 			</view>
 			<view class='model-class-border1'></view>
@@ -27,7 +27,7 @@
 					<view class='text-describe'>自动识别小孩、宠物等声音的含义</view>
 				</view>
 				<view class='model-class-item-button'>
-					<view class='create-button'>去创建</view>
+					<view class='create-button' @click="goCreate('声音应用')">去创建</view>
 				</view>
 			</view>
 			<view class='model-class-border1'></view>
@@ -42,7 +42,7 @@
 					<view class='text-describe'>自动识别不同行为的含义</view>
 				</view>
 				<view class='model-class-item-button'>
-					<view class='create-button'>去创建</view>
+					<view class='create-button' @click="goCreate('视频应用')">去创建</view>
 				</view>
 			</view>
 			<view class='model-class-border1'></view>
@@ -57,7 +57,7 @@
 					<view class='text-describe'>上传文档、基于文档实现问与答</view>
 				</view>
 				<view class='model-class-item-button'>
-					<view class='create-button'>去创建</view>
+					<view class='create-button' @click="goCreate('问答应用')">去创建</view>
 				</view>
 			</view>
 		</view>
@@ -172,7 +172,7 @@ export default {
 		},
 		goDetail(item){
 			uni.navigateTo({
-			  url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${item.ywbh}&zgmc=${item.zgmc}`,
+			  url: `/pages/subPackages/myModel/modelIndex?ywxlxh=${this.ywxlxh}&ywbh=${item.ywbh}&zgmc=${item.zgmc}`,
 			})
 		},
 		changeActive(text){
@@ -190,6 +190,27 @@ export default {
 				this.ywxlxh  = '30010123'
 			}
 			this.queryModel()
+		},
+		goCreate(text){
+			if(text!='图片应用'&&text != '声音应用'){
+				this.$com.showToast('目前仅开放图片和声音小模型,更多内容尽请期待!')
+				return false
+			}
+			if(text == '图片应用'){
+				this.ywxlxh = '30010121'
+			}
+			if(text == '文本应用'){
+				this.ywxlxh  = '30010120'
+			}
+			if(text == '声音应用'){
+				this.ywxlxh  = '30010122'
+			}
+			if(text == '视频应用'){
+				this.ywxlxh  = '30010123'
+			}
+			uni.navigateTo({
+			  url: `/pages/subPackages/myModel/createModel?ywxlxh=${this.ywxlxh}`,
+			})
 		},
 		dialogInputConfirm(val) {
 			if(val==''||val==null||val==undefined){

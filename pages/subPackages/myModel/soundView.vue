@@ -48,20 +48,17 @@
 					})
 				})
 			
-				
-				// uni.showModal({
-				// 	title:'提示',
-				// 	content:JSON.stringify({classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List}),
-				// 	showCancel:false,
-				// 	confirmText:'刷新登录',
-					
-				// })
 				newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List}).then(res=>{
 					if(this.type == 'index'){
 						 uni.redirectTo({
 						   url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}`,
 						 })
-					}else{
+					}else if(this.type == 'upload'){
+						uni.redirectTo({
+						  url: `/pages/subPackages/myModel/createModel?ywbh=${this.ywbh}&ywxlxh=${this.ywxlxh}`,
+						})
+					}
+					else{
 						 uni.redirectTo({
 						   url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}`,
 						 })

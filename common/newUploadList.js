@@ -1,14 +1,12 @@
 export default{
-	changeFile : (filetype,fileMaxLength)=>{
-		 
+	changeFile : (filetype,fileMaxLength,urlstr)=>{
 		return new Promise(res=>{
 			if(filetype=='img'){
+				let filList = []
 				uni.chooseImage({
 					sourceType: ['album', 'camera'],//从相册、相机
 					count:fileMaxLength,
 					success: (chooseImageRes) => {
-						console.log(chooseImageRes)
-						let filList = []
 					    chooseImageRes.tempFilePaths.forEach(file=>{
 						let extensionMatch = file.match(/(\.[^.]+)$/); 
 						   filList.push({
@@ -16,42 +14,39 @@ export default{
 							   filetype: extensionMatch ? extensionMatch[0].slice(1) : ''
 						   })
 					    })
-					    res(filList)
+					    
+						let base64List = []
+						filList.forEach(item=>{
+							uni.getFileSystemManager().readFile({
+								filePath:item.filecontent,
+								encoding: 'base64',
+								success: (base64Res) => {
+									base64List.push({
+										filecontent:base64Res.data,
+										filetype:item.filetype
+									})
+									if(filList.length == base64List.length){
+										res(base64List)
+									}
+								}
+							})
+						})
+						
 					}
 				});
 			}
 			if(filetype=='sound'){
-				
+				uni.navigateTo({url:urlstr})
 			}
 		})
 	},
 	
-	fileToBase64 : (filelist)=>{
-		let base64List = []
-		return new Promise(res=>{
-			filelist.forEach(item=>{
-				uni.getFileSystemManager().readFile({
-					filePath:item.filecontent,
-					encoding: 'base64',
-					success: (base64Res) => {
-						base64List.push({
-							filecontent:base64Res.data,
-							filetype:item.filetype
-						})
-						if(filelist.length == base64List.length){
-							res(base64List)
-						}
-					}
-				})
-			})
-		})
-	},
 	httpUpFile : (url,data)=>{
 		return new Promise((resolve,reject)=>{
 		    // #ifdef MP-WEIXIN
 		    	const accountInfo = uni.getAccountInfoSync();
-		    	var baseUrl='https://u113409-b670-67c3285d.westx.seetacloud.com:8443'
-		    	// var baseUrl='https://3415001g53.goho.co/iinew-ui'
+		    	//var baseUrl='https://u113409-b670-67c3285d.westx.seetacloud.com:8443'
+		    	 var baseUrl=' https://34784h32y7.imdo.co'
 		    	//var baseUrl='http://192.168.1.2:8081/iinew-ui'
 		    	if(accountInfo.miniProgram.envVersion=='release'){
 		    		//小程序正式版
