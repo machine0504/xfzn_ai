@@ -8,7 +8,9 @@
 					</image>
 				</view>
 				<view class='model-class-item-text'>
-					<view class='text-title'>图片分类</view>
+					<view class='text-title'>图片分类
+					    <image @click="showinfo('img')" src="../../../static/wenhao.svg" mode="scaleToFill" style="width: 32rpx;height: 32rpx;"></image>
+					</view>
 					<view class='text-describe'>自动识别不同图片的含义</view>
 				</view>
 				<view class='model-class-item-button'>
@@ -23,7 +25,9 @@
 					</image>
 				</view>
 				<view class='model-class-item-text'>
-					<view class='text-title'>声音分类</view>
+					<view class='text-title'>声音分类	
+					    <image @click="showinfo('sound')" src="../../../static/wenhao.svg" mode="scaleToFill" style="width: 32rpx;height: 32rpx;"></image>
+					</view>
 					<view class='text-describe'>自动识别小孩、宠物等声音的含义</view>
 				</view>
 				<view class='model-class-item-button'>
@@ -38,7 +42,9 @@
 					</image>
 				</view>
 				<view class='model-class-item-text'>
-					<view class='text-title'>视频分类</view>
+					<view class='text-title'>视频分类
+					    <image @click="showinfo('video')" src="../../../static/wenhao.svg" mode="scaleToFill" style="width: 32rpx;height: 32rpx;"></image>
+					</view>
 					<view class='text-describe'>自动识别不同行为的含义</view>
 				</view>
 				<view class='model-class-item-button'>
@@ -53,7 +59,9 @@
 					</image>
 				</view>
 				<view class='model-class-item-text'>
-					<view class='text-title'>智能问答</view>
+					<view class='text-title'>智能问答
+					    <image @click="showinfo('text')" src="../../../static/wenhao.svg" mode="scaleToFill" style="width: 32rpx;height: 32rpx;"></image>
+					</view>
 					<view class='text-describe'>上传文档、基于文档实现问与答</view>
 				</view>
 				<view class='model-class-item-button'>
@@ -67,15 +75,16 @@
 			<view @click="changeActive('图片应用')" :class="{'active-button':active=='图片应用'}" class='model-list-button margin-class-button'>
 				图片分类
 			</view>
-			<view  @click="changeActive('文本应用')" :class="{'active-button':active=='文本应用'}" class='model-list-button margin-class-button'>
-				文本分类
-			</view>
 			<view   @click="changeActive('声音应用')" :class="{'active-button':active=='声音应用'}" class='model-list-button margin-class-button'>
 				声音分类
 			</view>
 			<view   @click="changeActive('视频应用')" :class="{'active-button':active=='视频应用'}" class='model-list-button margin-class-button'>
 				视频分类
 			</view>
+			<view  @click="changeActive('文本应用')" :class="{'active-button':active=='文本应用'}" class='model-list-button margin-class-button'>
+				文本分类
+			</view>
+		
 		</view>
 		<view v-if='modellist.length&&modellist.length>0' class='model-list-table'>
 		    <view v-for='(item,index) in modellist' :key="item.zgmc" class='model-table-item'>
@@ -212,6 +221,27 @@ export default {
 			  url: `/pages/subPackages/myModel/createModel?ywxlxh=${this.ywxlxh}`,
 			})
 		},
+		showinfo(type){
+			let str = ''
+			if(type=='img'){
+				str = '平台会根据您提供的图片和分类对模型进行训练，训练完成后，可以自动识别您提供的新图片；您还可以把您制作的应用发布出来给其他用户付费使用，获取一定的收入'
+			}
+			if(type=='sound'){
+				str = '自动识别小孩、宠物等声音的含义）（平台会根据您提供的音频文件和分类对模型进行训练，训练完成后，可以自动识别您提供的新音频文件；您还可以把您制作的应用发布出来给其他用户付费使用，获取一定的收入'
+			}
+			if(type=='img'){
+				str = '平台会根据您提供的视频文件和分类对模型进行训练，训练完成后，可以自动识别您提供的新视频文件；您还可以把您制作的应用发布出来给其他用户付费使用，获取一定的收入'
+			}
+			if(type=='img'){
+				str = '平台会自动学习您提供的文档，例如产品说明书等，然后您可以通过提问的方式获取文档内容；您还可以把您制作的应用发布出来给其他用户付费使用，获取一定的收入'
+			}
+			uni.showModal({
+				title:'说明',
+				content:`${str}`,
+				showCancel:false,
+				success: () => {}
+			});
+		},
 		dialogInputConfirm(val) {
 			if(val==''||val==null||val==undefined){
 				return false
@@ -278,6 +308,12 @@ export default {
 				color: #060a17;
 				font-size: 32rpx;
 				font-weight: 500;
+				display: flex;
+				align-items: center;
+				image{
+					margin-left: 10rpx;
+				}
+			
 			}
 			.text-describe{
 				color: #7a818d;

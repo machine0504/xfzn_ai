@@ -19,7 +19,7 @@
 				</view>
 			</view>
 		</view>
-		<view class='add-but' @click="addDataList">添加分类
+		<view class='add-but' @click="addDataList">添加更多分类
 		    <image src="../../../static/add.svg" mode="scaleToFill" style="width: 32rpx;height: 32rpx;">
 			</image>
 		</view>

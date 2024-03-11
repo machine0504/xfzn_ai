@@ -39,7 +39,7 @@
 			</view>
 			
 			<view v-for='item in querylist' :key="item.zgxh" class='upload-item'>
-				<view @click='create' class='upload-item-button'>
+				<view @click='uploadFILE(item)' class='upload-item-button'>
 					<view class='upload-item-icon'>
 						<image src="../../../static/upload.svg" mode="scaleToFill" style="width: 60rpx;height: 60rpx;">
 						</image>
@@ -58,6 +58,10 @@
 					<!-- <view class='model-button-delete'>删除</view> -->
 				</view>
 			</view>
+			<view v-if='querylist.length>=2' class='add-but' @click="addDataList">添加更多分类
+			    <image src="../../../static/add.svg" mode="scaleToFill" style="width: 32rpx;height: 32rpx;">
+				</image>
+			</view>
 			
 		</view>
 		<view class='video-bottom-button'>
@@ -65,7 +69,7 @@
 		</view>
 		<uni-popup ref="ModelInput" type="dialog">
 		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据分类名称" 
-		    	placeholder="请输入数据分类名称" @confirm="ModelConfirm"></uni-popup-dialog>
+		    	:value="dataname" placeholder="请输入数据分类名称" @confirm="ModelConfirm"></uni-popup-dialog>
 		</uni-popup>
 	</view>
 </template>
@@ -84,6 +88,7 @@
 				ywbh:null,
 				ywxlxh:null,
 				querylist:[],
+				dataname:'',
 			}
 		},
 		onLoad(option) {
@@ -118,18 +123,21 @@
 				if(val==''||val==null||val==undefined){
 					return false
 				}
+				
 				let name = val
 				if(this.ywbh==null){
 					this.$http.post('/iinew/business/getYwbh',{llywmc:'AI创新新建',ywxlxh:this.ywxlxh}).then(res=>{
 						this.ywbh = res.ywbh
 						this.$http.post('/model/application/createAppName',{ywbh: this.ywbh,zgmc:this.ywbh+this.type+'应用',zgnr:'暂无'}).then(name=>{
 							this.$http.post('/model/category/add',{ywbh:this.ywbh,zgmc:val}).then(async res=>{
+								this.dataname = ''
 								this.uploadFile(res.zgxh,name)
 							})
 						})
 					})
 				}else{
 					this.$http.post('/model/category/add',{ywbh:this.ywbh,zgmc:val}).then(async res=>{
+						this.dataname = ''
 						this.uploadFile(res.zgxh,name)
 					})
 				}
@@ -144,7 +152,7 @@
 				if(this.ywxlxh == '30010121'){
 					let Base64List  =  await newUploadList.changeFile('img',27)
 					uni.showLoading({ })
-					let data = await newUploadList.httpUpFile('/addDataSetsV2',{classification:zgxh+'', ywbh:this.ywbh,files:Base64List})
+					let data = await newUploadList.httpUpFile('/addDataSetsV2',{classification:zgxh+'', ywbh:this.ywbh+'',files:Base64List})
 					this.queryData()
 				}
 				
@@ -175,6 +183,9 @@
 				  url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}&ywxlxh=${this.ywxlxh}`,
 				})
 			},
+			uploadFILE(item){
+				this.uploadFile(item.zgxh,item.zgmc)
+			}
 		}
 	}
 </script>
@@ -277,5 +288,14 @@
 		font-size: 24rpx;
 		float: right;
 	}
+}
+.add-but{
+	font-size: 32rpx;
+	margin-top: 20rpx;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #3b86fd;
 }
 </style>
