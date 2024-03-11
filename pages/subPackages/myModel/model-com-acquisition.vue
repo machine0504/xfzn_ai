@@ -60,7 +60,6 @@
 
 <script>
 import uniPopupDialog from '@/uni_modules/uni-popup/components/uni-popup-dialog/uni-popup-dialog';
-import  unloadlistfn  from '../../../common/uploadlist.js';
 import  newUploadList  from '../../../common/newUploadList.js';
 export default {
 	components: {

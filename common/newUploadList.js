@@ -20,6 +20,9 @@ export default{
 					}
 				});
 			}
+			if(filetype=='sound'){
+				
+			}
 		})
 	},
 	
