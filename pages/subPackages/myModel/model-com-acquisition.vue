@@ -118,7 +118,7 @@ export default {
 			
 		},
 		start(){
-			this.$emit('@test')
+			this.$emit('test')
 		},
 	}
 };

@@ -10,6 +10,7 @@
 		<view class="model-mode">
 			<scroll-view scroll-y="true" class="scroll-Y" @scrolltolower="lowerFn">
 				<model-com-acquisition :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" @queryData="queryData" @test='runTest' v-if="indexType=='acquisition'"></model-com-acquisition>
+				<model-com-training ref="trainingRef" :ywbh="ywbh" :ywxlxh="ywxlxh" @canTraining="canTrainingFn" v-else-if="indexType=='training'" ></model-com-training>
 			</scroll-view>
 		</view>
 	</view>
@@ -69,7 +70,15 @@
 				})
 			},
 			//这里执行开始训练的方法
-			runTest(){},
+			async runTest(){
+				await this.$com.showLoading();
+				await this.$http.post('/model/application/submitTrain',{ywbh:this.ywbh},{noLoad:true}).then(async res=>{
+					await this.$com.hideLoading();
+					await this.modelBtnChange('training');
+				}).catch(async err=>{
+					await this.$com.hideLoading();
+				})
+			},
 		}
 	}
 </script>
