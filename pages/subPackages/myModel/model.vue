@@ -239,7 +239,7 @@ export default {
 				title:'说明',
 				content:`${str}`,
 				showCancel:false,
-				confirmText:'',
+				confirmText:'我知道啦',
 				success: () => {}
 			});
 		},
@@ -386,7 +386,7 @@ export default {
 	border-radius: 25rpx;
 	text-align: center;
 	line-height: 60rpx;
-	font-size: 22rpx;
+	font-size: 28rpx;
 	color:#2c2c2c;
 	letter-spacing: 2rpx;
 }

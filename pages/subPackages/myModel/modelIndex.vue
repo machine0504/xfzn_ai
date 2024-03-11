@@ -1,10 +1,12 @@
 <template>
 	<view class='model-page'>
-		<view class='model-tab'>
-			<view  @click="modelBtnChange('acquisition')" :class="{'active-tab':indexType=='acquisition'}" class='model-tab-item'>数据采集</view>
-			<view @click="modelBtnChange('training')" :class="{'active-tab':indexType=='training'}" class='model-tab-item'>模型训练</view>
-			
+		<view class='model-tab-content'>
+			<view class='model-tab'>
+				<view  @click="modelBtnChange('acquisition')" :class="{'active-tab':indexType=='acquisition'}" class='model-tab-item'>数据采集</view>
+				<view @click="modelBtnChange('training')" :class="{'active-tab':indexType=='training'}" class='model-tab-item'>模型训练</view>
+			</view>
 		</view>
+	
 		<view class='model-class-border1'></view>
 		<view class='model-class-border2'></view>
 		<view class="model-mode">
@@ -89,19 +91,29 @@
 	
 	min-height: 100vh;
 	padding-bottom: 50rpx;
+	padding-top: 80rpx;
 	
 }
+.model-tab-content{
+	position: fixed;
+	top: 0rpx;
+	height: 80rpx;
+	width: 100%;
+	z-index: 10000;
+}
 .model-tab{
+	
 	display: flex;
 	justify-content: space-around;
 	height: 80rpx;
 	background: #ffffff;
+	
 	.model-tab-item{
 		height: 80rpx;
 		line-height: 80rpx;
-		font-size: 24rpx;
+		font-size: 32rpx;
 		color:#000000;
-		width: 100rpx;
+		width: 130rpx;
 		text-align: center;
 	}
 }

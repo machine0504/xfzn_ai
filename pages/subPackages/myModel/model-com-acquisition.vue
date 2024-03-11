@@ -2,6 +2,7 @@
 	<view class="com-view">
 		<view class='upload'>
 			<view  v-for='item in datalist' :key="item.zgxh" class='upload-item'>
+				<view class='upload-item-title'>分类名称:{{item.zgmc}}</view>
 				<view @click='changeImg(item)' class='upload-item-button'>
 					<view class='upload-item-icon'>
 						<image src="../../../static/upload.svg" mode="scaleToFill" style="width: 60rpx;height: 60rpx;">
@@ -12,7 +13,7 @@
 				</view>
 				<view class='model-table-button'>
 					<view class='upload-bottom-text'>
-						分类名称:{{item.zgmc}}|上传数据量:{{item.datalist}}
+						已上传:{{item.datalist}}
 					</view>
 					<view class='model-button-query' @click='queryImgList(item)'>查看</view>
 					<!-- <view class='model-button-delete'>删除</view> -->
@@ -125,7 +126,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
+.com-view{
+	margin-bottom: 130rpx;
+}
 .upload{
 	display: flex;
 	flex-direction: column;
@@ -133,21 +136,27 @@ export default {
 	
 	.upload-item{
 		width: 700rpx;
-		height: 300rpx;
+		height: 320rpx;
 		box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 0px 1px 3px 0px;
 		background: #ffffff;
 		margin-bottom: 20rpx;
+		.upload-item-title{
+			height: 70rpx;
+			font-size: 32rpx;
+			color: #000000;
+			line-height: 70rpx;
+			padding-left: 20rpx;
+		}
 	    .upload-item-button{
-			height: 230rpx;
+			height: 200rpx;
 			background: #f5f6fa;
 			padding-top: 40rpx;
 			box-sizing: border-box;
 			display: flex;
 			flex-direction: column;
-		
 			align-items: center;
 			.upload-item-icon{
-				height: 90rpx;
+				height: 70rpx;
 				width: 60rpx;
 			}
 			.upload-item-text{
@@ -164,14 +173,14 @@ export default {
 	}
 }
 .model-table-button{
-		height: 70rpx;
+		height: 60rpx;
 		padding-right: 20rpx;
 		padding-left: 20rpx;
 		box-sizing: border-box;
 		.upload-bottom-text{
 			float: left;
-			height: 70rpx;
-			line-height: 70rpx;
+			height: 60rpx;
+			line-height: 60rpx;
 			color:#000000;
 			font-size: 24rpx;
 		}
@@ -206,7 +215,7 @@ export default {
 
 .video-bottom-button {
 		position: fixed;
-		bottom: 100rpx;
+		bottom: 50rpx;
 		height: 80rpx;
 		padding-left: 60rpx;
 		padding-right: 60rpx;
