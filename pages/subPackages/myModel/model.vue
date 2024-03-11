@@ -1,6 +1,6 @@
 <template>
 	<view class='model-page'>
-		<view class='model-list-title'>创建应用</view>
+		<view class='model-list-title'>创建我的应用</view>
 		<view class='model-class'>
 		    <view class='model-class-item'>
 				<view class='model-class-item-icon'>
@@ -70,7 +70,7 @@
 			</view>
 		</view>
 	    <view class='split_box'></view>
-		<view class='model-list-title'>已有应用</view>
+		<view class='model-list-title'>我的已有应用</view>
 		<view class='model-list-type'>
 			<view @click="changeActive('图片应用')" :class="{'active-button':active=='图片应用'}" class='model-list-button margin-class-button'>
 				图片分类
@@ -82,7 +82,7 @@
 				视频分类
 			</view>
 			<view  @click="changeActive('文本应用')" :class="{'active-button':active=='文本应用'}" class='model-list-button margin-class-button'>
-				文本分类
+				智能问答
 			</view>
 		
 		</view>
@@ -229,16 +229,17 @@ export default {
 			if(type=='sound'){
 				str = '自动识别小孩、宠物等声音的含义）（平台会根据您提供的音频文件和分类对模型进行训练，训练完成后，可以自动识别您提供的新音频文件；您还可以把您制作的应用发布出来给其他用户付费使用，获取一定的收入'
 			}
-			if(type=='img'){
+			if(type=='video'){
 				str = '平台会根据您提供的视频文件和分类对模型进行训练，训练完成后，可以自动识别您提供的新视频文件；您还可以把您制作的应用发布出来给其他用户付费使用，获取一定的收入'
 			}
-			if(type=='img'){
+			if(type=='text'){
 				str = '平台会自动学习您提供的文档，例如产品说明书等，然后您可以通过提问的方式获取文档内容；您还可以把您制作的应用发布出来给其他用户付费使用，获取一定的收入'
 			}
 			uni.showModal({
 				title:'说明',
 				content:`${str}`,
 				showCancel:false,
+				confirmText:'',
 				success: () => {}
 			});
 		},

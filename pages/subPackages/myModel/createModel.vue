@@ -71,6 +71,11 @@
 		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据分类名称" 
 		    	:value="dataname" placeholder="请输入数据分类名称" @confirm="ModelConfirm"></uni-popup-dialog>
 		</uni-popup>
+		
+		<uni-popup ref="dialogInput" type="dialog">
+		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据分类名称" :value="dataname"
+		    	placeholder="请输入数据分类名称" @confirm="addInputConfirm"></uni-popup-dialog>
+		</uni-popup>
 	</view>
 </template>
 
@@ -116,9 +121,25 @@
 					this.querylist = res
 				})
 			},
+			ist(){
+				this.$refs['dialogInput'].open()
+			},
+			addInputConfirm(val) {
+				if(val==''||val==null||val==undefined){
+					return false
+				}
+				// 关闭窗口后，恢复默认内容
+				this.$http.post('/model/category/add',{ywbh:this.ywbh,zgmc:val}).then(wj=>{
+					this.$refs['dialogInput'].close()
+				    this.queryData()
+					
+				})
+			},
+			
 			create(){
 					this.$refs['ModelInput'].open()
 			},
+			
 			ModelConfirm(val){
 				if(val==''||val==null||val==undefined){
 					return false

@@ -10,7 +10,7 @@
 		<view class="model-mode">
 			<scroll-view scroll-y="true" class="scroll-Y" @scrolltolower="lowerFn">
 				<model-com-acquisition :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" @queryData="queryData" @test='runTest' v-if="indexType=='acquisition'"></model-com-acquisition>
-				<model-com-training ref="trainingRef" :ywbh="ywbh" :ywxlxh="ywxlxh" @canTraining="canTrainingFn" v-else-if="indexType=='training'" ></model-com-training>
+				<model-com-training ref="trainingRef" :ywbh="ywbh" :ywxlxh="ywxlxh"  v-else-if="indexType=='training'" ></model-com-training>
 			</scroll-view>
 		</view>
 	</view>
