@@ -1,7 +1,9 @@
 <template>
-	<view  class='model-page'>
+	<view  class='model-page'  >
+		<scroll-view   scroll-y="true" class="scroll-Y" 
+							 @scroll="onScrollToLower">
 		<view class='model-title'>{{zgmc}}</view>
-		<view class='video-image'>
+		<view v-if="ywxlxh == '30010121'" class='video-image'>
 			<view class='video-image-file'>
 				<view v-for='(item,index) in imglist' :key='item.wjmc' class='imgage-list-item'>
 					<view @click='deleteimage(index)' class='deleteimage'><uni-icons type="closeempty" size="16"
@@ -11,22 +13,38 @@
 			</view>
 			
 		</view>
-		<view class='video-bottom-button'>
-			<button @click='addData'>添加图片</button>
+		<view v-if="ywxlxh == '30010122'" class='sound'>
+			<view  v-for='(item,index) in imglist' :key='item.wjmc'>
+				<free-audio  :audioId='item.wjmc' :audio='item.zjlj'></free-audio>
+			</view>
+			  
+			
 		</view>
+		
+		<view class='video-bottom-button'>
+			<button @click='addData'>添加{{type}}</button>
+		</view>
+		</scroll-view>
 	</view>
 	
 </template>
 
 <script>
 	import  newUploadList  from '../../../common/newUploadList.js';
+	import freeAudio from '@/components/chengpeng-audio/free-audio.vue'
 	export default {
+		components: {freeAudio},
 		data() {
 			return {
 				imglist:[],
 				ywbh:null,
 				zgxh:null,
 				zgmc:null,
+				pageNum:1,
+				pageSize:30,
+				ToLower:true,
+				ywxlxh:null,
+				type:'图片'
 			}
 		},
 		onLoad(option) {
@@ -34,6 +52,19 @@
 				this.ywbh= option.ywbh
 				this.zgxh=option.zgxh
 				this.zgmc=option.zgmc
+				this.ywxlxh = option.ywxlxh
+				if(this.ywxlxh == '30010121'){
+					this.type = '图片'
+				}
+				if(this.ywxlxh == '30010120'){
+					this.type  = '文本'
+				}
+				if(this.ywxlxh == '30010122'){
+					this.type  = '声音'
+				}
+				if(this.ywxlxh == '30010123'){
+					this.type  = '视频'
+				}
 				this.init()
 			}
 		
@@ -44,7 +75,8 @@
 		
 		methods: {
 			init(){
-				this.$http.post('/iinew/file/queryFile',{pageNum:1,pageSize:20,ywbh:this.ywbh,shm:this.zgxh}).then(res=>{
+				
+				this.$http.post('/iinew/file/queryFile',{pageNum:this.pageNum,pageSize:this.pageSize,ywbh:this.ywbh,shm:this.zgxh}).then(res=>{
 					this.imglist = res
 				})
 			},
@@ -54,15 +86,40 @@
 				    current: 0
 				})
 			},
-			async addData(){
+			onScrollToLower(e){
+				if(this.ToLower){
+					uni.showLoading({ })
+					this.ToLower = false
+					this.pageNum = this.pageNum + 1
+					this.$http.post('/iinew/file/queryFile',{pageNum:this.pageNum,pageSize:this.pageSize,ywbh:this.ywbh,shm:this.zgxh}).then(res=>{
+						this.ToLower = true
+						this.imglist = [...this.imglist,...res]
+						if(res.length<1){
+							this.ToLower = false
+						}
+					})
 				
-				let imgList =  await newUploadList.changeFile('img',5)
+				}
+			},
+			async addData(){
+				if(this.ywxlxh == '30010122'){
+					uni.navigateTo({
+					  url: `/pages/subPackages/myModel/soundView?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}&type=file`,
+					})
+					return false
+				}
+				let imgList =  await newUploadList.changeFile('img',27)
 				uni.showLoading({ })
 				let Base64List = await newUploadList.fileToBase64(imgList)
 				uni.showLoading({ })
-				let data = await newUploadList.httpUpFile('/addDataSetsV3',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
+				let data = await newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
 				this.init()
 			},
+			async deleteimage(index){
+				uni.showLoading({ })
+				await newUploadList.httpUpFile('/delDataSetsV2 ',{classification:this.zgxh+'', ywbh:this.ywbh,filenames:[{filename:this.imglist[index].wjmc,filetype:this.imglist[index].wjlb}] })
+				this.init()
+			}
 		}
 	}
 </script>
@@ -72,8 +129,9 @@
 	padding-left: 30rpx;
 	padding-right: 30rpx;
 	background: #ffffff;
-	min-height: 100vh;
-	padding-bottom: 100rpx;
+	height: 100vh;
+	
+	overflow: hidden;
 }
 .model-title{
 	padding-left: 22rpx;
@@ -150,5 +208,15 @@
 			line-height: 80rpx;
 			letter-spacing: 2rpx;
 		}
+	}
+	.scroll-Y{
+		height: 95vh;
+		padding-bottom: 130rpx;
+	}
+	.sound{
+		padding-left: 22rpx;
+		padding-right: 22rpx;
+		margin-top: 20rpx;
+		padding-bottom: 130rpx;
 	}
 </style>

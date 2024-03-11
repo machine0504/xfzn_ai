@@ -3,7 +3,7 @@
 		<button class="save-btn" @click="addDataList">
 			<uni-icons type="plusempty" size="16" color="#ffffff" />添加数据分类
 		</button>
-		<view class="data-set" v-for='item in datalist' >
+		<view class="data-set" v-for='item in datalist' :key="item.zgxh">
 			<view class="data-set-item data-set-item-name">
 				<view class="item-l">
 					<text>数据分类名称:</text>
@@ -23,15 +23,18 @@
 			</view>
 			<view class="data-set-item data-set-item-type">
 				<view class="item-l">
-					<text>数据分类类型:</text>
+					<text>数据集类型:</text>
 				</view>
 				<view class="item-r">
-					<text>{{type}}</text>
+					<text v-if="ywxlxh == '30010121'">图片</text>
+					<text v-if="ywxlxh == '30010120'">文本</text>
+					<text v-if="ywxlxh == '30010122'">声音</text>
+					<text v-if="ywxlxh == '30010123'">视频</text>
 				</view>
 			</view>
 			<view class="data-set-item data-set-item-mark">
 				<view class="item-l">
-					<text>已上传数据:</text>
+					<text>已上传数据量:</text>
 				</view>
 				<view class="item-r">
 					<text>{{item.datalist}}</text>
@@ -44,7 +47,7 @@
 				<view class="item-r">
 					<text class='model-button-delete' @click='deletList(item)'>注销</text>
 					<text class='model-button-query' @click='queryImgList(item)'>查看</text>
-					<text class='model-button-query' @click='changeImg(item)'>导入</text>
+					<text class='model-button-query' @click='changeImg(item)'>上传</text>
 				</view>
 			</view>
 		</view>
@@ -57,7 +60,6 @@
 
 <script>
 import uniPopupDialog from '@/uni_modules/uni-popup/components/uni-popup-dialog/uni-popup-dialog';
-import  unloadlistfn  from '../../../common/uploadlist.js';
 import  newUploadList  from '../../../common/newUploadList.js';
 export default {
 	components: {
@@ -67,7 +69,7 @@ export default {
 		return {
 			dataSet:[],
 			dataname:'',
-			type:'图片'
+			listtype:''
 		};
 	},
 	props:{
@@ -86,16 +88,16 @@ export default {
 	},
 	onLoad() {
 		if(this.ywxlxh == '30010121'){
-			this.type = '图片'
+			this.listtype = '图片'
 		}
 		if(this.ywxlxh == '30010120'){
-			this.type = '文本'
+			this.listtype = '文本'
 		}
 		if(this.ywxlxh == '30010122'){
-			this.type = '声音'
+			this.listtype = '声音'
 		}
 		if(this.ywxlxh == '30010123'){
-			this.type = '视频'
+			this.listtype = '视频'
 		}
 	},
 	methods:{
@@ -122,15 +124,24 @@ export default {
 		},
 		queryImgList(item){
 			uni.navigateTo({
-			  url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}`,
+			  url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}&ywxlxh=${this.ywxlxh}`,
 			})
 		},
 		async changeImg(item){
-			 uni.showLoading({ })
-			let imgList =  await newUploadList.changeFile('img',27)
+			console.log(item)
+			let imgList = []
+			let sounds = []
+			if(this.ywxlxh == '30010121'){
+				imgList =  await newUploadList.changeFile('img',27)
+			}
+			if(this.ywxlxh == '30010122'){
+				uni.navigateTo({url: `/pages/subPackages/myModel/soundView?zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}&ywxlxh=${this.ywxlxh}&type=index`})
+				return false
+			}
+			uni.showLoading({ })
 			let Base64List = await newUploadList.fileToBase64(imgList)
 			uni.showLoading({ })
-			let data = await newUploadList.httpUpFile('/addDataSetsV3',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
+			let data = await newUploadList.httpUpFile('/addDataSetsV2',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
 			this.$emit('queryData')
 			
 		},

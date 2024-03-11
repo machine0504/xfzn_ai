@@ -14,13 +14,19 @@
 					</view>
 					<view class="training-item">
 						<view class="l">开始时间:</view>
-						<view class="r">{{item.cjsj}}</view>
+						<view class="r">{{item.cjsj?item.cjsj:''}}</view>
 					</view>
-					<view class="training-item">
-						<view class="l">结束时间:</view>
-						<view class="r">{{item.jssj}}</view>
-					</view>
+					<template v-if="item.sfqy===0||item.sfqy===1">
+						<view class="l"></view>
+						<view class="r" style="display: flex;justify-content: flex-end;align-items: center;margin-top: 10px;">
+							<view style="color: #4baffe;" @click="refreshFn">刷新</view>
+						</view>
+					</template>
 					<template v-if="item.sfqy===2">
+						<view class="training-item">
+							<view class="l">结束时间:</view>
+							<view class="r">{{item.jssj?item.jssj:''}}</view>
+						</view>
 						<view class="training-item">
 							<view class="l">模型ID:</view>
 							<view class="r">{{item.zgnr}}</view>
@@ -74,12 +80,15 @@ export default {
 		},
 	},
 	async created() {
-		if(this.canLoadMore){
-			this.pageData.pageNum = 1;
-			await this.getTrainingList();
-		}
+		this.pageData.pageNum = 1;
+		await this.getTrainingList();
 	},
 	methods: {
+		//刷新
+		async refreshFn(){
+			this.pageData.pageNum = 1;
+			await this.getTrainingList();
+		},
 		async getTrainingList(){
 			await this.$com.showLoading();
 			this.$emit('canTraining',false)
@@ -88,9 +97,19 @@ export default {
 					this.trainingList = [];
 					setTimeout(()=>{
 						this.trainingList = res;
+						if(this.trainingList.length===0){
+							this.$emit('canTraining',true);
+						}else if(this.trainingList.length>0&&(this.trainingList[0].sfqy===2||this.trainingList[0].sfqy===-1)){
+							this.$emit('canTraining',true);
+						}	
 					},0)
 				}else{
 					this.trainingList = [...this.trainingList,...res];
+					if(this.trainingList.length===0){
+						this.$emit('canTraining',true);
+					}else if(this.trainingList.length>0&&(this.trainingList[0].sfqy===2||this.trainingList[0].sfqy===-1)){
+						this.$emit('canTraining',true);
+					}	
 				}
 				if(res.length==0){
 					this.canLoadMore = false;
@@ -98,14 +117,7 @@ export default {
 					this.canLoadMore = true;
 				}
 				await this.$com.hideLoading();
-				if(this.trainingList.length===0){
-					this.$emit('canTraining',true);
-					return false
-				}
-				if(this.trainingList.length>0&&(this.trainingList[0].sfqy===2||this.trainingList[0].sfqy===-1)){
-					this.$emit('canTraining',true);
-					return false
-				}	
+				
 			}).catch(async err=>{
 				await this.$com.hideLoading();
 			})
@@ -186,5 +198,15 @@ export default {
 			}
 		}
 	}
+}
+.model-input-btn{
+	height: 40px;
+	font-size: 16px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	letter-spacing: 2px;
+	min-width: 85px;
+	margin: 0 5px;
 }
 </style>

@@ -85,7 +85,7 @@
 						无
 					</view>
 				</view>
-				<view @click=changeImageIndex(2)  :class="{'seletedImage':imageIndex==2}"  class='imgage-list-item-people'>
+			<!-- 	<view @click=changeImageIndex(2)  :class="{'seletedImage':imageIndex==2}"  class='imgage-list-item-people'>
 					<image src="../../../static/shuzi/chaner.jpeg" mode="scaleToFill"></image>
 				</view>
 				<view @click=changeImageIndex(4)  :class="{'seletedImage':imageIndex==4}"  class='imgage-list-item-people'>
@@ -96,7 +96,7 @@
 				</view>
 				<view @click=changeImageIndex(3)  :class="{'seletedImage':imageIndex==3}"  class='imgage-list-item-people'>
 					<image src="../../../static/shuzi/xiaoyao.jpeg" mode="scaleToFill"></image>
-				</view>
+				</view> -->
 			</view>
 		</view>
 		<view class='video-bottom-button'>

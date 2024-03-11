@@ -1,50 +1,84 @@
 <template>
 	<view class='model-page'>
+		<view class='model-list-title'>创建应用</view>
 		<view class='model-class'>
-			<view @click="createModel('text')" class='model-class-item margin-class'>
-				<image src="../../../static/modelimg.jpg" mode="scaleToFill" style="width: 320rpx;height: 320rpx;">
-				</image>
-				<view class='model-item-css'>
-					<text>文本分类</text>
+		    <view class='model-class-item'>
+				<view class='model-class-item-icon'>
+					<image src="../../../static/img.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;">
+					</image>
+				</view>
+				<view class='model-class-item-text'>
+					<view class='text-title'>图片分类</view>
+					<view class='text-describe'>自动识别不同图片的含义</view>
+				</view>
+				<view class='model-class-item-button'>
+					<view class='create-button'>去创建</view>
 				</view>
 			</view>
-			<view @click="createModel('img')" class='model-class-item'>
-				<image src="../../../static/mdeo_people.jpg" mode="scaleToFill" style="width: 320rpx;height: 320rpx;">
-				</image>
-				<view class='model-item-css'>图片分类</view>
-			</view>
-		</view>
-		<view class='model-class'>
-			<view @click="createModel('sound')" class='model-class-item margin-class'>
-				<image src="../../../static/shenyin.jpg" mode="scaleToFill" style="width: 320rpx;height: 320rpx;">
-				</image>
-				<view class='model-item-css'>
-					<text>声音分类</text>
+			<view class='model-class-border1'></view>
+			<view class='model-class-border2'></view>
+			<view class='model-class-item'>
+				<view class='model-class-item-icon'>
+					<image src="../../../static/sound.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;">
+					</image>
+				</view>
+				<view class='model-class-item-text'>
+					<view class='text-title'>声音分类</view>
+					<view class='text-describe'>自动识别小孩、宠物等声音的含义</view>
+				</view>
+				<view class='model-class-item-button'>
+					<view class='create-button'>去创建</view>
 				</view>
 			</view>
-			<view @click="createModel('video')" class='model-class-item'>
-				<image src="../../../static/video.jpg" mode="scaleToFill" style="width: 320rpx;height: 320rpx;">
-				</image>
-				<view class='model-item-css'>视频分类</view>
+			<view class='model-class-border1'></view>
+			<view class='model-class-border2'></view>
+			<view class='model-class-item'>
+				<view class='model-class-item-icon'>
+					<image src="../../../static/video.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;">
+					</image>
+				</view>
+				<view class='model-class-item-text'>
+					<view class='text-title'>视频分类</view>
+					<view class='text-describe'>自动识别不同行为的含义</view>
+				</view>
+				<view class='model-class-item-button'>
+					<view class='create-button'>去创建</view>
+				</view>
+			</view>
+			<view class='model-class-border1'></view>
+			<view class='model-class-border2'></view>
+			<view class='model-class-item'>
+				<view class='model-class-item-icon'>
+					<image src="../../../static/text.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;">
+					</image>
+				</view>
+				<view class='model-class-item-text'>
+					<view class='text-title'>智能问答</view>
+					<view class='text-describe'>上传文档、基于文档实现问与答</view>
+				</view>
+				<view class='model-class-item-button'>
+					<view class='create-button'>去创建</view>
+				</view>
 			</view>
 		</view>
-		<view class='model-list-title'>我的已有应用</view>
+	    <view class='split_box'></view>
+		<view class='model-list-title'>已有应用</view>
 		<view class='model-list-type'>
-			<view @click="changeActive('图片分类')" :class="{'active-button':active=='图片分类'}" class='model-list-button margin-class-button'>
+			<view @click="changeActive('图片应用')" :class="{'active-button':active=='图片应用'}" class='model-list-button margin-class-button'>
 				图片分类
 			</view>
-			<view  @click="changeActive('文本分类')" :class="{'active-button':active=='文本分类'}" class='model-list-button margin-class-button'>
+			<view  @click="changeActive('文本应用')" :class="{'active-button':active=='文本应用'}" class='model-list-button margin-class-button'>
 				文本分类
 			</view>
-			<view   @click="changeActive('声音分类')" :class="{'active-button':active=='声音分类'}" class='model-list-button margin-class-button'>
+			<view   @click="changeActive('声音应用')" :class="{'active-button':active=='声音应用'}" class='model-list-button margin-class-button'>
 				声音分类
 			</view>
-			<view   @click="changeActive('视频分类')" :class="{'active-button':active=='视频分类'}" class='model-list-button margin-class-button'>
+			<view   @click="changeActive('视频应用')" :class="{'active-button':active=='视频应用'}" class='model-list-button margin-class-button'>
 				视频分类
 			</view>
 		</view>
 		<view v-if='modellist.length&&modellist.length>0' class='model-list-table'>
-		    <view v-for='item in modellist' class='model-table-item'>
+		    <view v-for='(item,index) in modellist' :key="item.zgmc" class='model-table-item'>
 				<view class='model-table-tr'>
 					<view class='model-table-tr-icon'></view>
 					{{item.zgmc}}<view class='changebutton' @click='changeName(item)'>(修改名称)</view>
@@ -58,7 +92,7 @@
 					
 					<view class='model-button-query' @click='goDetail(item)'>查看</view>
 					
-					<view class='model-button-delete'>删除</view>
+					<!-- <view class='model-button-delete'>删除</view> -->
 				</view>
 				
 			</view>
@@ -84,7 +118,7 @@ import uniPopupDialog from '@/uni_modules/uni-popup/components/uni-popup-dialog/
 export default {
 	data() {
 		return {
-			active:'图片分类',
+			active:'图片应用',
 			modellist:[],
 			ywxlxh:'30010121',
 			modelName:'',
@@ -108,6 +142,10 @@ export default {
 			this.$refs['dialogInput'].open()
 		},
 		createModel(text){
+			// if(text!='img'&&text != 'sound'){
+			// 	this.$com.showToast('目前仅开放图片和声音小模型,更多内容尽请期待!')
+			// 	return false
+			// }
 			if(text!='img'){
 				this.$com.showToast('目前仅开放图片小模型,更多内容尽请期待!')
 				return false
@@ -134,21 +172,21 @@ export default {
 		},
 		goDetail(item){
 			uni.navigateTo({
-			  url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${item.ywbh}`,
+			  url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${item.ywbh}&zgmc=${item.zgmc}`,
 			})
 		},
 		changeActive(text){
 			this.active = text
-			if(text == '图片分类'){
+			if(text == '图片应用'){
 				this.ywxlxh = '30010121'
 			}
-			if(text == '文本分类'){
+			if(text == '文本应用'){
 				this.ywxlxh  = '30010120'
 			}
-			if(text == '声音分类'){
+			if(text == '声音应用'){
 				this.ywxlxh  = '30010122'
 			}
-			if(text == '视频分类'){
+			if(text == '视频应用'){
 				this.ywxlxh  = '30010123'
 			}
 			this.queryModel()
@@ -173,7 +211,7 @@ export default {
 				let Createywbh = res.ywbh
 				this.$http.post('/model/application/createAppName',{ywbh: Createywbh,zgmc:name,zgnr:'暂无'}).then(name=>{
 					uni.navigateTo({
-					  url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${Createywbh}`,
+					  url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${Createywbh}&zgmc=${val}`,
 					})
 				})
 			})
@@ -184,64 +222,104 @@ export default {
 
 <style lang="scss" scoped>
 .model-page{
-	padding-left: 30rpx;
-	padding-right: 30rpx;
+	
 	background: #ffffff;
 	min-height: 100vh;
 	padding-bottom: 50rpx;
 }
 .model-class{
     padding-top: 30rpx;
-	display: flex;
+	
+	padding-left: 38rpx;
+	padding-right: 38rpx;
 	.model-class-item{
-		width: 320rpx;
-		height: 320rpx;
-		border-radius: 20rpx;
-		background: red;
-		position: relative;
-		
-		image{
-			border-radius: 20rpx;
+		height: 90rpx;
+		width: 100%;
+		display: flex;
+		margin-top: 30rpx;
+		.model-class-item-icon{
+			height: 90rpx;
+			width: 90rpx;
+			border-radius: 50%;
+			background: #e8f1ff;
+			display: flex;
+			align-items: center;
+			justify-content: center;
 		}
-		.model-item-css{
-			width: 320rpx;
-			height: 320rpx;
-			position: absolute;
-			top: 0px;
-			left: 0px;
-			backdrop-filter: blur(2px);
-			z-index: 100;
-			border-radius: 20rpx;
-			font-size: 32rpx;
-			color: #ffffff;
-			
-			padding-top: 20rpx;
-			padding-left: 20rpx;
+		.model-class-item-text{
+			width: 450rpx;
+			height: 90rpx;
 			box-sizing: border-box;
-			z-index: 2;
+			padding-top: 12rpx;
+			padding-bottom: 12rpx;
+			padding-left: 34rpx;
+			.text-title{
+				color: #060a17;
+				font-size: 32rpx;
+				font-weight: 500;
+			}
+			.text-describe{
+				color: #7a818d;
+				font-size: 28rpx;
+			}
 			
 		}
+		.model-class-item-button{
+			width: 140rpx;
+			height: 90rpx;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			.create-button{
+				height: 60rpx;
+				width: 138rpx;
+				background: #1e80ff;
+				color: #ffffff;
+				font-size: 28rpx;
+				text-align: center;
+				line-height: 58rpx;
+				border-radius: 40rpx;
+			}
+		}
+	}
+	.model-class-border1{
+		height: 1rpx;
+		background: #f0f1f3;
+		width: 100%;
+		margin-top: 30rpx;
+	}
+	.model-class-border2{
+		height: 1rpx;
+		background: #f9f9fa;
+		width: 100%;
+		margin-bottom: 30rpx;
 	}
 	
 }
 .margin-class{
-	margin-right: 30rpx;
+	margin-top: 30rpx;
 }
 .margin-class-button{
 	margin-right: 15rpx;
 }
 .model-list-title{
 	font-size: 32rpx;
-	color: #0b0b0b;
+	color: #1d212d;
 	display: flex;
 	justify-content: flex-start;
-	margin-top: 50rpx;
+	padding-left: 38rpx;
+	padding-right: 38rpx;
+	padding-top: 20rpx;
+	font-weight: 500;
+	
 	
 }
 .model-list-type{
 	height:30rpx;
 	display: flex;
 	margin-top: 20rpx;
+	padding-left: 38rpx;
+	padding-right: 38rpx;
 }
 .model-list-button{
 	width: 162rpx;
@@ -260,15 +338,18 @@ export default {
 }
 .model-list-info{
 	width: 100%;
-	
 	margin-top: 60rpx;
 	background: #f5f6fa;
 	height: 200rpx;
 	border-radius: 20rpx;
 	padding-top: 30rpx;
 	box-sizing: border-box;
+	padding-left: 38rpx;
+	padding-right: 38rpx;
+	
 }
 .model-info-item{
+	
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -278,6 +359,8 @@ export default {
 }
 .model-list-table{
 	margin-top: 60rpx;
+	padding-left: 38rpx;
+	padding-right: 38rpx;
 	.model-table-item{
 		width: 100%;
 		height: 200rpx;
@@ -347,5 +430,10 @@ export default {
 	font-size: 24rpx;
 	float: right;
 	margin-left: 5rpx;
+}
+.split_box{
+	height: 18rpx;
+	background: #f2f3f5;
+	margin-top: 30rpx;
 }
 </style>

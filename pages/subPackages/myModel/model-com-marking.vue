@@ -1,6 +1,6 @@
 <template>
 	<view class="com-view">
-		
+		<view class='model-list-title'>已根据您上传数据集时选择的分类自动完成标记，无需手工标记</view>
 		<view class="data-set" v-for='item in datalist' >
 			<view class="data-set-item data-set-item-name">
 				<view class="item-l">
@@ -126,5 +126,13 @@ export default {
 	color: #f56c6c;
 	font-size: 30rpx;
 	float: right;
+}
+.model-list-title{
+	font-size: 32rpx;
+	color: #0b0b0b;
+	display: flex;
+	justify-content: flex-start;
+	
+	
 }
 </style>

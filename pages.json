@@ -347,6 +347,26 @@
                 }
                 
                 }
+                ,{
+                    "path" : "myModel/soundView",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
+                ,{
+                    "path" : "myModel/createModel",
+                    "style" :
+                    {
+                        "navigationBarTitleText": "创建应用",
+                        "enablePullDownRefresh": false,
+                        "navigationBarBackgroundColor": "#ffffff",
+                        "navigationBarTextStyle": "black"
+                    }
+                
+                }
             ]
 	}],
 	"preloadRule": {

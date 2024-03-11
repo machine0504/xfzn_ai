@@ -1,0 +1,79 @@
+<template>
+	<view>
+		<template >
+			<web-view ref="webViews" src="https://www.fangwinwin.com.cn/rzzn.html" @message="handleMessage" allow="camera *;" append="no"></web-view>
+		</template>
+	</view>
+</template>
+
+<script>
+	import  newUploadList  from '../../../common/newUploadList.js';
+	export default {
+		data() {
+			return {
+				ywbh:null,
+				zgxh:null,
+				zgmc:null,
+				ywxlxh:null,
+				type:'index'
+			}
+		},
+		onLoad(option) {
+			if(option.ywbh&&option.ywbh!=null){
+				this.ywbh= option.ywbh
+				this.zgxh=option.zgxh
+				this.zgmc=option.zgmc
+				this.ywxlxh = option.ywxlxh
+				this.type = option.type
+			}
+		
+			
+			
+		},
+		methods: {
+			async handleMessage(e){
+				let Base64List = []
+				let files = []
+				e.detail.data.forEach(item=>{
+					let arr = JSON.parse(item)
+					files = [...files,...arr] 
+				})
+				//files = JSON.parse(e.detail.data)
+				
+				files.forEach(file=>{
+					let extensionMatch = file.name.match(/(\.[^.]+)$/);
+					Base64List.push({
+						filecontent:file.file,
+						filetype: extensionMatch ? extensionMatch[0].slice(1) : ''
+					})
+				})
+			
+				
+				// uni.showModal({
+				// 	title:'提示',
+				// 	content:JSON.stringify({classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List}),
+				// 	showCancel:false,
+				// 	confirmText:'刷新登录',
+					
+				// })
+				newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List}).then(res=>{
+					if(this.type == 'index'){
+						 uni.redirectTo({
+						   url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}`,
+						 })
+					}else{
+						 uni.redirectTo({
+						   url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}`,
+						 })
+					}
+					 
+				})
+				
+			}
+		}
+	}
+</script>
+
+<style>
+
+</style>

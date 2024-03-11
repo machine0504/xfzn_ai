@@ -1,55 +1,71 @@
 <template>
 	<view class="com-view">
-		<template v-if="trainingList.length > 0">
-			<template v-for="(item, index) in trainingList">
+		<template v-if="deploymentList.length > 0">
+			<template v-for="(item, index) in deploymentList">
 				<view class="view-training" :key="index">
 					<view class="training-item">
-						<view class="l">训练状态:</view>
+						<view class="l">模型ID:</view>
+						<view class="r">{{item.zgnr}}</view>
+					</view>					
+					<view class="training-result-item">
+						<view class="training-item">
+							<view></view>
+							<view class="c"><text class="sx"></text><text>训练结果</text><text class="sx"></text></view>
+							<view></view>
+						</view>
+						<view class="training-item">
+							<view class="l"></view>
+							<view class="c">{{item.shm}}</view>
+							<view class="r"></view>
+						</view>
+					</view>
+					<view class="training-result-item">
+						<view class="training-item">
+							<view></view>
+							<view class="c"><text class="sx"></text><text>最新评估结果</text><text class="sx"></text></view>
+							<view></view>
+						</view>
+						<view class="training-item">
+							<view class="l"></view>
+							<view class="c">暂无评估</view>
+							<view class="r"></view>
+						</view>
+					</view>
+					<view class="training-item btn-item">
+						<view class="l"></view>
 						<view class="r">
-							<text class="ddxl" v-if="item.sfqy===0">等待中...</text>
-							<text class="zzxl" v-if="item.sfqy===1">进行中...</text>
-							<text class="xlwc" v-if="item.sfqy===2">已完成</text>
-							<text class="xlsb" v-if="item.sfqy===-1">训练失败</text>
+							<button class="fww-btn-primary model-input-btn" type="primary" style="min-width: 85px;"  @click="predictionFn(item)">预测</button>
 						</view>
-					</view>
-					<view class="training-item">
-						<view class="l">开始时间:</view>
-						<view class="r">{{item.cjsj}}</view>
-					</view>
-					<view class="training-item">
-						<view class="l">结束时间:</view>
-						<view class="r">2024-02-27 10:23:26</view>
-					</view>
-					<template v-if="item.sfqy===2">
-						<view class="training-result-item">
-							<view class="training-item">
-								<view></view>
-								<view class="c"><text class="sx"></text><text>训练结果</text><text class="sx"></text></view>
-								<view></view>
-							</view>
-							<view class="training-item">
-								<view class="l">准确率:</view>
-								<view class="r">
-									<text class="xlwc">89%</text>
-								</view>
-							</view>
-							<view class="training-item">
-								<view class="l">错误率:</view>
-								<view class="r">
-									<text class="xlsb">11%</text>
-								</view>
-							</view>
-						</view>
-					</template>
-				</view>
+					</view>	
+				</view>	
 			</template>
 		</template>
 		<template v-else>
 			<view class="view-empty">
 				<uni-icons type="gift" size="80" color="#b7bdc6" />
-				<text>暂无训练记录</text>
+				<text>暂无可用模型</text>
 			</view>
 		</template>
+		<uni-popup ref="popup" background-color="transparent" :is-mask-click="false">
+			<view class="popup-content-container">
+				<view class="popup-content-title">
+					<view style="flex: 1; white-space: nowrap;display: flex;justify-content: center;align-items: center;">模型ID:{{predictionData.modelId}}</view>
+				</view>
+				<view class="popup-content-content">
+					<view class="popup-content-image">
+						<image class="img" :src="predictionData.inputData" @click="previewImage(predictionData.inputData)"></image>
+					</view>
+					<view class="popup-content-result">
+						<view class="popup-content-result-t">预测结果</view>
+						<view class="popup-content-result-b">{{predictionData.max_label}}</view>
+					</view>
+				</view>
+				<view class="popup-content-btns">
+					<button class="fww-btn-error model-input-btn" style="flex: 1;" type="error" @click="closePopupFn">关闭</button>
+					<button class="fww-btn-primary model-input-btn" style="flex: 2;" type="primary"  @click="predictionFn(predictionData)">重新预测</button>
+				</view>
+			</view>		
+		</uni-popup>
 	</view>
 </template>
 
@@ -57,11 +73,17 @@
 export default {
 	data() {
 		return {
-			trainingList: [],
+			deploymentList: [],
+			canLoadMore:true,
 			pageData:{
 				pageNum:1,
 				pageSize:10,
 				pageTotal:0,
+			},
+			predictionData:{
+				inputData: "",
+				max_label: "",
+				modelId:''
 			}
 		};
 	},
@@ -76,42 +98,98 @@ export default {
 		},
 	},
 	async created() {
-		this.pageData.pageNum = 1;
-		await this.getTrainingList();
+		if(this.canLoadMore){
+			this.pageData.pageNum = 1;
+			await this.getDeploymentList();
+		}
 	},
 	methods: {
-		async getTrainingList(){
+		async getDeploymentList(){
 			await this.$com.showLoading();
-			this.$emit('canTraining',false)
-			await this.$http.post('/model/application/queryTrainList',{ywbh:this.ywbh,...this.pageData},{noLoad:true}).then(async res=>{
+			await this.$http.post('/model/application/queryTrainList',{ywbh:this.ywbh,sfqy:2,...this.pageData},{noLoad:true}).then(async res=>{
 				if(this.pageData.pageNum === 1){
-					this.trainingList = res.reverse();
+					this.deploymentList = [];
+					setTimeout(()=>{
+						this.deploymentList = res;
+					},0)
 				}else{
-					this.trainingList = [...this.trainingList,...res.reverse()];
+					this.deploymentList = [...this.deploymentList,...res];
+				}
+				if(res.length==0){
+					this.canLoadMore = false;
+				}else{
+					this.canLoadMore = true;
 				}
 				await this.$com.hideLoading();
-				if(this.trainingList.length===0){
-					this.$emit('canTraining',true);
-					return false
-				}
-				if(this.trainingList.length>0&&(this.trainingList[0].sfqy===2||this.trainingList[0].sfqy===-1)){
-					this.$emit('canTraining',true);
-					return false
-				}	
 			}).catch(async err=>{
 				await this.$com.hideLoading();
 			})
 		},
-		//开始训练
-		async trainingFn(){
+		//关闭弹框
+		closePopupFn(){
+			this.$refs.popup.close();
+		},
+		//预测
+		async predictionFn(item){
 			await this.$com.showLoading();
-			this.pageData.pageNum = 1;
-			await this.$http.post('/model/application/submitTrain',{ywbh:this.ywbh},{noLoad:true}).then(async res=>{
-				await this.getTrainingList();
-			}).catch(async err=>{
-				await this.$com.hideLoading();
+			let accountInfo = uni.getAccountInfoSync();
+			let url = '';
+			if(accountInfo.miniProgram.envVersion=='release'){
+				//小程序正式版
+				url = 'https://u113409-ac76-d25f80c2.westx.seetacloud.com:8443/uploadFile4exeModel';
+			}else{
+				url = 'https://u113409-8015-ff46004b.westx.seetacloud.com:8443/uploadFile4exeModel';
+			}
+			uni.chooseImage({
+				count:1,
+				extension:['jpg','png','bmp'],
+				success:(re)=>{
+					console.log('选择图片:',re,item.zgnr)
+					uni.uploadFile({
+						url:url,
+						//files:re.tempFiles,
+						filePath:re.tempFilePaths[0],
+						name:'file',
+						formData:{
+							ywbh:this.ywbh,
+							ywdyxh:this.ywdyxh,
+							existModelId:item.zgnr,
+							usertoken:this.$store.getters['moduleLogin/getToken']
+						},
+						success:async res=>{
+							let filePath = JSON.parse(res.data).data;
+							console.log(filePath)
+							await this.$http.post('/model/application/prediction',{ywbh:this.ywbh,modelId:item.zgnr,filePath:filePath},{noLoad:false}).then(async r=>{
+								this.predictionData = r;
+								this.predictionData.zgnr = item.zgnr;
+								this.predictionData.modelId = item.zgnr;
+								await this.$com.hideLoading();
+								this.$refs.popup.open('center');
+							}).catch(async err=>{
+								await this.$com.hideLoading();
+							})
+						},
+						fail:async err=>{
+							await this.$com.hideLoading();
+						}
+					})
+				},
+				fail:async ()=>{
+					await this.$com.hideLoading()
+					this.$com.showToast('获取图片失败')
+					return false
+				}
 			})
-		}
+		},
+		//预览图片
+		previewImage(imgsrc){
+			if(!imgsrc){
+				return false;
+			}
+			uni.previewImage({
+				urls:[imgsrc]
+			})
+		},
 	}
 };
 </script>
@@ -178,5 +256,114 @@ export default {
 			}
 		}
 	}
+	.btn-item{
+		margin-top: 10px;
+		.r{
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			.text-btn{
+				margin: 0 5px;
+			}
+		}
+	}
+}
+
+.popup-content-container{
+	width: 92vw;
+	height: 72vh;
+	min-width: 300px;
+	max-width: 600px;
+	margin-top: -5vh;
+	overflow: hidden;
+	box-sizing: border-box;
+	background-color: #fff;
+	border-radius: 4px;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: flex-start;
+	.popup-content-title{
+		width: 100%;
+		box-sizing: border-box;
+		line-height: 40px;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+	.popup-content-content{
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		overflow-y: scroll;
+		box-sizing: border-box;
+		padding: 8px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		.popup-content-image{
+			flex: 1;
+			position: relative;
+			width: 100%;
+			box-sizing: border-box;
+			.img{
+				width: 100%;
+				height: 100%;
+				&::after{
+					content: "点击查看原图";
+					position: absolute;
+					right: 0;
+					bottom: 0;
+					background: rgba(0,0,0,0.5);
+					color: #fff;
+					padding: 2px 5px;
+					font-size: 12px;
+					border-radius: 2px;
+				}
+			}
+		}
+		.popup-content-result{
+			margin-top: 20px;
+			min-height: 80px;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: center;
+			.popup-content-result-t{
+				display: flex;
+				justify-content: center;
+				align-content: center;
+				line-height: 40px;
+				font-size: 18px;
+				color: #4cd964;
+				margin-bottom: 10px;
+			}
+			.popup-content-result-b{
+				display: flex;
+				justify-content: center;
+				align-content: center;
+				line-height: 20px;
+			}
+		}
+	}
+	.popup-content-btns{
+		width: 100%;
+		box-sizing: border-box;
+		min-height: 50px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+}
+.model-input-btn{
+	height: 40px;
+	font-size: 16px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	letter-spacing: 2px;
+	width: 100%;
+	margin: 0 5px;
 }
 </style>
