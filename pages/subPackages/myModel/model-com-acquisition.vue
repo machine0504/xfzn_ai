@@ -108,7 +108,7 @@ export default {
 		},
 		async changeImg(item){
 			if(this.ywxlxh == '30010122'){
-				newUploadList.changeFile('img',27,`/pages/subPackages/myModel/soundView?zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}&ywxlxh=${this.ywxlxh}&type=index`)
+				newUploadList.changeFile('sound',27,`zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}&ywxlxh=${this.ywxlxh}&type=index`)
 				return false
 			}
 			uni.showLoading({ })
@@ -136,7 +136,7 @@ export default {
 	
 	.upload-item{
 		width: 700rpx;
-		height: 320rpx;
+		height: 330rpx;
 		box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 0px 1px 3px 0px;
 		background: #ffffff;
 		margin-bottom: 20rpx;
@@ -182,7 +182,7 @@ export default {
 			height: 60rpx;
 			line-height: 60rpx;
 			color:#000000;
-			font-size: 24rpx;
+			font-size: 28rpx;
 		}
 		.model-button-query{
 			width: 60rpx;
@@ -190,7 +190,7 @@ export default {
 			height: 70rpx;
 			line-height: 70rpx;
 			color: #33aef3;
-			font-size: 24rpx;
+			font-size: 28rpx;
 			float: right;
 		}
 		.model-button-delete{

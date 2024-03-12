@@ -103,7 +103,7 @@
 			},
 			async addData(){
 				if(this.ywxlxh == '30010122'){
-					await newUploadList.changeFile('sound',1,`/pages/subPackages/myModel/soundView?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}&type=file`)
+					await newUploadList.changeFile('sound',1,`zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}&type=file`)
 					return false
 				}
 				if(this.ywxlxh == '30010121'){

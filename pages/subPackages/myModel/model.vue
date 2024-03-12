@@ -201,8 +201,12 @@ export default {
 			this.queryModel()
 		},
 		goCreate(text){
-			if(text!='图片应用'&&text != '声音应用'){
-				this.$com.showToast('目前仅开放图片和声音小模型,更多内容尽请期待!')
+			// if(text!='图片应用'&&text != '声音应用'){
+			// 	this.$com.showToast('目前仅开放图片和声音小模型,更多内容尽请期待!')
+			// 	return false
+			// }
+			if(text!='img'){
+				this.$com.showToast('目前仅开放图片小模型,更多内容尽请期待!')
 				return false
 			}
 			if(text == '图片应用'){

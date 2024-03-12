@@ -1,11 +1,11 @@
 export default{
-	changeFile : (filetype,fileMaxLength,urlstr)=>{
+	changeFile : (filetype,urlstr,tourl)=>{
 		return new Promise(res=>{
 			if(filetype=='img'){
 				let filList = []
 				uni.chooseImage({
 					sourceType: ['album', 'camera'],//从相册、相机
-					count:fileMaxLength,
+					count:9,
 					success: (chooseImageRes) => {
 					    chooseImageRes.tempFilePaths.forEach(file=>{
 						let extensionMatch = file.match(/(\.[^.]+)$/); 
@@ -36,7 +36,7 @@ export default{
 				});
 			}
 			if(filetype=='sound'){
-				uni.navigateTo({url:urlstr})
+				uni.navigateTo({url:'/pages/subPackages/myModel/soundView?'+urlstr+'&tourl='+tourl})
 			}
 		})
 	},
@@ -46,7 +46,7 @@ export default{
 		    // #ifdef MP-WEIXIN
 		    	const accountInfo = uni.getAccountInfoSync();
 		    	//var baseUrl='https://u113409-b670-67c3285d.westx.seetacloud.com:8443'
-		    	 var baseUrl=' https://34784h32y7.imdo.co'
+		    	 var baseUrl='https://www.fangwinwin.com.cn:30999/aii'
 		    	//var baseUrl='http://192.168.1.2:8081/iinew-ui'
 		    	if(accountInfo.miniProgram.envVersion=='release'){
 		    		//小程序正式版
