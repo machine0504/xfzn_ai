@@ -137,7 +137,7 @@ export default {
 	components: {
 		uniPopupDialog
 	},
-	onLoad(option) {
+	onShow(option) {
 		this.queryModel()
 	},
 	methods:{

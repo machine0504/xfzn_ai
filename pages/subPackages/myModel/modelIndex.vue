@@ -57,6 +57,11 @@
 				this.queryData()
 			}
 		},
+		onShow(){
+			if(this.ywbh&&this.ywbh!=null){
+				this.queryData()
+			}
+		},
 		methods: {
 			async lowerFn(e){
 				
