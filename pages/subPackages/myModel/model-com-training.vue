@@ -133,7 +133,8 @@ export default {
 				inputData: '',
 				max_label: '',
 				modelId: ''
-			}
+			},
+			timer:null,
 		};
 	},
 	props: {
@@ -150,6 +151,11 @@ export default {
 		this.pageData.pageNum = 1;
 		await this.getTrainingList();
 	},
+	destroyed() {
+		if(this.timer){
+			clearTimeout(this.timer);
+		}
+	},
 	methods: {
 		//刷新
 		async refreshFn() {
@@ -165,11 +171,17 @@ export default {
 		},
 		async getTrainingList() {
 			await this.$com.showLoading();
-			await this.$http.post('/model/application/queryTrainList', { ywbh: this.ywbh, ...this.pageData }, { noLoad: true }).then(async (res) => {
+			await this.$api.queryTrainList({ ywbh: this.ywbh, ...this.pageData }, { noLoad: true }).then(async (res) => {
 					if (this.pageData.pageNum === 1) {
 						this.trainingList = [];
-						setTimeout(() => {
+						setTimeout(async () => {
 							this.trainingList = res;
+							if(res.length>0&&(res[0].sfqy===0||res[0].sfqy===1)){
+								if(this.timer){
+									clearTimeout(this.timer);
+								}
+								await this.getTrainingListFirst();
+							}
 						}, 0);
 					} else {
 						this.trainingList = [...this.trainingList, ...res];
@@ -184,6 +196,27 @@ export default {
 					await this.$com.hideLoading();
 				});
 		},
+		//获取最新的一条
+		async getTrainingListFirst(){
+			if(this.timer){
+				clearTimeout(this.timer);
+			}
+			console.log('开始轮询')
+			this.timer = setTimeout(async()=>{
+				await this.$api.queryTrainList({ ywbh: this.ywbh, ...{pageNum: 1,pageSize: 1} }, { noLoad: true,noHandle:true }).then(async res=>{
+						if(res[0].sfqy===0||res[0].sfqy===1){
+							await this.getTrainingListFirst();
+						}else{
+							if(this.timer){
+								clearTimeout(this.timer);
+							}
+						}
+						this.$set(this.trainingList,0,res[0])
+					}).catch(async (err) => {
+						await this.getTrainingListFirst();
+					});
+			},10000)
+		},
 		//预测
 		async predictionFn(item) {
 			await this.$com.showLoading();
@@ -196,6 +229,7 @@ export default {
 						file_base64: imgBase64[0].filecontent,
 						file_extension: imgBase64[0].filetype
 					};
+					await this.$com.showLoading();
 					await this.$api.uploadFile4exeModelV2(postData, { noLoad: false }).then(async (r) => {
 							await this.$api.prediction({ ywbh: this.ywbh, modelId: item.zgnr, filePath: r }, { noLoad: false }).then(async (res) => {
 									this.predictionData = res;
@@ -229,14 +263,19 @@ export default {
 		},
 		//发布
 		async deploymentFn(item) {
-			console.log(item);
-			await this.$com.showLoading();
-			await this.$api.deployment({ ywbh: item.ywbh, modelId: item.zgnr, xlzt: 3 }, { noLoad: false }).then(async (res) => {
-					this.pageData.pageNum = 1;
-					await this.getTrainingList();
-				}).catch(async (err) => {
-					await this.$com.hideLoading();
-				});
+			await this.$com.showModal(`确定发布此应用？模型ID:${item.zgnr}`,['取消','发布']).then(async(btnIndex)=>{
+				if(btnIndex===1){
+					await this.$com.showLoading();
+					await this.$api.deployment({ ywbh: item.ywbh, modelId: item.zgnr, xlzt: 3 }, { noLoad: false }).then(async (res) => {
+							await this.$com.showModal('恭喜您,发布成功!').then(async()=>{
+								this.pageData.pageNum = 1;
+								await this.getTrainingList();
+							})
+						}).catch(async (err) => {
+							await this.$com.hideLoading();
+						});
+				}
+			})
 		}
 	}
 };

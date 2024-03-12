@@ -21,7 +21,7 @@ function requestFn(method,url,data,config){
 	return new Promise((resolve,reject)=>{
 		if(!config.noLoad){
 			uni.showLoading({
-				title: '加载中'
+				title: ''
 			});
 		}
 		// #ifdef MP-WEIXIN
