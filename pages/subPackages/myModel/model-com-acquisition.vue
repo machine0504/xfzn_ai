@@ -111,10 +111,20 @@ export default {
 				newUploadList.changeFile('sound',27,`zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}&ywxlxh=${this.ywxlxh}&type=index`)
 				return false
 			}
+			
+			let accountInfo = uni.getAccountInfoSync();
+			let url = '';
+			if(accountInfo.miniProgram.envVersion=='release'){
+				//小程序正式版
+				url = 'https://www.fangwinwin.com.cn:30999/aii/addDataSetsV2';
+			}else{
+				url = 'https://www.fangwinwin.com.cn:30999/aii/addDataSetsV2';
+			}
 			uni.showLoading({ })
 			let Base64List = await newUploadList.changeFile('img',27)
 			uni.showLoading({ })
-			let data = await newUploadList.httpUpFile('post','/addDataSetsV2',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
+			
+			let data = await this.$http.post(url,{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
 			this.$emit('queryData')
 			
 		},
