@@ -74,7 +74,7 @@
 					</view>
 				</view>
 				<view class="ai-model" v-if="aiData.length>1">
-					<view class="ai-detail" v-for="(item,index) in aiData" :key="index">
+<!-- 					<view class="ai-detail" v-for="(item,index) in aiData" :key="index" @click="goUse(item)">
 						<view class="text-detail">
 							<text style="color: #fff;display: block;margin-bottom: 8px;font-weight: bold;width:100%;">应用名称:{{item.appname}}</text>
 							<text style="color: #fff;display: block;font-weight: bold;width:100%;overflow: hidden;line-height: 40rpx;">应用描述:{{item.appdesc}}</text>
@@ -85,6 +85,32 @@
 							<image src="../../static/text.svg" mode="" v-if="item.hdmc.indexOf('文本')!=-1" style="width: 50px;height: 50px;"></image>
 							<image src="../../static/sound.svg" mode="" v-if="item.hdmc.indexOf('声音')!=-1" style="width: 50px;height: 50px;"></image>
 						</view>
+					</view> -->
+					<view class='model-class' v-for="(item,index) in aiData" :key="index">
+							<view class='model-class-item'>
+								<view class='model-class-item-icon'> 
+									<image src="../../static/text.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.hdbh=='30010120'">
+									</image>
+									<image src="../../static/img.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.hdbh=='30010121'">
+									</image>
+									<image src="../../static/sound.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.hdbh=='30010122'">
+									</image>
+									<image src="../../static/video.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.hdbh=='30010123'">
+									</image>
+								</view>
+								<view class='model-class-item-text'>
+									<view class='text-title'>{{item.appname}}
+										<image @click="showinfo(item.appdesc)" src="../../static/wenhao.svg" mode="scaleToFill"
+											style="width: 32rpx;height: 32rpx;"></image>
+									</view>
+									<view class='text-describe'>应用描述:{{item.appdesc}}</view>
+								</view>
+								<view class='model-class-item-button' @click="goUse(item)">
+									<view class='create-button'>试一试</view>
+								</view>
+							</view>
+							<view class='model-class-border1'></view>
+							<view class='model-class-border2'></view>
 					</view>
 				</view>
 				<view class="loadmore" v-if="aiData.length<1">
@@ -149,92 +175,25 @@
 						</view>
 					</view>
 				</view> -->
-				
-<!-- 			<view class="" :class="{ 'goods-tab-fixed': isFixedGoodsTab&&popupShow }">
-				<view class="selectlsit">
-					<view class="item" v-for="(item,index) in selectList" :key="index" @click="selectClick(item.text)">
-						<view class="cont">{{item.text}}</view>
-						<view class="single"></view>
-					</view>
-				</view>
-			</view>
-			<view class="fww-content uni-pb-5">
-				<uni-row class="view-items">
-					<template v-for="(f,index) in 6">
-						<uni-col :xs="24" :sm="12" :md="8" :lg="4" :xl="1" :key="index">
-							<view class="view-items uni-pa-3">
-								<view class="view-item">
-									<view class="view-item-img"><image style="width: 100%;height: 100%;" lazy-load src="https://5b0988e595225.cdn.sohucs.com/images/20200426/a1631bec58404ac0a88607fac478a4e3.jpeg" mode="scaleToFill"></image></view>
-									<view class="view-item-title">幸福家园一期3-60{{index+1}}</view>
-									<view class="view-item-chips">
-										<uni-tag class="uni-ma-1" size="small" :circle="true" text="满两年" type="primary" />
-										<uni-tag class="uni-ma-1" size="small" :circle="true" text="近地铁" type="success" />
-										<uni-tag class="uni-ma-1" size="small" :circle="true" text="学区房" type="warning" />
-										<uni-tag class="uni-ma-1" size="small" :circle="true" text="零首付" type="error" />
-									</view>
-									<view class="view-item-price">
-										<view class="view-item-price-l">
-											<text class="fh">￥</text>
-											<text class="jg">12500.00</text>
-											<text class="dw">元/㎡</text>
-										</view>
-										<view class="view-item-price-r"><text>110.55㎡</text></view>
-									</view>
-									<view class="view-item-des">
-										<text>该房位于亚运村安慧北里秀园，步行五分钟可至飘亮百货、北辰购物中心。十分钟可至地铁5号线大屯东路站，为小孩教育考虑的家长，该房都是您的理想选择。</text>
-									</view>
-								</view>
-							</view>
-						</uni-col>
-					</template>
-				</uni-row>
-			</view> -->
 		</view>
 		<u-returnTop ref="returnTop" :scrollTop="return_top" class="return-top"></u-returnTop>
-		<uni-popup type="top" ref="popup" :mask-click="false">
-			<view class="popup-wrap">
-				<view class="sellsit">
-					<view class="item" v-for="(item,index) in selectArr" :key="index" @click="selectClick(item.text)">
-						<view class="cont" :class="item.selected?'select-cont':''">{{item.text}}</view>
-						<view :class="item.selected?'select-single':'single'"></view>
+		<uni-popup ref="popup" background-color="transparent" :is-mask-click="false">
+			<view class="popup-content-container">
+				<view class="popup-content-title">
+					<view style="flex: 1; white-space: nowrap; display: flex; justify-content: center; align-items: center; letter-spacing: 0px">{{ predictionData.modelId }}</view>
+				</view>
+				<view class="popup-content-content">
+					<view class="popup-content-image">
+						<image class="img" :src="predictionData.inputData" @click="previewImage(predictionData.inputData)"></image>
+					</view>
+					<view class="popup-content-result">
+						<view class="popup-content-result-t">测试结果</view>
+						<view class="popup-content-result-b">{{ predictionData.max_label }}</view>
 					</view>
 				</view>
-				<view class="content">
-					<view class="left">
-						<view class="qy" v-for="(item,index) in qy" :key="index" :class="item.selected?'qy-select':''" @click="qyClick(item.text,qy)">
-							{{item.text}}
-						</view>
-					</view>
-					<view class="center">
-						<scroll-view :scroll-top="scrollTop" scroll-y="true" class="scroll-Y" style="height: 300px;" show>
-							<view class="qylist" v-for="(item,index) in qyArr" :key="index" :class="item.selected?'qy-list-select':''" @click="qyClick(item.text,qyArr)">
-								{{item.text}}
-							</view>
-						</scroll-view>
-					</view>
-					<view class="right">
-						<view class="qydetail">
-							<view class="qydetail-list">
-								不限
-							</view>
-						</view>
-						<view class="sure">
-							<uni-icons type="checkmarkempty" size="24" color="#4baffe"></uni-icons>
-						</view>
-					</view>
-				</view>
-				<view class="bottom">
-					<view class="left">
-						<view class="icon">
-							<uni-icons type="reload" color="#000" size="24"></uni-icons>
-						</view>
-						<view class="title">
-							重置
-						</view>
-					</view>
-					<view class="right">
-						<button class="btn" @click="popupSure">确定</button>
-					</view>
+				<view class="popup-content-btns">
+					<button class="fww-btn-error model-input-btn" style="flex: 1" type="error" @click="closePopupFn">关闭</button>
+					<button class="fww-btn-primary model-input-btn" style="flex: 2" type="primary" @click="predictionFn(predictionData)">再次测试</button>
 				</view>
 			</view>
 		</uni-popup>
@@ -242,85 +201,15 @@
 </template>
 <script>
 import { address } from '../../common/getlocation.js';
+import newUploadList from '../../common/newUploadList.js';
 const citySelector = requirePlugin('citySelector');
 export default {
 	data() {
 		return {
 			grInfo:null,
 			phoneNumber:'15209343404',
-			tabsIndex: 0,
-			tabs: ['推荐', '二手房', '新房', '租房'],
 			address: '北京',
 			from:null,
-			imgList:[
-				{
-					src:require('../../static/mine/fyfb.png'),
-					text:'房源录入'
-				},
-				{
-					src:require('../../static/mine/fytj.png'),
-					text:'房源推荐'
-				},
-				{
-					src:require('../../static/mine/csfy.png'),
-					text:'在售房源'
-				},
-				{
-					src:require('../../static/mine/yth.png'),
-					text:'一体化'
-				}
-			],
-			selectList:[
-				{
-					text:'区域'
-				},
-				{
-					text:'价格'
-				},
-				{
-					text:'房型'
-				},
-				{
-					text:'更多'
-				},
-				{
-					text:'排序'
-				}
-			],
-			selectArr:[
-				{
-					text:'区域'
-				},
-				{
-					text:'价格'
-				},
-				{
-					text:'房型'
-				},
-				{
-					text:'更多'
-				},
-				{
-					text:'排序'
-				}
-			],
-			//区域
-			qy:[
-				{text:'区域',selected:true},{text:'地铁',selected:false}
-			],
-			qyArr:[
-				{text:'不限',selected:true},
-				{text:'锦江',selected:false},
-				{text:'金牛',selected:false},
-				{text:'武侯',selected:false},
-				{text:'成华',selected:false},
-				{text:'青羊',selected:false},
-				{text:'双流',selected:false},
-				{text:'龙泉',selected:false},
-				{text:'温江',selected:false},
-				{text:'郫都',selected:false},
-				{text:'新都',selected:false},
-			],
 			scrollTop: 0,
 			// 是否开启固定
 			isFixedGoodsTab: false,
@@ -332,26 +221,54 @@ export default {
 			aiData:[],
 			pageSize:5,
 			pageNum:1,
+			ywxlxh:'',
 			status:'more',
+			predictionData: {
+				inputData: '',
+				max_label: '',
+				modelId: ''
+			}
 		};
 	},
 	async onLoad(opt) {
 		console.log('首页：',opt)
 	},
-	async onShow() {
+	onReachBottom() {
+		if(this.aiData.length>4){
+			this.status='loading'
+			this.pageNum++
+			this.$http.post('/model/application/queryPublishedAppResult',{
+				pageSize:this.pageSize,
+				pageNum:this.pageNum,
+				ywxlxh:this.ywxlxh
+			}).then(res=>{
+				if(res.length>0){
+					this.status='more'
+					this.aiData=this.aiData.concat(res)
+					this.$forceUpdate();
+				}else{
+					this.status='noMore'
+				}
+			})
+		}
+	},
+	async onReady() {
 		await this.$onLaunched
+		await this.$http.post('/model/application/queryPublishedAppResult',{
+			pageNum:this.pageNum,
+			pageSize:this.pageSize,
+			ywxlxh:this.ywxlxh
+		}).then(res=>{
+			console.log(res)
+			this.aiData=res
+		})
+	},
+	async onShow() {
 		// #ifdef MP-WEIXIN
 			const selectedCity = citySelector.getCity(); // 选择城市后返回城市信息对象，若未选择返回null
 			if(selectedCity){
 				this.address=selectedCity.name
 			}
-			await this.$http.post('/model/application/queryPublishedAppResult',{
-				pageNum:this.pageNum,
-				pageSize:this.pageSize
-			}).then(res=>{
-				console.log(res)
-				this.aiData=res
-			})
 			//登录
 			//微信小程序 自动登录
 			// await uni.login({
@@ -422,13 +339,66 @@ export default {
 	},
 	methods: {
 		goDo(){
-			uni.redirectTo({ url: `/pages/subPackages/myModel/model`})
+			uni.navigateTo({ url: `/pages/subPackages/myModel/model`})
+		},
+		//关闭弹框
+		closePopupFn() {
+			this.$refs.popup.close();
+		},
+		//预览图片
+		previewImage(imgsrc) {
+			if (!imgsrc) {
+				return false;
+			}
+			uni.previewImage({
+				urls: [imgsrc]
+			});
+		},
+		showinfo(type) {
+			uni.showModal({
+				title: '应用描述',
+				content: `${type}`,
+				showCancel: false,
+				confirmText: '我知道啦',
+				success: () => {}
+			});
+		},
+		async goUse(item){
+			await this.$com.showLoading();
+			let imgBase64 = await newUploadList.changeFile('img').then(async (imgBase64) => {
+					let postData = {
+						_token: this.$store.getters['moduleLogin/getToken'],
+						ywbh: item.ywbh,
+						ywdyxh: item.hdbh,
+						existModelId: item.modelid,
+						file_base64: imgBase64[0].filecontent,
+						file_extension: imgBase64[0].filetype
+					};
+					await this.$api.uploadFile4exeModelV2(postData, { noLoad: false }).then(async (r) => {
+							await this.$api.prediction({ ywbh: item.ywbh, modelId: item.modelid, filePath: r }, { noLoad: false }).then(async (res) => {
+									this.predictionData = res;
+									this.predictionData.zgnr = item.modelid;
+									this.predictionData.modelId = item.modelid;
+									await this.$com.hideLoading();
+									this.$refs.popup.open('center');
+								}).catch(async (err) => {
+									await this.$com.hideLoading();
+								});
+						}).catch(async (err) => {
+							await this.$com.hideLoading();
+						});
+				}).catch(async (err) => {
+					console.log('获取数据错误:', err);
+					await this.$com.hideLoading();
+				});
 		},
 		async selectTagFn(index,item){
+			this.ywxlxh=item.ywxlxh
+			this.pageNum=1
 			await this.$http.post('/model/application/queryPublishedAppResult',{
 				pageNum:this.pageNum,
 				pageSize:this.pageSize,
-				ywxlxh:item.ywxlxh
+				ywxlxh:this.ywxlxh
 			}).then(res=>{
 				this.aiData=res
 				this.tagList.forEach((v,m)=>{
@@ -468,23 +438,6 @@ export default {
 			console.log(e.detail.path)
 			console.log(e.detail.query)
 		},
-		tabClick(text){
-			if(text=='利润计算'){
-				this.goCalculatorFn()
-			}else if(text=='地图找房'){
-				uni.navigateTo({
-					url:'/pages/subPackages/maphouse/maphouse'
-				})
-			}else if(text=='常见问题'){
-				uni.navigateTo({
-				  url: "/pages/subPackages/txim/txim",
-				});
-			}else if(text=='贺卡制作'){
-				uni.navigateTo({
-				  url: "/pages/subPackages/luckycard/luckycard",
-				});
-			}
-		},
 		imgClick(text){
 			console.log(456,this.grInfo)
 			if(text=='一体化'){
@@ -519,32 +472,6 @@ export default {
 					url:'/pages/subPackages/searchHouse/searchHouse'
 				})
 			}
-		},
-		selectClick(text){
-			this.popupShow=false
-			this.selectArr.forEach(v=>{
-				if(v.text==text){
-					v.selected=true
-				}else{
-					v.selected=false
-				}
-			})
-			this.$forceUpdate()
-			this.$refs.popup.open()
-		},
-		qyClick(text,arr){
-			arr.forEach(v=>{
-				if(v.text==text){
-					v.selected=true
-				}else{
-					v.selected=false
-				}
-			})
-			this.$forceUpdate()
-		},
-		popupSure(){
-			this.popupShow=true
-			this.$refs.popup.close()
 		},
 		search() {
 			uni.navigateTo({
@@ -633,6 +560,80 @@ export default {
 .view-search {
 	flex: 1;
 }
+.model-class {
+		.model-class-item {
+			height: 90rpx;
+			width: 100%;
+			display: flex;
+			margin-top: 30rpx;
+			.model-class-item-icon {
+				height: 90rpx;
+				width: 90rpx;
+				border-radius: 50%;
+				background: #e8f1ff;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			.model-class-item-text {
+				width: 450rpx;
+				height: 90rpx;
+				box-sizing: border-box;
+				padding-top: 12rpx;
+				padding-bottom: 12rpx;
+				padding-left: 34rpx;
+				.text-title {
+					color: #060a17;
+					font-size: 32rpx;
+					font-weight: 500;
+					display: flex;
+					align-items: center;
+					image {
+						margin-left: 10rpx;
+					}
+
+				}
+				.text-describe {
+					color: #7a818d;
+					font-size: 28rpx;
+				}
+			}
+
+			.model-class-item-button {
+				width: 140rpx;
+				height: 90rpx;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+
+				.create-button {
+					height: 60rpx;
+					width: 138rpx;
+					background: #1e80ff;
+					color: #ffffff;
+					font-size: 28rpx;
+					text-align: center;
+					line-height: 58rpx;
+					border-radius: 40rpx;
+				}
+			}
+		}
+
+		.model-class-border1 {
+			height: 1rpx;
+			background: #f0f1f3;
+			width: 100%;
+			margin-top: 30rpx;
+		}
+
+		.model-class-border2 {
+			height: 1rpx;
+			background: #f9f9fa;
+			width: 100%;
+			margin-bottom: 30rpx;
+		}
+
+	}
 .fww-search {
 	background-color: $primary;
 	display: flex;
@@ -872,116 +873,101 @@ export default {
 		padding: 10px 0 0;
 	}
 }
-.popup-wrap{
+.popup-content-container {
+	width: 92vw;
+	height: 72vh;
+	min-width: 300px;
+	max-width: 600px;
+	margin-top: -5vh;
+	overflow: hidden;
+	box-sizing: border-box;
 	background-color: #fff;
-	.sellsit{
+	border-radius: 4px;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: flex-start;
+	.popup-content-title {
+		width: 100%;
+		box-sizing: border-box;
+		line-height: 40px;
 		display: flex;
-		justify-content: space-around;
-		padding: 16px 0;
-		.item{
-			display: flex;
-			align-items: center;
-			flex-direction: row;
-			justify-content: center;
-			.cont{
-				font-size: 14px;
-				margin-right: 8px;
-			}
-			.select-cont{
-				color: #4baffe;
-			}
-			.single{
-				width: 0px;
-				height: 0px;
-				border: 6px solid transparent;
-				border-top-color: #cccccc;
-				margin-top: 8px;
-			}
-			.select-single{
-				width: 0px;
-				height: 0px;
-				border: 6px solid transparent;
-				border-bottom-color: #4baffe !important;
-				margin-top: -4px;
-			}
-		}
-	}
-	.content{
-		display: flex;
-		max-height: 400px;
-		.left{
-			width: 20%;
-			background-color: #dddddd;
-			padding-top: 16px;
-			.qy{
-				text-align: center;
-				padding: 12px 16px;
-			}
-			.qy-select{
-				background-color: #fff;
-				color: #4baffe;
-			}
-		}
-		.center{
-			width: 30%;
-			background-color: #eeeeee;
-			padding-top: 16px;
-			padding-bottom: 12px;
-			.qylist{
-				text-align: center;
-				padding: 12px 16px;
-			}
-			.qy-list-select{
-				background-color: #fff;
-				color: #4baffe;
-			}
-		}
-		.right{
-			width:50%;
-			padding-top: 16px;
-			display: flex;
-			.qydetail{
-				width: 70%;
-				text-align: center;
-				padding: 12px 16px;
-				color: #4baffe;
-			}
-			.sure{
-				width: 30%;
-				padding: 12px 16px;
-			}
-		}
-	}
-	.bottom{
-		padding: 12px 16px;
-		border-top: 1px solid #cccccc;
-		display: flex;
+		justify-content: space-between;
 		align-items: center;
-		.left{
-			width: 15%;
+	}
+	.popup-content-content {
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		overflow-y: scroll;
+		box-sizing: border-box;
+		padding: 8px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		.popup-content-image {
+			flex: 1;
+			position: relative;
+			width: 100%;
+			box-sizing: border-box;
+			.img {
+				width: 100%;
+				height: 100%;
+				&::after {
+					content: '点击查看原图';
+					position: absolute;
+					right: 0;
+					bottom: 0;
+					background: rgba(0, 0, 0, 0.5);
+					color: #fff;
+					padding: 2px 5px;
+					font-size: 12px;
+					border-radius: 2px;
+				}
+			}
+		}
+		.popup-content-result {
+			margin-top: 20px;
+			min-height: 80px;
 			display: flex;
 			flex-direction: column;
-			justify-content: center;
+			justify-content: flex-start;
 			align-items: center;
-			.icon{
-				margin-bottom: 5px;
+			.popup-content-result-t {
+				display: flex;
+				justify-content: center;
+				align-content: center;
+				line-height: 40px;
+				font-size: 18px;
+				color: #4cd964;
+				margin-bottom: 10px;
 			}
-			.title{
-				font-size: 12px;
-			}
-		}
-		.right{
-			width: 85%;
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			.btn{
-				background-color: #4baffe;
-				color: #fff;
-				font-size: 16px;
-				min-width: 250px;
+			.popup-content-result-b {
+				display: flex;
+				justify-content: center;
+				align-content: center;
+				line-height: 20px;
 			}
 		}
 	}
+	.popup-content-btns {
+		width: 100%;
+		box-sizing: border-box;
+		min-height: 50px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+}
+.model-input-btn {
+	height: 40px;
+	font-size: 16px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	letter-spacing: 2px;
+	width: 100%;
+	margin: 0 5px;
 }
 </style>
