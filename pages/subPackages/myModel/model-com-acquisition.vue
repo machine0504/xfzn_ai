@@ -114,8 +114,7 @@ export default {
 			uni.showLoading({ })
 			let Base64List = await newUploadList.changeFile('img',27)
 			uni.showLoading({ })
-			
-			let data = this.$api.uploadFile4ModelList({classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
+			await this.$api.uploadFile4ModelList({classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
 			this.$emit('queryData')
 			
 		},
