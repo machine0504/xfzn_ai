@@ -119,6 +119,21 @@ export default {
 			
 		},
 		start(){
+			let validate = true
+			if(this.datalist.length<2){
+				validate = false
+				this.$com.showModal('训练模型至少需要您创建两个数据分类!')
+				return false
+			}
+			this.datalist.forEach(item=>{
+				if(item.datalist<5){
+					validate = false
+				}
+			})
+			if(!validate){
+				this.$com.showModal('每个数据分类下至少需要五个数据!')
+				return false
+			}
 			this.$emit('test')
 		},
 	}
