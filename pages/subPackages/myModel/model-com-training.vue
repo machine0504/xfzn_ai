@@ -154,14 +154,6 @@ export default {
 			let imgBase64 = await newUploadList.changeFile('img');
 			console.log(imgBase64)
 			await this.$com.showLoading();
-			let accountInfo = uni.getAccountInfoSync();
-			let url = '';
-			if(accountInfo.miniProgram.envVersion=='release'){
-				//小程序正式版
-				url = 'https://www.fangwinwin.com.cn:30999/aii/uploadFile4exeModelV2';
-			}else{
-				url = 'https://www.fangwinwin.com.cn:30999/aii/uploadFile4exeModelV2';
-			}
 			let postData = {
 				_token: this.$store.getters['moduleLogin/getToken'],
 				ywbh: this.ywbh,
@@ -170,7 +162,7 @@ export default {
 				file_base64: imgBase64[0].filecontent,
 				file_extension: imgBase64[0].filetype
 			}
-			await this.$http.post(url,postData,{noLoad:false}).then(async r=>{
+			await this.$api.uploadFile4exeModelV2(postData,{noLoad:false}).then(async r=>{
 				
 			})
 			// await this.$http.post('/model/application/prediction',{ywbh:this.ywbh,modelId:item.zgnr,filePath:filePath},{noLoad:false}).then(async r=>{

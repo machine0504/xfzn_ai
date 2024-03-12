@@ -74,7 +74,7 @@
 			//这里执行开始训练的方法
 			async runTest(){
 				await this.$com.showLoading();
-				await this.$http.post('/model/application/submitTrain',{ywbh:this.ywbh},{noLoad:true}).then(async res=>{
+				await this.$api.submitTrain({ywbh:this.ywbh},{noLoad:true}).then(async res=>{
 					await this.$com.hideLoading();
 					await this.modelBtnChange('training');
 				}).catch(async err=>{
