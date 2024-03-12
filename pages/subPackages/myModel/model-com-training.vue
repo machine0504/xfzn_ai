@@ -165,9 +165,7 @@ export default {
 		},
 		async getTrainingList() {
 			await this.$com.showLoading();
-			await this.$http
-				.post('/model/application/queryTrainList', { ywbh: this.ywbh, ...this.pageData }, { noLoad: true })
-				.then(async (res) => {
+			await this.$http.post('/model/application/queryTrainList', { ywbh: this.ywbh, ...this.pageData }, { noLoad: true }).then(async (res) => {
 					if (this.pageData.pageNum === 1) {
 						this.trainingList = [];
 						setTimeout(() => {
@@ -182,17 +180,14 @@ export default {
 						this.canLoadMore = true;
 					}
 					await this.$com.hideLoading();
-				})
-				.catch(async (err) => {
+				}).catch(async (err) => {
 					await this.$com.hideLoading();
 				});
 		},
 		//预测
 		async predictionFn(item) {
 			await this.$com.showLoading();
-			let imgBase64 = await newUploadList
-				.changeFile('img')
-				.then(async (imgBase64) => {
+			let imgBase64 = await newUploadList.changeFile('img').then(async (imgBase64) => {
 					let postData = {
 						_token: this.$store.getters['moduleLogin/getToken'],
 						ywbh: this.ywbh,
@@ -201,27 +196,20 @@ export default {
 						file_base64: imgBase64[0].filecontent,
 						file_extension: imgBase64[0].filetype
 					};
-					await this.$api
-						.uploadFile4exeModelV2(postData, { noLoad: false })
-						.then(async (r) => {
-							await this.$api
-								.prediction({ ywbh: this.ywbh, modelId: item.zgnr, filePath: r }, { noLoad: false })
-								.then(async (res) => {
+					await this.$api.uploadFile4exeModelV2(postData, { noLoad: false }).then(async (r) => {
+							await this.$api.prediction({ ywbh: this.ywbh, modelId: item.zgnr, filePath: r }, { noLoad: false }).then(async (res) => {
 									this.predictionData = res;
 									this.predictionData.zgnr = item.zgnr;
 									this.predictionData.modelId = item.zgnr;
 									await this.$com.hideLoading();
 									this.$refs.popup.open('center');
-								})
-								.catch(async (err) => {
+								}).catch(async (err) => {
 									await this.$com.hideLoading();
 								});
-						})
-						.catch(async (err) => {
+						}).catch(async (err) => {
 							await this.$com.hideLoading();
 						});
-				})
-				.catch(async (err) => {
+				}).catch(async (err) => {
 					console.log('获取数据错误:', err);
 					await this.$com.hideLoading();
 				});
@@ -243,13 +231,10 @@ export default {
 		async deploymentFn(item) {
 			console.log(item);
 			await this.$com.showLoading();
-			await this.$api
-				.deployment({ ywbh: item.ywbh, modelId: item.zgnr, xlzt: 3 }, { noLoad: false })
-				.then(async (res) => {
+			await this.$api.deployment({ ywbh: item.ywbh, modelId: item.zgnr, xlzt: 3 }, { noLoad: false }).then(async (res) => {
 					this.pageData.pageNum = 1;
 					await this.getTrainingList();
-				})
-				.catch(async (err) => {
+				}).catch(async (err) => {
 					await this.$com.hideLoading();
 				});
 		}
