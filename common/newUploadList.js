@@ -1,39 +1,43 @@
 export default{
 	changeFile : (filetype,urlstr,tourl)=>{
-		return new Promise(res=>{
+		return new Promise((res,rej)=>{
 			if(filetype=='img'){
 				let filList = []
-				uni.chooseImage({
-					sourceType: ['album', 'camera'],//从相册、相机
-					count:9,
-					success: (chooseImageRes) => {
-					    chooseImageRes.tempFilePaths.forEach(file=>{
-						let extensionMatch = file.match(/(\.[^.]+)$/); 
-						   filList.push({
-							   filecontent:file,
-							   filetype: extensionMatch ? extensionMatch[0].slice(1) : ''
-						   })
-					    })
-					    
-						let base64List = []
-						filList.forEach(item=>{
-							uni.getFileSystemManager().readFile({
-								filePath:item.filecontent,
-								encoding: 'base64',
-								success: (base64Res) => {
-									base64List.push({
-										filecontent:base64Res.data,
-										filetype:item.filetype
-									})
-									if(filList.length == base64List.length){
-										res(base64List)
-									}
-								}
+				try{
+					uni.chooseImage({
+						sourceType: ['album', 'camera'],//从相册、相机
+						count:9,
+						success: (chooseImageRes) => {
+							chooseImageRes.tempFilePaths.forEach(file=>{
+							let extensionMatch = file.match(/(\.[^.]+)$/); 
+							   filList.push({
+								   filecontent:file,
+								   filetype: extensionMatch ? extensionMatch[0].slice(1) : ''
+							   })
 							})
-						})
-						
-					}
-				});
+							
+							let base64List = []
+							filList.forEach(item=>{
+								uni.getFileSystemManager().readFile({
+									filePath:item.filecontent,
+									encoding: 'base64',
+									success: (base64Res) => {
+										base64List.push({
+											filecontent:base64Res.data,
+											filetype:item.filetype
+										})
+										if(filList.length == base64List.length){
+											res(base64List)
+										}
+									}
+								})
+							})
+							
+						}
+					});
+				}catch(e){
+					rej(e)
+				}
 			}
 			if(filetype=='sound'){
 				uni.navigateTo({url:'/pages/subPackages/myModel/soundView?'+urlstr+'&tourl='+tourl})

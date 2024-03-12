@@ -80,6 +80,8 @@ export default {
 	},
 	methods:{
 		addDataList(){
+			this.dataname = null
+			this.dataname = ''
 			this.$refs['dialogInput'].open()
 		},
 		dialogInputConfirm(val) {
