@@ -205,7 +205,7 @@ export default {
 			// 	this.$com.showToast('目前仅开放图片和声音小模型,更多内容尽请期待!')
 			// 	return false
 			// }
-			if(text!='img'){
+			if(text!='图片应用'){
 				this.$com.showToast('目前仅开放图片小模型,更多内容尽请期待!')
 				return false
 			}
