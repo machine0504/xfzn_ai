@@ -148,7 +148,7 @@ export default {
 				}
 			})
 			if(!validate){
-				this.$com.showModal('每个数据分类下至少需要五个数据!')
+				this.$com.showModal('每个数据分类下至少需要二十个数据!')
 				return false
 			}
 			this.$emit('test')
