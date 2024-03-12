@@ -19,13 +19,17 @@
 			}
 		},
 		onLoad(option) {
-			if(option.ywbh&&option.ywbh!=null){
-				this.ywbh= option.ywbh
-				this.zgxh=option.zgxh
-				this.zgmc=option.zgmc
-				this.ywxlxh = option.ywxlxh
+			if(option.type&&option.type!=null){
 				this.type = option.type
+				if(this.type == 'index'||this.type == 'upload'||this.type == 'file'){
+					this.ywbh= option.ywbh
+					this.zgxh=option.zgxh
+					this.zgmc=option.zgmc
+					this.ywxlxh = option.ywxlxh
+				}
 			}
+			
+			
 		
 			
 			
@@ -47,26 +51,32 @@
 						filetype: extensionMatch ? extensionMatch[0].slice(1) : ''
 					})
 				})
-			
-				newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List}).then(res=>{
+			    if(this.type == 'index'||this.type == 'upload'||this.type == 'file'){
+					this.uploadtype(Base64List)
+				}
+				
+				
+			},
+			uploadtype(BASELIST){
+				newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:BASELIST}).then(res=>{
 					if(this.type == 'index'){
 						 uni.redirectTo({
 						   url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}`,
 						 })
-					}else if(this.type == 'upload'){
+					}
+					if(this.type == 'upload'){
 						uni.redirectTo({
 						  url: `/pages/subPackages/myModel/createModel?ywbh=${this.ywbh}&ywxlxh=${this.ywxlxh}`,
 						})
 					}
-					else{
+					if(this.type == 'file'){
 						 uni.redirectTo({
 						   url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}`,
 						 })
 					}
 					 
 				})
-				
-			}
+			},
 		}
 	}
 </script>

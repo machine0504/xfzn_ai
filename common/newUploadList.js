@@ -36,7 +36,7 @@ export default{
 				});
 			}
 			if(filetype=='sound'){
-				uni.navigateTo({url:urlstr})
+				uni.navigateTo({url:'/pages/subPackages/myModel/soundView?'+urlstr})
 			}
 		})
 	},

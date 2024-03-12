@@ -3,6 +3,7 @@
 		<view class='upload'>
 			
 			<view v-if='querylist.length<2' class='upload-item'>
+				<view class='upload-item-title'>请上传分类{{type}}</view>
 				<view @click='create' class='upload-item-button'>
 					<view class='upload-item-icon'>
 						<image src="../../../static/upload.svg" mode="scaleToFill" style="width: 60rpx;height: 60rpx;">
@@ -13,7 +14,7 @@
 				</view>
 				<view class='model-table-button'>
 					<view class='upload-bottom-text'>
-						分类名称:|上传数据量:0
+						上传数据量:0
 					</view>
 					
 					
@@ -22,6 +23,7 @@
 			</view>
 			
 			<view v-if='querylist.length<1' class='upload-item'>
+				<view class='upload-item-title'>请上传分类{{type}}</view>
 				<view @click='create' class='upload-item-button'>
 					<view class='upload-item-icon'>
 						<image src="../../../static/upload.svg" mode="scaleToFill" style="width: 60rpx;height: 60rpx;">
@@ -32,13 +34,14 @@
 				</view>
 				<view class='model-table-button'>
 					<view class='upload-bottom-text'>
-						分类名称:|上传数据量:0
+						上传数据量:0
 					</view>
 					<!-- <view class='model-button-delete'>删除</view> -->
 				</view>
 			</view>
 			
 			<view v-for='item in querylist' :key="item.zgxh" class='upload-item'>
+				<view class='upload-item-title'>分类名称:{{item.zgmc}}</view>
 				<view @click='uploadFILE(item)' class='upload-item-button'>
 					<view class='upload-item-icon'>
 						<image src="../../../static/upload.svg" mode="scaleToFill" style="width: 60rpx;height: 60rpx;">
@@ -167,7 +170,7 @@
 			},
 			async uploadFile(zgxh,name){
 				if(this.ywxlxh == '30010122'){
-					newUploadList.changeFile('img',27,`/pages/subPackages/myModel/soundView?zgxh=${zgxh}&ywbh=${this.ywbh}&zgmc=${name}&ywxlxh=${this.ywxlxh}&type=upload`)
+					newUploadList.changeFile('sound',27,`zgxh=${zgxh}&ywbh=${this.ywbh}&zgmc=${name}&ywxlxh=${this.ywxlxh}&type=upload`)
 					return false
 				}
 				if(this.ywxlxh == '30010121'){
@@ -220,28 +223,33 @@
 	padding-top: 30rpx;
 }
 .upload{
-	
 	display: flex;
 	flex-direction: column;
-			
 	align-items: center;
+	
 	.upload-item{
 		width: 700rpx;
-		
-		height: 300rpx;
+		height: 330rpx;
 		box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 0px 1px 3px 0px;
+		background: #ffffff;
 		margin-bottom: 20rpx;
+		.upload-item-title{
+			height: 70rpx;
+			font-size: 32rpx;
+			color: #000000;
+			line-height: 70rpx;
+			padding-left: 20rpx;
+		}
 	    .upload-item-button{
-			height: 230rpx;
+			height: 200rpx;
 			background: #f5f6fa;
 			padding-top: 40rpx;
 			box-sizing: border-box;
 			display: flex;
 			flex-direction: column;
-		
 			align-items: center;
 			.upload-item-icon{
-				height: 90rpx;
+				height: 70rpx;
 				width: 60rpx;
 			}
 			.upload-item-text{
@@ -280,35 +288,35 @@
 }
 	
 .model-table-button{
-	height: 70rpx;
-	padding-right: 20rpx;
-	padding-left: 20rpx;
-	box-sizing: border-box;
-	.upload-bottom-text{
-		float: left;
-		height: 70rpx;
-		line-height: 70rpx;
-		color:#000000;
-		font-size: 24rpx;
-	}
-	.model-button-query{
-		width: 60rpx;
-		text-align: center;
-		height: 70rpx;
-		line-height: 70rpx;
-		color: #33aef3;
-		font-size: 24rpx;
-		float: right;
-	}
-	.model-button-delete{
-		width: 60rpx;
-		text-align: center;
-		height: 100%;
-		line-height: 100%;
-		color: #f56c6c;
-		font-size: 24rpx;
-		float: right;
-	}
+		height: 60rpx;
+		padding-right: 20rpx;
+		padding-left: 20rpx;
+		box-sizing: border-box;
+		.upload-bottom-text{
+			float: left;
+			height: 60rpx;
+			line-height: 60rpx;
+			color:#000000;
+			font-size: 28rpx;
+		}
+		.model-button-query{
+			width: 60rpx;
+			text-align: center;
+			height: 70rpx;
+			line-height: 70rpx;
+			color: #33aef3;
+			font-size: 28rpx;
+			float: right;
+		}
+		.model-button-delete{
+			width: 60rpx;
+			text-align: center;
+			height: 100%;
+			line-height: 100%;
+			color: #f56c6c;
+			font-size: 24rpx;
+			float: right;
+		}
 }
 .add-but{
 	font-size: 32rpx;
