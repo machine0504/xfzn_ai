@@ -173,7 +173,7 @@
 				if(this.ywxlxh == '30010121'){
 					let Base64List  =  await newUploadList.changeFile('img',27)
 					uni.showLoading({ })
-					let data = await this.$api.uploadFile4ModelList({classification:zgxh+'', ywbh:this.ywbh+'',files:Base64List})
+					await this.$api.uploadFile4ModelList({classification:zgxh+'', ywbh:this.ywbh+'',files:Base64List})
 					this.queryData()
 				}
 				
