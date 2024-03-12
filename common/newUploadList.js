@@ -1,11 +1,11 @@
 export default{
-	changeFile : (filetype,fileMaxLength,urlstr)=>{
+	changeFile : (filetype,urlstr,tourl)=>{
 		return new Promise(res=>{
 			if(filetype=='img'){
 				let filList = []
 				uni.chooseImage({
 					sourceType: ['album', 'camera'],//从相册、相机
-					count:fileMaxLength,
+					count:9,
 					success: (chooseImageRes) => {
 					    chooseImageRes.tempFilePaths.forEach(file=>{
 						let extensionMatch = file.match(/(\.[^.]+)$/); 
@@ -36,7 +36,7 @@ export default{
 				});
 			}
 			if(filetype=='sound'){
-				uni.navigateTo({url:'/pages/subPackages/myModel/soundView?'+urlstr})
+				uni.navigateTo({url:'/pages/subPackages/myModel/soundView?'+urlstr+'&tourl='+tourl})
 			}
 		})
 	},

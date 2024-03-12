@@ -15,7 +15,8 @@
 				zgxh:null,
 				zgmc:null,
 				ywxlxh:null,
-				type:'index'
+				type:'index',
+				tourl:''
 			}
 		},
 		onLoad(option) {
@@ -27,6 +28,9 @@
 					this.zgmc=option.zgmc
 					this.ywxlxh = option.ywxlxh
 				}
+				if(option.tourl &&option.tourl!=null){
+					this.tourl = option.tourl
+				}
 				
 			}
 			
@@ -37,7 +41,6 @@
 		},
 		methods: {
 			async handleMessage(e){
-				console.log(e)
 				let Base64List = []
 				let files = []
 				e.detail.data.forEach(item=>{
@@ -85,7 +88,7 @@
 			uploadTest(BASELIST){
 				this.$store.commit('moduleWebCam/setDataList',BASELIST)
 				uni.redirectTo({
-				  url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}`,
+				  url: this.tourl,
 				})
 			},
 		}
