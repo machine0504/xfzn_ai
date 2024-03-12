@@ -6,23 +6,47 @@
 					<view class="training-item">
 						<view class="l">训练状态:</view>
 						<view class="r">
-							<text class="ddxl" v-if="item.sfqy===0">等待中...</text>
-							<text class="zzxl" v-if="item.sfqy===1">进行中...</text>
-							<text class="xlwc" v-if="item.sfqy===2">已完成</text>
 							<text class="xlsb" v-if="item.sfqy===-1">训练失败</text>
+							<text class="ddxl" v-else-if="item.sfqy===0">等待中...</text>
+							<text class="zzxl" v-else-if="item.sfqy===1">进行中...</text>
+							<text class="xlwc" v-else-if="item.sfqy===2">已完成</text>
+							<text class="xlwc" v-else-if="item.sfqy===3">已发布</text>
 						</view>
 					</view>
 					<view class="training-item">
 						<view class="l">开始时间:</view>
 						<view class="r">{{item.cjsj?item.cjsj:''}}</view>
 					</view>
+					<!-- 训练等待和进行中 -->
 					<template v-if="item.sfqy===0||item.sfqy===1">
-						<view class="l"></view>
-						<view class="r" style="display: flex;justify-content: flex-end;align-items: center;margin-top: 10px;">
-							<view style="color: #4baffe;" @click="refreshFn">刷新</view>
+						<view class="training-item">
+							<view class="l"></view>
+							<view class="r" style="display: flex;justify-content: flex-end;align-items: center;margin-top: 10px;">
+								<view class="training-item-btn" @click="refreshFn">刷新</view>
+							</view>
 						</view>
 					</template>
-					<template v-if="item.sfqy===2">
+					<!-- 训练失败 -->
+					<template v-if="item.sfqy===-1">
+						<view class="training-item">
+							<view class="l">结束时间:</view>
+							<view class="r">{{item.jssj?item.jssj:''}}</view>
+						</view>
+						<view class="training-result-item" style="border: 1px solid #dd524d;">
+							<view class="training-item">
+								<view></view>
+								<view class="c"><text class="sx" style="background-color: #dd524d;"></text><text>失败原因</text><text class="sx" style="background-color: #dd524d;"></text></view>
+								<view></view>
+							</view>
+							<view class="training-item">
+								<view class="l"></view>
+								<view class="c">{{item.shm}}</view>
+								<view class="r"></view>
+							</view>
+						</view>
+					</template>
+					<!-- 训练完成和发布 -->
+					<template v-if="item.sfqy===2||item.sfqy===3">
 						<view class="training-item">
 							<view class="l">结束时间:</view>
 							<view class="r">{{item.jssj?item.jssj:''}}</view>
@@ -34,7 +58,7 @@
 						<view class="training-result-item">
 							<view class="training-item">
 								<view></view>
-								<view class="c"><text class="sx"></text><text>训练结果</text><text class="sx"></text></view>
+								<view class="c"><text class="sx" style="background-color: #4cd964;"></text><text>训练结果</text><text class="sx" style="background-color: #4cd964;"></text></view>
 								<view></view>
 							</view>
 							<view class="training-item">
@@ -46,7 +70,8 @@
 						<view class="training-item">
 							<view class="l"></view>
 							<view class="r" style="display: flex;justify-content: flex-end;align-items: center;margin-top: 10px;">
-								<view style="color: #4baffe;"@click="predictionFn(item)">测试</view>
+								<view v-if="item.sfqy!=3" class="training-item-btn" @click="deploymentFn(item)">发布应用</view>
+								<view class="training-item-btn" @click="predictionFn(item)">点击测试</view>
 							</view>
 						</view>
 					</template>
@@ -75,7 +100,7 @@
 				</view>
 				<view class="popup-content-btns">
 					<button class="fww-btn-error model-input-btn" style="flex: 1;" type="error" @click="closePopupFn">关闭</button>
-					<button class="fww-btn-primary model-input-btn" style="flex: 2;" type="primary"  @click="predictionFn(predictionData)">重新预测</button>
+					<button class="fww-btn-primary model-input-btn" style="flex: 2;" type="primary"  @click="predictionFn(predictionData)">再次测试</button>
 				</view>
 			</view>		
 		</uni-popup>
@@ -123,27 +148,16 @@ export default {
 		},
 		async getTrainingList(){
 			await this.$com.showLoading();
-			this.$emit('canTraining',false)
 			await this.$http.post('/model/application/queryTrainList',{ywbh:this.ywbh,...this.pageData},{noLoad:true}).then(async res=>{
 				if(this.pageData.pageNum === 1){
 					this.trainingList = [];
 					setTimeout(()=>{
 						this.trainingList = res;
-						if(this.trainingList.length===0){
-							this.$emit('canTraining',true);
-						}else if(this.trainingList.length>0&&(this.trainingList[0].sfqy===2||this.trainingList[0].sfqy===-1)){
-							this.$emit('canTraining',true);
-						}	
 					},0)
 				}else{
 					this.trainingList = [...this.trainingList,...res];
-					if(this.trainingList.length===0){
-						this.$emit('canTraining',true);
-					}else if(this.trainingList.length>0&&(this.trainingList[0].sfqy===2||this.trainingList[0].sfqy===-1)){
-						this.$emit('canTraining',true);
-					}	
 				}
-				if(res.length==0){
+				if(res.length<this.pageData.pageSize){
 					this.canLoadMore = false;
 				}else{
 					this.canLoadMore = true;
@@ -156,30 +170,33 @@ export default {
 		},
 		//预测
 		async predictionFn(item){
-			let imgBase64 = await newUploadList.changeFile('img');
-			console.log(imgBase64)
 			await this.$com.showLoading();
-			let postData = {
-				_token: this.$store.getters['moduleLogin/getToken'],
-				ywbh: this.ywbh,
-				ywdyxh: this.ywxlxh,
-				existModelId: item.zgnr,
-				file_base64: imgBase64[0].filecontent,
-				file_extension: imgBase64[0].filetype
-			}
-			await this.$api.uploadFile4exeModelV2(postData,{noLoad:false}).then(async r=>{
-				await this.$api.prediction({ywbh:this.ywbh,modelId:item.zgnr,filePath:r},{noLoad:false}).then(async res=>{
-					this.predictionData = res;
-					this.predictionData.zgnr = item.zgnr;
-					this.predictionData.modelId = item.zgnr;
-					await this.$com.hideLoading();
-					this.$refs.popup.open('center');
+			let imgBase64 = await newUploadList.changeFile('img').then(async imgBase64=>{
+				let postData = {
+					_token: this.$store.getters['moduleLogin/getToken'],
+					ywbh: this.ywbh,
+					ywdyxh: this.ywxlxh,
+					existModelId: item.zgnr,
+					file_base64: imgBase64[0].filecontent,
+					file_extension: imgBase64[0].filetype
+				}
+				await this.$api.uploadFile4exeModelV2(postData,{noLoad:false}).then(async r=>{
+					await this.$api.prediction({ywbh:this.ywbh,modelId:item.zgnr,filePath:r},{noLoad:false}).then(async res=>{
+						this.predictionData = res;
+						this.predictionData.zgnr = item.zgnr;
+						this.predictionData.modelId = item.zgnr;
+						await this.$com.hideLoading();
+						this.$refs.popup.open('center');
+					}).catch(async err=>{
+						await this.$com.hideLoading();
+					})	
 				}).catch(async err=>{
 					await this.$com.hideLoading();
-				})	
+				})
 			}).catch(async err=>{
+				console.log('获取数据错误:',err)
 				await this.$com.hideLoading();
-			})
+			})	
 		},
 		//关闭弹框
 		closePopupFn(){
@@ -194,6 +211,17 @@ export default {
 				urls:[imgsrc]
 			})
 		},
+		//发布
+		async deploymentFn(item){
+			console.log(item)
+			await this.$com.showLoading();
+			await this.$api.deployment({ywbh:item.ywbh,modelId:item.zgnr,xlzt:3},{noLoad:false}).then(async res=>{
+				this.pageData.pageNum = 1;
+				await this.getTrainingList();
+			}).catch(async err=>{
+				await this.$com.hideLoading();
+			})
+		}
 	}
 };
 </script>
@@ -240,12 +268,11 @@ export default {
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			white-space: nowrap;
+			word-break: break-all;
 			.sx{
 				width: 6px;
 				height: 16px;
 				margin: 0 5px;
-				background-color: $success;
 			}
 		}
 		.r{
@@ -261,6 +288,18 @@ export default {
 			.xlsb{
 				color: $error;
 			}
+		}
+		.training-item-btn{
+			color: #fff;
+			background-color: #4baffe;
+			margin-left: 8px;
+			font-size: 15px;
+			padding: 0 15px;
+			border-radius: 4px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			white-space: nowrap;
 		}
 	}
 }

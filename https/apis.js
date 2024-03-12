@@ -107,6 +107,11 @@ export default {
 	 */
 	prediction:(data,config) => Http.post('/model/application/prediction', data, config),
 	/**
+	 * 模型发布
+	 * @author 王小天
+	 */
+	deployment:(data,config) => Http.post('/model/application/updateTrainStatus', data, config),
+	/**
 	 * 模型分类上传图片
 	 * @author 李成洪
 	 */
