@@ -8,52 +8,6 @@
 			</view>
 			<view class="view-scan" @click="scan"><uni-icons type="scan" color="#fff" size="32"></uni-icons></view>
 		</view>
-		<!--tablist1 -->
-<!-- 		<view class="imagelist">
-			<view class="wrap" v-for="(item,index) in imgList" :key="index" @click="imgClick(item.text)">
-				<image :src="item.src" mode="" class="wrap_img"></image>
-				<text class="wrap_text">{{item.text}}</text>
-			</view>
-		</view> -->
-			<!--tablist2 -->
-<!-- 			<view class="tablist">
-				<view class="wrap" v-for="(item,index) in tabList" :key="index" @click="tabClick(item.text)">
-					<image :src="item.src" mode="" class="wrap_img"></image>
-		 			<text class="wrap_text">{{item.text}}</text>
-				</view>
-			</view> -->
-			<!-- totallist -->
-<!-- 			<view class="totallist">
-				<view class="name">
-					平台统计
-				</view>
-				<view class="number">
-					<view class="item">
-						<view class="item1">
-							xxxxx
-						</view>
-						<view class="item2">
-							累计房源挂牌
-						</view>
-					</view>
-					<view class="item">
-						<view class="item1">
-							xxxxx
-						</view>
-						<view class="item2">
-							月成交量
-						</view>
-					</view>
-					<view class="item">
-						<view class="item1">
-							xxxxx
-						</view>
-						<view class="item2">
-							累计成交
-						</view>
-					</view>
-				</view>
-			</view> -->
 			<!-- banner -->
 <!-- 			<view class="swiper-content">
 				<swiper :indicator-dots="true" :autoplay="true" :interval="3000" :duration="1000" indicator-active-color="#4baffe">
@@ -75,8 +29,14 @@
 				</swiper>
 			</view> -->
 			<view class="main" style="padding: 0 12px;">
+				<view class="start-btn" @click="goDo">
+					<view class="add-bg">
+						<uni-icons type="plusempty" color="#000" size="24"></uni-icons>
+					</view>
+					<view class="" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">开始创作</view>
+				</view>
 				<!-- btnlist -->
-				<view class="btnlist">
+<!-- 				<view class="btnlist">
 					<button @click="callPhone" class="phone">
 						<view class="phone-content">
 							<view class="phone-wrap" style="margin-bottom: -30px;"> 
@@ -105,17 +65,35 @@
 							</view>
 						</view>
 					</button>
-				</view>
+				</view> -->
+				<uni-section title="应用市场" type="line" titleFontSize="16px"></uni-section>
 				<!-- 标签 -->
 				<view class="tag-conetnt">
-					<view @click="selectTagFn(index)" class="tag-view" v-for="(item,index) in tagList" :key="index" :style="index==0?'':'margin-left: 16px;'">
-						<uni-tag :circle="true" :text="item.text" :type="item.select?'primary':''" size="small" />
+					<view @click="selectTagFn(index,item)" class="tag-view" v-for="(item,index) in tagList" :key="index" :style="index==0?'':'margin-left: 16px;'">
+						<uni-tag :circle="true" :text="item.text" :custom-style="item.select?'background-color: #a1c4fd;border-color: #a1c4fd; color: #fff;':''" size="small" />
 					</view>
+				</view>
+				<view class="ai-model" v-if="aiData.length>1">
+					<view class="ai-detail" v-for="(item,index) in aiData" :key="index">
+						<view class="text-detail">
+							<text style="color: #fff;display: block;margin-bottom: 8px;font-weight: bold;width:100%;">应用名称:{{item.appname}}</text>
+							<text style="color: #fff;display: block;font-weight: bold;width:100%;overflow: hidden;line-height: 40rpx;">应用描述:{{item.appdesc}}</text>
+						</view>
+						<view class="img-detail">
+							<image src="../../static/img.svg" mode="" v-if="item.hdmc.indexOf('图片')!=-1" style="width: 50px;height: 50px;"></image>
+							<image src="../../static/video.svg" mode="" v-if="item.hdmc.indexOf('视频')!=-1" style="width: 50px;height: 50px;"></image>
+							<image src="../../static/text.svg" mode="" v-if="item.hdmc.indexOf('文本')!=-1" style="width: 50px;height: 50px;"></image>
+							<image src="../../static/sound.svg" mode="" v-if="item.hdmc.indexOf('声音')!=-1" style="width: 50px;height: 50px;"></image>
+						</view>
+					</view>
+				</view>
+				<view class="loadmore" v-if="aiData.length<1">
+					<uni-load-more iconType="auto" status="noMore" />
 				</view>
 <!-- 				<view class="zn-house">
 					贺卡制作
 				</view> -->
-				<view class="menu-views">
+<!-- 				<view class="menu-views">
 					<view class="zn-img" @click="makeCard">
 						<image src="https://www.fangwinwin.com.cn/files/test/2024/01/29/2024012900043/1706511108818964.png" mode="scaleToFill" style="width:100%;height:200px;border-radius: 8px;"></image>
 						<view class="" style="z-index: 1;bottom: 48px;position: absolute;right: 8px;color: #fff;font-size: 14px;font-weight: 400;">
@@ -170,7 +148,7 @@
 							模型训练
 						</view>
 					</view>
-				</view>
+				</view> -->
 				
 <!-- 			<view class="" :class="{ 'goods-tab-fixed': isFixedGoodsTab&&popupShow }">
 				<view class="selectlsit">
@@ -292,24 +270,6 @@ export default {
 					text:'一体化'
 				}
 			],
-			tabList:[
-				{
-					src:require('../../static/mine/sign.png'),
-					text:'贺卡制作',
-				},
-				{
-					src:require('../../static/mine/lrjs.png'),
-					text:'利润计算',
-				},
-				{
-					src:require('../../static/mine/map.png'),
-					text:'地图找房',
-				},
-				{
-					src:require('../../static/mine/message.png'),
-					text:'常见问题',
-				}
-			],
 			selectList:[
 				{
 					text:'区域'
@@ -368,18 +328,30 @@ export default {
 			popupShow:true,
 			// 刚进入页面tab与顶部的距离
 			goodsTabOffSetTop: 0,
-			tagList:[{text:'推荐',select:true},{text:'最新',select:false},{text:'热门',select:false},{text:'好评',select:false}]
+			tagList:[{text:'全部',select:true,ywxlxh:''},{text:'文本',select:false,ywxlxh:'30010120'},{text:'图片',select:false,ywxlxh:'30010121'},{text:'声音',select:false,ywxlxh:'30010122'},{text:'视频',select:false,ywxlxh:'30010123'}],
+			aiData:[],
+			pageSize:5,
+			pageNum:1,
+			status:'more',
 		};
 	},
 	async onLoad(opt) {
 		console.log('首页：',opt)
 	},
 	async onShow() {
+		await this.$onLaunched
 		// #ifdef MP-WEIXIN
 			const selectedCity = citySelector.getCity(); // 选择城市后返回城市信息对象，若未选择返回null
 			if(selectedCity){
 				this.address=selectedCity.name
 			}
+			await this.$http.post('/model/application/queryPublishedAppResult',{
+				pageNum:this.pageNum,
+				pageSize:this.pageSize
+			}).then(res=>{
+				console.log(res)
+				this.aiData=res
+			})
 			//登录
 			//微信小程序 自动登录
 			// await uni.login({
@@ -449,13 +421,23 @@ export default {
 		this.$refs.returnTop.topData(e.scrollTop);
 	},
 	methods: {
-		selectTagFn(index){
-			this.tagList.forEach((v,m)=>{
-				if(m==index){
-					v.select=true
-				}else{
-					v.select=false
-				}
+		goDo(){
+			uni.redirectTo({ url: `/pages/subPackages/myModel/model`})
+		},
+		async selectTagFn(index,item){
+			await this.$http.post('/model/application/queryPublishedAppResult',{
+				pageNum:this.pageNum,
+				pageSize:this.pageSize,
+				ywxlxh:item.ywxlxh
+			}).then(res=>{
+				this.aiData=res
+				this.tagList.forEach((v,m)=>{
+					if(m==index){
+						v.select=true
+					}else{
+						v.select=false
+					}
+				})
 				this.$forceUpdate()
 			})
 		},
@@ -641,6 +623,11 @@ export default {
 	}
 };
 </script>
+<style>
+	page {
+		background-color: #ffffff;
+	}
+</style>
 
 <style lang="scss" scoped>
 .view-search {
@@ -659,61 +646,25 @@ export default {
 		align-items: center;
 	}
 }
-.imagelist{
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	height: 144rpx;
-	background-color: #4baffe;
-	padding: 0 12px 8px 12px;
-	.wrap{
-		width:17.5%;
-		height: 100%;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		.wrap_img{
-			width: 64rpx;
-			height:64rpx;
-			display: block;
-			margin-bottom: 8px;
-		}
-		.wrap_text{
-			display: block;
-			color:#ffffff;
-			font-weight: bold;
-			font-size: 13px;
-		}
-	}
-}
-.tablist{
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
+.start-btn{
+	margin-top: 16px;
 	width: 100%;
-	height: 144rpx;
-	padding-bottom: 8px;
-	padding-top: 8px;
-	.wrap{
-		width:17.5%;
-		height: 100%;
+	height: 120px;
+	border-radius: 16px;
+	background: linear-gradient(135deg, #c7e9fb, #a6defa, #80d4f9, #5bc9f8, #4baffe);
+	z-index: 99;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	.add-bg{
+		background: #fff;
+		width: 36px;
+		height: 36px;
+		border-radius: 6px;
 		display: flex;
-		flex-direction: column;
 		justify-content: center;
 		align-items: center;
-		.wrap_img{
-			width: 64rpx;
-			height:64rpx;
-			display: block;
-			margin-bottom: 8px;
-		}
-		.wrap_text{
-			display: block;
-			color:#000000;
-			font-weight: 500;
-			font-size: 13px;
-		}
 	}
 }
 .btnlist{
@@ -765,46 +716,39 @@ export default {
 		}
 	}
 }
-.totallist{
-	height: 64px;
-	box-shadow: 5px 5px 5px #cccccc;
-	margin-bottom: 16px;
-	display: flex;
-	align-items: center;
-	padding: 12px;
-	.name{
-		width: 10%;
-		text-align: center;
-		color: #4baffe;
-		font-weight: bold;
-		font-family: SimSun,"宋体",sans-serif;
-		border-right: 1px solid #cccccc;
-		padding-right: 2%;
-	}
-	.number{
-		display: flex;
-		justify-content: space-around;
-		align-items: center;
-		width: 78%;
-		.item{
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			align-items: center;
-			.item1{
-				color: red;
-				font-size: 13px;
-				margin-bottom: 6px;
-			}
-			.item2{
-				font-size: 13px;
-			}
-		}
-	}
-}
 .tag-conetnt{
 	display: flex;
-	padding: 16px 0;
+	padding: 0 0 16px 0;
+}
+.ai-model{
+	width: 100%;
+	height: auto;
+	display: flex;
+	justify-content: space-around;
+	flex-wrap: wrap;
+	.ai-detail{
+		padding: 8px;
+		width:100%;
+		height:80px;
+		background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+		border-radius: 12px;
+		margin-bottom: 16px;
+		display: flex;
+		justify-content: space-around;
+		flex-wrap: wrap;
+		.text-detail{
+			// display: flex;
+			// justify-content: center;
+			// align-items: center;
+			width: 80%;
+		}
+		.img-detail{
+			width: 20%;
+			display: flex;
+			justify-content: center;
+			align-items: flex-end;
+		}
+	}
 }
 .zn-house{
 	padding:16px 0;
