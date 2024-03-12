@@ -1,60 +1,46 @@
 <template>
 	<view class="com-view">
-		<button class="save-btn" @click="addDataList">
-			<uni-icons type="plusempty" size="16" color="#ffffff" />添加数据分类
-		</button>
-		<view class="data-set" v-for='item in datalist' :key="item.zgxh">
-			<view class="data-set-item data-set-item-name">
-				<view class="item-l">
-					<text>数据分类名称:</text>
+		<scroll-view  scroll-y="true" class="scroll-Y"
+							@scrolltolower="lower" >
+		<view class='upload'>
+			
+			<view  v-for='item in datalist' :key="item.zgxh" class='upload-item'>
+				<view class='upload-item-title'>分类名称:{{item.zgmc}}</view>
+				<view @click='changeImg(item)' class='upload-item-button'>
+					<view class='upload-item-icon'>
+						<image src="../../../static/upload.svg" mode="scaleToFill" style="width: 60rpx;height: 60rpx;">
+						</image>
+					</view>
+					<view class='upload-item-text'>点击上传分类{{type}}</view>
+					<view class='upload-item-text-two'>
+						<text v-if="ywxlxh == '30010121'">支持图片格式:JPG,PNG</text>
+						<text v-if="ywxlxh == '30010122'">支持音频格式:MP3,FLAG</text>
+						<text v-if="ywxlxh == '30010123'">支持视频格式:MP4,AVI</text>
+						<text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>
+					</view>
 				</view>
-				<view class="item-r">
-					<text>{{item.zgmc}}</text>
-					
-				</view>
-			</view>
-			<view class="data-set-item data-set-item-id">
-				<view class="item-l">
-					<text>数据分类ID:</text>
-				</view>
-				<view class="item-r">
-					<text>{{item.zgxh}}</text>
-				</view>
-			</view>
-			<view class="data-set-item data-set-item-type">
-				<view class="item-l">
-					<text>数据集类型:</text>
-				</view>
-				<view class="item-r">
-					<text v-if="ywxlxh == '30010121'">图片</text>
-					<text v-if="ywxlxh == '30010120'">文本</text>
-					<text v-if="ywxlxh == '30010122'">声音</text>
-					<text v-if="ywxlxh == '30010123'">视频</text>
-				</view>
-			</view>
-			<view class="data-set-item data-set-item-mark">
-				<view class="item-l">
-					<text>已上传数据量:</text>
-				</view>
-				<view class="item-r">
-					<text>{{item.datalist}}</text>
-				</view>
-			</view>
-			<view class="data-set-item data-set-item-btns">
-				<view class="item-l">
-					<text>操作:</text>
-				</view>
-				<view class="item-r">
-					<text class='model-button-delete' @click='deletList(item)'>注销</text>
-					<text class='model-button-query' @click='queryImgList(item)'>查看</text>
-					<text class='model-button-query' @click='changeImg(item)'>上传</text>
+				<view class='model-table-button'>
+					<view class='upload-bottom-text'>
+						已上传:{{item.datalist}}
+					</view>
+					<view class='model-button-query' @click='queryImgList(item)'>查看</view>
+					<!-- <view class='model-button-delete'>删除</view> -->
 				</view>
 			</view>
 		</view>
+		<view class='add-but' @click="addDataList">添加更多分类
+		    <image src="../../../static/add.svg" mode="scaleToFill" style="width: 32rpx;height: 32rpx;">
+			</image>
+		</view>
+		</scroll-view>
 		<uni-popup ref="dialogInput" type="dialog">
 		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据分类名称" :value="dataname"
-		    	placeholder="请输入数据分类名称" @confirm="dialogInputConfirm"></uni-popup-dialog>
+		    	placeholder="请输入数据分类名称" @close="close" @confirm="dialogInputConfirm"></uni-popup-dialog>
 		</uni-popup>
+		
+		<view class='video-bottom-button'>
+			<button @click='start'>开始训练</button>
+		</view>
 	</view>
 </template>
 
@@ -69,7 +55,8 @@ export default {
 		return {
 			dataSet:[],
 			dataname:'',
-			listtype:''
+			listtype:'',
+			type:'图片'
 		};
 	},
 	props:{
@@ -102,7 +89,13 @@ export default {
 	},
 	methods:{
 		addDataList(){
+			this.$refs['inputClose'].val = ''
 			this.$refs['dialogInput'].open()
+			
+		},
+		close(){
+			
+			this.$refs['dialogInput'].close()
 		},
 		dialogInputConfirm(val) {
 			if(val==''||val==null||val==undefined){
@@ -115,6 +108,7 @@ export default {
 				
 			})
 		},
+		
 		deletList(item){
 			this.$http.post('/model/category/del',{zgxh:item.zgxh}).then(wj=>{
 				this.$emit('queryData')
@@ -128,21 +122,36 @@ export default {
 			})
 		},
 		async changeImg(item){
-			console.log(item)
-			let imgList = []
-			let sounds = []
-			if(this.ywxlxh == '30010121'){
-				imgList =  await newUploadList.changeFile('img',27)
-			}
 			if(this.ywxlxh == '30010122'){
-				uni.navigateTo({url: `/pages/subPackages/myModel/soundView?zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}&ywxlxh=${this.ywxlxh}&type=index`})
+				newUploadList.changeFile('sound',`zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}&ywxlxh=${this.ywxlxh}&type=index`)
 				return false
 			}
 			uni.showLoading({ })
-			let Base64List = await newUploadList.fileToBase64(imgList)
+			let Base64List = await newUploadList.changeFile('img',27)
 			uni.showLoading({ })
-			let data = await newUploadList.httpUpFile('/addDataSetsV2',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
+			await this.$api.uploadFile4ModelList({classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
 			this.$emit('queryData')
+			
+		},
+		start(){
+			let validate = true
+			if(this.datalist.length<2){
+				validate = false
+				this.$com.showModal('训练模型至少需要您创建两个数据分类!')
+				return false
+			}
+			this.datalist.forEach(item=>{
+				if(item.datalist<5){
+					validate = false
+				}
+			})
+			if(!validate){
+				this.$com.showModal('每个数据分类下至少需要五个数据!')
+				return false
+			}
+			this.$emit('test')
+		},
+		lower(){
 			
 		},
 	}
@@ -150,51 +159,120 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.data-set{
-	margin: 10px 0;
-	background-color: #fff;
-	padding: 5px;
-	border-radius: 4px;
-	.data-set-item{
-		display: flex;
-		justify-content: space-between;
-		.item-l{
-			
+.com-view{
+	margin-bottom: 130rpx;
+	height: 100vh;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+.upload{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	
+	.upload-item{
+		width: 700rpx;
+		height: 330rpx;
+		box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 0px 1px 3px 0px;
+		background: #ffffff;
+		margin-bottom: 20rpx;
+		.upload-item-title{
+			height: 70rpx;
+			font-size: 32rpx;
+			color: #000000;
+			line-height: 70rpx;
+			padding-left: 20rpx;
 		}
-		.item-r{
-			
-		}
-		&.data-set-item-btns{
-			.item-r{
-				display: flex;
+	    .upload-item-button{
+			height: 200rpx;
+			background: #f5f6fa;
+			padding-top: 40rpx;
+			box-sizing: border-box;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			.upload-item-icon{
+				height: 70rpx;
+				width: 60rpx;
+			}
+			.upload-item-text{
+				font-size: 28rpx;
+				color: #959596;
+				margin-bottom: 14rpx;
+			}
+			.upload-item-text-two{
+				font-size: 24rpx;
+				color: #6a6b6e;
 			}
 		}
+		
 	}
 }
-.model-input-btn{
-	height: 32px;
-	font-size: 14px;
+.model-table-button{
+		height: 60rpx;
+		padding-right: 20rpx;
+		padding-left: 20rpx;
+		box-sizing: border-box;
+		.upload-bottom-text{
+			float: left;
+			height: 60rpx;
+			line-height: 60rpx;
+			color:#000000;
+			font-size: 28rpx;
+		}
+		.model-button-query{
+			width: 60rpx;
+			text-align: center;
+			height: 70rpx;
+			line-height: 70rpx;
+			color: #33aef3;
+			font-size: 28rpx;
+			float: right;
+		}
+		.model-button-delete{
+			width: 60rpx;
+			text-align: center;
+			height: 100%;
+			line-height: 100%;
+			color: #f56c6c;
+			font-size: 24rpx;
+			float: right;
+		}
+}
+.add-but{
+	font-size: 32rpx;
+	margin-top: 20rpx;
+	width: 100%;
 	display: flex;
-	justify-content: center;
 	align-items: center;
-	letter-spacing: 2px;
+	justify-content: center;
+	color: #3b86fd;
 }
-.model-button-query{
-	width: 70rpx;
-	text-align: center;
-	height: 100%;
-	line-height: 100%;
-	color: #33aef3;
-	font-size: 30rpx;
-	float: right;
+
+.video-bottom-button {
+		position: fixed;
+		bottom: 50rpx;
+		height: 80rpx;
+		padding-left: 60rpx;
+		padding-right: 60rpx;
+		width: 100%;
+		box-sizing: border-box;
+
+		button {
+			height: 100%;
+			width: 100%;
+			text-align: center;
+			background: #1e80ff;
+			border-radius: 20rpx;
+			color: #ffffff;
+			font-size: 28rpx;
+			line-height: 80rpx;
+			letter-spacing: 2rpx;
+		}
 }
-.model-button-delete{
-	width: 70rpx;
-	text-align: center;
-	height: 100%;
-	line-height: 100%;
-	color: #f56c6c;
-	font-size: 30rpx;
-	float: right;
-}
+.scroll-Y {
+		height:80vh;
+		padding-bottom: 30rpx;
+		box-sizing: border-box;
+	}
 </style>

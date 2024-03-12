@@ -1,4 +1,13 @@
 import Http from '@/https/https.js';
+let pythonBaseurl ='';
+const accountInfo = uni.getAccountInfoSync();
+if(accountInfo.miniProgram.envVersion=='release'){
+	//小程序正式版
+	pythonBaseurl = 'https://www.fangwinwin.com.cn:30999/aii';
+}else{
+	pythonBaseurl = 'https://www.fangwinwin.com.cn:30999/aii';
+	//pythonBaseurl = 'https://34784h32y7.imdo.co';
+}
 export default {
 	/**
 	 * 获取手机验证码
@@ -82,4 +91,35 @@ export default {
 	 * @author 王小天
 	 */
 	queryMsgTmplates:(data,config) => Http.get('/message/queryMsgTmplates', data, config),
+	/**
+	 * 模型训练
+	 * @author 王小天
+	 */
+	submitTrain:(data,config) => Http.post('/model/application/submitTrain', data, config),
+	/**
+	 * 模型预测上传数据
+	 * @author 王小天
+	 */
+	uploadFile4exeModelV2:(data,config) => Http.post(pythonBaseurl+'/uploadFile4exeModelV2', data, config),
+	/**
+	 * 模型预测
+	 * @author 王小天
+	 */
+	prediction:(data,config) => Http.post('/model/application/prediction', data, config),
+	/**
+	 * 模型发布
+	 * @author 王小天
+	 */
+	deployment:(data,config) => Http.post('/model/application/updateTrainStatus', data, config),
+	/**
+	 * 模型分类上传图片
+	 * @author 李成洪
+	 */
+	uploadFile4ModelList:(data,config) => Http.post(pythonBaseurl+'/addDataSetsV2', data, config),
+	
+	/**
+	 * 模型分类删除
+	 * @author 李成洪
+	 */
+	DeleteModelList:(data,config) => Http.post(pythonBaseurl+'/delDataSetsV2', data, config),
 }

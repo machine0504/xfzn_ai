@@ -15,17 +15,26 @@
 				zgxh:null,
 				zgmc:null,
 				ywxlxh:null,
-				type:'index'
+				type:'index',
+				tourl:''
 			}
 		},
 		onLoad(option) {
-			if(option.ywbh&&option.ywbh!=null){
-				this.ywbh= option.ywbh
-				this.zgxh=option.zgxh
-				this.zgmc=option.zgmc
-				this.ywxlxh = option.ywxlxh
+			if(option.type&&option.type!=null){
 				this.type = option.type
+				if(this.type == 'index'||this.type == 'upload'||this.type == 'file'){
+					this.ywbh= option.ywbh
+					this.zgxh=option.zgxh
+					this.zgmc=option.zgmc
+					this.ywxlxh = option.ywxlxh
+				}
+				if(option.tourl &&option.tourl!=null){
+					this.tourl = option.tourl
+				}
+				
 			}
+			
+			
 		
 			
 			
@@ -35,10 +44,17 @@
 				let Base64List = []
 				let files = []
 				e.detail.data.forEach(item=>{
-					let arr = JSON.parse(item)
-					files = [...files,...arr] 
+					if(typeof item === 'object'&& item !== null){
+						let arr = JSON.parse(item)
+						files = [...files,...arr] 
+					}
 				})
-				//files = JSON.parse(e.detail.data)
+				if(files.length<1){
+					let messageData = JSON.parse(e.detail.data)
+					if(typeof messageData === 'object'){
+						files = messageData
+					}
+				}
 				
 				files.forEach(file=>{
 					let extensionMatch = file.name.match(/(\.[^.]+)$/);
@@ -47,29 +63,42 @@
 						filetype: extensionMatch ? extensionMatch[0].slice(1) : ''
 					})
 				})
-			
+			    if(this.type == 'index'||this.type == 'upload'||this.type == 'file'){
+					this.uploadtype(Base64List)
+				}
+				if(this.type == 'sound'){
+					this.$emit('file')
+				}
 				
-				// uni.showModal({
-				// 	title:'提示',
-				// 	content:JSON.stringify({classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List}),
-				// 	showCancel:false,
-				// 	confirmText:'刷新登录',
-					
-				// })
-				newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List}).then(res=>{
+				
+			},
+			uploadtype(BASELIST){
+				
+				this.$api.uploadFile4ModelList({classification:this.zgxh+'', ywbh:this.ywbh,files:BASELIST},{noLoad:false}).then(res=>{
 					if(this.type == 'index'){
 						 uni.redirectTo({
-						   url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}`,
+						   url: `/pages/subPackages/myModel/modelIndex?ywxlxh=${this.ywxlxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}`,
 						 })
-					}else{
+					}
+					if(this.type == 'upload'){
+						uni.redirectTo({
+						  url: `/pages/subPackages/myModel/createModel?ywbh=${this.ywbh}&ywxlxh=${this.ywxlxh}`,
+						})
+					}
+					if(this.type == 'file'){
 						 uni.redirectTo({
 						   url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}`,
 						 })
 					}
 					 
 				})
-				
-			}
+			},
+			uploadTest(BASELIST){
+				this.$store.commit('moduleWebCam/setDataList',BASELIST)
+				uni.redirectTo({
+				  url: this.tourl,
+				})
+			},
 		}
 	}
 </script>

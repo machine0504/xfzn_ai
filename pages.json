@@ -366,6 +366,16 @@
                         "navigationBarTextStyle": "black"
                     }
                 
+                },{
+                    "path" : "myModel/modelIndex",
+                    "style" :                                                                                    
+               {
+                   "navigationBarTitleText": "应用详情",
+                   "enablePullDownRefresh": false,
+                   "navigationBarBackgroundColor": "#ffffff",
+                   "navigationBarTextStyle": "black"
+               }
+                
                 }
             ]
 	}],

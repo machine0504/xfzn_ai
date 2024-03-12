@@ -103,21 +103,21 @@
 			},
 			async addData(){
 				if(this.ywxlxh == '30010122'){
-					uni.navigateTo({
-					  url: `/pages/subPackages/myModel/soundView?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}&type=file`,
-					})
+					await newUploadList.changeFile('sound',1,`zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}&type=file`)
 					return false
 				}
-				let imgList =  await newUploadList.changeFile('img',27)
-				uni.showLoading({ })
-				let Base64List = await newUploadList.fileToBase64(imgList)
-				uni.showLoading({ })
-				let data = await newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
-				this.init()
+				if(this.ywxlxh == '30010121'){
+					let Base64List =  await newUploadList.changeFile('img',27)
+					uni.showLoading({ })
+					await this.$api.uploadFile4ModelList({classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
+					this.init()
+				}
+				
+				
 			},
 			async deleteimage(index){
 				uni.showLoading({ })
-				await newUploadList.httpUpFile('/delDataSetsV2 ',{classification:this.zgxh+'', ywbh:this.ywbh,filenames:[{filename:this.imglist[index].wjmc,filetype:this.imglist[index].wjlb}] })
+				await this.$api.DeleteModelList({classification:this.zgxh+'', ywbh:this.ywbh,filenames:[{filename:this.imglist[index].wjmc,filetype:this.imglist[index].wjlb}] })
 				this.init()
 			}
 		}
@@ -201,7 +201,7 @@
 			height: 100%;
 			width: 100%;
 			text-align: center;
-			background: #8974ff;
+			background: #568dea;
 			border-radius: 20rpx;
 			color: #ffffff;
 			font-size: 28rpx;
