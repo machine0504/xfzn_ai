@@ -176,8 +176,6 @@
 					await this.$api.uploadFile4ModelList({classification:zgxh+'', ywbh:this.ywbh+'',files:Base64List})
 					this.queryData()
 				}
-				
-				
 			},
 			start(){
 				let validate = true
