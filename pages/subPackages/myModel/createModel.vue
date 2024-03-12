@@ -68,12 +68,12 @@
 			<button @click='start'>开始训练</button>
 		</view>
 		<uni-popup ref="ModelInput" type="dialog">
-		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据分类名称" 
+		    <uni-popup-dialog ref="inputClose2"  mode="input" title="数据分类名称" 
 		    	:value="dataname" placeholder="请输入数据分类名称" @confirm="ModelConfirm"></uni-popup-dialog>
 		</uni-popup>
 		
 		<uni-popup ref="dialogInput" type="dialog">
-		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据分类名称" :value="dataname"
+		    <uni-popup-dialog ref="inputClose1"  mode="input" title="数据分类名称" :value="dataname"
 		    	placeholder="请输入数据分类名称" @confirm="addInputConfirm"></uni-popup-dialog>
 		</uni-popup>
 	</view>
@@ -121,7 +121,8 @@
 					this.querylist = res
 				})
 			},
-			ist(){
+			addDataList(){
+				this.$refs['inputClose1'].val = ''
 				this.$refs['dialogInput'].open()
 			},
 			addInputConfirm(val) {
@@ -137,7 +138,8 @@
 			},
 			
 			create(){
-					this.$refs['ModelInput'].open()
+				this.$refs['inputClose2'].val = ''
+				this.$refs['ModelInput'].open()
 			},
 			
 			ModelConfirm(val){

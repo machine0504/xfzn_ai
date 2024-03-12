@@ -98,12 +98,9 @@
 				</view>
 				<view class='model-table-border'></view>
 				<view class='model-table-button'>
-					
 					<view class='model-button-query' @click='goDetail(item)'>查看</view>
-					
 					<!-- <view class='model-button-delete'>删除</view> -->
 				</view>
-				
 			</view>
 		</view>
 		<view v-else class='model-list-info'>
@@ -156,7 +153,7 @@ export default {
 			// 	return false
 			// }
 			if(text!='img'){
-				this.$com.showToast('目前仅开放图片小模型,更多内容尽请期待!')
+				this.$com.showToast('目前仅开放图片小模型,更多内容敬请期待!')
 				return false
 			}
 		    if(text == 'img'){

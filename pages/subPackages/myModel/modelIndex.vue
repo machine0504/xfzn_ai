@@ -92,11 +92,12 @@
 
 <style lang="scss" scoped>
 .model-page{
-	
-	
-	min-height: 100vh;
+
+	height: 100vh;
 	padding-bottom: 50rpx;
 	padding-top: 80rpx;
+	overflow: hidden;
+	box-sizing: border-box;
 	
 }
 .model-tab-content{
