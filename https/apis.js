@@ -1,5 +1,5 @@
 import Http from '@/https/https.js';
-const pythonBaseurl ='';
+let pythonBaseurl ='';
 const accountInfo = uni.getAccountInfoSync();
 if(accountInfo.miniProgram.envVersion=='release'){
 	//小程序正式版
