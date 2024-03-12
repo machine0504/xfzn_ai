@@ -45,7 +45,9 @@
 						</view>
 						<view class="training-item">
 							<view class="l"></view>
-							<view class="r" @click="predictionFn(item)">预测</view>
+							<view class="r">
+								<text class="zzxl" style="margin: 0 5px;" @click="predictionFn(item)">测试</text>
+							</view>
 						</view>
 					</template>
 				</view>
