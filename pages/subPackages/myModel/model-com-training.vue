@@ -45,8 +45,8 @@
 						</view>
 						<view class="training-item">
 							<view class="l"></view>
-							<view class="r">
-								<text class="zzxl" style="margin: 0 5px;" @click="predictionFn(item)">测试</text>
+							<view class="r" style="display: flex;justify-content: flex-end;align-items: center;margin-top: 10px;">
+								<view style="color: #4baffe;"@click="predictionFn(item)">测试</view>
 							</view>
 						</view>
 					</template>

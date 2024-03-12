@@ -5,8 +5,8 @@ if(accountInfo.miniProgram.envVersion=='release'){
 	//小程序正式版
 	pythonBaseurl = 'https://www.fangwinwin.com.cn:30999/aii';
 }else{
-	//pythonBaseurl = 'https://www.fangwinwin.com.cn:30999/aii';
-	pythonBaseurl = 'https://34784h32y7.imdo.co';
+	pythonBaseurl = 'https://www.fangwinwin.com.cn:30999/aii';
+	//pythonBaseurl = 'https://34784h32y7.imdo.co';
 }
 export default {
 	/**
