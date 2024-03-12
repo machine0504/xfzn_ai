@@ -3,11 +3,15 @@ export default {
 	state: {
 		lastPicObj:{
 			
-		}
+		},
+		datalist:[]
 	},
 	getters: {
 		getLastPic(state){
 			return state.lastPicObj;
+		},
+		getDataList(state){
+			return state.datalist;
 		}
 	},
 	//同步
@@ -16,7 +20,10 @@ export default {
 			if(data.picUrl){
 				state.lastPicObj[`pic_${data.deviceSerial}`] = data.picUrl;
 			}
-		}
+		},
+		setDataList(state,data){
+			state.datalist
+		},
 	},
 	//异步
 	actions: { 

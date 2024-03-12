@@ -27,6 +27,7 @@
 					this.zgmc=option.zgmc
 					this.ywxlxh = option.ywxlxh
 				}
+				
 			}
 			
 			
@@ -36,6 +37,7 @@
 		},
 		methods: {
 			async handleMessage(e){
+				console.log(e)
 				let Base64List = []
 				let files = []
 				e.detail.data.forEach(item=>{
@@ -53,6 +55,9 @@
 				})
 			    if(this.type == 'index'||this.type == 'upload'||this.type == 'file'){
 					this.uploadtype(Base64List)
+				}
+				if(this.type == 'sound'){
+					this.$emit('file')
 				}
 				
 				
@@ -75,6 +80,12 @@
 						 })
 					}
 					 
+				})
+			},
+			uploadTest(BASELIST){
+				this.$store.commit('moduleWebCam/setDataList',BASELIST)
+				uni.redirectTo({
+				  url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}`,
 				})
 			},
 		}
