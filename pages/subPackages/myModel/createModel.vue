@@ -52,12 +52,9 @@
 				</view>
 				<view class='model-table-button'>
 					<view class='upload-bottom-text'>
-						分类名称:{{item.zgmc}}|上传数据量:{{item.datalist}}
+						上传数据量:{{item.datalist}}
 					</view>
 					<view class='model-button-query' @click='queryImgList(item)'>查看</view>
-					
-					
-					
 					<!-- <view class='model-button-delete'>删除</view> -->
 				</view>
 			</view>
@@ -198,7 +195,7 @@
 					this.$com.showModal('每个数据分类下至少需要五个数据!')
 					return false
 				}
-				uni.navigateTo({
+				uni.redirectTo({
 				  url: `/pages/subPackages/myModel/modelIndex?ywbh=${this.ywbh}&zgmc=${this.ywbh+this.type+'应用'}&ywxlxh=${this.ywxlxh}&isTest=test`,
 				})
 			},
