@@ -9,12 +9,14 @@
 						<image src="../../../static/upload.svg" mode="scaleToFill" style="width: 60rpx;height: 60rpx;">
 						</image>
 					</view>
-					<view class='upload-item-text'>点击上传分类{{type}}</view>
+					<view class='upload-item-text'>点击上传分类{{type}}|
+						<text v-if="ywxlxh == '30010121'">支持图片格式:JPG,PNG</text>
+						<text v-if="ywxlxh == '30010122'">支持音频格式:MP3,FLAG</text>
+						<text v-if="ywxlxh == '30010123'">支持视频格式:MP4,AVI</text>
+						<text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>
+					</view>
 					<view class='upload-item-text-two'>
-					     <text v-if="ywxlxh == '30010121'">支持图片格式:JPG,PNG</text>
-					     <text v-if="ywxlxh == '30010122'">支持音频格式:MP3,FLAG</text>
-					     <text v-if="ywxlxh == '30010123'">支持视频格式:MP4,AVI</text>
-					     <text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>
+						 <text class='importFont'>提示:上传数量至少20|数量越多效果越好</text>
 					</view>
 				</view>
 				<view class='model-table-button'>
@@ -34,12 +36,14 @@
 						<image src="../../../static/upload.svg" mode="scaleToFill" style="width: 60rpx;height: 60rpx;">
 						</image>
 					</view>
-					<view class='upload-item-text'>点击上传分类{{type}}</view>
-					<view class='upload-item-text-two'>
+					<view class='upload-item-text'>点击上传分类{{type}}|
 						<text v-if="ywxlxh == '30010121'">支持图片格式:JPG,PNG</text>
 						<text v-if="ywxlxh == '30010122'">支持音频格式:MP3,FLAG</text>
 						<text v-if="ywxlxh == '30010123'">支持视频格式:MP4,AVI</text>
 						<text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>
+					</view>
+					<view class='upload-item-text-two'>
+						 <text class='importFont'>提示:上传数量至少20|数量越多效果越好</text>
 					</view>
 				</view>
 				<view class='model-table-button'>
@@ -57,12 +61,14 @@
 						<image src="../../../static/upload.svg" mode="scaleToFill" style="width: 60rpx;height: 60rpx;">
 						</image>
 					</view>
-					<view class='upload-item-text'>点击上传分类{{type}}</view>
+					<view class='upload-item-text'>点击上传分类{{type}}|
+						<text v-if="ywxlxh == '30010121'">支持图片格式:JPG,PNG</text>
+						<text v-if="ywxlxh == '30010122'">支持音频格式:MP3,FLAG</text>
+						<text v-if="ywxlxh == '30010123'">支持视频格式:MP4,AVI</text>
+						<text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>
+					</view>
 					<view class='upload-item-text-two'>
-					    <text v-if="ywxlxh == '30010121'">支持图片格式:JPG,PNG</text>
-					    <text v-if="ywxlxh == '30010122'">支持音频格式:MP3,FLAG</text>
-					    <text v-if="ywxlxh == '30010123'">支持视频格式:MP4,AVI</text>
-					    <text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>	
+						 <text class='importFont'>提示:上传数量至少20|数量越多效果越好</text>
 					</view>
 				</view>
 				<view class='model-table-button'>
@@ -130,6 +136,7 @@
 				this.queryData()
 			}
 		},
+		
 		methods: {
 			queryData(){
 				this.$http.post('/model/category/query',{ywbh:this.ywbh}).then(res=>{
@@ -202,12 +209,12 @@
 					return false
 				}
 				this.querylist.forEach(item=>{
-					if(item.datalist<5){
+					if(item.datalist<20){
 						validate = false
 					}
 				})
 				if(!validate){
-					this.$com.showModal('每个数据分类下至少需要五个数据!')
+					this.$com.showModal('每个数据分类下至少需要二十个数据!')
 					return false
 				}
 				uni.redirectTo({
@@ -338,5 +345,8 @@
 	align-items: center;
 	justify-content: center;
 	color: #3b86fd;
+}
+.importFont{
+	color: #880E4F;
 }
 </style>
