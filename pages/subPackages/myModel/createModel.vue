@@ -10,7 +10,12 @@
 						</image>
 					</view>
 					<view class='upload-item-text'>点击上传分类{{type}}</view>
-					<view class='upload-item-text-two'>支持图片格式:JPG,PNG 不超过:10MB</view>
+					<view class='upload-item-text-two'>
+					     <text v-if="ywxlxh == '30010121'">支持图片格式:JPG,PNG</text>
+					     <text v-if="ywxlxh == '30010122'">支持音频格式:MP3,FLAG</text>
+					     <text v-if="ywxlxh == '30010123'">支持视频格式:MP4,AVI</text>
+					     <text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>
+					</view>
 				</view>
 				<view class='model-table-button'>
 					<view class='upload-bottom-text'>
@@ -30,7 +35,12 @@
 						</image>
 					</view>
 					<view class='upload-item-text'>点击上传分类{{type}}</view>
-					<view class='upload-item-text-two'>支持图片格式:JPG,PNG 不超过:10MB</view>
+					<view class='upload-item-text-two'>
+						<text v-if="ywxlxh == '30010121'">支持图片格式:JPG,PNG</text>
+						<text v-if="ywxlxh == '30010122'">支持音频格式:MP3,FLAG</text>
+						<text v-if="ywxlxh == '30010123'">支持视频格式:MP4,AVI</text>
+						<text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>
+					</view>
 				</view>
 				<view class='model-table-button'>
 					<view class='upload-bottom-text'>
@@ -48,7 +58,12 @@
 						</image>
 					</view>
 					<view class='upload-item-text'>点击上传分类{{type}}</view>
-					<view class='upload-item-text-two'>支持图片格式:JPG,PNG 不超过:10MB</view>
+					<view class='upload-item-text-two'>
+					    <text v-if="ywxlxh == '30010121'">支持图片格式:JPG,PNG</text>
+					    <text v-if="ywxlxh == '30010122'">支持音频格式:MP3,FLAG</text>
+					    <text v-if="ywxlxh == '30010123'">支持视频格式:MP4,AVI</text>
+					    <text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>	
+					</view>
 				</view>
 				<view class='model-table-button'>
 					<view class='upload-bottom-text'>
