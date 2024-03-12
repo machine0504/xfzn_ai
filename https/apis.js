@@ -102,6 +102,11 @@ export default {
 	 */
 	uploadFile4exeModelV2:(data,config) => Http.post(pythonBaseurl+'/uploadFile4exeModelV2', data, config),
 	/**
+	 * 模型预测
+	 * @author 王小天
+	 */
+	prediction:(data,config) => Http.post('/model/application/prediction', data, config),
+	/**
 	 * 模型分类上传图片
 	 * @author 李成洪
 	 */

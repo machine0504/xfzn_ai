@@ -99,7 +99,7 @@
 	top: 0rpx;
 	height: 80rpx;
 	width: 100%;
-	z-index: 10000;
+	z-index: 98;
 }
 .model-tab{
 	
