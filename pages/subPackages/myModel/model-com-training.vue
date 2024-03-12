@@ -133,7 +133,8 @@ export default {
 				inputData: '',
 				max_label: '',
 				modelId: ''
-			}
+			},
+			timer:null
 		};
 	},
 	props: {
@@ -165,11 +166,17 @@ export default {
 		},
 		async getTrainingList() {
 			await this.$com.showLoading();
-			await this.$http.post('/model/application/queryTrainList', { ywbh: this.ywbh, ...this.pageData }, { noLoad: true }).then(async (res) => {
+			if(this.timer){
+				clearTimeout(this.timer);
+			}
+			await this.$api.queryTrainList({ ywbh: this.ywbh, ...this.pageData }, { noLoad: true }).then(async (res) => {
 					if (this.pageData.pageNum === 1) {
 						this.trainingList = [];
-						setTimeout(() => {
+						setTimeout(async () => {
 							this.trainingList = res;
+							if(res.length>0&&(res[0].sfqy===0||res[0].sfqy===1)){
+								await this.getTrainingListFirst();
+							}
 						}, 0);
 					} else {
 						this.trainingList = [...this.trainingList, ...res];
@@ -184,6 +191,28 @@ export default {
 					await this.$com.hideLoading();
 				});
 		},
+		//获取最新的一条
+		async getTrainingListFirst(){
+			console.log('轮询刷新')
+			if(this.timer){
+				clearTimeout(this.timer);
+			}
+			this.timer = setTimeout(async()=>{
+				await this.$api.queryTrainList({ ywbh: this.ywbh, ...{pageNum: 1,pageSize: 1} }, { noLoad: true }).then(async res=>{
+						if(res[0].sfqy===0||res[0].sfqy===1){
+							this.trainingList[0] = res[0];
+							this.$forceUpdate();
+							await this.getTrainingListFirst();
+						}else{
+							if(this.timer){
+								clearTimeout(this.timer);
+							}
+						}
+					}).catch(async (err) => {
+						await this.getTrainingListFirst();
+					});
+			},10000)
+		},
 		//预测
 		async predictionFn(item) {
 			await this.$com.showLoading();
@@ -196,6 +225,7 @@ export default {
 						file_base64: imgBase64[0].filecontent,
 						file_extension: imgBase64[0].filetype
 					};
+					await this.$com.showLoading();
 					await this.$api.uploadFile4exeModelV2(postData, { noLoad: false }).then(async (r) => {
 							await this.$api.prediction({ ywbh: this.ywbh, modelId: item.zgnr, filePath: r }, { noLoad: false }).then(async (res) => {
 									this.predictionData = res;

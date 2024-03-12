@@ -92,6 +92,11 @@ export default {
 	 */
 	queryMsgTmplates:(data,config) => Http.get('/message/queryMsgTmplates', data, config),
 	/**
+	 * 模型训练列表
+	 * @author 王小天
+	 */
+	queryTrainList:(data,config) => Http.post('/model/application/queryTrainList', data, config),
+	/**
 	 * 模型训练
 	 * @author 王小天
 	 */
