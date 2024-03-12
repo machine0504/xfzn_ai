@@ -154,8 +154,6 @@ export default {
 			let imgBase64 = await newUploadList.changeFile('img');
 			console.log(imgBase64)
 			await this.$com.showLoading();
-			let accountInfo = uni.getAccountInfoSync();
-
 			let postData = {
 				_token: this.$store.getters['moduleLogin/getToken'],
 				ywbh: this.ywbh,

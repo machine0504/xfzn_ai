@@ -1,4 +1,13 @@
 import Http from '@/https/https.js';
+const pythonBaseurl ='';
+const accountInfo = uni.getAccountInfoSync();
+if(accountInfo.miniProgram.envVersion=='release'){
+	//小程序正式版
+	pythonBaseurl = 'https://u113409-ac76-d25f80c2.westx.seetacloud.com:8443/uploadFile4exeModel';
+}else{
+	//pythonBaseurl = 'https://u113409-8015-ff46004b.westx.seetacloud.com:8443/uploadFile4exeModel';
+	pythonBaseurl = 'https://u113409-8015-ff46004b.westx.seetacloud.com:8443/uploadFile4exeModel';
+}
 export default {
 	/**
 	 * 获取手机验证码
@@ -82,4 +91,10 @@ export default {
 	 * @author 王小天
 	 */
 	queryMsgTmplates:(data,config) => Http.get('/message/queryMsgTmplates', data, config),
+	
+	/**
+	 * 模型预测上传数据
+	 * @author 王小天
+	 */
+	uploadFile4exeModelV2:(data,config) => Http.post(pythonBaseurl+'/sfzj/member/topup', data, config),
 }
