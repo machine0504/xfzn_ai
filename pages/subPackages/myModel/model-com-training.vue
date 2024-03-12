@@ -1,6 +1,8 @@
 <template>
 	<view class="com-view">
-		<template v-if="trainingList.length > 0">
+		<scroll-view v-if="trainingList.length > 0"  scroll-y="true" class="scroll-Y"
+							@scrolltolower="lower" >
+		<template >
 			<template v-for="(item, index) in trainingList">
 				<view class="view-training" :key="index">
 					<view class="training-item">
@@ -53,6 +55,7 @@
 				</view>
 			</template>
 		</template>
+		</scroll-view>
 		<template v-else>
 			<view class="view-empty">
 				<uni-icons type="gift" size="80" color="#b7bdc6" />
@@ -194,6 +197,9 @@ export default {
 				urls:[imgsrc]
 			})
 		},
+		lower(){
+			
+		},
 	}
 };
 </script>
@@ -208,9 +214,11 @@ export default {
 	color: #b7bdc6;
 	width: 100%;
 	min-height: 200px;
+	
 }
 .com-view{
 	padding:0 10px;
+	height: 100vh;
 }
 .view-training {
 	width: 100%;
@@ -361,4 +369,9 @@ export default {
 	width: 100%;
 	margin: 0 5px;
 }
+.scroll-Y {
+		height:90vh;
+		padding-bottom: 50rpx;
+		box-sizing: border-box;
+	}
 </style>

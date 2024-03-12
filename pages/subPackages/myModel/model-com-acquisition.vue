@@ -1,6 +1,9 @@
 <template>
 	<view class="com-view">
+		<scroll-view  scroll-y="true" class="scroll-Y"
+							@scrolltolower="lower" >
 		<view class='upload'>
+			
 			<view  v-for='item in datalist' :key="item.zgxh" class='upload-item'>
 				<view class='upload-item-title'>分类名称:{{item.zgmc}}</view>
 				<view @click='changeImg(item)' class='upload-item-button'>
@@ -24,6 +27,7 @@
 		    <image src="../../../static/add.svg" mode="scaleToFill" style="width: 32rpx;height: 32rpx;">
 			</image>
 		</view>
+		</scroll-view>
 		<uni-popup ref="dialogInput" type="dialog">
 		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据分类名称" :value="dataname"
 		    	placeholder="请输入数据分类名称" @close="close" @confirm="dialogInputConfirm"></uni-popup-dialog>
@@ -142,6 +146,9 @@ export default {
 			}
 			this.$emit('test')
 		},
+		lower(){
+			
+		},
 	}
 };
 </script>
@@ -149,6 +156,9 @@ export default {
 <style lang="scss" scoped>
 .com-view{
 	margin-bottom: 130rpx;
+	height: 100vh;
+	box-sizing: border-box;
+	overflow: hidden;
 }
 .upload{
 	display: flex;
@@ -255,4 +265,9 @@ export default {
 			letter-spacing: 2rpx;
 		}
 }
+.scroll-Y {
+		height:80vh;
+		padding-bottom: 30rpx;
+		box-sizing: border-box;
+	}
 </style>
