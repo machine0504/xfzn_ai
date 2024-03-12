@@ -66,15 +66,8 @@
 				
 			},
 			uploadtype(BASELIST){
-				let accountInfo = uni.getAccountInfoSync();
-				let url = '';
-				if(accountInfo.miniProgram.envVersion=='release'){
-					//小程序正式版
-					url = 'https://www.fangwinwin.com.cn:30999/aii/addDataSetsV2';
-				}else{
-					url = 'https://www.fangwinwin.com.cn:30999/aii/addDataSetsV2';
-				}
-				this.$http.post(url,{classification:this.zgxh+'', ywbh:this.ywbh,files:BASELIST},{noLoad:false}).then(res=>{
+				
+				this.$api.uploadFile4ModelList({classification:this.zgxh+'', ywbh:this.ywbh,files:BASELIST},{noLoad:false}).then(res=>{
 					if(this.type == 'index'){
 						 uni.redirectTo({
 						   url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}`,

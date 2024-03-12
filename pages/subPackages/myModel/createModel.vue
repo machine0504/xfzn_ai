@@ -173,16 +173,7 @@
 				if(this.ywxlxh == '30010121'){
 					let Base64List  =  await newUploadList.changeFile('img',27)
 					uni.showLoading({ })
-					let accountInfo = uni.getAccountInfoSync();
-					let url = '';
-					if(accountInfo.miniProgram.envVersion=='release'){
-						//小程序正式版
-						url = 'https://www.fangwinwin.com.cn:30999/aii/addDataSetsV2';
-					}else{
-						url = 'https://www.fangwinwin.com.cn:30999/aii/addDataSetsV2';
-					}
-					
-					let data = await this.$http.post(url,{classification:zgxh+'', ywbh:this.ywbh+'',files:Base64List})
+					let data = await this.$api.uploadFile4ModelList({classification:zgxh+'', ywbh:this.ywbh+'',files:Base64List})
 					this.queryData()
 				}
 				

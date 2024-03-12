@@ -101,4 +101,15 @@ export default {
 	 * @author 王小天
 	 */
 	uploadFile4exeModelV2:(data,config) => Http.post(pythonBaseurl+'/uploadFile4exeModelV2', data, config),
+	/**
+	 * 模型分类上传图片
+	 * @author 李成洪
+	 */
+	uploadFile4ModelList:(data,config) => Http.post(pythonBaseurl+'/addDataSetsV2', data, config),
+	
+	/**
+	 * 模型分类删除
+	 * @author 李成洪
+	 */
+	DeleteModelList:(data,config) => Http.post(pythonBaseurl+'/delDataSetsV2', data, config),
 }

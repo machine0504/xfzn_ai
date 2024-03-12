@@ -107,34 +107,17 @@
 					return false
 				}
 				if(this.ywxlxh == '30010121'){
-					let accountInfo = uni.getAccountInfoSync();
-					let url = '';
-					if(accountInfo.miniProgram.envVersion=='release'){
-						//小程序正式版
-						url = 'https://www.fangwinwin.com.cn:30999/aii/addDataSetsV2';
-					}else{
-						url = 'https://www.fangwinwin.com.cn:30999/aii/addDataSetsV2';
-					}
 					let Base64List =  await newUploadList.changeFile('img',27)
 					uni.showLoading({ })
-					
-					let data = await this.$http.post(url,{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
+					let data = await this.$api.uploadFile4ModelList({classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
 					this.init()
 				}
 				
 				
 			},
 			async deleteimage(index){
-				let accountInfo = uni.getAccountInfoSync();
-				let url = '';
-				if(accountInfo.miniProgram.envVersion=='release'){
-					//小程序正式版
-					url = 'https://www.fangwinwin.com.cn:30999/aii/delDataSetsV2';
-				}else{
-					url = 'https://www.fangwinwin.com.cn:30999/aii/delDataSetsV2';
-				}
 				uni.showLoading({ })
-				await this.$http.post(url,{classification:this.zgxh+'', ywbh:this.ywbh,filenames:[{filename:this.imglist[index].wjmc,filetype:this.imglist[index].wjlb}] })
+				await this.$api.DeleteModelList({classification:this.zgxh+'', ywbh:this.ywbh,filenames:[{filename:this.imglist[index].wjmc,filetype:this.imglist[index].wjlb}] })
 				this.init()
 			}
 		}
