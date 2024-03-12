@@ -112,10 +112,7 @@
 		    	placeholder="请输入应用名称" @confirm="dialogInputConfirm"></uni-popup-dialog>
 		</uni-popup>
 		
-		<uni-popup ref="ModelInput" type="dialog">
-		    <uni-popup-dialog ref="inputClose"  mode="input" title="应用名称" 
-		    	placeholder="请输入应用名称" @confirm="ModelConfirm"></uni-popup-dialog>
-		</uni-popup>
+	
 	</view>
 </template>
 
@@ -138,39 +135,12 @@ export default {
 		this.queryModel()
 	},
 	methods:{
-		goAcquisitionFn(){
-			uni.navigateTo({
-				url:'/pages/subPackages/myModel/index'
-			})
-		},
+		
 		changeName(item){
 			this.ywbh = item.ywbh
 			this.$refs['dialogInput'].open()
 		},
-		createModel(text){
-			// if(text!='img'&&text != 'sound'){
-			// 	this.$com.showToast('目前仅开放图片和声音小模型,更多内容尽请期待!')
-			// 	return false
-			// }
-			if(text!='img'){
-				this.$com.showToast('目前仅开放图片小模型,更多内容敬请期待!')
-				return false
-			}
-		    if(text == 'img'){
-		    	this.ywxlxh = '30010121'
-		    }
-		    if(text == 'text'){
-		    	this.ywxlxh  = '30010120'
-		    }
-		    if(text == 'sound'){
-		    	this.ywxlxh  = '30010122'
-		    }
-		    if(text == 'video'){
-		    	this.ywxlxh  = '30010123'
-		    }
-			this.$refs['ModelInput'].open()
-		
-		},
+	
 		queryModel(){
 			this.$http.post('/model/application/queryModelApp',{pageNum:1,pageSize:20,ywxlxh:this.ywxlxh}).then(res=>{
 				this.modellist = res
@@ -198,14 +168,14 @@ export default {
 			this.queryModel()
 		},
 		goCreate(text){
-			// if(text!='图片应用'&&text != '声音应用'){
-			// 	this.$com.showToast('目前仅开放图片和声音小模型,更多内容尽请期待!')
-			// 	return false
-			// }
-			if(text!='图片应用'){
-				this.$com.showToast('目前仅开放图片小模型,更多内容尽请期待!')
+			if(text!='图片应用'&&text != '声音应用'){
+				this.$com.showToast('目前仅开放图片和声音小模型,更多内容尽请期待!')
 				return false
 			}
+			// if(text!='图片应用'){
+			// 	this.$com.showToast('目前仅开放图片小模型,更多内容尽请期待!')
+			// 	return false
+			// }
 			if(text == '图片应用'){
 				this.ywxlxh = '30010121'
 			}
@@ -255,20 +225,7 @@ export default {
 				
 			
 		},
-		ModelConfirm(val){
-			if(val==''||val==null||val==undefined){
-				return false
-			}
-			let name = val
-			this.$http.post('/iinew/business/getYwbh',{llywmc:'AI创新新建',ywxlxh:this.ywxlxh}).then(res=>{
-				let Createywbh = res.ywbh
-				this.$http.post('/model/application/createAppName',{ywbh: Createywbh,zgmc:name,zgnr:'暂无'}).then(name=>{
-					uni.navigateTo({
-					  url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${Createywbh}&zgmc=${val}`,
-					})
-				})
-			})
-		},
+		
 	}
 };
 </script>

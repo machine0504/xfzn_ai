@@ -44,10 +44,17 @@
 				let Base64List = []
 				let files = []
 				e.detail.data.forEach(item=>{
-					let arr = JSON.parse(item)
-					files = [...files,...arr] 
+					if(typeof item === 'object'&& item !== null){
+						let arr = JSON.parse(item)
+						files = [...files,...arr] 
+					}
 				})
-				//files = JSON.parse(e.detail.data)
+				if(files.length<1){
+					let messageData = JSON.parse(e.detail.data)
+					if(typeof messageData === 'object'){
+						files = messageData
+					}
+				}
 				
 				files.forEach(file=>{
 					let extensionMatch = file.name.match(/(\.[^.]+)$/);
@@ -70,7 +77,7 @@
 				this.$api.uploadFile4ModelList({classification:this.zgxh+'', ywbh:this.ywbh,files:BASELIST},{noLoad:false}).then(res=>{
 					if(this.type == 'index'){
 						 uni.redirectTo({
-						   url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}`,
+						   url: `/pages/subPackages/myModel/modelIndex?ywxlxh=${this.ywxlxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}`,
 						 })
 					}
 					if(this.type == 'upload'){
