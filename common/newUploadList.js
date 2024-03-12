@@ -41,13 +41,18 @@ export default{
 		})
 	},
 	
-	httpUpFile : (url,data)=>{
+	httpUpFile : (method,url,data,config)=>{
 		return new Promise((resolve,reject)=>{
+			if(config&&!config.noLoad){
+				uni.showLoading({
+					title: '加载中'
+				});
+			}
 		    // #ifdef MP-WEIXIN
 		    	const accountInfo = uni.getAccountInfoSync();
 		    	//var baseUrl='https://u113409-b670-67c3285d.westx.seetacloud.com:8443'
-		    	 var baseUrl='https://www.fangwinwin.com.cn:30999/aii'
-		    	//var baseUrl='http://192.168.1.2:8081/iinew-ui'
+		    	 //var baseUrl='https://www.fangwinwin.com.cn:30999/aii'
+		    	var baseUrl='https://www.fangwinwin.com.cn:30999/aii'
 		    	if(accountInfo.miniProgram.envVersion=='release'){
 		    		//小程序正式版
 		    		baseUrl = 'https://u113409-ac76-d25f80c2.westx.seetacloud.com:8443';
@@ -57,7 +62,7 @@ export default{
 		    let obj = {...data}
 		    uni.request({
 		    	url:(baseUrl+url),
-		    	method:'post',
+		    	method:method,
 		    	data:obj,
 		    	// 设置超时时间为60秒
 		    	success: res => {

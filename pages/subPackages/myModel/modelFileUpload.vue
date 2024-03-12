@@ -109,7 +109,7 @@
 				if(this.ywxlxh == '30010121'){
 					let Base64List =  await newUploadList.changeFile('img',27)
 					uni.showLoading({ })
-					let data = await newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
+					let data = await newUploadList.httpUpFile('post','/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
 					this.init()
 				}
 				
@@ -117,7 +117,7 @@
 			},
 			async deleteimage(index){
 				uni.showLoading({ })
-				await newUploadList.httpUpFile('/delDataSetsV2 ',{classification:this.zgxh+'', ywbh:this.ywbh,filenames:[{filename:this.imglist[index].wjmc,filetype:this.imglist[index].wjlb}] })
+				await newUploadList.httpUpFile('post','/delDataSetsV2 ',{classification:this.zgxh+'', ywbh:this.ywbh,filenames:[{filename:this.imglist[index].wjmc,filetype:this.imglist[index].wjlb}] })
 				this.init()
 			}
 		}

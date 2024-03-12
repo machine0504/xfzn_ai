@@ -66,7 +66,7 @@
 				
 			},
 			uploadtype(BASELIST){
-				newUploadList.httpUpFile('/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:BASELIST}).then(res=>{
+				newUploadList.httpUpFile('post','/addDataSetsV2',{classification:this.zgxh+'', ywbh:this.ywbh,files:BASELIST}).then(res=>{
 					if(this.type == 'index'){
 						 uni.redirectTo({
 						   url: `/pages/subPackages/myModel/index?ywxlxh=${this.ywxlxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}`,

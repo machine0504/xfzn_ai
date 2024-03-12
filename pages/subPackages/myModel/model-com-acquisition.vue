@@ -114,7 +114,7 @@ export default {
 			uni.showLoading({ })
 			let Base64List = await newUploadList.changeFile('img',27)
 			uni.showLoading({ })
-			let data = await newUploadList.httpUpFile('/addDataSetsV2',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
+			let data = await newUploadList.httpUpFile('post','/addDataSetsV2',{classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
 			this.$emit('queryData')
 			
 		},
