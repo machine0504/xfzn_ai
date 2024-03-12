@@ -33,7 +33,7 @@
 					<view class="add-bg">
 						<uni-icons type="plusempty" color="#000" size="24"></uni-icons>
 					</view>
-					<view class="" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">开始创作</view>
+					<view class="" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">创建AI应用</view>
 				</view>
 				<!-- btnlist -->
 <!-- 				<view class="btnlist">
