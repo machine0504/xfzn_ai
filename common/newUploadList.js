@@ -46,7 +46,7 @@ export default{
 		    // #ifdef MP-WEIXIN
 		    	const accountInfo = uni.getAccountInfoSync();
 		    	//var baseUrl='https://u113409-b670-67c3285d.westx.seetacloud.com:8443'
-		    	 var baseUrl=' https://34784h32y7.imdo.co'
+		    	 var baseUrl='https://www.fangwinwin.com.cn:30999/aii'
 		    	//var baseUrl='http://192.168.1.2:8081/iinew-ui'
 		    	if(accountInfo.miniProgram.envVersion=='release'){
 		    		//小程序正式版
