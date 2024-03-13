@@ -202,7 +202,7 @@
 			},
 			async uploadFile(zgxh,name){
 				if(this.ywxlxh == '30010122'){
-					newUploadList.changeFile('sound',27,`zgxh=${zgxh}&ywbh=${this.ywbh}&zgmc=${name}&ywxlxh=${this.ywxlxh}&type=upload`)
+					newUploadList.changeFile('sound',`zgxh=${zgxh}&ywbh=${this.ywbh}&zgmc=${name}&ywxlxh=${this.ywxlxh}&type=upload`)
 					return false
 				}
 				if(this.ywxlxh == '30010121'){
