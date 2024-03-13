@@ -67,7 +67,7 @@
 							<text>{{textCard.length }}/180</text>
 							<text class='video-input-icon-text'>|</text>
 							<view @click="deleteText">
-								<image src="../../../static/laji.jpg" mode="scaleToFill"
+								<image src="../../../static/del2.png" mode="scaleToFill"
 									style="width: 23rpx;height: 22rpx;"></image>
 							</view>
 						</view>
