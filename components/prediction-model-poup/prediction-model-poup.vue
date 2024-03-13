@@ -5,8 +5,14 @@
 				<view style="flex: 1; white-space: nowrap; display: flex; justify-content: center; align-items: center; letter-spacing: 0px">{{ predictionData.modelId }}</view>
 			</view>
 			<view class="popup-content-content">
-				<view class="popup-content-image">
-					<image class="img" :src="poupData.inputData" @click="previewImage(poupData.inputData)"></image>
+				<view class="popup-content-data">
+					<template v-if="predictionObj.ywxlxh==='30010121'">
+						<image class="img" :src="poupData.inputData" @click="previewImage(poupData.inputData)"></image>
+					</template>
+					<template v-else-if="predictionObj.ywxlxh==='30010122'">
+						<free-audio  audioId="" :audio="poupData.inputData"></free-audio>
+					</template>
+					
 				</view>
 				<view class="popup-content-result">
 					<view class="popup-content-result-t">测试结果</view>
@@ -23,7 +29,10 @@
 
 <script>
 	import newUploadList from '@/common/newUploadList.js';
+	import freeAudio from '@/components/chengpeng-audio/free-audio.vue'
+	
 	export default{
+		components: {freeAudio},
 		data(){
 			return{
 				predictionObj:{
@@ -49,7 +58,6 @@
 				await this.$com.showLoading();
 				this.predictionObj = predictionData;
 				console.log(this.predictionObj)
-				let fileType = 'img';
 				if(this.predictionObj.ywxlxh==='30010121'){
 					await newUploadList.changeFile('img').then(async (imgBase64) => {
 							await this.uploadAndpredictionFn(imgBase64)
@@ -60,7 +68,11 @@
 				}else if(this.predictionObj.ywxlxh==='30010122'){
 					newUploadList.changeFile('sound',`type=sound`);
 					uni.$on('soundData',async imgBase64=>{
-						await this.uploadAndpredictionFn(imgBase64)
+						if(imgBase64){
+							await this.uploadAndpredictionFn(imgBase64)
+						}else{
+							await this.$com.hideLoading();
+						}					
 					})
 				}
 				
@@ -140,7 +152,7 @@
 			flex-direction: column;
 			justify-content: center;
 			align-items: center;
-			.popup-content-image {
+			.popup-content-data {
 				flex: 1;
 				position: relative;
 				width: 100%;

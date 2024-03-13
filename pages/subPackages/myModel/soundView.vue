@@ -16,7 +16,8 @@
 				zgmc:null,
 				ywxlxh:null,
 				type:'',
-				tourl:null
+				tourl:null,
+				hasFile:false,
 			}
 		},
 		onLoad(option) {
@@ -34,11 +35,11 @@
 			// if(option.tourl &&option.tourl!=null){
 			// 	this.tourl = JSON.parse(option.tourl)
 			// }
-			
-			
-		
-			
-			
+		},
+		destroyed() {
+			if(!this.hasFile){
+				uni.$emit('soundData',null)
+			}
 		},
 		methods: {
 			async handleMessage(e){
@@ -68,6 +69,7 @@
 					this.uploadtype(Base64List)
 				}
 				if(this.type =='sound'){
+					this.hasFile = true;
 					this.uploadTest(Base64List)
 				}
 				
@@ -114,6 +116,7 @@
 				// })
 				
 				uni.$emit('soundData',BASELIST)
+				this.hasFile = false;
 			},
 		}
 	}
