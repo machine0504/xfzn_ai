@@ -202,9 +202,9 @@ export default {
 		//点击测试
 		predictionFn(item){
 			this.$refs.predictionModelPoupRef.predictionFn({
-				ywbh:item.ywbh,
-				ywxlxh:item.hdbh,
-				modelId:item.modelid
+				ywbh:this.ywbh,
+				ywxlxh:this.ywxlxh,
+				modelId:item.zgnr
 			})
 		},
 		//发布
