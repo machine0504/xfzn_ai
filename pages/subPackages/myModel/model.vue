@@ -114,7 +114,7 @@
 		</view>
 		<view v-else class='model-list-info'>
 			<view class='model-info-item'><uni-icons type="gift" size="40" color="#333333" /></view>
-			<view class='model-info-item'>暂无已有{{active}}</view>
+			<view class='model-info-item'>暂无相关应用</view>
 		</view>
 		<uni-popup ref="dialogInput" type="dialog">
 			<uni-popup-dialog ref="inputClose" mode="input" title="应用名称" :value="modelName" placeholder="请输入应用名称"
