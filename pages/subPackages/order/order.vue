@@ -31,6 +31,9 @@
 		<view class="loadmore" v-if="orderData.length>4">
 			<uni-load-more iconType="auto" :status="status" />
 		</view>
+		<view class="loadmore" v-if="orderData.length<1">
+			<uni-load-more iconType="auto" status="noMore" />
+		</view>
   </view>
 </template>
 

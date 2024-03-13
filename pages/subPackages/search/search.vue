@@ -1,94 +1,91 @@
+
 <template>
-	<view class="content">
-		<view class="">
-			<uni-search-bar :focus="true" v-model="searchValue" cancelButton="none" @blur="blur" @confirm="confirm" placeholder="请输入小区/楼盘/地点" bgColor="#eeeeee">
-			</uni-search-bar>
-		</view>
-		<view class="searchtab">
-			<view class="history">
-				搜索历史
-			</view>
-			<view class="delete" @click="deleteFn">
-				清空
-			</view>
-		</view>
-		<template v-if="searchList.length>0">
-			<view class="search-history">
-				<view class="item" v-for="(item,index) in searchList" :key="index">
-					{{item}}
-				</view>
-			</view>
-		</template>
-	</view>
+    <view>
+        <d-search-log 
+        :color_border="color_border"
+        :color_text="color_border"
+        :search_list_hot="search_list_hot"
+        :store_key="store_key"
+        @onClickDelAllApi="onClickDelAll"
+        @onSearchNameApi="onSearchName"
+        ></d-search-log>
+    </view>
 </template>
 
 <script>
-	export default{
-		data(){
-			return{
-				searchValue:'',
-				searchList:[]
-			}
-		},
-		methods:{
-			confirm(e){
-				if(this.searchList.length>0){
-					if(this.searchValue!=this.searchList[0]){
-						this.searchList.unshift(this.searchValue)
-						this.$forceUpdate()
-					}
+    import dSearchLog from '../components/d-search-log/d-search-log.vue'
+
+    export default {
+        components: {
+            "dSearchLog": dSearchLog
+        },
+        computed:{
+
+        },
+
+        data() {
+            return {
+                color_border:"#4baffe",
+                search_list_hot:[],
+                store_key:'search_list',
+            }
+        },
+        onLoad() {
+
+            this.search_list_hot = [
+                'AI','声音','视频','图片','文本'
+            ]
+        },
+        methods: {
+            onClickDelAll() {
+                console.log('[父级接收事件]：删除全部搜索记录')
+            },
+            onSearchName(e) {
+				if(e){
+					// this.$http.post('/model/application/queryPublishedAppResult',{
+					// 	zgmc:e,
+					// 	pageSize:this.pageSize,
+					// 	pageNum:this.pageNum
+					// }).then(res=>{
+					// 	console.log(res)
+					// })
+					uni.navigateTo({
+						url:`/pages/subPackages/search/searchlist?zgmc=${e}`
+					})
 				}else{
-					this.searchList.unshift(this.searchValue)
-					this.$forceUpdate()
+					uni.showModal({
+						title:'提示',
+						content:'搜索内容不能为空',
+						showCancel:false,
+						success() {
+							
+						}
+					})
 				}
-			},
-			blur(e){
-				if(this.searchList.length>0){
-					if(this.searchValue!=this.searchList[0]){
-						this.searchList.unshift(this.searchValue)
-						this.$forceUpdate()
-					}
-				}else{
-					this.searchList.unshift(this.searchValue)
-					this.$forceUpdate()
-				}
-			},
-			deleteFn(){
-				this.searchList=[]
-				this.$forceUpdate()
-			}
-		}
-	}
+            }
+        }
+    }
 </script>
 
-<style lang="scss" scoped>
-	.content{
-		padding: 0 16px;
-		.searchtab{
-			margin-top: 16px;
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			.history{
-				font-size: 20px;
-				font-weight: bold;
-			}
-			.delete{
-				font-size: 13px;
-				color: #bbb;
-			}
-		}
-		.search-history{
-			margin-top: 16px;
-			display: flex;
-			flex-direction: row;
-			flex-wrap: wrap;
-			.item{
-				padding: 8px 12px;
-				background-color: #eee;
-				font-size: 14px;
-				margin-right: 16px;
-			}
-		}
-	}
+<style>
+    .my-theme-bg {
+        background: linear-gradient(117deg,#60DF9D,#31CB7B);
+        color:#fff;
+        /* background: linear-gradient(117deg,#23C0F7,#ff661e); */
+        /* background: linear-gradient(90deg, #FFAA57, #23C0F7); */
+        /* background: linear-gradient(90deg, #F37749, #FFAA57); */
+        /* #FFAA57 */
+        /* background-image: linear-gradient(45deg, #39b54a, #8dc63f); */
+        /* color: #ffffff; */
+        /* background-color: #f37b1d; */
+        /* color: #ffffff; */
+        /* background-color: #ffffff; */
+        /* color: #666666; */
+        /* linear-gradient(-27deg, #33CB80, #28D0AF) */
+        /* background-image: line=ar-gradient(-27deg,#33CB80,#28D0AF); */
+        /* color: #ffffff; */
+        /* background-image: line=ar-gradient(-27deg,#fff,#fff); */
+        /* background-image: line=ar-gradient(-27deg,#23C0F7,#23C0F7); */
+        /* color: #000; */
+    }
 </style>
