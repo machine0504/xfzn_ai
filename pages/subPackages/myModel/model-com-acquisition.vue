@@ -5,6 +5,7 @@
 		<view class='upload'>
 			
 			<view  v-for='item in datalist' :key="item.zgxh" class='upload-item'>
+				<view v-if="showUploadFile!='success'" class='showupload'>请等待模型训练完成!</view>
 				<view class='upload-item-title'>分类名称:{{item.zgmc}}</view>
 				<view @click='changeImg(item)' class='upload-item-button'>
 					<view class='upload-item-icon'>
@@ -73,6 +74,10 @@ export default {
 		datalist:{
 			type:Array,
 			default:()=>{return []}
+		},
+		showUploadFile:{
+			type:String,
+			default:()=>{return 'success'}
 		},
 	},
 	onShow() {
@@ -193,12 +198,27 @@ export default {
 		box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 0px 1px 3px 0px;
 		background: #ffffff;
 		margin-bottom: 20rpx;
+		position: relative;
+		.showupload{
+			width: 700rpx;
+			height: 330rpx;
+			z-index: 20;
+			background-color: rgba(0, 0, 0, 0.8);
+			position: absolute;
+			top: 0rpx;
+			left: 0rpx;
+			line-height: 330rpx;
+			text-align: center;
+			color: #ffffff;
+		}
 		.upload-item-title{
 			height: 70rpx;
 			font-size: 32rpx;
 			color: #000000;
 			line-height: 70rpx;
 			padding-left: 20rpx;
+			font-size: 32rpx;
+			
 		}
 	    .upload-item-button{
 			height: 200rpx;
