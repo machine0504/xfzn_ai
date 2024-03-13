@@ -10,7 +10,7 @@ export default {
 		await uni.hideLoading();
 		await uni.showLoading({
 			title: str,
-			mask: config.mask===undefined?true:false
+			mask: true
 		});
 	},
 	/**
