@@ -22,7 +22,7 @@ export default {
 			}
 		},
 		setDataList(state,data){
-			state.datalist
+			state.datalist = data
 		},
 	},
 	//异步

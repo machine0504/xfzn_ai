@@ -15,8 +15,8 @@
 				zgxh:null,
 				zgmc:null,
 				ywxlxh:null,
-				type:'index',
-				tourl:''
+				type:'',
+				tourl:null
 			}
 		},
 		onLoad(option) {
@@ -28,11 +28,12 @@
 					this.zgmc=option.zgmc
 					this.ywxlxh = option.ywxlxh
 				}
-				if(option.tourl &&option.tourl!=null){
-					this.tourl = option.tourl
-				}
+				
 				
 			}
+			// if(option.tourl &&option.tourl!=null){
+			// 	this.tourl = JSON.parse(option.tourl)
+			// }
 			
 			
 		
@@ -66,8 +67,8 @@
 			    if(this.type == 'index'||this.type == 'upload'||this.type == 'file'){
 					this.uploadtype(Base64List)
 				}
-				if(this.type == 'sound'){
-					this.$emit('file')
+				if(this.type =='sound'){
+					this.uploadTest(Base64List)
 				}
 				
 				
@@ -97,10 +98,22 @@
 				})
 			},
 			uploadTest(BASELIST){
-				this.$store.commit('moduleWebCam/setDataList',BASELIST)
-				uni.redirectTo({
-				  url: this.tourl,
-				})
+				//this.$store.commit('moduleWebCam/setDataList',BASELIST)
+				// let tourlstr = this.tourl.url + '?'
+				// for(let i in this.tourl){
+				// 	if(i!='url'){
+				// 		if(tourlstr!=(this.tourl.url + '?')){
+				// 			tourlstr = tourlstr+ `&${i}=${this.tourl[i]}`
+				// 		}else{
+				// 			tourlstr = tourlstr + `${i}=${this.tourl[i]}`
+				// 		}
+				// 	}
+				// }
+				// uni.redirectTo({
+				//   url:tourlstr ,
+				// })
+				
+				uni.$emit('soundData',BASELIST)
 			},
 		}
 	}

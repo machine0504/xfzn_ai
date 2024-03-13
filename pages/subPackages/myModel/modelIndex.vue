@@ -11,8 +11,8 @@
 		<view class='model-class-border2'></view>
 		<view class="model-mode">
 			<scroll-view scroll-y="true" class="scroll-Y" @scrolltolower="lowerFn">
-				<model-com-acquisition :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" @queryData="queryData" @test='runTest' v-if="indexType=='acquisition'"></model-com-acquisition>
-				<model-com-training ref="trainingRef" :ywbh="ywbh" :ywxlxh="ywxlxh"  v-else-if="indexType=='training'" ></model-com-training>
+				<model-com-acquisition :showUploadFile='showUploadFile' :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" @queryData="queryData" @test='runTest' v-show="indexType=='acquisition'"></model-com-acquisition>
+				<model-com-training @fileUploadType="fileUploadType" ref="trainingRef" :ywbh="ywbh" :ywxlxh="ywxlxh"  v-show="indexType=='training'" ></model-com-training>
 			</scroll-view>
 		</view>
 	</view>
@@ -29,11 +29,12 @@
 				datalist:[],
 				canTrainingBtn:false,
 				zgmc:null,
-				type:'图片分类'
+				type:'图片分类',
+				showUploadFile:'success',
 			}
 		},
 		async onLoad(option) {
-			await this.$onLaunched()
+			await this.$onLaunched;
 			if(option.ywbh&&option.ywbh!=null){
 				this.ywbh= option.ywbh
 				this.ywxlxh=option.ywxlxh
@@ -54,7 +55,7 @@
 				if(this.ywxlxh == '30010123'){
 					this.type  = '视频分类'
 				}
-				
+			
 				this.queryData()
 			}
 		},
@@ -65,7 +66,7 @@
 		},
 		methods: {
 			async lowerFn(e){
-				
+				this.showUploadFile = e
 			},
 			modelBtnChange(type){
 				if(this.indexType!=type){
@@ -76,6 +77,9 @@
 				this.$http.post('/model/category/query',{ywbh:this.ywbh}).then(res=>{
 					this.datalist = res
 				})
+			},
+			fileUploadType(e){
+				this.showUploadFile = e
 			},
 			//这里执行开始训练的方法
 			async runTest(){
