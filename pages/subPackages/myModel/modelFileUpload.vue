@@ -107,10 +107,14 @@
 					return false
 				}
 				if(this.ywxlxh == '30010121'){
-					let Base64List =  await newUploadList.changeFile('img',27)
-					uni.showLoading({ })
-					await this.$api.uploadFile4ModelList({classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
-					this.init()
+					await newUploadList.changeFile('img',27).then(async res=>{
+						let Base64List = res
+						await this.$api.uploadFile4ModelList({classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
+						this.init()
+						this.$com.hideLoading()
+					}).catch(e=>{
+						this.$com.hideLoading()
+					})
 				}
 				
 				
