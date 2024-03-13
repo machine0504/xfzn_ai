@@ -57,23 +57,27 @@ function requestFn(method,url,data,config){
 						uni.hideLoading();
 					}
 					reject()
-				}else if(res.data.code == 401){
+				}else if(res.statusCode == 401){
 					if(!config.noLoad){
 						uni.hideLoading();
 					}
-					uni.showModal({
-						title:'提示',
-						content:'登录已过期!',
-						showCancel:false,
-						confirmText:'刷新登录',
-						success: (e) => {
-							if(e.confirm){
-								//自动调取openid登录 存token
-								store.commit('moduleLogin/setToken','')
-								_this.$com.wxLogin(null,false);
+						uni.login({
+						  onlyAuthorize:true,
+						  provider: 'weixin', //使用微信登录
+						  success: async(loginRes)=>{
+								if(loginRes.errMsg==='login:ok'&&loginRes.code){
+									//openid存在则不调用接口
+									await _this.$http.post('/zt/gr/getOpenidByJscode',{code:loginRes.code}).then(async res=>{
+										_this.$store.commit('moduleLogin/setOpenid',res.openid);
+										_this.$store.commit('moduleLogin/setToken','')
+										await _this.$com.wxLogin();
+									})	
+								}
+						  },
+							fail:async()=>{
+								await _this.$com.hideLoading();
 							}
-						}
-					})
+						});
 					reject()
 				}else{
 					if(!config.noLoad){
