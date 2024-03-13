@@ -46,33 +46,46 @@
 					this.$com.showToast('缺少参数!')
 					return false;
 				}
+				await this.$com.showLoading();
 				this.predictionObj = predictionData;
 				console.log(this.predictionObj)
+				let fileType = 'img';
+				if(this.predictionObj.ywxlxh==='30010121'){
+					await newUploadList.changeFile('img').then(async (imgBase64) => {
+							await this.uploadAndpredictionFn(imgBase64)
+						}).catch(async (err) => {
+							console.log('获取数据错误:', err);
+							await this.$com.hideLoading();
+						});
+				}else if(this.predictionObj.ywxlxh==='30010122'){
+					newUploadList.changeFile('sound',`type=sound`);
+					uni.$on('soundData',async imgBase64=>{
+						await this.uploadAndpredictionFn(imgBase64)
+					})
+				}
+				
+			},
+			//上传数据并测试
+			async uploadAndpredictionFn(imgBase64){
+				let postData = {
+					_token: this.$store.getters['moduleLogin/getToken'],
+					ywbh: this.predictionObj.ywbh,
+					ywdyxh: this.predictionObj.ywxlxh,
+					existModelId: this.predictionObj.modelId,
+					file_base64: imgBase64[0].filecontent,
+					file_extension: imgBase64[0].filetype
+				};
 				await this.$com.showLoading();
-				let imgBase64 = await newUploadList.changeFile('img',1).then(async (imgBase64) => {
-						let postData = {
-							_token: this.$store.getters['moduleLogin/getToken'],
-							ywbh: predictionData.ywbh,
-							ywdyxh: predictionData.ywxlxh,
-							existModelId: predictionData.modelId,
-							file_base64: imgBase64[0].filecontent,
-							file_extension: imgBase64[0].filetype
-						};
-						await this.$com.showLoading();
-						await this.$api.uploadFile4exeModelV2(postData, { noLoad: false }).then(async (r) => {
-								await this.$api.prediction({ ywbh: predictionData.ywbh, modelId: predictionData.modelId, filePath: r }, { noLoad: false }).then(async (res) => {
-										this.poupData = res;
-										this.poupData.modelId = predictionData.modelId;
-										await this.$com.hideLoading();
-										this.$refs.popup.open('center');
-									}).catch(async (err) => {
-										await this.$com.hideLoading();
-									});
+				await this.$api.uploadFile4exeModelV2(postData, { noLoad: false }).then(async (r) => {
+						await this.$api.prediction({ ywbh: this.predictionObj.ywbh, modelId: this.predictionObj.modelId, filePath: r }, { noLoad: false }).then(async (res) => {
+								this.poupData = res;
+								this.poupData.modelId = this.predictionObj.modelId;
+								await this.$com.hideLoading();
+								this.$refs.popup.open('center');
 							}).catch(async (err) => {
 								await this.$com.hideLoading();
 							});
 					}).catch(async (err) => {
-						console.log('获取数据错误:', err);
 						await this.$com.hideLoading();
 					});
 			},
