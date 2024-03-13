@@ -17,8 +17,7 @@
 			<view  v-for='(item,index) in imglist' :key='item.wjmc'>
 				<free-audio  :audioId='item.wjmc' :audio='item.zjlj'></free-audio>
 			</view>
-			  
-			
+			<view v-if='LoadNumber>0' class='add-but' @click="addDataList">待加载音频数量{{LoadNumber}}</view>
 		</view>
 		
 		<view class='video-bottom-button'>
@@ -44,7 +43,8 @@
 				pageSize:30,
 				ToLower:true,
 				ywxlxh:null,
-				type:'图片'
+				type:'图片',
+				LoadNumber:0,
 			}
 		},
 		onLoad(option) {
@@ -67,17 +67,33 @@
 				}
 				this.init()
 			}
-		
-			
-			
 		},
-	
+	    onShow(){
+			if(this.ywxlxh!=null){
+				if(this.ywxlxh == '30010121'){
+					this.type = '图片'
+				}
+				if(this.ywxlxh == '30010120'){
+					this.type  = '文本'
+				}
+				if(this.ywxlxh == '30010122'){
+					this.type  = '声音'
+				}
+				if(this.ywxlxh == '30010123'){
+					this.type  = '视频'
+				}
+			}
+		},
 		
 		methods: {
 			init(){
-				
 				this.$http.post('/iinew/file/queryFile',{pageNum:this.pageNum,pageSize:this.pageSize,ywbh:this.ywbh,shm:this.zgxh}).then(res=>{
-					this.imglist = res
+					if(this.type=='图片'){
+						this.imglist = res
+					}
+					if(this.type=='声音'){
+						this.downFileList(res)
+					}
 				})
 			},
 			viewImage(index){
@@ -93,7 +109,12 @@
 					this.pageNum = this.pageNum + 1
 					this.$http.post('/iinew/file/queryFile',{pageNum:this.pageNum,pageSize:this.pageSize,ywbh:this.ywbh,shm:this.zgxh}).then(res=>{
 						this.ToLower = true
-						this.imglist = [...this.imglist,...res]
+						if(this.type=='声音'){
+							this.downFileList(res)
+						}
+						if(this.type=='图片'){
+							this.imglist = [...this.imglist,...res]
+						}
 						if(res.length<1){
 							this.ToLower = false
 						}
@@ -123,7 +144,35 @@
 				uni.showLoading({ })
 				await this.$api.DeleteModelList({classification:this.zgxh+'', ywbh:this.ywbh,filenames:[{filename:this.imglist[index].wjmc,filetype:this.imglist[index].wjlb}] })
 				this.init()
-			}
+			},
+			downFileList(list){
+				let that = this
+				this.LoadNumber = list.length
+				list.forEach(item=>{
+					uni.downloadFile({
+						url: item.zjlj,
+						header: {
+							"X-Requested-With": "XMLHttpRequest",
+							Accept: "audio/mp3"
+						},
+
+						success(res) {
+							that.imglist.push({zjlj:res.tempFilePath})
+							that.LoadNumber = that.LoadNumber - 1
+							
+						},
+
+						fail(e) {
+							console.log("downloadFile failed", e);
+							uni.showToast({
+								title: "下载失败",
+								duration: 1000
+							});
+						}
+					})
+				
+				})
+			},
 		}
 	}
 </script>
@@ -222,5 +271,14 @@
 		padding-right: 22rpx;
 		margin-top: 20rpx;
 		padding-bottom: 130rpx;
+	}
+	.add-but{
+		font-size: 32rpx;
+		
+		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: #3b86fd;
 	}
 </style>

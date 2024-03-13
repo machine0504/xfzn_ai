@@ -181,6 +181,7 @@ export default {
 	box-sizing: border-box;
 	overflow: hidden;
 }
+
 .upload{
 	display: flex;
 	flex-direction: column;
@@ -223,7 +224,9 @@ export default {
 		}
 		
 	}
+   
 }
+
 .model-table-button{
 		height: 60rpx;
 		padding-right: 20rpx;

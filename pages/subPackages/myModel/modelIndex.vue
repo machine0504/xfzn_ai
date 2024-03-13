@@ -33,7 +33,7 @@
 			}
 		},
 		async onLoad(option) {
-			await this.$onLaunched()
+			await this.$onLaunched;
 			if(option.ywbh&&option.ywbh!=null){
 				this.ywbh= option.ywbh
 				this.ywxlxh=option.ywxlxh
