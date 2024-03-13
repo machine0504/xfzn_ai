@@ -33,7 +33,10 @@ export default{
 								})
 							})
 							
-						}
+						},
+						fail(e){
+							rej(e)
+						},
 					});
 				}catch(e){
 					rej(e)
