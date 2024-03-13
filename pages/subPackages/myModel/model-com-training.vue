@@ -150,6 +150,7 @@ export default {
 		async getTrainingList() {
 			await this.$com.showLoading();
 			await this.$api.queryTrainList({ ywbh: this.ywbh, ...this.pageData }, { noLoad: true }).then(async (res) => {
+				this.$emit('fileUploadType','success')
 					if (this.pageData.pageNum === 1) {
 						this.trainingList = [];
 						setTimeout(async () => {
@@ -158,6 +159,7 @@ export default {
 								if(this.timer){
 									clearTimeout(this.timer);
 								}
+								this.$emit('fileUploadType','fail')
 								await this.getTrainingListFirst();
 							}
 						}, 0);
@@ -183,9 +185,11 @@ export default {
 			this.timer = setTimeout(async()=>{
 				await this.$api.queryTrainList({ ywbh: this.ywbh, ...{pageNum: 1,pageSize: 1} }, { noLoad: true,noHandle:true }).then(async res=>{
 						if(res[0].sfqy===0||res[0].sfqy===1){
+							this.$emit('fileUploadType','fail')
 							await this.getTrainingListFirst();
 						}else{
 							if(this.timer){
+								this.$emit('fileUploadType','success')
 								clearTimeout(this.timer);
 							}
 						}

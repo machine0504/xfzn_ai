@@ -2,9 +2,9 @@
 	<view class="content">
 		<!-- search -->
 		<view class="fww-search uni-px-10 sticky" :style="{'--sticky-top':'0px'}">
-			<text class="city" @click="openMap" style="color: #fff;">{{ address }}<text style="font-size: 10px;">▼</text></text>
+			<!-- <text class="city" @click="openMap" style="color: #fff;">{{ address }}<text style="font-size: 10px;">▼</text></text> -->
 			<view class="view-search" @click="search">
-				<uni-search-bar class="fww-search-bar" bgColor="#fff" :radius="100" readonly placeholder="请输入感兴趣的模型"></uni-search-bar>
+				<uni-search-bar class="fww-search-bar" bgColor="#fff" :radius="100" readonly placeholder="请搜索感兴趣的模型"></uni-search-bar>
 			</view>
 			<view class="view-scan" @click="scan"><uni-icons type="scan" color="#fff" size="32"></uni-icons></view>
 		</view>
@@ -70,7 +70,7 @@
 				<!-- 标签 -->
 				<view class="tag-conetnt">
 					<view @click="selectTagFn(index,item)" class="tag-view" v-for="(item,index) in tagList" :key="index" :style="index==0?'':'margin-left: 16px;'">
-						<uni-tag :circle="true" :text="item.text" :custom-style="item.select?'background-color: #a1c4fd;border-color: #a1c4fd; color: #fff;':''" size="small" />
+						<uni-tag :circle="true" :text="item.text" :custom-style="item.select?'background-color: #1e80ff;border-color: #a1c4fd; color: #fff;':''" size="small" />
 					</view>
 				</view>
 				<view class="ai-model" v-if="aiData.length>1">
@@ -108,6 +108,9 @@
 								<view class='model-class-item-button' @click="goUse(item)">
 									<view class='create-button'>试一试</view>
 								</view>
+<!-- 								<view class='model-class-item-button' @click="goUse(item)" v-else>
+									<view class='create-button1'>购买应用</view>
+								</view> -->
 							</view>
 							<view class='model-class-border1'></view>
 							<view class='model-class-border2'></view>
@@ -240,10 +243,10 @@ export default {
 	},
 	async onShow() {
 		// #ifdef MP-WEIXIN
-			const selectedCity = citySelector.getCity(); // 选择城市后返回城市信息对象，若未选择返回null
-			if(selectedCity){
-				this.address=selectedCity.name
-			}
+			// const selectedCity = citySelector.getCity(); // 选择城市后返回城市信息对象，若未选择返回null
+			// if(selectedCity){
+			// 	this.address=selectedCity.name
+			// }
 			//登录
 			//微信小程序 自动登录
 			// await uni.login({
@@ -286,15 +289,15 @@ export default {
 		
 	},
 	onUnload() {
-		// #ifdef MP-WEIXIN
-			// 页面卸载时清空插件数据，防止再次进入页面，getCity返回的是上次的结果
-			citySelector.clearCity();
-		// #endif
+		// // #ifdef MP-WEIXIN
+		// 	// 页面卸载时清空插件数据，防止再次进入页面，getCity返回的是上次的结果
+		// 	citySelector.clearCity();
+		// // #endif
 	},
 	async created() {
-		// #ifdef MP-WEIXIN
-			await this.getAddress();
-		// #endif
+		// // #ifdef MP-WEIXIN
+		// 	await this.getAddress();
+		// // #endif
 	},
 	async mounted() {
 		//获取目标元素距离顶部的距离
@@ -453,26 +456,26 @@ export default {
 			console.log(e)
 		},
 		//获取定位
-		getAddress() {
-			address()
-			.then(res => {
-				this.address = res.result.ad_info.city.split('市')[0];
-				this.$store.commit('moduleLogin/setCity',this.address);
-			})
-			.catch(err => {
-				this.address = '北京';
-				this.$store.commit('moduleLogin/setCity',this.address);
-			});
-		},
-		//打开城市选择器
-		openMap(){
-			const key = 'MQ3BZ-V4T64-RO4UG-KLK6U-O75Y6-I2FRI'; // 使用在腾讯位置服务申请的key
-			const referer = '喜乐屋'; // 调用插件的app的名称
-			const hotCitys = ''; // 用户自定义的的热门城市
-			uni.navigateTo({
-			  url: `plugin://citySelector/index?key=${key}&referer=${referer}&hotCitys=${hotCitys}`,
-			})
-		},
+		// getAddress() {
+		// 	address()
+		// 	.then(res => {
+		// 		this.address = res.result.ad_info.city.split('市')[0];
+		// 		this.$store.commit('moduleLogin/setCity',this.address);
+		// 	})
+		// 	.catch(err => {
+		// 		this.address = '北京';
+		// 		this.$store.commit('moduleLogin/setCity',this.address);
+		// 	});
+		// },
+		// //打开城市选择器
+		// openMap(){
+		// 	const key = 'MQ3BZ-V4T64-RO4UG-KLK6U-O75Y6-I2FRI'; // 使用在腾讯位置服务申请的key
+		// 	const referer = '喜乐屋'; // 调用插件的app的名称
+		// 	const hotCitys = ''; // 用户自定义的的热门城市
+		// 	uni.navigateTo({
+		// 	  url: `plugin://citySelector/index?key=${key}&referer=${referer}&hotCitys=${hotCitys}`,
+		// 	})
+		// },
 		//goCalculatorFn
 		goCalculatorFn(){
 			uni.navigateTo({
@@ -519,7 +522,7 @@ export default {
 }
 .model-class {
 		.model-class-item {
-			height: 90rpx;
+			height: auto;
 			width: 100%;
 			display: flex;
 			margin-top: 30rpx;
@@ -534,7 +537,7 @@ export default {
 			}
 			.model-class-item-text {
 				width: 450rpx;
-				height: 90rpx;
+				// height: 90rpx;
 				box-sizing: border-box;
 				padding-top: 12rpx;
 				padding-bottom: 12rpx;
@@ -553,6 +556,9 @@ export default {
 				.text-describe {
 					color: #7a818d;
 					font-size: 28rpx;
+					overflow:hidden;
+					text-overflow:ellipsis;
+					white-space:nowrap;
 				}
 			}
 
@@ -569,6 +575,16 @@ export default {
 					background: #1e80ff;
 					color: #ffffff;
 					font-size: 28rpx;
+					text-align: center;
+					line-height: 58rpx;
+					border-radius: 40rpx;
+				}
+				.create-button1 {
+					height: 60rpx;
+					width: 138rpx;
+					background: #f0ad4e;
+					color: #ffffff;
+					font-size: 24rpx;
 					text-align: center;
 					line-height: 58rpx;
 					border-radius: 40rpx;

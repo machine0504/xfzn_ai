@@ -147,6 +147,13 @@
 					}
 				},
 				{
+					"path": "search/searchlist",
+					"style": {
+						"navigationBarTitleText": "搜索列表",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
 					"path": "sh/list",
 					"style": {
 						"navigationBarTitleText": "审核列表",
