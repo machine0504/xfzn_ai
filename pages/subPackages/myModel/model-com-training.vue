@@ -8,8 +8,8 @@
 							<view class="l">训练状态:</view>
 							<view class="r">
 								<text class="xlsb" v-if="item.sfqy === -1">训练失败</text>
-								<text class="ddxl" v-else-if="item.sfqy === 0">等待中...</text>
-								<text class="zzxl" v-else-if="item.sfqy === 1">进行中...</text>
+								<text class="ddxl animation-load" v-else-if="item.sfqy === 0">等待中</text>
+								<text class="zzxl animation-load" v-else-if="item.sfqy === 1">进行中</text>
 								<text class="xlwc" v-else-if="item.sfqy === 2">已完成</text>
 								<text class="xlwc" v-else-if="item.sfqy === 3">已发布</text>
 							</view>
@@ -21,7 +21,9 @@
 						<!-- 训练等待和进行中 -->
 						<template v-if="item.sfqy === 0 || item.sfqy === 1">
 							<view class="training-item">
-								<view class="l"></view>
+								<view class="l">
+									<template v-if="item.sfqy === 0&&item.rank">{{`当前排在第${item.rank}位`}}</template>
+								</view>
 								<view class="r" style="display: flex; justify-content: flex-end; align-items: center; margin-top: 10px">
 									<view class="training-item-btn" @click="refreshFn">刷新</view>
 								</view>

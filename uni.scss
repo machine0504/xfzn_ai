@@ -240,3 +240,27 @@ button[type=primary]{
 		}
 	}
 }
+.animation-load{
+	position: relative;
+	&::after{
+		content: '';
+		position: inherit;
+		letter-spacing: 1px;
+		padding-left: 2px;
+		animation: loadAnimation 3s linear infinite;
+	}
+}
+@keyframes loadAnimation{
+	0%{
+		content: '.';
+	}
+	33%{
+		content: '..';
+	}
+	66%{
+		content: '...';
+	}
+	100%{
+		content: '.';
+	}
+}
