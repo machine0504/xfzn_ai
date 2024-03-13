@@ -93,6 +93,7 @@ export default {
 		if(this.ywxlxh == '30010123'){
 			this.type = '视频'
 		}
+		
 	},
 	methods:{
 		addDataList(){
@@ -135,9 +136,6 @@ export default {
 			uni.navigateTo({
 			  url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}&ywxlxh=${this.ywxlxh}`,
 			})
-		},
-		test(){
-			newUploadList.changeFile('sound',`type=sound`,{url:'/pages/subPackages/myModel/modelIndex', ywxlxh:this.ywxlxh})
 		},
 		async changeImg(item){
 			if(this.ywxlxh == '30010122'){

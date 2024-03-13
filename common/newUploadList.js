@@ -48,16 +48,7 @@ export default{
 				}
 			}
 			if(filetype=='sound'){
-				console.log(urlstr)
-				if(urlstr == 'type=sound'){
-					let str = JSON.stringify(tourl)
-					console.log(str)
-					uni.navigateTo({url:'/pages/subPackages/myModel/soundView?&tourl='+str})
-				}else{
-					uni.navigateTo({url:'/pages/subPackages/myModel/soundView?'+urlstr})
-				}
-			
-				
+				uni.navigateTo({url:'/pages/subPackages/myModel/soundView?'+urlstr})
 			}
 		})
 	},
