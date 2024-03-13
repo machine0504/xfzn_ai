@@ -27,7 +27,7 @@
 						已上传:{{item.datalist}}
 					</view>
 					<view class='model-button-query' @click='queryImgList(item)'>查看</view>
-					<!-- <view class='model-button-delete'>删除</view> -->
+					<view class='model-button-delete' @click='deletList(item)'>删除</view>
 				</view>
 			</view>
 		</view>
@@ -135,6 +135,9 @@ export default {
 			uni.navigateTo({
 			  url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}&ywxlxh=${this.ywxlxh}`,
 			})
+		},
+		test(){
+			newUploadList.changeFile('sound',`type=sound`,{url:'/pages/subPackages/myModel/modelIndex', ywxlxh:this.ywxlxh})
 		},
 		async changeImg(item){
 			if(this.ywxlxh == '30010122'){
@@ -269,13 +272,16 @@ export default {
 			float: right;
 		}
 		.model-button-delete{
-			width: 60rpx;
-			text-align: center;
-			height: 100%;
-			line-height: 100%;
+		width: 60rpx;
+		text-align: center;
+		height: 70rpx;
+		line-height: 70rpx;
+		
+		font-size: 28rpx;
+		float: right;
 			color: #f56c6c;
-			font-size: 24rpx;
-			float: right;
+			margin-right: 10rpx;
+		
 		}
 }
 .add-but{

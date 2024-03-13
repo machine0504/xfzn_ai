@@ -55,7 +55,7 @@
 				if(this.ywxlxh == '30010123'){
 					this.type  = '视频分类'
 				}
-				
+			
 				this.queryData()
 			}
 		},
