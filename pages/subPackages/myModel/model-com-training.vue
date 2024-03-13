@@ -264,7 +264,7 @@ export default {
 		//发布
 		async deploymentFn(item) {
 			await this.$com.showModal(`确定发布此应用？模型ID:${item.zgnr}`,['取消','发布']).then(async(btnIndex)=>{
-				if(btnIndex===1){
+				if(btnIndex.btnIndex===1){
 					await this.$com.showLoading();
 					await this.$api.deployment({ ywbh: item.ywbh, modelId: item.zgnr, xlzt: 3 }, { noLoad: false }).then(async (res) => {
 							await this.$com.showModal('恭喜您,发布成功!').then(async()=>{

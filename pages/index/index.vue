@@ -193,7 +193,7 @@
 				</view>
 				<view class="popup-content-btns">
 					<button class="fww-btn-error model-input-btn" style="flex: 1" type="error" @click="closePopupFn">关闭</button>
-					<button class="fww-btn-primary model-input-btn" style="flex: 2" type="primary" @click="predictionFn(predictionData)">再次测试</button>
+					<button class="fww-btn-primary model-input-btn" style="flex: 2" type="primary" @click="goUse(predictionData)">再次测试</button>
 				</view>
 			</view>
 		</uni-popup>
@@ -378,7 +378,9 @@ export default {
 							await this.$api.prediction({ ywbh: item.ywbh, modelId: item.modelid, filePath: r }, { noLoad: false }).then(async (res) => {
 									this.predictionData = res;
 									this.predictionData.zgnr = item.modelid;
-									this.predictionData.modelId = item.modelid;
+									this.predictionData.modelid = item.modelid;
+									this.predictionData.ywbh = item.ywbh;
+									this.predictionData.hdbh = item.hdbh;
 									await this.$com.hideLoading();
 									this.$refs.popup.open('center');
 								}).catch(async (err) => {
