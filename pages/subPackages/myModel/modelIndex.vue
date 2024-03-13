@@ -32,7 +32,8 @@
 				type:'图片分类'
 			}
 		},
-		onLoad(option) {
+		async onLoad(option) {
+			await this.$onLaunched()
 			if(option.ywbh&&option.ywbh!=null){
 				this.ywbh= option.ywbh
 				this.ywxlxh=option.ywxlxh

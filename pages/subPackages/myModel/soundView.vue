@@ -73,22 +73,25 @@
 				
 			},
 			uploadtype(BASELIST){
-				
+				this.$com.showLoading()
 				this.$api.uploadFile4ModelList({classification:this.zgxh+'', ywbh:this.ywbh,files:BASELIST},{noLoad:false}).then(res=>{
 					if(this.type == 'index'){
 						 uni.redirectTo({
 						   url: `/pages/subPackages/myModel/modelIndex?ywxlxh=${this.ywxlxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}`,
 						 })
+						 this.$com.hideLoading()
 					}
 					if(this.type == 'upload'){
 						uni.redirectTo({
 						  url: `/pages/subPackages/myModel/createModel?ywbh=${this.ywbh}&ywxlxh=${this.ywxlxh}`,
 						})
+						this.$com.hideLoading()
 					}
 					if(this.type == 'file'){
 						 uni.redirectTo({
 						   url: `/pages/subPackages/myModel/modelFileUpload?zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}`,
 						 })
+						 this.$com.hideLoading()
 					}
 					 
 				})

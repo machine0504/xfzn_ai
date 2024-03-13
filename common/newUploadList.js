@@ -8,10 +8,15 @@ export default{
 						sourceType: ['album', 'camera'],//从相册、相机
 						count:9,
 						success: (chooseImageRes) => {
-							chooseImageRes.tempFilePaths.forEach(file=>{
-							let extensionMatch = file.match(/(\.[^.]+)$/); 
+							let fileUrlList =  chooseImageRes.tempFiles.filter(item=>{
+								return item.size<1024*1024*10
+							})
+							
+							
+							fileUrlList.forEach(file=>{
+							let extensionMatch = file.path.match(/(\.[^.]+)$/); 
 							   filList.push({
-								   filecontent:file,
+								   filecontent:file.path,
 								   filetype: extensionMatch ? extensionMatch[0].slice(1) : ''
 							   })
 							})

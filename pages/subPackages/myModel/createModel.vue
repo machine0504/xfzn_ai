@@ -2,6 +2,8 @@
 	<view class="model-page">
 		<view class='upload'>
 			
+			<view v-if='querylist.length<2' class='split_box'></view>
+			<view  v-if='querylist.length<2' class='model-list-title'>待创建的数据分类</view>
 			<view v-if='querylist.length<2' class='upload-item'>
 				<view class='upload-item-title'>请上传分类{{type}}</view>
 				<view @click='create' class='upload-item-button'>
@@ -53,6 +55,8 @@
 					<!-- <view class='model-button-delete'>删除</view> -->
 				</view>
 			</view>
+			<view class='split_box' v-if='querylist.length>0&&querylist.length<2'></view>
+			<view class='model-list-title' v-if='querylist.length>0'>已创建的数据分类</view>
 			
 			<view v-for='item in querylist' :key="item.zgxh" class='upload-item'>
 				<view class='upload-item-title'>分类名称:{{item.zgmc}}</view>
@@ -168,22 +172,29 @@
 				if(val==''||val==null||val==undefined){
 					return false
 				}
-				
-				let name = val
+				let nameStr = val.trim()
+				let namelist = []
+				this.querylist.forEach(item=>{
+					namelist.push(item.zgmc)
+				})
+				if(namelist.indexOf(nameStr)!=-1){
+					this.$com.showModal('分类名称不能相同!')
+					return false
+				}
 				if(this.ywbh==null){
 					this.$http.post('/iinew/business/getYwbh',{llywmc:'AI创新新建',ywxlxh:this.ywxlxh}).then(res=>{
 						this.ywbh = res.ywbh
 						this.$http.post('/model/application/createAppName',{ywbh: this.ywbh,zgmc:this.ywbh+this.type+'应用',zgnr:'暂无'}).then(name=>{
-							this.$http.post('/model/category/add',{ywbh:this.ywbh,zgmc:val}).then(async res=>{
+							this.$http.post('/model/category/add',{ywbh:this.ywbh,zgmc:nameStr}).then(async res=>{
 								this.dataname = ''
 								this.uploadFile(res.zgxh,name)
 							})
 						})
 					})
 				}else{
-					this.$http.post('/model/category/add',{ywbh:this.ywbh,zgmc:val}).then(async res=>{
+					this.$http.post('/model/category/add',{ywbh:this.ywbh,zgmc:nameStr}).then(async res=>{
 						this.dataname = ''
-						this.uploadFile(res.zgxh,name)
+						this.uploadFile(res.zgxh,nameStr)
 					})
 				}
 				
@@ -195,10 +206,17 @@
 					return false
 				}
 				if(this.ywxlxh == '30010121'){
-					let Base64List  =  await newUploadList.changeFile('img',27)
-					uni.showLoading({ })
-					await this.$api.uploadFile4ModelList({classification:zgxh+'', ywbh:this.ywbh+'',files:Base64List})
-					this.queryData()
+					await newUploadList.changeFile('img',27).then(async res=>{
+						let Base64List = res
+						await this.$api.uploadFile4ModelList({classification:zgxh+'', ywbh:this.ywbh+'',files:Base64List})
+						this.queryData()
+						this.$com.hideLoading()
+					}).catch(e=>{
+						this.$com.hideLoading()
+					})
+				
+					
+					
 				}
 			},
 			start(){
@@ -249,7 +267,7 @@
 	.upload-item{
 		width: 700rpx;
 		height: 330rpx;
-		box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 0px 1px 3px 0px;
+		 box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
 		background: #ffffff;
 		margin-bottom: 20rpx;
 		.upload-item-title{
@@ -349,4 +367,22 @@
 .importFont{
 	color: #880E4F;
 }
+.model-list-title {
+		font-size: 32rpx;
+		color: #1d212d;
+		text-align: left;
+		margin-bottom: 20rpx;
+		padding-left: 38rpx;
+		padding-right: 38rpx;
+		
+		font-weight: 500;
+        box-sizing: border-box;
+        width: 100%;
+	}
+	.split_box {
+		height: 18rpx;
+		background: #f2f3f5;
+		 width: 100%;
+		 margin-bottom: 20rpx;
+	}
 </style>

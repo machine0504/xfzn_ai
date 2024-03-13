@@ -96,15 +96,23 @@ export default {
 			
 		},
 		close(){
-			
 			this.$refs['dialogInput'].close()
 		},
 		dialogInputConfirm(val) {
 			if(val==''||val==null||val==undefined){
 				return false
 			}
+			let nameStr = val.trim()
+			let namelist = []
+			this.datalist.forEach(item=>{
+				namelist.push(item.zgmc)
+			})
+			if(namelist.indexOf(nameStr)!=-1){
+				this.$com.showModal('分类名称不能相同!')
+				return false
+			}
 			// 关闭窗口后，恢复默认内容
-			this.$http.post('/model/category/add',{ywbh:this.ywbh,zgmc:val}).then(wj=>{
+			this.$http.post('/model/category/add',{ywbh:this.ywbh,zgmc:nameStr}).then(wj=>{
 				this.$refs['dialogInput'].close()
 				this.$emit('queryData')
 				
@@ -128,11 +136,17 @@ export default {
 				newUploadList.changeFile('sound',`zgxh=${item.zgxh}&ywbh=${this.ywbh}&zgmc=${item.zgmc}&ywxlxh=${this.ywxlxh}&type=index`)
 				return false
 			}
-			uni.showLoading({ })
-			let Base64List = await newUploadList.changeFile('img',27)
-			uni.showLoading({ })
-			await this.$api.uploadFile4ModelList({classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
-			this.$emit('queryData')
+			this.$com.showLoading()
+			newUploadList.changeFile('img',27).then(async res=>{
+				let Base64List = res
+				await this.$api.uploadFile4ModelList({classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
+				this.$emit('queryData')
+				this.$com.hideLoading()
+			}).catch(e=>{
+				this.$com.hideLoading()
+			})
+			
+			
 			
 		},
 		start(){
