@@ -96,26 +96,7 @@
 				</view>
 			</template>
 		</scroll-view>
-		<uni-popup ref="popup" background-color="transparent" :is-mask-click="false">
-			<view class="popup-content-container">
-				<view class="popup-content-title">
-					<view style="flex: 1; white-space: nowrap; display: flex; justify-content: center; align-items: center; letter-spacing: 0px">{{ predictionData.modelId }}</view>
-				</view>
-				<view class="popup-content-content">
-					<view class="popup-content-image">
-						<image class="img" :src="predictionData.inputData" @click="previewImage(predictionData.inputData)"></image>
-					</view>
-					<view class="popup-content-result">
-						<view class="popup-content-result-t">测试结果</view>
-						<view class="popup-content-result-b">{{ predictionData.max_label }}</view>
-					</view>
-				</view>
-				<view class="popup-content-btns">
-					<button class="fww-btn-error model-input-btn" style="flex: 1" type="error" @click="closePopupFn">关闭</button>
-					<button class="fww-btn-primary model-input-btn" style="flex: 2" type="primary" @click="predictionFn(predictionData)">再次测试</button>
-				</view>
-			</view>
-		</uni-popup>
+		<prediction-model-poup ref="predictionModelPoupRef"></prediction-model-poup>
 	</view>
 </template>
 
@@ -130,11 +111,6 @@ export default {
 				pageNum: 1,
 				pageSize: 10,
 				pageTotal: 0
-			},
-			predictionData: {
-				inputData: '',
-				max_label: '',
-				modelId: ''
 			},
 			timer:null,
 		};
@@ -219,49 +195,13 @@ export default {
 					});
 			},10000)
 		},
-		//预测
-		async predictionFn(item) {
-			await this.$com.showLoading();
-			let imgBase64 = await newUploadList.changeFile('img').then(async (imgBase64) => {
-					let postData = {
-						_token: this.$store.getters['moduleLogin/getToken'],
-						ywbh: this.ywbh,
-						ywdyxh: this.ywxlxh,
-						existModelId: item.zgnr,
-						file_base64: imgBase64[0].filecontent,
-						file_extension: imgBase64[0].filetype
-					};
-					await this.$com.showLoading();
-					await this.$api.uploadFile4exeModelV2(postData, { noLoad: false }).then(async (r) => {
-							await this.$api.prediction({ ywbh: this.ywbh, modelId: item.zgnr, filePath: r }, { noLoad: false }).then(async (res) => {
-									this.predictionData = res;
-									this.predictionData.zgnr = item.zgnr;
-									this.predictionData.modelId = item.zgnr;
-									await this.$com.hideLoading();
-									this.$refs.popup.open('center');
-								}).catch(async (err) => {
-									await this.$com.hideLoading();
-								});
-						}).catch(async (err) => {
-							await this.$com.hideLoading();
-						});
-				}).catch(async (err) => {
-					console.log('获取数据错误:', err);
-					await this.$com.hideLoading();
-				});
-		},
-		//关闭弹框
-		closePopupFn() {
-			this.$refs.popup.close();
-		},
-		//预览图片
-		previewImage(imgsrc) {
-			if (!imgsrc) {
-				return false;
-			}
-			uni.previewImage({
-				urls: [imgsrc]
-			});
+		//点击测试
+		predictionFn(item){
+			this.$refs.predictionModelPoupRef.predictionFn({
+				ywbh:item.ywbh,
+				ywxlxh:item.hdbh,
+				modelId:item.modelid
+			})
 		},
 		//发布
 		async deploymentFn(item) {

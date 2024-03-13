@@ -8,7 +8,7 @@ export default {
 	 * @param {Object} config 配置object
 	 * @return {object} btnIndex 返回点击的按钮下标
 	 */
-	showModal:(content="",btnConfig=['知道了'],config={})=>{
+	showModal:(content="",btnConfig=['我知道啦'],config={})=>{
 		return new Promise((resolve,reject)=>{
 			//配置
 			let btnObj = {

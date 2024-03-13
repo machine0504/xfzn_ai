@@ -177,31 +177,11 @@
 				</view> -->
 		</view>
 		<u-returnTop ref="returnTop" :scrollTop="return_top" class="return-top"></u-returnTop>
-		<uni-popup ref="popup" background-color="transparent" :is-mask-click="false">
-			<view class="popup-content-container">
-				<view class="popup-content-title">
-					<view style="flex: 1; white-space: nowrap; display: flex; justify-content: center; align-items: center; letter-spacing: 0px">{{ predictionData.modelId }}</view>
-				</view>
-				<view class="popup-content-content">
-					<view class="popup-content-image">
-						<image class="img" :src="predictionData.inputData" @click="previewImage(predictionData.inputData)"></image>
-					</view>
-					<view class="popup-content-result">
-						<view class="popup-content-result-t">测试结果</view>
-						<view class="popup-content-result-b">{{ predictionData.max_label }}</view>
-					</view>
-				</view>
-				<view class="popup-content-btns">
-					<button class="fww-btn-error model-input-btn" style="flex: 1" type="error" @click="closePopupFn">关闭</button>
-					<button class="fww-btn-primary model-input-btn" style="flex: 2" type="primary" @click="goUse(predictionData)">再次测试</button>
-				</view>
-			</view>
-		</uni-popup>
+		<prediction-model-poup ref="predictionModelPoupRef"></prediction-model-poup>
 	</view>
 </template>
 <script>
 import { address } from '../../common/getlocation.js';
-import newUploadList from '../../common/newUploadList.js';
 const citySelector = requirePlugin('citySelector');
 export default {
 	data() {
@@ -223,11 +203,6 @@ export default {
 			pageNum:1,
 			ywxlxh:'',
 			status:'more',
-			predictionData: {
-				inputData: '',
-				max_label: '',
-				modelId: ''
-			}
 		};
 	},
 	async onLoad(opt) {
@@ -364,35 +339,15 @@ export default {
 			});
 		},
 		async goUse(item){
-			await this.$com.showLoading();
-			let imgBase64 = await newUploadList.changeFile('img').then(async (imgBase64) => {
-					let postData = {
-						_token: this.$store.getters['moduleLogin/getToken'],
-						ywbh: item.ywbh,
-						ywdyxh: item.hdbh,
-						existModelId: item.modelid,
-						file_base64: imgBase64[0].filecontent,
-						file_extension: imgBase64[0].filetype
-					};
-					await this.$api.uploadFile4exeModelV2(postData, { noLoad: false }).then(async (r) => {
-							await this.$api.prediction({ ywbh: item.ywbh, modelId: item.modelid, filePath: r }, { noLoad: false }).then(async (res) => {
-									this.predictionData = res;
-									this.predictionData.zgnr = item.modelid;
-									this.predictionData.modelid = item.modelid;
-									this.predictionData.ywbh = item.ywbh;
-									this.predictionData.hdbh = item.hdbh;
-									await this.$com.hideLoading();
-									this.$refs.popup.open('center');
-								}).catch(async (err) => {
-									await this.$com.hideLoading();
-								});
-						}).catch(async (err) => {
-							await this.$com.hideLoading();
-						});
-				}).catch(async (err) => {
-					console.log('获取数据错误:', err);
-					await this.$com.hideLoading();
-				});
+			try{
+				this.$refs.predictionModelPoupRef.predictionFn({
+					ywbh:item.ywbh,
+					ywxlxh:item.hdbh,
+					modelId:item.modelid
+				})
+			}catch(e){
+				//TODO handle the exception
+			}	
 		},
 		async selectTagFn(index,item){
 			this.ywxlxh=item.ywxlxh
@@ -874,102 +829,5 @@ export default {
 		border-top: 1px solid #ddd;
 		padding: 10px 0 0;
 	}
-}
-.popup-content-container {
-	width: 92vw;
-	height: 72vh;
-	min-width: 300px;
-	max-width: 600px;
-	margin-top: -5vh;
-	overflow: hidden;
-	box-sizing: border-box;
-	background-color: #fff;
-	border-radius: 4px;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-start;
-	align-items: flex-start;
-	.popup-content-title {
-		width: 100%;
-		box-sizing: border-box;
-		line-height: 40px;
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-	}
-	.popup-content-content {
-		width: 100%;
-		height: 100%;
-		overflow: hidden;
-		overflow-y: scroll;
-		box-sizing: border-box;
-		padding: 8px;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		.popup-content-image {
-			flex: 1;
-			position: relative;
-			width: 100%;
-			box-sizing: border-box;
-			.img {
-				width: 100%;
-				height: 100%;
-				&::after {
-					content: '点击查看原图';
-					position: absolute;
-					right: 0;
-					bottom: 0;
-					background: rgba(0, 0, 0, 0.5);
-					color: #fff;
-					padding: 2px 5px;
-					font-size: 12px;
-					border-radius: 2px;
-				}
-			}
-		}
-		.popup-content-result {
-			margin-top: 20px;
-			min-height: 80px;
-			display: flex;
-			flex-direction: column;
-			justify-content: flex-start;
-			align-items: center;
-			.popup-content-result-t {
-				display: flex;
-				justify-content: center;
-				align-content: center;
-				line-height: 40px;
-				font-size: 18px;
-				color: #4cd964;
-				margin-bottom: 10px;
-			}
-			.popup-content-result-b {
-				display: flex;
-				justify-content: center;
-				align-content: center;
-				line-height: 20px;
-			}
-		}
-	}
-	.popup-content-btns {
-		width: 100%;
-		box-sizing: border-box;
-		min-height: 50px;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-	}
-}
-.model-input-btn {
-	height: 40px;
-	font-size: 16px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	letter-spacing: 2px;
-	width: 100%;
-	margin: 0 5px;
 }
 </style>
