@@ -1,12 +1,16 @@
 export default{
-	changeFile : (filetype,urlstr,tourl)=>{
+	changeFile : (filetype,urlstr,countNumber)=>{
+		let maxConut = 1
+		if(countNumber&&countNumber>0){
+			maxConut = countNumber
+		}
 		return new Promise((res,rej)=>{
 			if(filetype=='img'){
 				let filList = []
 				try{
 					uni.chooseImage({
 						sourceType: ['album', 'camera'],//从相册、相机
-						count:9,
+						count:maxConut,
 						success: (chooseImageRes) => {
 							let fileUrlList =  chooseImageRes.tempFiles.filter(item=>{
 								return item.size<1024*1024*10

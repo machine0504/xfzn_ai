@@ -12,9 +12,14 @@
 						<image src="../../../static/upload.svg" mode="scaleToFill" style="width: 60rpx;height: 60rpx;">
 						</image>
 					</view>
-					<view class='upload-item-text'>点击上传分类{{type}}|
+					<view class='upload-item-text'>点击上传分类
+					  <text v-if="ywxlxh == '30010121'">图片|</text>
+					  <text v-if="ywxlxh == '30010122'">音频|</text>
+					  <text v-if="ywxlxh == '30010123'">视频|</text>
+					  <text v-if="ywxlxh == '30010120'">文档|</text>
+					  
 						<text v-if="ywxlxh == '30010121'">支持图片格式:JPG,PNG</text>
-						<text v-if="ywxlxh == '30010122'">支持音频格式:MP3,FLAG</text>
+						<text v-if="ywxlxh == '30010122'">单个音频时长不要超过5秒</text>
 						<text v-if="ywxlxh == '30010123'">支持视频格式:MP4,AVI</text>
 						<text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>
 					</view>
@@ -80,21 +85,7 @@ export default {
 			default:()=>{return 'success'}
 		},
 	},
-	onShow() {
-		if(this.ywxlxh == '30010121'){
-			this.type = '图片'
-		}
-		if(this.ywxlxh == '30010120'){
-			this.type = '文本'
-		}
-		if(this.ywxlxh == '30010122'){
-			this.type = '声音'
-		}
-		if(this.ywxlxh == '30010123'){
-			this.type = '视频'
-		}
-		
-	},
+
 	methods:{
 		addDataList(){
 			this.$refs['inputClose'].val = ''
@@ -143,7 +134,7 @@ export default {
 				return false
 			}
 			this.$com.showLoading()
-			newUploadList.changeFile('img',27).then(async res=>{
+			newUploadList.changeFile('img','',27).then(async res=>{
 				let Base64List = res
 				await this.$api.uploadFile4ModelList({classification:item.zgxh+'', ywbh:this.ywbh,files:Base64List})
 				this.$emit('queryData')
