@@ -21,7 +21,7 @@
 			</view>
 			<view class="popup-content-btns">
 				<button class="fww-btn-error model-input-btn" style="flex: 1" type="error" @click="closePopupFn">关闭</button>
-				<button class="fww-btn-primary model-input-btn" style="flex: 2" type="primary" @click="predictionFn(predictionObj)">再试一次</button>
+				<button v-if="!isSy" class="fww-btn-primary model-input-btn" style="flex: 2" type="primary" @click="predictionFn(predictionObj)">再试一次</button>
 			</view>
 		</view>
 	</uni-popup>
@@ -35,6 +35,7 @@
 		components: {freeAudio},
 		data(){
 			return{
+				isSy:false,
 				predictionObj:{
 					ywbh:'',
 					ywxlxh:'',
@@ -54,6 +55,9 @@
 					console.error('predictionFn,执行缺少参数!')
 					this.$com.showToast('缺少参数!')
 					return false;
+				}
+				if(predictionData.isSy===true){
+					this.isSy = true;
 				}
 				await this.$com.showLoading();
 				this.predictionObj = predictionData;
@@ -213,7 +217,8 @@
 		justify-content: center;
 		align-items: center;
 		letter-spacing: 2px;
-		width: 100%;
+		width: 80%;
+		max-width: 80%;
 		margin: 0 5px;
 	}
 </style>
