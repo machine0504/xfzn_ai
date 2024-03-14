@@ -60,7 +60,7 @@
 			}
 		},
 		onShow(){
-			if(this.ywbh&&this.ywbh!=null){
+			if(this.ywbh&&this.ywbh!=null&&this.indexType=='acquisition'){
 				this.queryData()
 			}
 		},
