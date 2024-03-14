@@ -67,7 +67,7 @@
 						});
 				}else if(this.predictionObj.ywxlxh==='30010122'){
 					newUploadList.changeFile('sound',`type=sound`);
-					uni.$on('soundData',async imgBase64=>{
+					uni.$once('soundData',async imgBase64=>{
 						if(imgBase64){
 							await this.uploadAndpredictionFn(imgBase64)
 						}else{
