@@ -13,7 +13,7 @@
 					</view>
 					<view class='upload-item-text'>点击上传分类{{type}}|
 						<text v-if="ywxlxh == '30010121'">支持图片格式:JPG,PNG</text>
-						<text v-if="ywxlxh == '30010122'">支持音频格式:MP3,FLAG</text>
+						<text v-if="ywxlxh == '30010122'">单个音频时长不要超过5秒</text>
 						<text v-if="ywxlxh == '30010123'">支持视频格式:MP4,AVI</text>
 						<text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>
 					</view>
@@ -40,7 +40,7 @@
 					</view>
 					<view class='upload-item-text'>点击上传分类{{type}}|
 						<text v-if="ywxlxh == '30010121'">支持图片格式:JPG,PNG</text>
-						<text v-if="ywxlxh == '30010122'">支持音频格式:MP3,FLAG</text>
+						<text v-if="ywxlxh == '30010122'">单个音频时长不要超过5秒</text>
 						<text v-if="ywxlxh == '30010123'">支持视频格式:MP4,AVI</text>
 						<text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>
 					</view>
@@ -67,7 +67,7 @@
 					</view>
 					<view class='upload-item-text'>点击上传分类{{type}}|
 						<text v-if="ywxlxh == '30010121'">支持图片格式:JPG,PNG</text>
-						<text v-if="ywxlxh == '30010122'">支持音频格式:MP3,FLAG</text>
+						<text v-if="ywxlxh == '30010122'">单个音频时长不要超过5秒</text>
 						<text v-if="ywxlxh == '30010123'">支持视频格式:MP4,AVI</text>
 						<text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>
 					</view>
@@ -206,7 +206,7 @@
 					return false
 				}
 				if(this.ywxlxh == '30010121'){
-					await newUploadList.changeFile('img',27).then(async res=>{
+					await newUploadList.changeFile('img','',9).then(async res=>{
 						let Base64List = res
 						await this.$api.uploadFile4ModelList({classification:zgxh+'', ywbh:this.ywbh+'',files:Base64List})
 						this.queryData()

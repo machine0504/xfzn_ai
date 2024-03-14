@@ -2,7 +2,7 @@
 	<uni-popup ref="popup" background-color="transparent" :is-mask-click="false">
 		<view class="popup-content-container">
 			<view class="popup-content-title">
-				<view style="flex: 1; white-space: nowrap; display: flex; justify-content: center; align-items: center; letter-spacing: 0px">{{ poupData.modelId }}</view>
+				<view style="flex: 1; white-space: nowrap; display: flex; justify-content: center; align-items: center; letter-spacing: 0px">{{ poupData.modelid }}</view>
 			</view>
 			<view class="popup-content-content">
 				<view class="popup-content-data">
@@ -38,19 +38,19 @@
 				predictionObj:{
 					ywbh:'',
 					ywxlxh:'',
-					modelId:'',
+					modelid:'',
 				},
 				poupData: {
 					inputData: '',
 					max_label: '',
-					modelId: ''
+					modelid: ''
 				},
 			}
 		},
 		methods:{
 			//预测
 			async predictionFn(predictionData) {
-				if(!predictionData.ywbh||!predictionData.ywxlxh||!predictionData.modelId){
+				if(!predictionData.ywbh||!predictionData.ywxlxh||!predictionData.modelid){
 					console.error('predictionFn,执行缺少参数!')
 					this.$com.showToast('缺少参数!')
 					return false;
@@ -83,15 +83,15 @@
 					_token: this.$store.getters['moduleLogin/getToken'],
 					ywbh: this.predictionObj.ywbh,
 					ywdyxh: this.predictionObj.ywxlxh,
-					existModelId: this.predictionObj.modelId,
+					existmodelid: this.predictionObj.modelid,
 					file_base64: imgBase64[0].filecontent,
 					file_extension: imgBase64[0].filetype
 				};
 				await this.$com.showLoading();
 				await this.$api.uploadFile4exeModelV2(postData, { noLoad: false }).then(async (r) => {
-						await this.$api.prediction({ ywbh: this.predictionObj.ywbh, modelId: this.predictionObj.modelId, filePath: r }, { noLoad: false }).then(async (res) => {
+						await this.$api.prediction({ ywbh: this.predictionObj.ywbh, modelid: this.predictionObj.modelid, filePath: r }, { noLoad: false }).then(async (res) => {
 								this.poupData = res;
-								this.poupData.modelId = this.predictionObj.modelId;
+								this.poupData.modelid = this.predictionObj.modelid;
 								await this.$com.hideLoading();
 								this.$refs.popup.open('center');
 							}).catch(async (err) => {

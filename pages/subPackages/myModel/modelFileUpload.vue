@@ -124,11 +124,11 @@
 			},
 			async addData(){
 				if(this.ywxlxh == '30010122'){
-					await newUploadList.changeFile('sound',`zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}&type=file`)
+					await newUploadList.changeFile('sound',`zgxh=${this.zgxh}&ywbh=${this.ywbh}&zgmc=${this.zgmc}&ywxlxh=${this.ywxlxh}&type=file`,9)
 					return false
 				}
 				if(this.ywxlxh == '30010121'){
-					await newUploadList.changeFile('img',27).then(async res=>{
+					await newUploadList.changeFile('img','',9).then(async res=>{
 						let Base64List = res
 						await this.$api.uploadFile4ModelList({classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
 						this.init()
