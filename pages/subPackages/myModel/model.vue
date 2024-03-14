@@ -146,6 +146,7 @@
 		methods: {
 
 			changeName(item) {
+				this.modelName = item.zgmc
 				this.ywbh = item.ywbh
 				this.$refs['dialogInput'].open()
 			},

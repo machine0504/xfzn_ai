@@ -117,11 +117,22 @@ export default {
 		},
 		
 		deletList(item){
-			this.$http.post('/model/category/del',{zgxh:item.zgxh}).then(wj=>{
-				this.$emit('queryData')
+			uni.showModal({
+				title: `确认删除${item.zgmc}`,
+				content: `是否删除该分类,以及该分类下的所有数据!`,
+				confirmText: '确定',
+				success: (res) => {
+					if(res.confirm){
+						this.$http.post('/model/category/del',{zgxh:item.zgxh}).then(wj=>{
+							this.$emit('queryData')
+							
+						})
+						this.$emit('queryData')
+					}
 				
-			})
-			this.$emit('queryData')
+				}
+			});
+			
 		},
 		queryImgList(item){
 			uni.navigateTo({
