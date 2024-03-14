@@ -8,7 +8,7 @@
 				<view class="view-app-r">
 					<view class="view-app-r-t">
 						<view class="">2024031300058声音应用</view>
-						<view class="xg"><uni-icons type="compose" color="#4baffe" size="16"></uni-icons>修改</view>
+						<view class="xg"><uni-icons type="compose" color="#4baffe" size="14"></uni-icons>修改</view>
 					</view>
 					<view class="view-app-r-b">
 						应用描述 
@@ -55,7 +55,7 @@ export default {
 	justify-content: center;
 	align-items: center;
 	color: #4baffe;
-	font-size: 12px;
+	font-size: 14px;
 }
 .detail-view{
 	.view-app{
@@ -63,12 +63,19 @@ export default {
 		justify-content: flex-start;
 		align-items: flex-start;
 		.view-app-l{
+			min-width: 70px;
 			.img{
 				width: 70px;
 				height: 70px;
 				border-radius: 4px;
 				overflow: hidden;
 			}
+		}
+		.view-app-r{
+			flex: 1;
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-start;
 		}
 	}
 }
