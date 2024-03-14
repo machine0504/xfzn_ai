@@ -10,10 +10,10 @@
 						<text class="zd">名称</text>：{{appData.zgmc}}
 					</view>
 					<view class="view-app-r-t">
-						<text class="zd">所属者</text>：李祥
+						<text class="zd">所属者</text>：{{appData.grqch}}
 					</view>
 					<view class="view-app-r-t">
-						<text class="zd">类型</text>：图片分类
+						<text class="zd">类型</text>：{{appData.sjywmc}}
 					</view>
 				</view>
 			</view>
@@ -49,8 +49,8 @@
 						<view class="l">
 							<text class="zd">最新训练结果</text>：
 						</view>
-						<view class="r">
-							{{appData.mxzb}}
+						<view class="r" v-if="appData.shm">
+							{{appData.shm}}
 						</view>
 					</view>
 				</view>
@@ -72,7 +72,7 @@
 					</view>
 					<view class="view-setting-item">
 						<view class="l">
-							<text class="zd">使用单价</text>：
+							<text class="zd">使用价格</text>：
 						</view>
 						<view class="r">
 							199.99元/永久
@@ -82,7 +82,13 @@
 			</view>
 		</view>
 		<view class="btn-view">
-			<button class="fww-btn-primary detail-view-btn" type="primary">确认发布</button>
+			<template v-if="canEdit">
+				<button class="fww-btn-primary detail-view-btn" type="primary" @click="cs">确认发布</button>
+			</template>
+			<template v-else>
+				<button class="fww-btn-warning detail-view-btn" type="warning" @click="cs">试用<text style="font-size: 12px;">(剩余5次)</text></button>
+				<button class="fww-btn-primary detail-view-btn" type="primary" @click="cs">购买应用</button>
+			</template>
 		</view>
 	</view>
 </template>
@@ -91,17 +97,11 @@
 export default {
 	data() {
 		return {
+			grInfo:this.$store.getters['moduleGrInfo/getGrInfo'],
 			ywbh:'',
 			modelid:'',
-			appData:{
-				zgmc:'李祥-盖被子图片识别',
-				zgnr:'暂无李祥--盖被子图片识别',
-				modelid:'2024031100002_model1710403408',
-				modelwcsj:'2024-03-14 16:17:31',
-				mxzb:'数据总量:391,准确率:88%',
-				mfcs:'5',
-				dj:'199.99'
-			}
+			appData:{},
+			canEdit:false,
 		};
 	},
 	async onLoad(opt){
@@ -117,10 +117,19 @@ export default {
 		}
 	},
 	methods:{
+		cs(){
+			this.$com.showInputModal('修改应用名称',this.appData.zgmc).then(res=>{
+				console.log(res)
+			})
+		},
 		//获取详情
 		async queryModelAppDetailFn(){
 			await this.$api.queryModelAppDetail({ywbh:this.ywbh,modelid:this.modelid}).then(async res=>{
-				console.log('获取详情',res)
+				console.log('获取详情',res,this.grInfo)
+				if(res.cjgr&&this.grInfo.grxh&&res.cjgr===this.grInfo.grxh){
+					this.canEdit = true;
+				}
+				this.appData = res;
 			})
 		},
 		//发布
@@ -173,7 +182,7 @@ export default {
 		display: flex;
 		justify-content: flex-start;
 		align-items: flex-start;
-		padding: 10px 16px;
+		padding: 10px;
 		.view-app-l{
 			box-sizing: border-box;
 			min-width: 85px;
@@ -205,7 +214,7 @@ export default {
 	}
 	.view-desc{
 		box-sizing: border-box;
-		padding: 0 16px 10px;
+		padding: 0 10px 10px;
 		.view-desc-view{
 			background-color: #fff;
 			box-sizing: border-box;
@@ -228,7 +237,7 @@ export default {
 	}
 	.view-model{
 		box-sizing: border-box;
-		padding: 0 16px 10px;
+		padding: 0 10px 10px;
 		.view-model-view{
 			background-color: #fff;
 			box-sizing: border-box;
@@ -249,14 +258,14 @@ export default {
 				.r{
 					word-break: break-all;
 					color: #555;
-					letter-spacing: -0.6px;
+					letter-spacing: -0.1px;
 				}
 			}	
 		}
 	}
 	.view-setting{
 		box-sizing: border-box;
-		padding: 0 16px 10px;
+		padding: 0 10px 10px;
 		.view-setting-title{
 			display: flex;
 			justify-content: center;
@@ -295,7 +304,6 @@ export default {
 				.r{
 					word-break: break-all;
 					color: #555;
-					letter-spacing: -0.6px;
 				}
 			}	
 		}
@@ -310,15 +318,16 @@ export default {
 	justify-content: center;
 	align-items: center;
 	padding: 6px 10px 10px;
+	.detail-view-btn{
+		height: 44px;
+		font-size: 16px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		letter-spacing: 2px;
+		width: 100%;
+		margin: 0 5px;
+	}
 }
-.detail-view-btn{
-	height: 44px;
-	font-size: 16px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	letter-spacing: 2px;
-	width: 80%;
-	margin: 0 5px;
-}
+
 </style>

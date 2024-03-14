@@ -60,7 +60,7 @@
 							</view>
 							<view class="training-item">
 								<view class="l">模型ID:</view>
-								<view class="r">{{ item.zgnr }}</view>
+								<view class="r">{{ item.modelid }}</view>
 							</view>
 							<view class="training-result-item">
 								<view class="training-item">
@@ -204,13 +204,13 @@ export default {
 			this.$refs.predictionModelPoupRef.predictionFn({
 				ywbh:this.ywbh,
 				ywxlxh:this.ywxlxh,
-				modelid:item.zgnr
+				modelid:item.modelid
 			})
 		},
 		//发布
 		async deploymentFn(item) {
 			uni.navigateTo({
-				url:`/pages/subPackages/myModel/model-detail?ywbh=${item.ywbh}&modelid=${item.zgnr}`
+				url:`/pages/subPackages/myModel/model-detail?ywbh=${item.ywbh}&modelid=${item.modelid}`
 			})
 		}
 	}

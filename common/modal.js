@@ -69,5 +69,35 @@ export default {
 				complete: () => {return false}
 			});	
 		})
+	},
+	showInputModal:(title="",content="",placeholderText="",config={})=>{
+		return new Promise((resolve,reject)=>{
+			//配置
+			let btnObj = {
+				cancelText: '取消',
+				cancelColor:'#ff5252',
+				confirmText: '确定',
+				confirmColor:'#4baffe',
+				success: res => {
+					if(res.cancel){
+						reject('');
+					}else if(res.confirm){
+						resolve(res.content);
+					}else{
+						reject('调用失败!');
+					}
+				},
+			};
+			uni.showModal({
+				title: title,
+				content: content,
+				showCancel: true,
+				editable:true,
+				placeholderText:placeholderText,
+				...btnObj,
+				fail: () => {reject('调用失败!')},
+				complete: () => {return false}
+			});	
+		})
 	}
 } 
