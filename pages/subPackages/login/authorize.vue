@@ -4,21 +4,22 @@
 		<view class="code-login-view uni-pa-10">
 			<view class="code-login-t uni-mb-10">
 				<text class="text-t uni-mb-4 font-20">欢迎使用“幸福智能”</text>
-				<view class="text-st font-15">
+<!-- 				<view class="text-st font-15">
 					<text>为保障您的合法权益以及更好的为您提供服务,请知悉:</text>
 				</view>
 				<view class="text-st uni-px-4 font-15">
 					<text class="text-xh">1.</text>
 					<text>首次登录,我们需要获取您的基本信息。</text>
-				</view>
-				<view class="text-st uni-px-4 font-15">
+				</view> -->
+<!-- 				<view class="text-st uni-px-4 font-15">
 					<text class="text-xh">2.</text>
 					<view><view class="r">点击“一键登录”即表示您已阅读并同意所列内容及协议《<text>幸福智能用户服务协议</text>》《>幸福智能注册服务协议</text>》《<text>幸福智能隐私政策</text>》</view></view>		
-				</view>
+				</view> -->
+				<image src="../../../static/logo.png" mode="aspectFit"></image>
 			</view>			
 			<view class="btn-view">
-				<button class="fww-btn-primary" type="primary" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber" v-if="btnZt">一键登录</button>
-				<button class="fww-btn-primary" type="primary" style="background-color: 4baffe;opacity: 0.3;" v-else @click="alertFn">一键登录</button>
+<!-- 				<button class="fww-btn-primary" type="primary" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber" v-if="btnZt">快捷登录</button> -->
+				<button class="fww-btn-primary" type="primary" style="background-color: 4baffe;" @click="alertFn">快捷登录</button>
 			</view>
 			<uni-popup ref="popup" @close="closePopup">
 			  <view class="popup-content">
@@ -26,14 +27,16 @@
 					<text class="wxts">温馨提示</text>
 					<text class="gs">感谢您选择幸福智能!</text>
 					<view class="ms">我们对您的个人信息处理将严格按照法律法规进行，为了更好地保障您的合法权益，请您在使用我们的服务前，务必审慎阅读并充分理解<view class="link" @click="openWebview">{{signtitle}}</view>内的所有条款。</view>
-					<text class="zy">【请您注意】点击“同意”即表示您已充分阅读、理解并同意《<text style="color:#4baffe;z-index: 1;" @click="goAgreementFn('yhfwxy')">幸福智能用户服务协议</text>》《<text style="color:#4baffe" @click="goAgreementFn('zcfwxy')">幸福智能注册服务协议</text>》《<text style="color:#4baffe" @click="goAgreementFn('yszc')">幸福智能隐私政策</text>》。</text>
+					<text class="zy">【请您注意】点击“同意”即表示您已充分阅读、理解并同意《<text style="color:#4baffe;z-index: 1;" @click="goAgreementFn('yhfwxy')">幸福智能用户注册服务协议及隐私政策</text>》。</text>
 					<view class="btns">
-						<view class="disagree" @click="closePopup">
+<!-- 						<view class="disagree" @click="closePopup">
 							不同意
-						</view>
-						<view class="agree" @click="signFn">
+						</view> -->
+						<button class="disagree" @click="closePopup" type="warn">不同意</button>
+						<button class="agree" style="background-color: #4baffe;" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber">同意</button>
+<!-- 						<view class="agree" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber">
 							同意
-						</view>
+						</view> -->
 					</view>
 				</view>
 			  </view>
@@ -62,6 +65,7 @@ export default {
 		},
 		//小程序 获取手机号的code 登录
 		async getPhoneNumber(e){
+			this.$refs.popup.close();
 			if(e.detail.errMsg==='getPhoneNumber:ok'){
 				this.$http.get('/zt/gr/getPhonenumberByWx',{code:e.detail.code}).then(async res=>{
 					// uni.navigateTo({
@@ -110,7 +114,11 @@ export default {
 	}
 };
 </script>
-
+<style>
+	page {
+		background-color: #ffffff;
+	}
+</style>
 <style lang="scss" scoped>
 
 .code-login-t {
@@ -202,8 +210,8 @@ export default {
 					  text-align: center;
 					  height: 32px;
 					  line-height: 32px;
-					  color: #000000;
-					  width: 50%;
+					  color: #ffffff;
+					  width: 45%;
 				  }
 				  .agree{
 					  font-size: 18px;
@@ -211,8 +219,9 @@ export default {
 					  text-align: center;
 					  height: 32px;
 					  line-height: 32px;
-					  color: #1989fa;
-					  width: 50%;
+					  color: #ffffff;
+					  width: 45%;
+					  margin-left: 10%;
 				  }
 			  }
 		  }
