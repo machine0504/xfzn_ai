@@ -16,10 +16,12 @@
 				zgmc:null,
 				ywxlxh:null,
 				type:'',
-				tourl:null
+				tourl:null,
+				hasFile:false,
 			}
 		},
 		onLoad(option) {
+			this.$com.hideLoading()
 			if(option.type&&option.type!=null){
 				this.type = option.type
 				if(this.type == 'index'||this.type == 'upload'||this.type == 'file'){
@@ -34,11 +36,11 @@
 			// if(option.tourl &&option.tourl!=null){
 			// 	this.tourl = JSON.parse(option.tourl)
 			// }
-			
-			
-		
-			
-			
+		},
+		destroyed() {
+			if(!this.hasFile){
+				uni.$emit('soundData',null)
+			}
 		},
 		methods: {
 			async handleMessage(e){
@@ -60,7 +62,7 @@
 				files.forEach(file=>{
 					let extensionMatch = file.name.match(/(\.[^.]+)$/);
 					Base64List.push({
-						filecontent:file.file,
+						filecontent:this.removeBase64Prefix(file.file),
 						filetype: extensionMatch ? extensionMatch[0].slice(1) : ''
 					})
 				})
@@ -68,10 +70,14 @@
 					this.uploadtype(Base64List)
 				}
 				if(this.type =='sound'){
+					this.hasFile = true;
 					this.uploadTest(Base64List)
 				}
 				
 				
+			},
+			removeBase64Prefix(str) {
+			    return str.replace(/^data:[a-z]+\/[a-z]+;base64,/, '');
 			},
 			uploadtype(BASELIST){
 				this.$com.showLoading()
@@ -112,8 +118,9 @@
 				// uni.redirectTo({
 				//   url:tourlstr ,
 				// })
-				
+				this.$com.showLoading()
 				uni.$emit('soundData',BASELIST)
+				this.hasFile = false;
 			},
 		}
 	}

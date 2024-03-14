@@ -14,6 +14,8 @@ Vue.prototype.$onLaunched = new Promise(resolve => {
 //引入returnTop组件
 import returnTop from './components/returnTop/returnTop.vue';
 Vue.component('u-returnTop',returnTop)
+
+
 Vue.config.productionTip = false
 
 App.mpType = 'app'

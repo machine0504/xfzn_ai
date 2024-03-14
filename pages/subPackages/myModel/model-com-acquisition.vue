@@ -163,7 +163,7 @@ export default {
 				return false
 			}
 			this.datalist.forEach(item=>{
-				if(item.datalist<20){
+				if(item.datalist<1){
 					validate = false
 				}
 			})
