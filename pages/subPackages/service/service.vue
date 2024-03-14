@@ -16,7 +16,7 @@
 				</view> -->
 				<view>
 					<template v-if="vipinfo.isvip=='1'">
-						<text class="font-14">有效期至:{{vipinfo.zgsxsj2}}</text>
+						<!-- <text class="font-14">有效期至:{{vipinfo.zgsxsj2}}</text> -->
 					</template>
 <!-- 					<template v-else-if="!vipInfo.isVip&&vipInfo.expire">
 						<text class="font-14">于{{vipInfo.expireTime}}已过期</text>
