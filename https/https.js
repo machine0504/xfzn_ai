@@ -85,7 +85,9 @@ function requestFn(method,url,data,config){
 					}
 					if(res.data.msg){
 						uni.showModal({
-							title:'提示',
+							title:'温馨提示',
+							confirmText:'我知道啦',
+							confirmColor:'#4baffe',
 							content:res.data.msg,
 							showCancel:false,
 							success: (response) => {
@@ -101,7 +103,9 @@ function requestFn(method,url,data,config){
 						reject()
 					}else if(res.data.content){
 						uni.showModal({
-							title:'提示',
+							title:'温馨提示',
+							confirmText:'我知道啦',
+							confirmColor:'#4baffe',
 							content:res.data.content,
 							showCancel:false,
 							success: () => {}
@@ -109,7 +113,9 @@ function requestFn(method,url,data,config){
 						reject()
 					}else if(res.data.message){
 						uni.showModal({
-							title:'提示',
+							title:'温馨提示',
+							confirmText:'我知道啦',
+							confirmColor:'#4baffe',
 							content:res.data.message,
 							showCancel:false,
 							success: () => {}
@@ -117,7 +123,9 @@ function requestFn(method,url,data,config){
 						reject()
 					}else{
 						uni.showModal({
-							title:'提示',
+							title:'温馨提示',
+							confirmText:'我知道啦',
+							confirmColor:'#4baffe',
 							content:JSON.stringify(res.data),
 							showCancel:false,
 							success: () => {}

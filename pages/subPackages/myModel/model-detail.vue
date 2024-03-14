@@ -1,95 +1,98 @@
 <template>
 	<view class="page-view">
-		<view class="detail-view">
-			<view class="view-app">
-				<view class="view-app-l">
-					<image class="img" src="@/static/logo.png" mode="scaleToFill"></image>
+		<template v-if="show">
+			<view class="detail-view">
+				<view class="view-app">
+					<view class="view-app-l">
+						<image class="img" src="@/static/logo.png" mode="scaleToFill"></image>
+					</view>
+					<view class="view-app-r">
+						<view class="view-app-r-t">
+							<text class="zd">名称</text>：{{appData.zgmc}}
+						</view>
+						<view class="view-app-r-t">
+							<text class="zd">所属者</text>：{{appData.grqch}}
+						</view>
+						<view class="view-app-r-t">
+							<text class="zd">类型</text>：{{appData.sjywmc}}
+						</view>
+					</view>
 				</view>
-				<view class="view-app-r">
-					<view class="view-app-r-t">
-						<text class="zd">名称</text>：{{appData.zgmc}}
+				<view class="view-desc">
+					<view class="view-desc-view">
+						<view class="l">
+							<text class="zd">应用描述</text>：
+						</view>
+						<view class="r">
+							{{appData.zgnr}}
+						</view>
 					</view>
-					<view class="view-app-r-t">
-						<text class="zd">所属者</text>：{{appData.grqch}}
+				</view>
+				<view class="view-model">
+					<view class="view-model-view">
+						<view class="view-model-item">
+							<view class="l">
+								<text class="zd">模型ID</text>：
+							</view>
+							<view class="r">
+								{{appData.modelid}}
+							</view>
+						</view>
+						<view class="view-model-item">
+							<view class="l">
+								<text class="zd">最新训练时间</text>：
+							</view>
+							<view class="r">
+								{{appData.modelwcsj}}
+							</view>
+						</view>
+						<view class="view-model-item">
+							<view class="l">
+								<text class="zd">最新训练结果</text>：
+							</view>
+							<view class="r" v-if="appData.shm">
+								{{appData.shm}}
+							</view>
+						</view>
 					</view>
-					<view class="view-app-r-t">
-						<text class="zd">类型</text>：{{appData.sjywmc}}
+				</view>
+				<view class="view-setting">
+					<view class="view-setting-title">
+						<text class="hx"></text>
+						<text class="t">发布设置</text>
+						<text class="hx"></text>
+					</view>
+					<view class="view-setting-view">
+						<view class="view-setting-item">
+							<view class="l">
+								<text class="zd">试用次数</text>：
+							</view>
+							<view class="r">
+								5次
+							</view>
+						</view>
+						<view class="view-setting-item">
+							<view class="l">
+								<text class="zd">使用价格</text>：
+							</view>
+							<view class="r">
+								199.99元/永久
+							</view>
+						</view>
 					</view>
 				</view>
 			</view>
-			<view class="view-desc">
-				<view class="view-desc-view">
-					<view class="l">
-						<text class="zd">应用描述</text>：
-					</view>
-					<view class="r">
-						{{appData.zgnr}}
-					</view>
-				</view>
+			<view class="btn-view">
+				<template v-if="canEdit">
+					<button class="fww-btn-primary detail-view-btn" type="primary" @click="cs">确认发布</button>
+				</template>
+				<template v-else>
+					<button class="fww-btn-warning detail-view-btn" type="warning" @click="cs">试用<text style="font-size: 12px;letter-spacing: 0;">(剩余5次)</text></button>
+					<button class="fww-btn-primary detail-view-btn" type="primary" @click="cs">购买应用</button>
+				</template>
 			</view>
-			<view class="view-model">
-				<view class="view-model-view">
-					<view class="view-model-item">
-						<view class="l">
-							<text class="zd">模型ID</text>：
-						</view>
-						<view class="r">
-							{{appData.modelid}}
-						</view>
-					</view>
-					<view class="view-model-item">
-						<view class="l">
-							<text class="zd">最新训练时间</text>：
-						</view>
-						<view class="r">
-							{{appData.modelwcsj}}
-						</view>
-					</view>
-					<view class="view-model-item">
-						<view class="l">
-							<text class="zd">最新训练结果</text>：
-						</view>
-						<view class="r" v-if="appData.shm">
-							{{appData.shm}}
-						</view>
-					</view>
-				</view>
-			</view>
-			<view class="view-setting">
-				<view class="view-setting-title">
-					<text class="hx"></text>
-					<text class="t">发布设置</text>
-					<text class="hx"></text>
-				</view>
-				<view class="view-setting-view">
-					<view class="view-setting-item">
-						<view class="l">
-							<text class="zd">试用次数</text>：
-						</view>
-						<view class="r">
-							5次
-						</view>
-					</view>
-					<view class="view-setting-item">
-						<view class="l">
-							<text class="zd">使用价格</text>：
-						</view>
-						<view class="r">
-							199.99元/永久
-						</view>
-					</view>
-				</view>
-			</view>
-		</view>
-		<view class="btn-view">
-			<template v-if="canEdit">
-				<button class="fww-btn-primary detail-view-btn" type="primary" @click="cs">确认发布</button>
-			</template>
-			<template v-else>
-				<button class="fww-btn-warning detail-view-btn" type="warning" @click="cs">试用<text style="font-size: 12px;">(剩余5次)</text></button>
-				<button class="fww-btn-primary detail-view-btn" type="primary" @click="cs">购买应用</button>
-			</template>
-		</view>
+		</template>
+		<prediction-model-poup ref="predictionModelPoupRef"></prediction-model-poup>
 	</view>
 </template>
 
@@ -98,6 +101,7 @@ export default {
 	data() {
 		return {
 			grInfo:this.$store.getters['moduleGrInfo/getGrInfo'],
+			show:false,
 			ywbh:'',
 			modelid:'',
 			appData:{},
@@ -130,6 +134,7 @@ export default {
 					this.canEdit = true;
 				}
 				this.appData = res;
+				this.show = true;
 			})
 		},
 		//发布
@@ -324,7 +329,7 @@ export default {
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		letter-spacing: 2px;
+		letter-spacing: 1px;
 		width: 100%;
 		margin: 0 5px;
 	}

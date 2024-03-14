@@ -89,7 +89,7 @@
 				};
 				await this.$com.showLoading();
 				await this.$api.uploadFile4exeModelV2(postData, { noLoad: false }).then(async (r) => {
-						await this.$api.prediction({ ywbh: this.predictionObj.ywbh, modelid: this.predictionObj.modelid, filePath: r }, { noLoad: false }).then(async (res) => {
+						await this.$api.prediction({ ywbh: this.predictionObj.ywbh, modelId: this.predictionObj.modelid, filePath: r }, { noLoad: false }).then(async (res) => {
 								this.poupData = res;
 								this.poupData.modelid = this.predictionObj.modelid;
 								await this.$com.hideLoading();
