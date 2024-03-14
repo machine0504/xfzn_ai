@@ -59,10 +59,10 @@
 								<text class="zd">试用次数</text>
 							</view>
 							<view class="r">
-								{{appData.zgsl?appData.zgsl:''}}次
+								{{appData.zgsl}}次
 							</view>
 							<view class="r" v-if="canEdit">
-								<uni-icons @click="showInputModalFn('试用次数',appData.zgsl?appData.zgsl:'','zgsl')" type="compose" size="21" color="#4baffe"></uni-icons>
+								<uni-icons @click="showInputModalFn('试用次数',appData.zgsl+'','zgsl')" type="compose" size="21" color="#4baffe"></uni-icons>
 							</view>
 						</view>
 						<view class="view-setting-item">
@@ -70,10 +70,10 @@
 								<text class="zd">使用价格</text>
 							</view>
 							<view class="r">
-								{{appData.zgdj?appData.zgdj:''}}元
+								{{appData.zgdj}}元
 							</view>
 							<view class="r" v-if="canEdit">
-								<uni-icons @click="showInputModalFn('使用价格',appData.zgdj?appData.zgdj:'','zgdj')" type="compose" size="21" color="#4baffe"></uni-icons>
+								<uni-icons @click="showInputModalFn('使用价格',appData.zgdj+'','zgdj')" type="compose" size="21" color="#4baffe"></uni-icons>
 							</view>
 						</view>
 					</view>
@@ -166,6 +166,8 @@ export default {
 					this.canEdit = true;
 				}
 				this.appData = res;
+				this.appData.zgsl = this.appData.zgsl?this.appData.zgsl:'';
+				this.appData.zgdj = this.appData.zgdj?this.appData.zgdj:'';
 				this.show = true;
 			})
 		},
