@@ -2,7 +2,7 @@
 	<uni-popup ref="popup" background-color="transparent" :is-mask-click="false">
 		<view class="popup-content-container">
 			<view class="popup-content-title">
-				<view style="flex: 1; white-space: nowrap; display: flex; justify-content: center; align-items: center; letter-spacing: 0px">{{ predictionData.modelId }}</view>
+				<view style="flex: 1; white-space: nowrap; display: flex; justify-content: center; align-items: center; letter-spacing: 0px">{{ poupData.modelId }}</view>
 			</view>
 			<view class="popup-content-content">
 				<view class="popup-content-data">
@@ -21,7 +21,7 @@
 			</view>
 			<view class="popup-content-btns">
 				<button class="fww-btn-error model-input-btn" style="flex: 1" type="error" @click="closePopupFn">关闭</button>
-				<button class="fww-btn-primary model-input-btn" style="flex: 2" type="primary" @click="predictionFn(predictionObj)">再次测试</button>
+				<button class="fww-btn-primary model-input-btn" style="flex: 2" type="primary" @click="predictionFn(predictionObj)">再试一次</button>
 			</view>
 		</view>
 	</uni-popup>
