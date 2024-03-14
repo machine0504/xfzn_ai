@@ -67,18 +67,6 @@
 					</view>
 				</view>
 				<view class="ai-model" v-if="aiData.length>1">
-<!-- 					<view class="ai-detail" v-for="(item,index) in aiData" :key="index" @click="goUse(item)">
-						<view class="text-detail">
-							<text style="color: #fff;display: block;margin-bottom: 8px;font-weight: bold;width:100%;">应用名称:{{item.appname}}</text>
-							<text style="color: #fff;display: block;font-weight: bold;width:100%;overflow: hidden;line-height: 40rpx;">应用描述:{{item.appdesc}}</text>
-						</view>
-						<view class="img-detail">
-							<image src="../../static/img.svg" mode="" v-if="item.hdmc.indexOf('图片')!=-1" style="width: 50px;height: 50px;"></image>
-							<image src="../../static/video.svg" mode="" v-if="item.hdmc.indexOf('视频')!=-1" style="width: 50px;height: 50px;"></image>
-							<image src="../../static/text.svg" mode="" v-if="item.hdmc.indexOf('文本')!=-1" style="width: 50px;height: 50px;"></image>
-							<image src="../../static/sound.svg" mode="" v-if="item.hdmc.indexOf('声音')!=-1" style="width: 50px;height: 50px;"></image>
-						</view>
-					</view> -->
 					<view class='model-class' v-for="(item,index) in aiData" :key="index">
 							<view class='model-class-item'>
 								<view class='model-class-item-icon'> 
@@ -98,15 +86,12 @@
 									</view>
 									<view class='text-describe'>应用描述:{{item.zgnr}}</view>
 								</view>
-								<view class='model-class-item-button' @click="goDeatil(item)">
+								<view class='model-class-item-button' @click="goDetail(item)">
 									<view class='isbuy' v-if="item.isbuy==1">已购买</view>
 									<view class='nobuy' v-else-if="item.isbuy==0"></view>
 									<view class='isbuy' v-else-if="item.isbuy==2">我的应用</view>
 									<view class='create-button'>查看详情</view>
 								</view>
-<!-- 								<view class='model-class-item-button' @click="goUse(item)" v-else>
-									<view class='create-button1'>购买应用</view>
-								</view> -->
 							</view>
 							<view class='model-class-border1'></view>
 							<view class='model-class-border2'></view>
@@ -176,12 +161,11 @@
 				</view> -->
 		</view>
 		<u-returnTop ref="returnTop" :scrollTop="return_top" class="return-top"></u-returnTop>
-		<prediction-model-poup ref="predictionModelPoupRef"></prediction-model-poup>
 	</view>
 </template>
 <script>
-import { address } from '../../common/getlocation.js';
-const citySelector = requirePlugin('citySelector');
+// import { address } from '../../common/getlocation.js';
+// const citySelector = requirePlugin('citySelector');
 export default {
 	data() {
 		return {
@@ -203,11 +187,6 @@ export default {
 			pageNum:1,
 			ywxlxh:'',
 			status:'more',
-			predictionData: {
-				inputData: '',
-				max_label: '',
-				modelId: ''
-			},
 			selectList:[
 				{
 					text:'购买状态',
@@ -360,19 +339,6 @@ export default {
 		goDo(){
 			uni.navigateTo({ url: `/pages/subPackages/myModel/model`})
 		},
-		//关闭弹框
-		closePopupFn() {
-			this.$refs.popup.close();
-		},
-		//预览图片
-		previewImage(imgsrc) {
-			if (!imgsrc) {
-				return false;
-			}
-			uni.previewImage({
-				urls: [imgsrc]
-			});
-		},
 		showinfo(type) {
 			uni.showModal({
 				title: '应用描述',
@@ -382,32 +348,10 @@ export default {
 				success: () => {}
 			});
 		},
-		async goUse(item){
-			try{
-				this.$refs.predictionModelPoupRef.predictionFn({
-					ywbh:item.ywbh,
-					ywxlxh:item.hdbh,
-					modelId:item.modelid
-				})
-			}catch(e){
-				//TODO handle the exception
-			}	
-		},
-		async goDeatil(item){
+		async goDetail(item){
 			uni.navigateTo({
 				url:`/pages/subPackages/myModel/model-detail?ywbh=${item.ywbh}&modelid=${item.modelid}`
-			})
-			// let orderObj = {
-			// 	yx:'',
-			// 	vipLevel:this.vipList[this.selectedIndex],
-			// 	openId:this.$store.getters['moduleLogin/getOpenid']
-			// }
-			// await this.$refs.popup.open({type:'invoice',data:orderObj});
-			//目前下单不直接开票
-			// await uni.navigateTo({
-			// 	url:`/pages/subPackages/syt/syt?vipLevel=${JSON.stringify(this.vipList[this.selectedIndex])}`
-			// })	
-			
+			})		
 			// let orderObj={}
 			// orderObj={
 			// 	vipLevel: {yj: 99, qx: "1年", id: "1", je: 0.01},
