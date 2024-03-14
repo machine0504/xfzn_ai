@@ -49,9 +49,9 @@
 						<view class="t">
 							VIP服务生效中
 						</view>
-						<view class="b">
+	<!-- 					<view class="b">
 							<text>有效期至:{{vipinfo.zgsxsj2}}</text>
-						</view>
+						</view> -->
 					</view>
 					<view class="desc" v-else>
 						<view class="t">

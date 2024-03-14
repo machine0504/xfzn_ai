@@ -46,7 +46,7 @@
 						</view>
 					</button>
 				</view> -->
-				<view class="" :class="{ 'goods-tab-fixed': isFixedGoodsTab&&popupShow }">
+				<view class="" :class="{ 'goods-tab-fixed': isFixedGoodsTab }">
 					<uni-section title="应用市场" type="line" titleFontSize="16px"></uni-section>
 					<!-- 标签 -->
 					<view class="tag-conetnt">
@@ -61,7 +61,7 @@
 						</view>
 					</view>
 					<view class="sel-content" v-if="!popupShow">
-						<view class="" v-for="(item,index) in sel_content" :key="index">
+						<view class="content" v-for="(item,index) in sel_content" :key="index" :style="item.selected?'background-color: #1e80ff;color: #fff;':''" @click="sel_content_click(index,item)">
 							{{item.text}}
 						</view>
 					</view>
@@ -98,9 +98,10 @@
 									</view>
 									<view class='text-describe'>应用描述:{{item.zgnr}}</view>
 								</view>
-								<view class='model-class-item-button' @click="goUse(item)">
-									<view class='isbuy' v-if="item.isbuy">已购买</view>
-									<view class='nobuy' v-else>未购买</view>
+								<view class='model-class-item-button' @click="goPay(item)">
+									<view class='isbuy' v-if="item.isbuy==1">已购买</view>
+									<view class='nobuy' v-else-if="item.isbuy==0"></view>
+									<view class='isbuy' v-else-if="item.isbuy==2">我的应用</view>
 									<view class='create-button'>查看详情</view>
 								</view>
 <!-- 								<view class='model-class-item-button' @click="goUse(item)" v-else>
@@ -214,7 +215,7 @@ export default {
 				}
 			],
 			sel_content:[
-				{text:'全部',type:1,ywxlxh:''},{text:'已购',type:2,ywxlxh:''},{text:'未购',type:3,ywxlxh:''},
+				{text:'全部',type:1,selected:true},{text:'已购',type:2,selected:false},{text:'未购',type:3,selected:false},
 			]
 		};
 	},
@@ -337,6 +338,25 @@ export default {
 			})
 			this.$forceUpdate()
 		},
+		async sel_content_click(index,item){
+			this.pageNum=1
+			await this.$http.post('/model/application/queryPublishedAppResult',{
+				pageNum:this.pageNum,
+				pageSize:this.pageSize,
+				ywxlxh:this.ywxlxh,
+				type:item.type
+			}).then(res=>{
+				this.aiData=res
+				this.sel_content.forEach((v,m)=>{
+					if(m==index){
+						v.selected=true
+					}else{
+						v.selected=false
+					}
+				})
+				this.$forceUpdate()
+			})
+		},
 		goDo(){
 			uni.navigateTo({ url: `/pages/subPackages/myModel/model`})
 		},
@@ -376,6 +396,50 @@ export default {
 			}catch(e){
 				//TODO handle the exception
 			}	
+		},
+		async goPay(item){
+			uni.navigateTo({
+				url:`/pages/subPackages/myModel/model-detail?ywbh=${item.ywbh}&modelid=${item.modelid}`
+			})
+			// let orderObj = {
+			// 	yx:'',
+			// 	vipLevel:this.vipList[this.selectedIndex],
+			// 	openId:this.$store.getters['moduleLogin/getOpenid']
+			// }
+			// await this.$refs.popup.open({type:'invoice',data:orderObj});
+			//目前下单不直接开票
+			// await uni.navigateTo({
+			// 	url:`/pages/subPackages/syt/syt?vipLevel=${JSON.stringify(this.vipList[this.selectedIndex])}`
+			// })	
+			
+			// let orderObj={}
+			// orderObj={
+			// 	vipLevel: {yj: 99, qx: "1年", id: "1", je: 0.01},
+			// 	openid:this.$store.getters['moduleLogin/getOpenid'],
+			// 	paytype:'wxpay',
+			// 	ywbh:item.ywbh
+			// }
+			// await this.$api.createVipOrder(orderObj,{method:'POST'}).then(async order=>{
+			// 	await this.$util.pay(order).then(async res=>{
+			// 		await uni.showModal({
+			// 			title:'提示',
+			// 			content:res,
+			// 			showCancel:false,
+			// 			success: (res) => {
+			// 				// if(res.confirm){
+			// 				// 	uni.switchTab({
+			// 				// 		url:'/pages/mine/mine'
+			// 				// 	})
+			// 				// }
+			// 			}
+			// 		})
+			// 	}).catch(err=>{
+			// 		uni.showToast({
+			// 			title:err,
+			// 			icon:'error',
+			// 		})
+			// 	})
+			// })
 		},
 		async selectTagFn(index,item){
 			this.ywxlxh=item.ywxlxh
@@ -542,6 +606,18 @@ export default {
 </style>
 
 <style lang="scss" scoped>
+/* 定义 keyframes 动画 */
+@keyframes gradientBG {
+  0% {
+	background-position: 0% 50%;
+  }
+  50% {
+	background-position: 100% 50%;
+  }
+  100% {
+	background-position: 0% 50%;
+  }
+}
 .view-search {
 	flex: 1;
 }
@@ -666,12 +742,14 @@ export default {
 	width: 100%;
 	height: 120px;
 	border-radius: 16px;
-	background: linear-gradient(135deg, #c7e9fb, #a6defa, #80d4f9, #5bc9f8, #4baffe);
+	background: linear-gradient(125deg, #001f3f, #0088a9, #00c9a7, #92d5c6, #ebf5ee);
 	z-index: 99;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
+	background-size: 500%;
+	animation: gradientBG 15s linear infinite;
 	.add-bg{
 		background: #fff;
 		width: 36px;
@@ -789,6 +867,17 @@ export default {
 	justify-content: space-around;
 	align-items: center;
 	flex-wrap: wrap;
+	.content{
+		width: 25%;
+		height: 28px;
+		line-height: 28px;
+		font-size: 14px;
+		background-color: #f5f5f5;
+		opacity: 0.8;
+		border-radius: 5px;
+		color: #060a17;
+		text-align: center;
+	}
 }
 .selectlsit{
 	display: flex;
