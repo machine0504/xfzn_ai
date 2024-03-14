@@ -66,17 +66,17 @@
 						</view>
 					</view>
 				</view>
-				<view class="ai-model" v-if="aiData.length>1">
+				<view class="ai-model" v-if="aiData.length>0">
 					<view class='model-class' v-for="(item,index) in aiData" :key="index">
 							<view class='model-class-item'>
 								<view class='model-class-item-icon'> 
-									<image src="../../static/text.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.hdbh=='30010120'">
+									<image src="../../static/text.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.ywxlxh=='30010120'">
 									</image>
-									<image src="../../static/img.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.hdbh=='30010121'">
+									<image src="../../static/img.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.ywxlxh=='30010121'">
 									</image>
-									<image src="../../static/sound.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.hdbh=='30010122'">
+									<image src="../../static/sound.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.ywxlxh=='30010122'">
 									</image>
-									<image src="../../static/video.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.hdbh=='30010123'">
+									<image src="../../static/video.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.ywxlxh=='30010123'">
 									</image>
 								</view>
 								<view class='model-class-item-text'>
@@ -85,6 +85,7 @@
 											style="width: 32rpx;height: 32rpx;"></image>
 									</view>
 									<view class='text-describe'>应用描述:{{item.zgnr}}</view>
+									<view class='text-title'>全国销量:{{item.buynum}}</view>
 								</view>
 								<view class='model-class-item-button' @click="goDetail(item)">
 									<view class='isbuy' v-if="item.isbuy==1">已购买</view>
