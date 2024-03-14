@@ -54,9 +54,10 @@
 							</view>
 							<view class='text-describe'>应用描述:{{item.zgnr}}</view>
 						</view>
-						<view class='model-class-item-button'>
-							<view class='isbuy' v-if="item.isbuy">已购买</view>
-							<view class='nobuy' v-else>未购买</view>
+						<view class='model-class-item-button' @click="goDetail(item)">
+							<view class='isbuy' v-if="item.isbuy==1">已购买</view>
+							<view class='nobuy' v-else-if="item.isbuy==0"></view>
+							<view class='isbuy' v-else-if="item.isbuy==2">我的应用</view>
 							<view class='create-button'>查看详情</view>
 						</view>
 					</view>
@@ -139,6 +140,11 @@
 			})
 		},
 		methods: {
+			async goDetail(item){
+				uni.navigateTo({
+					url:`/pages/subPackages/myModel/model-detail?ywbh=${item.ywbh}&modelid=${item.modelid}`
+				})
+			},
 			async sel_content_click(index,item){
 				this.pageNum=1
 				await this.$http.post('/model/application/queryPublishedAppResult',{

@@ -4,7 +4,7 @@
 		<view class="fww-search uni-px-10 sticky" :style="{'--sticky-top':'0px'}">
 			<!-- <text class="city" @click="openMap" style="color: #fff;">{{ address }}<text style="font-size: 10px;">▼</text></text> -->
 			<view class="view-search" @click="search">
-				<uni-search-bar class="fww-search-bar" bgColor="#fff" :radius="100" readonly placeholder="请搜索感兴趣的模型"></uni-search-bar>
+				<uni-search-bar class="fww-search-bar" bgColor="#fff" :radius="100" readonly placeholder="请搜索感兴趣的应用"></uni-search-bar>
 			</view>
 			<view class="view-scan" @click="scan"><uni-icons type="scan" color="#fff" size="32"></uni-icons></view>
 		</view>
@@ -98,7 +98,7 @@
 									</view>
 									<view class='text-describe'>应用描述:{{item.zgnr}}</view>
 								</view>
-								<view class='model-class-item-button' @click="goPay(item)">
+								<view class='model-class-item-button' @click="goDeatil(item)">
 									<view class='isbuy' v-if="item.isbuy==1">已购买</view>
 									<view class='nobuy' v-else-if="item.isbuy==0"></view>
 									<view class='isbuy' v-else-if="item.isbuy==2">我的应用</view>
@@ -393,7 +393,7 @@ export default {
 				//TODO handle the exception
 			}	
 		},
-		async goPay(item){
+		async goDeatil(item){
 			uni.navigateTo({
 				url:`/pages/subPackages/myModel/model-detail?ywbh=${item.ywbh}&modelid=${item.modelid}`
 			})
