@@ -83,7 +83,7 @@
 					_token: this.$store.getters['moduleLogin/getToken'],
 					ywbh: this.predictionObj.ywbh,
 					ywdyxh: this.predictionObj.ywxlxh,
-					existmodelid: this.predictionObj.modelid,
+					existModelId: this.predictionObj.modelid,
 					file_base64: imgBase64[0].filecontent,
 					file_extension: imgBase64[0].filetype
 				};
