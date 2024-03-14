@@ -11,7 +11,7 @@
 							<text class="zd">名称</text>
 							<view style="display: flex;justify-content: flex-start;align-items: flex-start;overflow: hidden;">
 								<text style="flex: 1;">{{appData.zgmc}}</text>
-								<uni-icons type="compose" size="20" color="#4baffe"></uni-icons>
+								<uni-icons @click="showInputModalFn('应用名称',appData.zgmc,'zgmc')" v-if="canEdit" type="compose" size="21" color="#4baffe"></uni-icons>
 							</view>
 						</view>
 						<view class="view-app-r-t">
@@ -29,6 +29,9 @@
 						</view>
 						<view class="r">
 							{{appData.zgnr}}
+						</view>
+						<view class="r" v-if="canEdit">
+							<uni-icons @click="showInputModalFn('应用描述',appData.zgnr,'zgnr')" type="compose" size="21" color="#4baffe"></uni-icons>
 						</view>
 					</view>
 				</view>
@@ -58,6 +61,9 @@
 							<view class="r">
 								{{appData.zgsl?appData.zgsl:''}}次
 							</view>
+							<view class="r" v-if="canEdit">
+								<uni-icons @click="showInputModalFn('试用次数',appData.zgsl?appData.zgsl:'','zgsl')" type="compose" size="21" color="#4baffe"></uni-icons>
+							</view>
 						</view>
 						<view class="view-setting-item">
 							<view class="l">
@@ -65,6 +71,9 @@
 							</view>
 							<view class="r">
 								{{appData.zgdj?appData.zgdj:''}}元
+							</view>
+							<view class="r" v-if="canEdit">
+								<uni-icons @click="showInputModalFn('使用价格',appData.zgdj?appData.zgdj:'','zgdj')" type="compose" size="21" color="#4baffe"></uni-icons>
 							</view>
 						</view>
 					</view>
@@ -105,8 +114,8 @@
 			</view>
 			<view class="btn-view">
 				<template v-if="canEdit">
-					<button class="fww-btn-warning detail-view-btn" type="warning" style="flex: 1;" @click="deploymentFn">保存</button>
-					<button class="fww-btn-primary detail-view-btn" type="primary" style="flex: 2;" @click="deploymentFn">保存并发布</button>
+					<button class="fww-btn-warning detail-view-btn" type="warning" style="flex: 1;" @click="upAppNameFn">保存</button>
+					<button class="fww-btn-primary detail-view-btn" type="primary" style="flex: 2;" @click="saveAnddeploymentFn">保存并发布</button>
 				</template>
 				<template v-else>
 					<button class="fww-btn-warning detail-view-btn" type="warning" @click="predictionFn">试用<text style="font-size: 12px;letter-spacing: 0;">(剩余5次)</text></button>
@@ -146,7 +155,7 @@ export default {
 		//修改弹框
 		showInputModalFn(title,content="",zd,tip=""){
 			this.$com.showInputModal(title,content,tip).then(res=>{
-				console.log(res)
+				this.appData[zd] = res;
 			})
 		},
 		//获取详情
@@ -180,12 +189,29 @@ export default {
 			}
 			await this.$api.createVipOrder(orderObj,{method:'POST'}).then(async order=>{
 				await this.$util.pay(order).then(async res=>{
-					await this.$com.showModal(res),then(()=>{
-						
+					await this.$com.showModal(res),then(async()=>{
+						await this.queryModelAppDetailFn();
 					})
 				}).catch(err=>{
 					this.$com.showToast(err)
 				})
+			})
+		},
+		//保存并发布
+		async saveAnddeploymentFn(){
+			await this.upAppNameFn(async()=>{
+				await this.deploymentFn();
+			})
+		},
+		//修改保存
+		async upAppNameFn(callBack){
+			await this.$api.upAppName(this.appData).then(async res=>{
+				if(callBack){
+					callBack()
+				}else{
+					await this.$com.showToast('保存成功');
+					await this.queryModelAppDetailFn();
+				}	
 			})
 		},
 		//发布
@@ -211,10 +237,12 @@ export default {
 .page-view{
 	box-sizing: border-box;
 	width: 100%;
-	height: 100vh;
-	overflow: hidden;
+	min-height: 100vh;
 	position: relative;
 	padding-bottom: 60px;
+}
+.can-edit{
+	color: #4baffe;
 }
 .zd{
 	display: inline-block;
