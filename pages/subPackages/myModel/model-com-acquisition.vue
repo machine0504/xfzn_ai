@@ -173,7 +173,22 @@ export default {
 				this.$com.showModal('每个数据分类下至少需要二十个数据!')
 				return false
 			}
-			this.$emit('test')
+			if(this.showUploadFile!="success"){
+				this.$com.showModal('请等待模型训练完成!')
+				return false
+			}
+			
+			uni.showModal({
+				title: `训练确认`,
+				content: `您是否要开始训练小应用?`,
+				confirmText: '确定',
+				success: (res) => {
+					if(res.confirm){
+						this.$emit('test')
+					}
+				
+				}
+			});
 		},
 		lower(){
 			
