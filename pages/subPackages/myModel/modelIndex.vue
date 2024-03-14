@@ -12,7 +12,7 @@
 		<view class="model-mode">
 			<scroll-view scroll-y="true" class="scroll-Y" @scrolltolower="lowerFn">
 				<model-com-acquisition :showUploadFile='showUploadFile' :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" @queryData="queryData" @test='runTest' v-show="indexType=='acquisition'"></model-com-acquisition>
-				<model-com-training @fileUploadType="fileUploadType" ref="trainingRef" :ywbh="ywbh" :ywxlxh="ywxlxh"  v-show="indexType=='training'" ></model-com-training>
+				<model-com-training   @fileUploadType="fileUploadType" ref="trainingRef" :ywbh="ywbh" :ywxlxh="ywxlxh"  v-show="indexType=='training'" ></model-com-training>
 			</scroll-view>
 		</view>
 	</view>
@@ -86,6 +86,7 @@
 				await this.$com.showLoading();
 				await this.$api.submitTrain({ywbh:this.ywbh},{noLoad:true}).then(async res=>{
 					await this.$com.hideLoading();
+					this.$refs.trainingRef.getTrainingList()
 					await this.modelBtnChange('training');
 				}).catch(async err=>{
 					await this.$com.hideLoading();
