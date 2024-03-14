@@ -40,7 +40,7 @@
 		</view>
 		<!-- 常用服务 -->
 		<view class="com-services uni-mx-7 uni-mt-4  uni-mb-5">
-			<view class="com-services-ad uni-px-5 uni-pt-4 uni-pb-11">
+<!-- 			<view class="com-services-ad uni-px-5 uni-pt-4 uni-pb-11">
 				<view class="l">
 					<view class="img">
 						<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/VIP.png" mode="scaleToFill"></image>
@@ -49,9 +49,9 @@
 						<view class="t">
 							VIP服务生效中
 						</view>
-	<!-- 					<view class="b">
+						<view class="b">
 							<text>有效期至:{{vipinfo.zgsxsj2}}</text>
-						</view> -->
+						</view>
 					</view>
 					<view class="desc" v-else>
 						<view class="t">
@@ -63,7 +63,7 @@
 					<text  v-if="vipinfo.isvip=='1'" class="text-btn" @click="goVipFn">去续费</text>
 					<text v-else class="text-btn" @click="goVipFn">去开通</text>
 				</view>
-			</view>
+			</view> -->
 			<view class="com-services-serve uni-px-3 uni-pt-12">
 <!-- 				<view class="services-items">
 					<view class="services-item">

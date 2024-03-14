@@ -4,7 +4,7 @@
 			<view class="dSLComVueTopLeft">
 				<image src="../../../static/search.png" class="dSLComVueTopLeftImg"
 					style="width: 30rpx;height: 30rpx;flex: none;"></image>
-				<input class="dSLComVueTopLeftInput" v-model="search_input" type="text" placeholder="请输入搜索内容" />
+				<input class="dSLComVueTopLeftInput"  confirm-type="search" @confirm="onClickInput"  v-model="search_input" type="text" placeholder="请输入搜索内容" />
 				<view class="dSLComVueTopLeftDel" v-if="search_input" @click="onClickDel">
 					<image src="../../../static/del.png" class="dSLComVueTopLeftDelImg"
 						style="width: 35rpx;height: 35rpx;flex: none;"></image>
@@ -12,7 +12,7 @@
 			</view>
 			<view class="dSLComVueTopRight">
 				<view class="dSLComVueTopRightBtn" @click="onClickInput"
-					:style="'border: 1rpx solid '+color_border+';color: '+color_text+';'">
+					:style="'border: 1px solid '+color_border+';color: '+color_text+';'">
 					{{search_name?search_name:'搜索'}}</view>
 			</view>
 <!-- 			<view class="selectlsit">
@@ -30,21 +30,21 @@
 			</view> -->
 		</view>
 		<view class="">
-			<view class="ai-model" v-if="aiData.length>1">
+			<view class="ai-model" v-if="aiData.length>0">
 				<view class='model-class' v-for="(item,index) in aiData" :key="index">
 					<view class='model-class-item'>
 						<view class='model-class-item-icon'>
 							<image src="../../../static/text.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;"
-								v-if="item.hdbh=='30010120'">
+								v-if="item.ywxlxh=='30010120'">
 							</image>
 							<image src="../../../static/img.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;"
-								v-if="item.hdbh=='30010121'">
+								v-if="item.ywxlxh=='30010121'">
 							</image>
 							<image src="../../../static/sound.svg" mode="scaleToFill"
-								style="width: 40rpx;height: 40rpx;" v-if="item.hdbh=='30010122'">
+								style="width: 40rpx;height: 40rpx;" v-if="item.ywxlxh=='30010122'">
 							</image>
 							<image src="../../../static/video.svg" mode="scaleToFill"
-								style="width: 40rpx;height: 40rpx;" v-if="item.hdbh=='30010123'">
+								style="width: 40rpx;height: 40rpx;" v-if="item.ywxlxh=='30010123'">
 							</image>
 						</view>
 						<view class='model-class-item-text'>

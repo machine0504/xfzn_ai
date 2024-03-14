@@ -1,16 +1,15 @@
 <template>
 	<view class="dSLComVue">
-		
 		<view class="dSLComVueTop">
 			<view class="dSLComVueTopLeft">
 				<image src="../../../../static/search.png" class="dSLComVueTopLeftImg" style="width: 30rpx;height: 30rpx;flex: none;"></image>
-				<input  class="dSLComVueTopLeftInput" v-model="search_input" type="text" :placeholder="placeholder"/>
+				<input  class="dSLComVueTopLeftInput" confirm-type="search" @confirm="onClickInput" v-model="search_input" type="text" :placeholder="placeholder"/>
 				<view class="dSLComVueTopLeftDel" v-if="search_input" @click="onClickDel">
 					<image src="../../../../static/del.png" class="dSLComVueTopLeftDelImg" style="width: 35rpx;height: 35rpx;flex: none;" ></image>
 				</view>
 			</view>
 			<view class="dSLComVueTopRight">
-				<view class="dSLComVueTopRightBtn" @click="onClickInput" :style="'border: 1rpx solid '+color_border+';color: '+color_text+';'">{{search_name?search_name:'搜索'}}</view>
+				<view class="dSLComVueTopRightBtn" @click="onClickInput" :style="'border: 1px solid '+color_border+';color: '+color_text+';'">{{search_name?search_name:'搜索'}}</view>
 			</view>
 		</view>
 		
@@ -202,7 +201,7 @@
 			},
 			onClickDel() {
 				this.search_input = ''
-				this.$emit('onSearchNameApi', '');
+				// this.$emit('onSearchNameApi', '');
 			},
 			
 			onClickDelAll() {
