@@ -174,13 +174,13 @@ export default {
 				return false
 			}
 			if(this.showUploadFile!="success"){
-				this.$com.showModal('请等待模型训练完成!')
+				this.$com.showModal('您有正在进行中的训练任务，请先等待训练结束')
 				return false
 			}
 			
 			uni.showModal({
 				title: `训练确认`,
-				content: `您是否要开始训练小应用?`,
+				content: `训练需要一些时间，确认开始训练吗？`,
 				confirmText: '确定',
 				success: (res) => {
 					if(res.confirm){
