@@ -21,6 +21,7 @@
 			}
 		},
 		onLoad(option) {
+			this.$com.hideLoading()
 			if(option.type&&option.type!=null){
 				this.type = option.type
 				if(this.type == 'index'||this.type == 'upload'||this.type == 'file'){
@@ -117,7 +118,7 @@
 				// uni.redirectTo({
 				//   url:tourlstr ,
 				// })
-				
+				this.$com.showLoading()
 				uni.$emit('soundData',BASELIST)
 				this.hasFile = false;
 			},
