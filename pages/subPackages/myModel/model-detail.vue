@@ -207,10 +207,10 @@ export default {
 		box-sizing: border-box;
 		padding: 0 16px 10px;
 		.view-desc-view{
+			background-color: #fff;
 			box-sizing: border-box;
 			width: 100%;
 			min-height: 40px;
-			border: 1px solid #dbdbdb;
 			display: flex;
 			justify-content: flex-start;
 			align-items: flex-start;
@@ -230,9 +230,9 @@ export default {
 		box-sizing: border-box;
 		padding: 0 16px 10px;
 		.view-model-view{
+			background-color: #fff;
 			box-sizing: border-box;
 			width: 100%;
-			border: 1px solid #dbdbdb;
 			border-radius: 4px;
 			padding: 8px 10px;
 			overflow: hidden;
@@ -276,9 +276,9 @@ export default {
 			}
 		}
 		.view-setting-view{
+			background-color: #fff;
 			box-sizing: border-box;
 			width: 100%;
-			border: 1px solid #dbdbdb;
 			border-radius: 4px;
 			padding: 8px 10px;
 			overflow: hidden;
