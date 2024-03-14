@@ -1,7 +1,7 @@
 <template>
-	<view>
+	<view v-if='show'>
 		<template >
-			<web-view ref="webViews" src="https://www.fangwinwin.com.cn/rzzn.html" @message="handleMessage" allow="camera *;" append="no"></web-view>
+			<web-view ref="webViews" :src="httpurl" @message="handleMessage" allow="camera *;" append="no"></web-view>
 		</template>
 	</view>
 </template>
@@ -18,10 +18,14 @@
 				type:'',
 				tourl:null,
 				hasFile:false,
+				httpurl:'https://www.fangwinwin.com.cn/rzzn.html?ismultiple=show',
+				show:false,
 			}
 		},
 		onLoad(option) {
+			this.$com.hideLoading()
 			if(option.type&&option.type!=null){
+				console.log( option.type)
 				this.type = option.type
 				if(this.type == 'index'||this.type == 'upload'||this.type == 'file'){
 					this.ywbh= option.ywbh
@@ -29,7 +33,10 @@
 					this.zgmc=option.zgmc
 					this.ywxlxh = option.ywxlxh
 				}
-				
+				if(this.type == 'sound'){
+					this.httpurl = 'https://www.fangwinwin.com.cn/rzzn.html?ismultiple=no'
+				}
+				this.show = true
 				
 			}
 			// if(option.tourl &&option.tourl!=null){
@@ -117,7 +124,7 @@
 				// uni.redirectTo({
 				//   url:tourlstr ,
 				// })
-				
+				this.$com.showLoading()
 				uni.$emit('soundData',BASELIST)
 				this.hasFile = false;
 			},

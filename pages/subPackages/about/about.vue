@@ -16,10 +16,10 @@
 					</uni-list-item>
 					<uni-list-item :ellipsis="1" link @click="goAgreementFn('yhfwxy')">
 						<template v-slot:body>
-							<text class="slot-box slot-text color-666 font-14">用户服务协议</text>
+							<text class="slot-box slot-text color-666 font-14">用户注册服务协议及隐私政策</text>
 						</template>
 					</uni-list-item>
-					<uni-list-item :ellipsis="1" link @click="goAgreementFn('zcfwxy')">
+<!-- 					<uni-list-item :ellipsis="1" link @click="goAgreementFn('zcfwxy')">
 						<template v-slot:body>
 							<text class="slot-box slot-text color-666 font-14">注册服务协议</text>
 						</template>
@@ -28,7 +28,7 @@
 						<template v-slot:body>
 							<text class="slot-box slot-text color-666 font-14">隐私政策</text>
 						</template>
-					</uni-list-item>
+					</uni-list-item> -->
 				</uni-list>
 			</view>
 			<view class="b  uni-mt-16">

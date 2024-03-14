@@ -8,26 +8,6 @@
 			</view>
 			<view class="view-scan" @click="scan"><uni-icons type="scan" color="#fff" size="32"></uni-icons></view>
 		</view>
-			<!-- banner -->
-<!-- 			<view class="swiper-content">
-				<swiper :indicator-dots="true" :autoplay="true" :interval="3000" :duration="1000" indicator-active-color="#4baffe">
-					<swiper-item>
-						<view class="swiper-item">
-							<view class="fww-banner"><image style="width: 100%;height: 174px;" lazy-load src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690546236817.jpg" mode="scaleToFill"></image></view>
-						</view>
-					</swiper-item>
-					<swiper-item>
-						<view class="swiper-item">
-							<view class="fww-banner"><image style="width: 100%;height: 174px;" lazy-load src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690645961601.jpg" mode="scaleToFill"></image></view>
-						</view>
-					</swiper-item>
-					<swiper-item>
-						<view class="swiper-item">
-							<view class="fww-banner" @click="goCalculatorFn"><image style="width: 100%;height: 174px;" lazy-load src="http://113.200.250.16:30003/images2021/08/01/2021080100004/1689690655530741.jpg" mode="scaleToFill"></image></view>
-						</view>
-					</swiper-item>
-				</swiper>
-			</view> -->
 			<view class="main" style="padding: 0 12px;">
 				<view class="start-btn" @click="goDo">
 					<view class="add-bg">
@@ -66,11 +46,24 @@
 						</view>
 					</button>
 				</view> -->
-				<uni-section title="应用市场" type="line" titleFontSize="16px"></uni-section>
-				<!-- 标签 -->
-				<view class="tag-conetnt">
-					<view @click="selectTagFn(index,item)" class="tag-view" v-for="(item,index) in tagList" :key="index" :style="index==0?'':'margin-left: 16px;'">
-						<uni-tag :circle="true" :text="item.text" :custom-style="item.select?'background-color: #1e80ff;border-color: #a1c4fd; color: #fff;':''" size="small" />
+				<view class="" :class="{ 'goods-tab-fixed': isFixedGoodsTab&&popupShow }">
+					<uni-section title="应用市场" type="line" titleFontSize="16px"></uni-section>
+					<!-- 标签 -->
+					<view class="tag-conetnt">
+						<view @click="selectTagFn(index,item)" class="tag-view" v-for="(item,index) in tagList" :key="index" :style="index==0?'':'margin-left: 16px;'">
+							<uni-tag :circle="true" :text="item.text" :custom-style="item.select?'background-color: #1e80ff;border-color: #a1c4fd; color: #fff;':''" size="small" />
+						</view>
+					</view>
+					<view class="selectlsit">
+						<view class="item" v-for="(item,index) in selectList" :key="index" @click="selectClick(item.text)">
+							<view class="cont">{{item.text}}</view>
+							<view :class="!popupShow?'select-single':'single'"></view>
+						</view>
+					</view>
+					<view class="sel-content" v-if="!popupShow">
+						<view class="" v-for="(item,index) in sel_content" :key="index">
+							{{item.text}}
+						</view>
 					</view>
 				</view>
 				<view class="ai-model" v-if="aiData.length>1">
@@ -99,14 +92,16 @@
 									</image>
 								</view>
 								<view class='model-class-item-text'>
-									<view class='text-title'>{{item.appname}}
-										<image @click="showinfo(item.appdesc)" src="../../static/wenhao.svg" mode="scaleToFill"
+									<view class='text-title'>{{item.zgmc}}
+										<image @click="showinfo(item.zgnr)" src="../../static/wenhao.svg" mode="scaleToFill"
 											style="width: 32rpx;height: 32rpx;"></image>
 									</view>
-									<view class='text-describe'>应用描述:{{item.appdesc}}</view>
+									<view class='text-describe'>应用描述:{{item.zgnr}}</view>
 								</view>
 								<view class='model-class-item-button' @click="goUse(item)">
-									<view class='create-button'>试一试</view>
+									<view class='isbuy' v-if="item.isbuy">已购买</view>
+									<view class='nobuy' v-else>未购买</view>
+									<view class='create-button'>查看详情</view>
 								</view>
 <!-- 								<view class='model-class-item-button' @click="goUse(item)" v-else>
 									<view class='create-button1'>购买应用</view>
@@ -200,12 +195,27 @@ export default {
 			popupShow:true,
 			// 刚进入页面tab与顶部的距离
 			goodsTabOffSetTop: 0,
+			buyList:[{text:'全部',select:true,type:'1'},{text:'已购买',select:true,type:'2'},{text:'未购买',select:true,type:'3'}],
 			tagList:[{text:'全部',select:true,ywxlxh:''},{text:'文本',select:false,ywxlxh:'30010120'},{text:'图片',select:false,ywxlxh:'30010121'},{text:'声音',select:false,ywxlxh:'30010122'},{text:'视频',select:false,ywxlxh:'30010123'}],
 			aiData:[],
 			pageSize:5,
 			pageNum:1,
 			ywxlxh:'',
 			status:'more',
+			predictionData: {
+				inputData: '',
+				max_label: '',
+				modelId: ''
+			},
+			selectList:[
+				{
+					text:'购买状态',
+					slected:true
+				}
+			],
+			sel_content:[
+				{text:'全部',type:1,ywxlxh:''},{text:'已购',type:2,ywxlxh:''},{text:'未购',type:3,ywxlxh:''},
+			]
 		};
 	},
 	async onLoad(opt) {
@@ -316,6 +326,17 @@ export default {
 		this.$refs.returnTop.topData(e.scrollTop);
 	},
 	methods: {
+		selectClick(text){
+			this.popupShow=!this.popupShow
+			this.selectList.forEach(v=>{
+				if(v.text==text){
+					v.selected=true
+				}else{
+					v.selected=false
+				}
+			})
+			this.$forceUpdate()
+		},
 		goDo(){
 			uni.navigateTo({ url: `/pages/subPackages/myModel/model`})
 		},
@@ -568,13 +589,29 @@ export default {
 				display: flex;
 				align-items: center;
 				justify-content: center;
-
+				flex-direction: column;
+				.isbuy{
+					height: 60rpx;
+					width: 138rpx;
+					color:#4cd964;
+					font-size: 24rpx;
+					text-align: center;
+					line-height: 58rpx;
+				}
+				.nobuy{
+					height: 60rpx;
+					width: 138rpx;
+					color:#dd524d;
+					font-size: 24rpx;
+					text-align: center;
+					line-height: 58rpx;
+				}
 				.create-button {
 					height: 60rpx;
 					width: 138rpx;
 					background: #1e80ff;
 					color: #ffffff;
-					font-size: 28rpx;
+					font-size: 24rpx;
 					text-align: center;
 					line-height: 58rpx;
 					border-radius: 40rpx;
@@ -743,6 +780,12 @@ export default {
 	border-radius: 8px;
 	margin:5px 10px 10px;
 }
+.sel-content{
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	flex-wrap: wrap;
+}
 .selectlsit{
 	display: flex;
 	justify-content: space-around;
@@ -763,6 +806,13 @@ export default {
 			border-top-color: #cccccc;
 			margin-top: 8px;
 		}
+		.select-single{
+			width: 0px;
+			height: 0px;
+			border: 6px solid transparent;
+			border-bottom-color: #4baffe !important;
+			margin-top: -4px;
+		}
 	}
 }
 .goods-tab-fixed{
@@ -770,7 +820,7 @@ export default {
 	top: 56px;
 	left:12px;
 	right: 12px;
-	background-color: #f5f5f5;
+	background-color: #ffffff;
 	z-index: 999;
 	padding-top: 16px;
 }
