@@ -8,20 +8,24 @@
 					</view>
 					<view class="view-app-r">
 						<view class="view-app-r-t">
-							<text class="zd">名称</text>：{{appData.zgmc}} <uni-icons type="compose"></uni-icons>
+							<text class="zd">名称</text>
+							<view style="display: flex;justify-content: flex-start;align-items: flex-start;overflow: hidden;">
+								<text style="flex: 1;">{{appData.zgmc}}</text>
+								<uni-icons type="compose" size="20" color="#4baffe"></uni-icons>
+							</view>
 						</view>
 						<view class="view-app-r-t">
-							<text class="zd">所属者</text>：{{appData.grqch}}
+							<text class="zd">所属者</text>{{appData.grqch}}
 						</view>
 						<view class="view-app-r-t">
-							<text class="zd">类型</text>：{{appData.sjywmc}}
+							<text class="zd">类型</text>{{appData.sjywmc}}
 						</view>
 					</view>
 				</view>
 				<view class="view-desc">
 					<view class="view-desc-view">
 						<view class="l">
-							<text class="zd">应用描述</text>：
+							<text class="zd">应用描述</text>
 						</view>
 						<view class="r">
 							{{appData.zgnr}}
@@ -31,7 +35,7 @@
 				<view class="view-desc" v-if="appData.sjjfl&&appData.sjjfl.length>0">
 					<view class="view-desc-view">
 						<view class="l">
-							<text class="zd">数据分类</text>：
+							<text class="zd">数据分类</text>
 						</view>
 						<view class="r" style="display: flex;flex-direction: column;justify-content: flex-start;align-items: flex-start;">
 							<template v-for="(item,index) in appData.sjjfl">
@@ -49,7 +53,7 @@
 					<view class="view-setting-view">
 						<view class="view-setting-item">
 							<view class="l">
-								<text class="zd">试用次数</text>：
+								<text class="zd">试用次数</text>
 							</view>
 							<view class="r">
 								{{appData.zgsl?appData.zgsl:''}}次
@@ -57,7 +61,7 @@
 						</view>
 						<view class="view-setting-item">
 							<view class="l">
-								<text class="zd">使用价格</text>：
+								<text class="zd">使用价格</text>
 							</view>
 							<view class="r">
 								{{appData.zgdj?appData.zgdj:''}}元
@@ -74,7 +78,7 @@
 					<view class="view-model-view">
 						<view class="view-model-item">
 							<view class="l">
-								<text class="zd">模型ID</text>：
+								<text class="zd">模型ID</text>
 							</view>
 							<view class="r">
 								{{appData.modelid}}
@@ -82,7 +86,7 @@
 						</view>
 						<view class="view-model-item">
 							<view class="l">
-								<text class="zd">训练完成时间</text>：
+								<text class="zd">训练完成时间</text>
 							</view>
 							<view class="r">
 								{{appData.modelwcsj}}
@@ -90,7 +94,7 @@
 						</view>
 						<view class="view-model-item">
 							<view class="l">
-								<text class="zd">训练结果</text>：
+								<text class="zd">训练结果</text>
 							</view>
 							<view class="r" v-if="appData.shm">
 								{{appData.shm}}
@@ -212,20 +216,24 @@ export default {
 	position: relative;
 	padding-bottom: 60px;
 }
-.xg{
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	color: #4baffe;
-	font-size: 15px;
-	line-height: 19px;
-}
 .zd{
 	display: inline-block;
 	min-width: 50px;
 	text-justify:justify;
 	text-align-last: justify;
 	color: #666;
+	position: relative;
+	padding-right: 5px;
+	margin-right: 8px;
+	&::after{
+		content: ':';
+		width: 5px;
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		right: 0;
+		
+	}
 }
 .fl-text{
 	display: flex;
@@ -316,11 +324,13 @@ export default {
 			.t{
 				padding: 0 5px;
 				white-space: nowrap;
+				text-shadow: 0 3px 5px #4baffe;
 			}
 			.hx{
 				width: 26%;
 				height: 0;
 				border-top: 1px solid #dbdbdb;
+				box-shadow: 0 3px 5px #4baffe;
 			}
 		}
 		.view-model-view{
@@ -362,11 +372,13 @@ export default {
 			.t{
 				padding: 0 5px;
 				white-space: nowrap;
+				text-shadow: 0 3px 5px #4baffe;
 			}
 			.hx{
 				width: 26%;
 				height: 0;
 				border-top: 1px solid #dbdbdb;
+				box-shadow: 0 3px 5px #4baffe;
 			}
 		}
 		.view-setting-view{
