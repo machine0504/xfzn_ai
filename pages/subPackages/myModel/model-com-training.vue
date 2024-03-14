@@ -81,7 +81,7 @@
 							<view class="training-item">
 								<view class="l"></view>
 								<view class="r" style="display: flex; justify-content: flex-end; align-items: center; margin-top: 10px">
-									<view v-if="item.sfqy != 3" class="training-item-btn" @click="deploymentFn(item)">发布应用</view>
+									<view v-if="item.sfqy != 3" class="training-item-btn" @click="deploymentFn(item)">去发布</view>
 									<view class="training-item-btn" @click="predictionFn(item)">点击测试</view>
 								</view>
 							</view>
@@ -204,23 +204,13 @@ export default {
 			this.$refs.predictionModelPoupRef.predictionFn({
 				ywbh:this.ywbh,
 				ywxlxh:this.ywxlxh,
-				modelId:item.zgnr
+				modelid:item.zgnr
 			})
 		},
 		//发布
 		async deploymentFn(item) {
-			await this.$com.showModal(`确定发布此应用？模型ID:${item.zgnr}`,['取消','发布']).then(async(btnIndex)=>{
-				if(btnIndex.btnIndex===1){
-					await this.$com.showLoading();
-					await this.$api.deployment({ ywbh: item.ywbh, modelId: item.zgnr, xlzt: 3 }, { noLoad: false }).then(async (res) => {
-							await this.$com.showModal('恭喜您,发布成功!').then(async()=>{
-								this.pageData.pageNum = 1;
-								await this.getTrainingList();
-							})
-						}).catch(async (err) => {
-							await this.$com.hideLoading();
-						});
-				}
+			uni.navigateTo({
+				url:`/pages/subPackages/myModel/model-detail?ywbh=${item.ywbh}&modelid=${item.zgnr}`
 			})
 		}
 	}

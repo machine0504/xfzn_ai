@@ -342,10 +342,6 @@ export default {
 			});
 		},
 		async goUse(item){
-			// uni.navigateTo({
-			// 	url:'/pages/subPackages/myModel/model-detail'
-			// })
-			// return false
 			try{
 				this.$refs.predictionModelPoupRef.predictionFn({
 					ywbh:item.ywbh,
