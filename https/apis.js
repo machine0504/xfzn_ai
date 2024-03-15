@@ -117,6 +117,11 @@ export default {
 	 */
 	deployment:(data,config) => Http.post('/model/application/updateTrainStatus', data, config),
 	/**
+	 * 应用修改
+	 * @author 王小天
+	 */
+	upAppName:(data,config) => Http.post('/model/application/upAppName', data, config),
+	/**
 	 * 应用详情
 	 * @author 王小天
 	 */

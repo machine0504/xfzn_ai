@@ -59,7 +59,7 @@
 				this.queryData()
 			}
 		},
-		onShow(){
+		async onShow(){
 			if(this.ywbh&&this.ywbh!=null&&this.indexType=='acquisition'){
 				this.queryData()
 			}
@@ -86,7 +86,7 @@
 				await this.$com.showLoading();
 				await this.$api.submitTrain({ywbh:this.ywbh},{noLoad:true}).then(async res=>{
 					await this.$com.hideLoading();
-					this.$refs.trainingRef.getTrainingList()
+					this.$refs.trainingRef.getTrainingList();
 					await this.modelBtnChange('training');
 				}).catch(async err=>{
 					await this.$com.hideLoading();

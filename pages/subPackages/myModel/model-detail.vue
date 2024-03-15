@@ -11,7 +11,7 @@
 							<text class="zd">名称</text>
 							<view style="display: flex;justify-content: flex-start;align-items: flex-start;overflow: hidden;">
 								<text style="flex: 1;">{{appData.zgmc}}</text>
-								<uni-icons type="compose" size="20" color="#4baffe"></uni-icons>
+								<uni-icons @click="showInputModalFn('应用名称',appData.zgmc,'zgmc')" v-if="canEdit" type="compose" size="21" color="#4baffe"></uni-icons>
 							</view>
 						</view>
 						<view class="view-app-r-t">
@@ -30,6 +30,9 @@
 						<view class="r">
 							{{appData.zgnr}}
 						</view>
+						<view class="r" v-if="canEdit">
+							<uni-icons @click="showInputModalFn('应用描述',appData.zgnr,'zgnr')" type="compose" size="21" color="#4baffe"></uni-icons>
+						</view>
 					</view>
 				</view>
 				<view class="view-desc" v-if="appData.sjjfl&&appData.sjjfl.length>0">
@@ -37,7 +40,7 @@
 						<view class="l">
 							<text class="zd">数据分类</text>
 						</view>
-						<view class="r" style="display: flex;flex-direction: column;justify-content: flex-start;align-items: flex-start;">
+						<view class="r" style="display: flex;justify-content: flex-start;align-items: flex-start;flex-wrap: wrap;">
 							<template v-for="(item,index) in appData.sjjfl">
 								<text class="fl-text" :key="index">{{item.flmc}}</text>
 							</template>
@@ -56,7 +59,10 @@
 								<text class="zd">试用次数</text>
 							</view>
 							<view class="r">
-								{{appData.zgsl?appData.zgsl:''}}次
+								{{appData.zgsl}}次
+							</view>
+							<view class="r" v-if="canEdit">
+								<uni-icons @click="showInputModalFn('试用次数',appData.zgsl,'zgsl')" type="compose" size="21" color="#4baffe"></uni-icons>
 							</view>
 						</view>
 						<view class="view-setting-item">
@@ -64,7 +70,10 @@
 								<text class="zd">使用价格</text>
 							</view>
 							<view class="r">
-								{{appData.zgdj?appData.zgdj:''}}元
+								{{appData.zgdj}}元
+							</view>
+							<view class="r" v-if="canEdit">
+								<uni-icons @click="showInputModalFn('使用价格',appData.zgdj,'zgdj')" type="compose" size="21" color="#4baffe"></uni-icons>
 							</view>
 						</view>
 					</view>
@@ -104,13 +113,27 @@
 				</view>
 			</view>
 			<view class="btn-view">
-				<template v-if="canEdit">
-					<button class="fww-btn-warning detail-view-btn" type="warning" style="flex: 1;" @click="deploymentFn">保存</button>
-					<button class="fww-btn-primary detail-view-btn" type="primary" style="flex: 2;" @click="deploymentFn">保存并发布</button>
+				<template v-if="canEdit||appData.isbuy===2">
+					<button class="fww-btn-warning detail-view-btn" type="warning" style="flex: 1;" @click="upAppNameFn">保存</button>
+					<button class="fww-btn-primary detail-view-btn" type="primary" style="flex: 2;" @click="saveAnddeploymentFn">保存并发布</button>
 				</template>
-				<template v-else>
-					<button class="fww-btn-warning detail-view-btn" type="warning" @click="predictionFn">试用<text style="font-size: 12px;letter-spacing: 0;">(剩余5次)</text></button>
-					<button class="fww-btn-primary detail-view-btn" type="primary" @click="buyModelFn">购买应用</button>
+				<template v-else-if="appData.isbuy===0">
+					<button class="fww-btn-error detail-view-btn" type="error" @click="predictionFn">
+						<text style="font-size: 16px;letter-spacing: 0;">试用</text>
+						<text style="font-size: 12px;letter-spacing: 0;">(剩余{{tryNum}}次)</text>
+					</button>
+					<button class="fww-btn-primary detail-view-btn" type="primary" @click="buyModelFn">
+						<text style="font-size: 16px;letter-spacing: 0;">购买</text>
+						<text style="font-size: 12px;letter-spacing: 0;">({{appData.zgdj}}元)</text>
+					</button>
+				</template>
+				<template v-else-if="appData.isbuy===1">
+					<button class="fww-btn-warning detail-view-btn" type="warning" style="flex: 1;" disable>
+						<text style="font-size: 16px;letter-spacing: 0;">已购买</text>
+					</button>
+					<button class="fww-btn-primary detail-view-btn" type="primary" style="flex: 2;" @click="predictionFn">
+						<text style="font-size: 16px;letter-spacing: 0;">立即使用</text>
+					</button>
 				</template>
 			</view>
 		</template>
@@ -128,6 +151,7 @@ export default {
 			modelid:'',
 			appData:{},
 			canEdit:false,
+			tryNum:0,
 		};
 	},
 	async onLoad(opt){
@@ -143,10 +167,20 @@ export default {
 		}
 	},
 	methods:{
+		//试用次数
+		tryNumFn(){
+			if(!this.appData.zgsl||+this.appData.zgsl<=0){
+				this.tryNum = 0;
+			}else if(+this.appData.zgsl>+this.appData.usenum){
+				this.tryNum = +this.appData.zgsl - +this.appData.usenum;
+			}else{
+				this.tryNum = 0;
+			}
+		},
 		//修改弹框
 		showInputModalFn(title,content="",zd,tip=""){
-			this.$com.showInputModal(title,content,tip).then(res=>{
-				console.log(res)
+			this.$com.showInputModal(title,`${content}`,tip).then(res=>{
+				this.appData[zd] = res;
 			})
 		},
 		//获取详情
@@ -157,45 +191,76 @@ export default {
 					this.canEdit = true;
 				}
 				this.appData = res;
+				this.tryNumFn();
 				this.show = true;
 			})
 		},
 		//试用
 		predictionFn(item){
-			this.$refs.predictionModelPoupRef.predictionFn({
-				ywbh:this.appData.ywbh,
-				ywxlxh:this.appData.ywxlxh,
-				modelid:this.appData.modelid,
-				isSy:true
-			})
+			if(this.tryNum>0||this.appData.isbuy===1||this.appData.isbuy===2){
+				this.$refs.predictionModelPoupRef.predictionFn({
+					ywbh:this.appData.ywbh,
+					ywxlxh:this.appData.ywxlxh,
+					modelid:this.appData.modelid,
+					isSy:true,
+					callBack:(res)=>{
+						this.tryNum--;
+					}
+				})
+			}else{
+				this.$com.showModal('试用次数已使用完,您可以购买该应用继续体验!',['关闭','购买']).then(res=>{
+					if(res.btnIndex===1){
+						this.buyModelFn();
+					}
+				})
+			}	
 		},
 		//购买
 		async buyModelFn(){
 			let orderObj={}
 			orderObj={
-				vipLevel: {yj: 99, qx: "1年", id: "1", je: 0.01},
+				vipLevel: {yj: 99, qx: "1年", id: "1", je: this.appData.zgdj?this.appData.zgdj:0},
 				openid:this.$store.getters['moduleLogin/getOpenid'],
 				paytype:'wxpay',
 				ywbh:this.appData.ywbh
 			}
 			await this.$api.createVipOrder(orderObj,{method:'POST'}).then(async order=>{
 				await this.$util.pay(order).then(async res=>{
-					await this.$com.showModal(res),then(()=>{
-						
+					await this.$com.showModal(res),then(async()=>{
+						await this.queryModelAppDetailFn();
 					})
 				}).catch(err=>{
 					this.$com.showToast(err)
 				})
 			})
 		},
+		//保存并发布
+		async saveAnddeploymentFn(){
+			await this.upAppNameFn(async()=>{
+				await this.deploymentFn();
+			})
+		},
+		//修改保存
+		async upAppNameFn(callBack){
+			await this.$api.upAppName(this.appData).then(async res=>{
+				if(callBack){
+					callBack()
+				}else{
+					await this.$com.showToast('保存成功');
+					await this.queryModelAppDetailFn();
+				}	
+			})
+		},
 		//发布
 		async deploymentFn() {
-			await this.$com.showModal(`是否发布此应用?应用名称:${this.appData.zgmc},模型ID:${this.appData.modelid},试用次数${this.appData.zgsl},使用价格${this.appData.zgdj}元!`,['取消','确定发布']).then(async(btnIndex)=>{
+			await this.$com.showModal(`应用名称:${this.appData.zgmc},试用次数${this.appData.zgsl},使用价格${this.appData.zgdj}元!是否发布(更新)此应用?`,['取消','确定']).then(async(btnIndex)=>{
 				if(btnIndex.btnIndex===1){
 					await this.$com.showLoading();
 					await this.$api.deployment({ ywbh: this.appData.ywbh, modelId: this.appData.modelid, xlzt: 3 }).then(async (res) => {
 							await this.$com.showModal('恭喜您,发布成功!').then(async()=>{
-								await this.queryModelAppDetailFn();
+								uni.switchTab({
+									url:'/pages/index/index'
+								})
 							})
 						}).catch(async (err) => {
 							await this.$com.hideLoading();
@@ -211,10 +276,12 @@ export default {
 .page-view{
 	box-sizing: border-box;
 	width: 100%;
-	height: 100vh;
-	overflow: hidden;
+	min-height: 100vh;
 	position: relative;
 	padding-bottom: 60px;
+}
+.can-edit{
+	color: #4baffe;
 }
 .zd{
 	display: inline-block;
@@ -237,12 +304,12 @@ export default {
 }
 .fl-text{
 	display: flex;
-	justify-content: center;
+	justify-content: flex-start;
 	align-items: center;
 	background-color: #4baffe;
 	color: #fff;
 	border-radius: 4px;
-	margin-bottom: 5px;
+	margin:0 5px 5px;
 	padding: 2px 5px;
 	min-width: 60px;
 	word-break: break-all;

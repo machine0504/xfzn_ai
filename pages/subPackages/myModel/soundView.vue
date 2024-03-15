@@ -68,7 +68,7 @@
 				files.forEach(file=>{
 					let extensionMatch = file.name.match(/(\.[^.]+)$/);
 					Base64List.push({
-						filecontent:this.removeBase64Prefix(file.file),
+						filecontent:  file.file.split(',')[1],
 						filetype: extensionMatch ? extensionMatch[0].slice(1) : ''
 					})
 				})
