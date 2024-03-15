@@ -226,7 +226,7 @@ export default {
 			}
 			await this.$api.createVipOrder(orderObj,{method:'POST'}).then(async order=>{
 				await this.$util.pay(order).then(async res=>{
-					await this.$com.showModal(res),then(async()=>{
+					await this.$com.showModal(res).then(async()=>{
 						await this.queryModelAppDetailFn();
 					})
 				}).catch(err=>{
