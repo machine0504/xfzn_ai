@@ -82,7 +82,7 @@
 				
 			},
 			//上传数据并测试
-			async uploadAndpredictionFn(imgBase64){
+			async uploadAndpredictionFn(imgBase64,callBack){
 				let postData = {
 					_token: this.$store.getters['moduleLogin/getToken'],
 					ywbh: this.predictionObj.ywbh,
@@ -98,6 +98,7 @@
 								this.poupData.modelid = this.predictionObj.modelid;
 								await this.$com.hideLoading();
 								this.$refs.popup.open('center');
+								if(this.predictionObj.callBack){this.predictionObj.callBack()}
 							}).catch(async (err) => {
 								await this.$com.hideLoading();
 							});
