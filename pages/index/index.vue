@@ -13,7 +13,10 @@
 					<view class="add-bg">
 						<uni-icons type="plusempty" color="#000" size="24"></uni-icons>
 					</view>
-					<view class="" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">创建AI应用</view>
+					<view class="iconfont1" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">创建AI应用</view>
+					<view class="iconfont" style="color: #fff;font-weight: bold;font-size: 20px;margin-top: 8px;">
+						人人都是创新者
+					</view>
 				</view>
 				<!-- btnlist -->
 <!-- 				<view class="btnlist">
@@ -209,15 +212,6 @@ export default {
 	},
 	async onLoad(opt) {
 		console.log('首页：',opt)
-		await this.$onLaunched
-		await this.$http.post('/model/application/queryPublishedAppResult',{
-			pageNum:this.pageNum,
-			pageSize:this.pageSize,
-			ywxlxh:this.ywxlxh
-		}).then(res=>{
-			console.log(res)
-			this.aiData=res
-		})
 	},
 	onReachBottom() {
 		if(this.aiData.length>4){
@@ -239,6 +233,18 @@ export default {
 		}
 	},
 	async onShow() {
+		await this.$onLaunched
+		this.pageNum=1
+		this.pageSize=5
+		this.ywxlxh=''
+		await this.$http.post('/model/application/queryPublishedAppResult',{
+			pageNum:this.pageNum,
+			pageSize:this.pageSize,
+			ywxlxh:this.ywxlxh
+		}).then(res=>{
+			console.log(res)
+			this.aiData=res
+		})
 		// #ifdef MP-WEIXIN
 			// const selectedCity = citySelector.getCity(); // 选择城市后返回城市信息对象，若未选择返回null
 			// if(selectedCity){
@@ -298,10 +304,10 @@ export default {
 	},
 	async mounted() {
 		//获取目标元素距离顶部的距离
-		// const query = uni.createSelectorQuery().in(this);
-		// query.select('.selectlsit').boundingClientRect(data=>{
-		// 	  this.goodsTabOffSetTop = data.top;
-		// }).exec()
+		const query = uni.createSelectorQuery().in(this);
+		query.select('.selectlsit').boundingClientRect(data=>{
+			  this.goodsTabOffSetTop = data.top;
+		}).exec()
 	},
 	//监听页面滚动
 	onPageScroll(e){
@@ -553,6 +559,24 @@ export default {
 </style>
 
 <style lang="scss" scoped>
+/* 在线链接服务仅供平台体验和调试使用，平台不承诺服务的稳定性，企业客户需下载字体包自行发布使用并做好备份。 */
+@font-face {
+  font-family: "阿里妈妈刀隶体 Regular";font-weight: 400;src: url("//at.alicdn.com/wf/webfont/5MFHOvUSgkDx/PRurvjudiO7M.woff2") format("woff2"),
+  url("//at.alicdn.com/wf/webfont/5MFHOvUSgkDx/p0G7DiOd32qM.woff") format("woff");
+  font-display: swap;
+}
+/* 在线链接服务仅供平台体验和调试使用，平台不承诺服务的稳定性，企业客户需下载字体包自行发布使用并做好备份。 */
+@font-face {
+  font-family: "仓耳渔阳体 W02";font-weight: 400;src: url("//at.alicdn.com/wf/webfont/5MFHOvUSgkDx/zawUqkPYt63v.woff2") format("woff2"),
+  url("//at.alicdn.com/wf/webfont/5MFHOvUSgkDx/DRJ3qSO7L05V.woff") format("woff");
+  font-display: swap;
+}
+.iconfont{
+	font-family: "阿里妈妈刀隶体 Regular";font-weight: 400;src: url("//at.alicdn.com/wf/webfont/5MFHOvUSgkDx/PRurvjudiO7M.woff2") format("woff2");
+}
+.iconfont1{
+	font-family: "仓耳渔阳体 W02";font-weight: 400;src: url("//at.alicdn.com/wf/webfont/5MFHOvUSgkDx/zawUqkPYt63v.woff2") format("woff2");
+}
 /* 定义 keyframes 动画 */
 @keyframes gradientBG {
   0% {

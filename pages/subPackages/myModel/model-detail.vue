@@ -219,7 +219,6 @@ export default {
 		async buyModelFn(){
 			let orderObj={}
 			orderObj={
-				vipLevel: {yj: 99, qx: "1年", id: "1", je: this.appData.zgdj?this.appData.zgdj:0},
 				openid:this.$store.getters['moduleLogin/getOpenid'],
 				paytype:'wxpay',
 				ywbh:this.appData.ywbh

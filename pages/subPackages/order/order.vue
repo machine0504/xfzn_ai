@@ -45,7 +45,8 @@
 				pageSize:5,
 				pageNum:0,
 				status:'more',
-				
+				ywxlxh:'',
+				type:2
 			}
 		},
 		onReachBottom() {
@@ -66,26 +67,35 @@
 				})
 			}
 		},
-		onShow() {
-			this.$http.get('/sfzj/member/orderList',{
+		async onShow() {
+			// this.$http.get('/sfzj/member/orderList',{
+			// 	pageSize:this.pageSize,
+			// 	pageNum:this.pageNum
+			// }).then(res=>{
+			// 	console.log(res)
+			// 	if(res){
+			// 		this.orderData=res
+			// 	}else{
+			// 		uni.showModal({
+			// 			title:'提示',
+			// 			content:'暂无订单数据!',
+			// 			showCancel:false,
+			// 			success: (res1) => {
+			// 				if(res1.confirm){
+			// 					uni.navigateBack()
+			// 				}
+			// 			}
+			// 		})
+			// 	}
+			// })
+			await this.$http.post('/model/application/queryPublishedAppResult',{
+				pageNum:this.pageNum,
 				pageSize:this.pageSize,
-				pageNum:this.pageNum
+				ywxlxh:this.ywxlxh,
+				type:this.type
 			}).then(res=>{
 				console.log(res)
-				if(res){
-					this.orderData=res
-				}else{
-					uni.showModal({
-						title:'提示',
-						content:'暂无订单数据!',
-						showCancel:false,
-						success: (res1) => {
-							if(res1.confirm){
-								uni.navigateBack()
-							}
-						}
-					})
-				}
+				// this.aiData=res
 			})
 		},
 		methods:{

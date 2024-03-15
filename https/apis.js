@@ -80,6 +80,13 @@ export default {
 	 */
 	createVipOrder:(data,config) => Http.post('/sfzj/member/topup', data, config),
 	/**
+	 * 获取订单金额
+	 * @author 王小天
+	 * @param {Object} data 请求的data
+	 * @param {Object} config 配置object
+	 */
+	getOrderJe:(data,config) => Http.post('/sfzj/member/package', data, config),
+	/**
 	 * 查询订单状态
 	 * @author 王小天
 	 * @param {Object} data 请求的data
