@@ -11,7 +11,7 @@
 							<text class="zd">名称</text>
 							<view style="display: flex;justify-content: flex-start;align-items: flex-start;overflow: hidden;">
 								<text style="flex: 1;">{{appData.zgmc}}</text>
-								<uni-icons @click="showInputModalFn('应用名称',appData.zgmc,'zgmc')" v-if="canEdit" type="compose" size="21" color="#4baffe"></uni-icons>
+								<uni-icons @click="showInputModalFn('应用名称',appData.zgmc,'zgmc')" v-if="canEdit" type="compose" class="edit-icon"></uni-icons>
 							</view>
 						</view>
 						<view class="view-app-r-t">
@@ -31,7 +31,7 @@
 							{{appData.zgnr}}
 						</view>
 						<view class="r" v-if="canEdit">
-							<uni-icons @click="showInputModalFn('应用描述',appData.zgnr,'zgnr')" type="compose" size="21" color="#4baffe"></uni-icons>
+							<uni-icons @click="showInputModalFn('应用描述',appData.zgnr,'zgnr')" type="compose" class="edit-icon"></uni-icons>
 						</view>
 					</view>
 				</view>
@@ -47,6 +47,42 @@
 						</view>
 					</view>
 				</view>
+				
+				<view class="view-setting">
+					<view class="view-setting-title">
+						<text class="hx"></text>
+						<text class="t">应用统计</text>
+						<text class="hx"></text>
+					</view>
+					<view class="view-setting-view">
+						<view class="view-setting-item">
+							<view class="l">
+								<text class="zd">已售数量</text>
+							</view>
+							<view class="r">
+								<text style="color:#4cd964;font-size: 18px;">{{appData.buynum}}</text>
+								<image src="@/static/kll.png" mode="scaleToFill" style="width: 20px;height: 20px;margin-left: 2px;"></image>
+							</view>
+						</view>
+						<view class="view-setting-item" v-if="canEdit">
+							<view class="l">
+								<text class="zd">已售总额</text>
+							</view>
+							<view class="r">
+								<text style="color: #dd524d;font-size: 18px;">{{appData.sumnum}}</text>&nbsp; 元
+							</view>
+						</view>
+						<view class="view-setting-item" v-else>
+							<view class="l">
+								<text class="zd">销售价格</text>
+							</view>
+							<view class="r">
+								<text style="color: #dd524d;font-size: 18px;">{{appData.zgdj}}</text>&nbsp; 元
+							</view>
+						</view>
+					</view>
+				</view>
+				
 				<view class="view-setting" v-if="canEdit">
 					<view class="view-setting-title">
 						<text class="hx"></text>
@@ -59,10 +95,8 @@
 								<text class="zd">试用次数</text>
 							</view>
 							<view class="r">
-								{{appData.zgsl}}次
-							</view>
-							<view class="r" v-if="canEdit">
-								<uni-icons @click="showInputModalFn('试用次数',appData.zgsl,'zgsl')" type="compose" size="21" color="#4baffe"></uni-icons>
+								<text>{{appData.zgsl}}&nbsp; 次</text>
+								<uni-icons @click="showInputModalFn('试用次数',appData.zgsl,'zgsl')" type="compose" class="edit-icon"></uni-icons>
 							</view>
 						</view>
 						<view class="view-setting-item">
@@ -70,10 +104,8 @@
 								<text class="zd">使用价格</text>
 							</view>
 							<view class="r">
-								{{appData.zgdj}}元
-							</view>
-							<view class="r" v-if="canEdit">
-								<uni-icons @click="showInputModalFn('使用价格',appData.zgdj,'zgdj')" type="compose" size="21" color="#4baffe"></uni-icons>
+								<text>{{appData.zgdj}}&nbsp; 元</text>
+								<uni-icons @click="showInputModalFn('使用价格',appData.zgdj,'zgdj')" type="compose" class="edit-icon"></uni-icons>								
 							</view>
 						</view>
 					</view>
@@ -113,9 +145,8 @@
 				</view>
 			</view>
 			<view class="btn-view">
-				<template v-if="canEdit||appData.isbuy===2">
-					<button class="fww-btn-warning detail-view-btn" type="warning" style="flex: 1;" @click="upAppNameFn">保存</button>
-					<button class="fww-btn-primary detail-view-btn" type="primary" style="flex: 2;" @click="saveAnddeploymentFn">保存并发布</button>
+				<template v-if="canEdit">
+					<button class="fww-btn-primary detail-view-btn" type="primary" style="flex: 2;" @click="saveAnddeploymentFn">发布(更新)应用</button>
 				</template>
 				<template v-else-if="appData.isbuy===0">
 					<button class="fww-btn-error detail-view-btn" type="error" @click="predictionFn">
@@ -187,7 +218,7 @@ export default {
 		async queryModelAppDetailFn(){
 			await this.$api.queryModelAppDetail({ywbh:this.ywbh,modelid:this.modelid}).then(async res=>{
 				console.log('获取详情',res,this.grInfo)
-				if(res.cjgr&&this.grInfo.grxh&&res.cjgr===this.grInfo.grxh){
+				if((res.cjgr&&this.grInfo.grxh&&res.cjgr===this.grInfo.grxh)||this.appData.isbuy===2){
 					this.canEdit = true;
 				}
 				this.appData = res;
@@ -236,38 +267,25 @@ export default {
 		},
 		//保存并发布
 		async saveAnddeploymentFn(){
-			await this.upAppNameFn(async()=>{
-				await this.deploymentFn();
-			})
-		},
-		//修改保存
-		async upAppNameFn(callBack){
-			await this.$api.upAppName(this.appData).then(async res=>{
-				if(callBack){
-					callBack()
-				}else{
-					await this.$com.showToast('保存成功');
-					await this.queryModelAppDetailFn();
-				}	
-			})
-		},
-		//发布
-		async deploymentFn() {
 			await this.$com.showModal(`应用名称:${this.appData.zgmc},试用次数${this.appData.zgsl},使用价格${this.appData.zgdj}元!是否发布(更新)此应用?`,['取消','确定']).then(async(btnIndex)=>{
 				if(btnIndex.btnIndex===1){
 					await this.$com.showLoading();
-					await this.$api.deployment({ ywbh: this.appData.ywbh, modelId: this.appData.modelid, xlzt: 3 }).then(async (res) => {
-							await this.$com.showModal('恭喜您,发布成功!').then(async()=>{
-								uni.switchTab({
-									url:'/pages/index/index'
+					await this.$api.upAppName(this.appData,{noLoad:false}).then(async res=>{
+						await this.$api.deployment({ ywbh: this.appData.ywbh, modelId: this.appData.modelid, xlzt: 3 },{noLoad:false}).then(async (res) => {
+								await this.$com.showModal('恭喜您,应用发布(更新)成功!').then(async()=>{
+									uni.switchTab({
+										url:'/pages/index/index'
+									})
 								})
-							})
-						}).catch(async (err) => {
-							await this.$com.hideLoading();
-						});
+							}).catch(async (err) => {
+								await this.$com.hideLoading();
+							});
+					}).catch(async (err) => {
+						await this.$com.hideLoading();
+					});	
 				}
 			})
-		}
+		},
 	}
 };
 </script>
@@ -283,6 +301,7 @@ export default {
 .can-edit{
 	color: #4baffe;
 }
+
 .zd{
 	display: inline-block;
 	min-width: 50px;
@@ -457,8 +476,8 @@ export default {
 			overflow: hidden;
 			.view-setting-item{
 				display: flex;
-				justify-content: flex-start;
-				align-items: flex-start;
+				justify-content: space-between;
+				align-items: center;
 				border-radius: 4px;
 				padding: 5px 0;
 				.l{
@@ -468,6 +487,10 @@ export default {
 				.r{
 					word-break: break-all;
 					color: #555;
+					display: flex;
+					justify-content: center;
+					align-items: flex-start;
+					min-height: 25px;
 				}
 			}	
 		}
