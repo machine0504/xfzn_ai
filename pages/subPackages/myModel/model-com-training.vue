@@ -83,6 +83,7 @@
 								<view class="r" style="display: flex; justify-content: flex-end; align-items: center; margin-top: 10px">
 									<view v-if="item.sfqy != 3" class="training-item-btn" @click="deploymentFn(item)">去发布</view>
 									<view class="training-item-btn" @click="predictionFn(item)">点击测试</view>
+									<view v-if="item.sfqy === 3" class="training-item-btn" @click="deploymentFn(item)">查看详情</view>
 								</view>
 							</view>
 						</template>
