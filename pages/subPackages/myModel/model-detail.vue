@@ -37,7 +37,7 @@
 				</view>
 				<view class="view-desc" v-if="appData.sjjfl&&appData.sjjfl.length>0">
 					<view class="view-desc-view">
-						<view class="l">
+						<view class="l" style="margin-top: 6px;">
 							<text class="zd">数据分类</text>
 						</view>
 						<view class="r" style="display: flex;justify-content: flex-start;align-items: flex-start;flex-wrap: wrap;">
@@ -309,7 +309,7 @@ export default {
 	background-color: #4baffe;
 	color: #fff;
 	border-radius: 4px;
-	margin:0 5px 5px;
+	margin:5px;
 	padding: 2px 5px;
 	min-width: 60px;
 	word-break: break-all;
