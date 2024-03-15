@@ -53,11 +53,12 @@
 									style="width: 32rpx;height: 32rpx;"></image>
 							</view>
 							<view class='text-describe'>应用描述:{{item.zgnr}}</view>
+							<view class='text-xlnum'>全国销量:<text>{{item.buynum}}</text></view>
 						</view>
 						<view class='model-class-item-button' @click="goDetail(item)">
 							<view class='isbuy' v-if="item.isbuy==1">已购买</view>
 							<view class='nobuy' v-else-if="item.isbuy==0"></view>
-							<view class='isbuy' v-else-if="item.isbuy==2">我的应用</view>
+							<view class='my' v-else-if="item.isbuy==2">我的应用</view>
 							<view class='create-button'>查看详情</view>
 						</view>
 					</view>
@@ -67,6 +68,9 @@
 			</view>
 			<view class="loadmore" v-if="aiData.length<1">
 				<uni-load-more iconType="auto" status="noMore" />
+			</view>
+			<view class="loadmore" v-if="aiData.length>9">
+				<uni-load-more iconType="auto" :status="status" />
 			</view>
 		</view>
 	</view>
@@ -280,6 +284,15 @@
 							text-overflow: ellipsis;
 							white-space: nowrap;
 						}
+						.text-xlnum{
+							color: #7a818d;
+							font-size: 28rpx;
+							text{
+								color: #4cd964;
+								font-size: 28rpx;
+								font-weight: 500;
+							}
+						}
 					}
 
 					.model-class-item-button {
@@ -298,7 +311,14 @@
 							text-align: center;
 							line-height: 58rpx;
 						}
-
+						.my{
+							height: 60rpx;
+							width: 138rpx;
+							color:#f0ad4e;
+							font-size: 24rpx;
+							text-align: center;
+							line-height: 58rpx;
+						}
 						.nobuy {
 							height: 60rpx;
 							width: 138rpx;

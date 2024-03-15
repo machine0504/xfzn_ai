@@ -51,7 +51,7 @@
 					<!-- 标签 -->
 					<view class="tag-conetnt">
 						<view @click="selectTagFn(index,item)" class="tag-view" v-for="(item,index) in tagList" :key="index" :style="index==0?'':'margin-left: 16px;'">
-							<uni-tag :circle="true" :text="item.text" :custom-style="item.select?'background-color: #1e80ff;border-color: #a1c4fd; color: #fff;':''" size="small" />
+							<uni-tag :circle="true" :text="item.text" :custom-style="item.select?'background-color: #1e80ff;border-color: #1e80ff; color: #fff;':'background-color: #cccccc;border-color: #cccccc; color: #fff;'" size="small" />
 						</view>
 					</view>
 					<view class="selectlsit">
@@ -69,15 +69,20 @@
 				<view class="ai-model" v-if="aiData.length>0">
 					<view class='model-class' v-for="(item,index) in aiData" :key="index">
 							<view class='model-class-item'>
-								<view class='model-class-item-icon'> 
-									<image src="../../static/text.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.ywxlxh=='30010120'">
-									</image>
-									<image src="../../static/img.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.ywxlxh=='30010121'">
-									</image>
-									<image src="../../static/sound.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.ywxlxh=='30010122'">
-									</image>
-									<image src="../../static/video.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.ywxlxh=='30010123'">
-									</image>
+								<view class="" style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
+									<image src="../../static/first-num.svg" style="width: 24px;height: 24px;margin-bottom: 4px;" v-if="index==0"></image>
+									<image src="../../static/second-num.svg" style="width: 24px;height: 24px;margin-bottom: 4px;" v-if="index==1"></image>
+									<image src="../../static/third-num.svg" style="width: 24px;height: 24px;margin-bottom: 4px;" v-if="index==2"></image>
+									<view class='model-class-item-icon'>
+										<image src="../../static/text.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.ywxlxh=='30010120'">
+										</image>
+										<image src="../../static/img.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.ywxlxh=='30010121'">
+										</image>
+										<image src="../../static/sound.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.ywxlxh=='30010122'">
+										</image>
+										<image src="../../static/video.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;" v-if="item.ywxlxh=='30010123'">
+										</image>
+									</view>
 								</view>
 								<view class='model-class-item-text'>
 									<view class='text-title'>{{item.zgmc}}
@@ -85,12 +90,12 @@
 											style="width: 32rpx;height: 32rpx;"></image>
 									</view>
 									<view class='text-describe'>应用描述:{{item.zgnr}}</view>
-									<view class='text-title'>全国销量:{{item.buynum}}</view>
+									<view class='text-xlnum'>全国销量:<text>{{item.buynum}}</text></view>
 								</view>
 								<view class='model-class-item-button' @click="goDetail(item)">
 									<view class='isbuy' v-if="item.isbuy==1">已购买</view>
 									<view class='nobuy' v-else-if="item.isbuy==0"></view>
-									<view class='isbuy' v-else-if="item.isbuy==2">我的应用</view>
+									<view class='my' v-else-if="item.isbuy==2">我的应用</view>
 									<view class='create-button'>查看详情</view>
 								</view>
 							</view>
@@ -100,6 +105,9 @@
 				</view>
 				<view class="loadmore" v-if="aiData.length<1">
 					<uni-load-more iconType="auto" status="noMore" />
+				</view>
+				<view class="loadmore" v-if="aiData.length>4">
+					<uni-load-more iconType="auto" :status="status" />
 				</view>
 <!-- 				<view class="zn-house">
 					贺卡制作
@@ -201,6 +209,15 @@ export default {
 	},
 	async onLoad(opt) {
 		console.log('首页：',opt)
+		await this.$onLaunched
+		await this.$http.post('/model/application/queryPublishedAppResult',{
+			pageNum:this.pageNum,
+			pageSize:this.pageSize,
+			ywxlxh:this.ywxlxh
+		}).then(res=>{
+			console.log(res)
+			this.aiData=res
+		})
 	},
 	onReachBottom() {
 		if(this.aiData.length>4){
@@ -220,17 +237,6 @@ export default {
 				}
 			})
 		}
-	},
-	async onReady() {
-		await this.$onLaunched
-		await this.$http.post('/model/application/queryPublishedAppResult',{
-			pageNum:this.pageNum,
-			pageSize:this.pageSize,
-			ywxlxh:this.ywxlxh
-		}).then(res=>{
-			console.log(res)
-			this.aiData=res
-		})
 	},
 	async onShow() {
 		// #ifdef MP-WEIXIN
@@ -602,6 +608,15 @@ export default {
 					text-overflow:ellipsis;
 					white-space:nowrap;
 				}
+				.text-xlnum{
+					color: #7a818d;
+					font-size: 28rpx;
+					text{
+						color: #4cd964;
+						font-size: 28rpx;
+						font-weight: 500;
+					}
+				}
 			}
 
 			.model-class-item-button {
@@ -615,6 +630,14 @@ export default {
 					height: 60rpx;
 					width: 138rpx;
 					color:#4cd964;
+					font-size: 24rpx;
+					text-align: center;
+					line-height: 58rpx;
+				}
+				.my{
+					height: 60rpx;
+					width: 138rpx;
+					color:#f0ad4e;
 					font-size: 24rpx;
 					text-align: center;
 					line-height: 58rpx;
