@@ -60,8 +60,8 @@
 								<text class="zd">已售数量</text>
 							</view>
 							<view class="r">
-								<text style="color:#4cd964;font-size: 18px;">{{appData.buynum}}</text>
-								<image src="@/static/kll.png" mode="scaleToFill" style="width: 20px;height: 20px;margin-left: 2px;"></image>
+								<text style="color:#4cd964;font-size: 18px;margin-right: 2px;">{{appData.buynum}}</text>
+								<image src="@/static/kll.png" mode="scaleToFill" style="width: 20px;height: 20px;"></image>
 							</view>
 						</view>
 						<view class="view-setting-item" v-if="canEdit">
@@ -69,7 +69,7 @@
 								<text class="zd">已售总额</text>
 							</view>
 							<view class="r">
-								<text style="color: #dd524d;font-size: 18px;">{{appData.sumnum}}</text>&nbsp; 元
+								<text style="color: #dd524d;font-size: 18px;margin-right: 2px;">{{appData.sumnum}}</text>元
 							</view>
 						</view>
 						<view class="view-setting-item" v-else>
@@ -77,7 +77,7 @@
 								<text class="zd">销售价格</text>
 							</view>
 							<view class="r">
-								<text style="color: #dd524d;font-size: 18px;">{{appData.zgdj}}</text>&nbsp; 元
+								<text style="color: #dd524d;font-size: 18px;margin-right: 2px;">{{appData.zgdj}}</text>元
 							</view>
 						</view>
 					</view>
@@ -95,17 +95,17 @@
 								<text class="zd">试用次数</text>
 							</view>
 							<view class="r">
-								<text>{{appData.zgsl}}&nbsp; 次</text>
+								<text>{{appData.zgsl}}次</text>
 								<uni-icons @click="showInputModalFn('试用次数',appData.zgsl,'zgsl')" type="compose" class="edit-icon"></uni-icons>
 							</view>
 						</view>
 						<view class="view-setting-item">
 							<view class="l">
-								<text class="zd">使用价格</text>
+								<text class="zd">销售价格</text>
 							</view>
 							<view class="r">
-								<text>{{appData.zgdj}}&nbsp; 元</text>
-								<uni-icons @click="showInputModalFn('使用价格',appData.zgdj,'zgdj')" type="compose" class="edit-icon"></uni-icons>								
+								<text>{{appData.zgdj}}元</text>
+								<uni-icons @click="showInputModalFn('销售价格',appData.zgdj,'zgdj')" type="compose" class="edit-icon"></uni-icons>								
 							</view>
 						</view>
 					</view>
@@ -267,7 +267,19 @@ export default {
 		},
 		//保存并发布
 		async saveAnddeploymentFn(){
-			await this.$com.showModal(`应用名称:${this.appData.zgmc},试用次数${this.appData.zgsl},使用价格${this.appData.zgdj}元!是否发布(更新)此应用?`,['取消','确定']).then(async(btnIndex)=>{
+			if(!this.appData.zgmc||this.appData.zgmc==''){
+				await this.$com.showModal('应用名称不能为空!');
+				return false;
+			}
+			if(!this.appData.zgsl||this.appData.zgsl==''||+this.appData.zgsl<0){
+				await this.$com.showModal('试用次数应大于(等于)0次!');
+				return false;
+			}
+			if(!this.appData.zgdj||this.appData.zgdj==''||+this.appData.zgdj<0){
+				await this.$com.showModal('销售价格应大于(等于)0元!');
+				return false;
+			}
+			await this.$com.showModal(`应用名称:${this.appData.zgmc},试用次数${this.appData.zgsl},销售价格${this.appData.zgdj}元!是否发布(更新)此应用?`,['取消','确定']).then(async(btnIndex)=>{
 				if(btnIndex.btnIndex===1){
 					await this.$com.showLoading();
 					await this.$api.upAppName(this.appData,{noLoad:false}).then(async res=>{
