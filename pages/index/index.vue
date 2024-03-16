@@ -57,7 +57,7 @@
 							<uni-tag :circle="true" :text="item.text" :custom-style="item.select?'background-color: #1e80ff;border-color: #1e80ff; color: #fff;':'background-color: #cccccc;border-color: #cccccc; color: #fff;'" size="small" />
 						</view>
 					</view>
-					<view class="selectlsit">
+<!-- 					<view class="selectlsit">
 						<view class="item" v-for="(item,index) in selectList" :key="index" @click="selectClick(item.text)">
 							<view class="cont">{{item.text}}</view>
 							<view :class="!popupShow?'select-single':'single'"></view>
@@ -67,7 +67,7 @@
 						<view class="content" v-for="(item,index) in sel_content" :key="index" :style="item.selected?'background-color: #1e80ff;color: #fff;':''" @click="sel_content_click(index,item)">
 							{{item.text}}
 						</view>
-					</view>
+					</view> -->
 				</view>
 				<view class="ai-model" v-if="aiData.length>0">
 					<view class='model-class' v-for="(item,index) in aiData" :key="index">
@@ -95,11 +95,11 @@
 									<view class='text-describe'>应用描述:{{item.zgnr}}</view>
 									<view class='text-xlnum'>全国销量:<text>{{item.buynum}}</text></view>
 								</view>
-								<view class='model-class-item-button' @click="goDetail(item)">
+								<view class='model-class-item-button'>
 									<view class='isbuy' v-if="item.isbuy==1">已购买</view>
 									<view class='nobuy' v-else-if="item.isbuy==0"></view>
 									<view class='my' v-else-if="item.isbuy==2">我的应用</view>
-									<view class='create-button'>查看详情</view>
+									<view class='create-button' @click="goDetail(item)">查看详情</view>
 								</view>
 							</view>
 							<view class='model-class-border1'></view>

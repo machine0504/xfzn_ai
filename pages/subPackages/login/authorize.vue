@@ -3,7 +3,7 @@
 		<!-- 授权 -->
 		<view class="code-login-view uni-pa-10">
 			<view class="code-login-t uni-mb-10">
-				<text class="text-t uni-mb-4 font-20">欢迎使用“幸福智能”</text>
+				<text class="text-t uni-mb-4 font-20 iconfont1">欢迎使用“幸福智能”</text>
 <!-- 				<view class="text-st font-15">
 					<text>为保障您的合法权益以及更好的为您提供服务,请知悉:</text>
 				</view>
@@ -15,32 +15,28 @@
 					<text class="text-xh">2.</text>
 					<view><view class="r">点击“一键登录”即表示您已阅读并同意所列内容及协议《<text>幸福智能用户服务协议</text>》《>幸福智能注册服务协议</text>》《<text>幸福智能隐私政策</text>》</view></view>		
 				</view> -->
-				<image src="../../../static/logo.png" mode="aspectFit"></image>
-			</view>			
-			<view class="btn-view">
-<!-- 				<button class="fww-btn-primary" type="primary" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber" v-if="btnZt">快捷登录</button> -->
-				<button class="fww-btn-primary" type="primary" style="background-color: 4baffe;" @click="alertFn">快捷登录</button>
-			</view>
-			<uni-popup ref="popup" @close="closePopup">
-			  <view class="popup-content">
-				<view class="wrap">
-					<text class="wxts">温馨提示</text>
-					<text class="gs">感谢您选择幸福智能!</text>
-					<view class="ms">我们对您的个人信息处理将严格按照法律法规进行，为了更好地保障您的合法权益，请您在使用我们的服务前，务必审慎阅读并充分理解<view class="link" @click="openWebview">{{signtitle}}</view>内的所有条款。</view>
-					<text class="zy">【请您注意】点击“同意”即表示您已充分阅读、理解并同意《<text style="color:#4baffe;z-index: 1;" @click="goAgreementFn('yhfwxy')">幸福智能用户注册服务协议及隐私政策</text>》。</text>
-					<view class="btns">
-<!-- 						<view class="disagree" @click="closePopup">
-							不同意
-						</view> -->
-						<button class="disagree" @click="closePopup" type="warn">不同意</button>
-						<button class="agree" style="background-color: #4baffe;" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber">同意</button>
-<!-- 						<view class="agree" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber">
-							同意
-						</view> -->
-					</view>
+				<!-- <image src="../../../static/logo.png" mode="aspectFit"></image> -->
+			</view>	
+			<view class="" style="width: 100%;display: flex;justify-content: center;align-items: center;flex-wrap: wrap;">
+				<image style="width: 160px;height: 120px;" src="../../../static/logo.png"></image>
+				<view class="iconfont1" style="color: #000;font-weight: bold;font-size: 22px;margin-top: 8px;width: 100%;height: 44px;line-height: 44px;text-align: center;">
+					幸福智能
 				</view>
-			  </view>
-			</uni-popup>
+				<view class="iconfont"  style="color: #000;font-weight: bold;font-size: 26px;margin-top: 8px;width: 100%;height: 52px;line-height: 52px;text-align: center;">
+					人人都是创新者
+				</view>
+			</view>
+			<view class="btn-view">
+				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 36px;font-size: 16px;" v-if="!checked" @click="alertFn">手机号快捷登录</button>
+				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 36px;font-size: 16px;" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber" v-else>手机号快捷登录</button>
+			</view>
+			<view class="" style="margin-top: 12px;">
+				<checkbox-group @change="checkChange">
+					<label>
+						<checkbox color="#4baffe" value="cb"/>打勾表示您已阅读并同意<text style="color:#4baffe;z-index: 1;" @click="goAgreementFn('yhfwxy')">《用户注册服务协议及隐私政策》</text>
+					</label>
+				</checkbox-group>
+			</view>
 		</view>
 	</view>
 </template>
@@ -49,28 +45,31 @@
 export default {
 	data() {
 		return {
-			btnZt:true,
+			checked:false
 		};
 	},
 	onShow() {
-		this.$refs.popup.open();
+		
 	},
 	methods: {
-		alertFn(){
-			this.$refs.popup.open();
+		checkChange(e){
+			if(e.detail.value[0]=='cb'){
+				this.checked=true
+			}else{
+				this.checked=false
+			}
 		},
-		signFn(){
-			this.btnZt=true
-			this.$refs.popup.close();
+		alertFn(){
+			uni.showToast({
+				title:'请勾选用户协议',
+				icon:'none',
+				duration:1500
+			})
 		},
 		//小程序 获取手机号的code 登录
 		async getPhoneNumber(e){
-			this.$refs.popup.close();
 			if(e.detail.errMsg==='getPhoneNumber:ok'){
 				this.$http.get('/zt/gr/getPhonenumberByWx',{code:e.detail.code}).then(async res=>{
-					// uni.navigateTo({
-					// 	url:`/pages/subPackages/register/register?yddhhm=${res.phoneNumber}`
-					// })
 					await this.$http.post('/zt/gr/grxj', {
 							grqch: '',
 							zjlb: '居民身份证',
@@ -107,10 +106,6 @@ export default {
 		 	url:`/pages/subPackages/agreement/index?type=${type}`
 		 })	
 		},
-		closePopup() {
-		  this.$refs.popup.close();
-		  this.btnZt=false
-		},
 	}
 };
 </script>
@@ -120,7 +115,24 @@ export default {
 	}
 </style>
 <style lang="scss" scoped>
-
+/* 在线链接服务仅供平台体验和调试使用，平台不承诺服务的稳定性，企业客户需下载字体包自行发布使用并做好备份。 */
+@font-face {
+  font-family: "阿里妈妈刀隶体 Regular";font-weight: 400;src: url("//at.alicdn.com/wf/webfont/5MFHOvUSgkDx/PRurvjudiO7M.woff2") format("woff2"),
+  url("//at.alicdn.com/wf/webfont/5MFHOvUSgkDx/p0G7DiOd32qM.woff") format("woff");
+  font-display: swap;
+}
+/* 在线链接服务仅供平台体验和调试使用，平台不承诺服务的稳定性，企业客户需下载字体包自行发布使用并做好备份。 */
+@font-face {
+  font-family: "仓耳渔阳体 W02";font-weight: 400;src: url("//at.alicdn.com/wf/webfont/5MFHOvUSgkDx/zawUqkPYt63v.woff2") format("woff2"),
+  url("//at.alicdn.com/wf/webfont/5MFHOvUSgkDx/DRJ3qSO7L05V.woff") format("woff");
+  font-display: swap;
+}
+.iconfont{
+	font-family: "阿里妈妈刀隶体 Regular";font-weight: 400;src: url("//at.alicdn.com/wf/webfont/5MFHOvUSgkDx/PRurvjudiO7M.woff2") format("woff2");
+}
+.iconfont1{
+	font-family: "仓耳渔阳体 W02";font-weight: 400;src: url("//at.alicdn.com/wf/webfont/5MFHOvUSgkDx/zawUqkPYt63v.woff2") format("woff2");
+}
 .code-login-t {
 	display: flex;
 	flex-direction: column;

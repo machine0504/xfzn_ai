@@ -114,7 +114,7 @@
 							<view class="img com">
 								<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/asstes.png" mode="scaleToFill"></image>
 							</view>
-							<text class="uni-mt-2">我的作品</text>
+							<text class="uni-mt-2">我的应用</text>
 						</view>
 					</view>
 <!-- 					<view class="services-item">
@@ -211,7 +211,7 @@ export default {
 	methods:{
 		goMyAssets(){
 			uni.navigateTo({
-				url:'/pages/subPackages/myAssets/index'
+				url:'/pages/subPackages/myAssets/index_ai'
 			})
 		},
 		goCardList(){

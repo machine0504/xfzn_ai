@@ -33,7 +33,7 @@
 			{
 				"path": "login/authorize",
 				"style": {
-					"navigationBarTitleText": "首次登录",
+					"navigationBarTitleText": "登录",
 					"enablePullDownRefresh": false
 				}
 			},
@@ -267,9 +267,9 @@
 					"navigationBarTextStyle": "black"
 				}
 			}, {
-				"path": "myAssets/index",
+				"path": "myAssets/index_ai",
 				"style": {
-					"navigationBarTitleText": "我的作品",
+					"navigationBarTitleText": "我的应用",
 					"enablePullDownRefresh": true,
 					"onReachBottomDistance": 50
 				}
