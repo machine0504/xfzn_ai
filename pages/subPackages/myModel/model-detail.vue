@@ -146,7 +146,12 @@
 			</view>
 			<view class="btn-view">
 				<template v-if="canEdit">
-					<button class="fww-btn-primary detail-view-btn" type="primary" style="flex: 2;" @click="saveAnddeploymentFn">发布(更新)应用</button>
+					<button class="fww-btn-warning detail-view-btn" type="warning" style="flex: 2;" @click="saveAnddeploymentFn">
+						<text style="font-size: 16px;letter-spacing: 0;">发布(更新)</text>
+					</button>
+					<button class="fww-btn-primary detail-view-btn" type="primary" style="flex: 2;" @click="predictionFn">
+						<text style="font-size: 16px;letter-spacing: 0;">立即使用</text>
+					</button>
 				</template>
 				<template v-else-if="appData.isbuy===0">
 					<button class="fww-btn-error detail-view-btn" type="error" @click="predictionFn">
