@@ -521,6 +521,7 @@ export default {
 	justify-content: center;
 	align-items: center;
 	padding: 6px 10px 10px;
+	background-color: #f5f5f5;
 	.detail-view-btn{
 		height: 44px;
 		font-size: 16px;
