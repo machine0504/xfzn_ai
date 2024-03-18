@@ -2,9 +2,9 @@
 	<view class="model-page">
 		<view class='upload'>
 			
-			<view v-if='querylist.length<2' class='split_box'></view>
-			<view  v-if='querylist.length<2' class='model-list-title'>待创建的数据分类</view>
-			<view v-if='querylist.length<2' class='upload-item'>
+			<view v-if='querylist.length<1' class='split_box'></view>
+			<view  v-if='querylist.length<1' class='model-list-title'>待创建的数据分类</view>
+			<!-- <view v-if='querylist.length<2' class='upload-item'>
 				<view class='upload-item-title'>请上传分类{{type}}</view>
 				<view @click='create' class='upload-item-button'>
 					<view class='upload-item-icon'>
@@ -13,26 +13,23 @@
 					</view>
 					<view class='upload-item-text'>点击上传分类{{type}}
 						<text v-if="ywxlxh == '30010121'">|支持图片格式:JPG,PNG</text>
-						<!-- <text v-if="ywxlxh == '30010122'">单个音频时长不要超过5秒</text> -->
+						<text v-if="ywxlxh == '30010122'">单个音频时长不要超过5秒</text>
 						<text v-if="ywxlxh == '30010123'">|支持视频格式:MP4,AVI</text>
 						<text v-if="ywxlxh == '30010120'">|支持文档格式:DOC,DOCX,WPS,TXT</text>
 					</view>
 					<view class='upload-item-text-two'>
-						 <text class='importFont'>提示:上传数量至少20|数量越多效果越好</text>
+						 <text class='importFont'>提示:数量越多效果越好</text>
 					</view>
 				</view>
 				<view class='model-table-button'>
 					<view class='upload-bottom-text'>
 						上传数据量:0
 					</view>
-					
-					
-					<!-- <view class='model-button-delete'>删除</view> -->
 				</view>
-			</view>
+			</view> -->
 			
 			<view v-if='querylist.length<1' class='upload-item'>
-				<view class='upload-item-title'>请上传分类{{type}}</view>
+				<view class='upload-item-title'>请创建初始分类{{type}}</view>
 				<view @click='create' class='upload-item-button'>
 					<view class='upload-item-icon'>
 						<image src="../../../static/upload.svg" mode="scaleToFill" style="width: 60rpx;height: 60rpx;">
@@ -45,7 +42,7 @@
 						<text v-if="ywxlxh == '30010120'">|支持文档格式:DOC,DOCX,WPS,TXT</text>
 					</view>
 					<view class='upload-item-text-two'>
-						 <text class='importFont'>提示:上传数量至少20|数量越多效果越好</text>
+						 <text class='importFont'>提示:数量越多效果越好</text>
 					</view>
 				</view>
 				<view class='model-table-button'>
@@ -72,7 +69,7 @@
 						<text v-if="ywxlxh == '30010120'">|支持文档格式:DOC,DOCX,WPS,TXT</text>
 					</view>
 					<view class='upload-item-text-two'>
-						 <text class='importFont'>提示:上传数量至少20|数量越多效果越好</text>
+						 <text class='importFont'>提示:数量越多效果越好</text>
 					</view>
 				</view>
 				<view class='model-table-button'>
@@ -83,7 +80,7 @@
 					<!-- <view class='model-button-delete'>删除</view> -->
 				</view>
 			</view>
-			<view v-if='querylist.length>=2' class='add-but' @click="addDataList">添加更多分类
+			<view  class='add-but' @click="addDataList">添加更多分类
 			    <image src="../../../static/add.svg" mode="scaleToFill" style="width: 32rpx;height: 32rpx;">
 				</image>
 			</view>
@@ -148,6 +145,10 @@
 				})
 			},
 			addDataList(){
+				if(this.ywbh==null||this.ywbh==''||this.ywbh==undefined){
+					this.$com.showModal('请先创建初始分类!')
+					return false
+				}
 				this.$refs['inputClose1'].val = ''
 				this.$refs['dialogInput'].open()
 			},

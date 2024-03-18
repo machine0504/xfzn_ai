@@ -24,7 +24,7 @@
 						<text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>
 					</view>
 					<view class='upload-item-text-two'>
-						 <text class='importFont'>提示:上传数量至少20|数量越多效果越好</text>
+						 <text class='importFont'>提示:数量越多效果越好</text>
 					</view>
 				</view>
 				<view class='model-table-button'>
