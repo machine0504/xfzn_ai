@@ -14,12 +14,12 @@
 					</view>
 					<view class='upload-item-text'>点击上传分类
 					  <text v-if="ywxlxh == '30010121'">图片|</text>
-					  <text v-if="ywxlxh == '30010122'">音频|</text>
+					  <text v-if="ywxlxh == '30010122'">音频</text>
 					  <text v-if="ywxlxh == '30010123'">视频|</text>
 					  <text v-if="ywxlxh == '30010120'">文档|</text>
 					  
 						<text v-if="ywxlxh == '30010121'">支持图片格式:JPG,PNG</text>
-						<text v-if="ywxlxh == '30010122'">单个音频时长不要超过5秒</text>
+						<!-- <text v-if="ywxlxh == '30010122'">|单个音频时长不要超过5秒</text> -->
 						<text v-if="ywxlxh == '30010123'">支持视频格式:MP4,AVI</text>
 						<text v-if="ywxlxh == '30010120'">支持文档格式:DOC,DOCX,WPS,TXT</text>
 					</view>
@@ -158,21 +158,21 @@ export default {
 			
 		},
 		start(){
-			let validate = true
+			//let validate = true
 			if(this.datalist.length<2){
-				validate = false
+				//validate = false
 				this.$com.showModal('训练模型至少需要您创建两个数据分类!')
 				return false
 			}
-			this.datalist.forEach(item=>{
-				if(item.datalist<1){
-					validate = false
-				}
-			})
-			if(!validate){
-				this.$com.showModal('每个数据分类下至少需要二十个数据!')
-				return false
-			}
+			// this.datalist.forEach(item=>{
+			// 	if(item.datalist<1){
+			// 		validate = false
+			// 	}
+			// })
+			// if(!validate){
+			// 	this.$com.showModal('每个数据分类下至少需要二十个数据!')
+			// 	return false
+			// }
 			if(this.showUploadFile!="success"){
 				this.$com.showModal('您有正在进行中的训练任务，请先等待训练结束')
 				return false

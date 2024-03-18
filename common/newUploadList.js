@@ -12,9 +12,10 @@ export default{
 						sourceType: ['album', 'camera'],//从相册、相机
 						count:maxConut,
 						success: (chooseImageRes) => {
-							let fileUrlList =  chooseImageRes.tempFiles.filter(item=>{
-								return item.size<1024*1024*10
-							})
+							let fileUrlList =  chooseImageRes.tempFiles
+							// let fileUrlList =  chooseImageRes.tempFiles.filter(item=>{
+							// 	return item.size<1024*1024*10
+							// })
 							
 							
 							fileUrlList.forEach(file=>{
