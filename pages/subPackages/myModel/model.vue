@@ -108,7 +108,7 @@
 				<view class='model-table-border'></view>
 				<view class='model-table-button'>
 					<view class='model-button-query' @click='goDetail(item)'>查看</view>
-					<view class='model-button-delete' @click='deleteYy(item)'>删除</view>
+					<view class='model-button-delete' v-if='item.isfb== 0' @click='deleteYy(item)'>删除</view>
 				</view>
 			</view>
 		</view>
