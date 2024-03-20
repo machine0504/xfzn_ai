@@ -456,7 +456,8 @@
 			"^uni-list-(.*)": "@/uni_modules/uni-list/components/uni-list-$1/uni-list-$1.vue",
 			"^uni-forms-(.*)": "@/uni_modules/uni-forms/components/uni-forms-$1/uni-forms-$1.vue",
 			"^model-com-(.*)": "@/pages/subPackages/myModel/model-com-$1.vue",
-			"prediction-model-poup": "@/components/prediction-model-poup/prediction-model-poup.vue"
+			"prediction-model-poup": "@/components/prediction-model-poup/prediction-model-poup.vue",
+			"voice-play": "@/components/prediction-model-poup/voice-play.vue"
 		}
 	},
 	"topWindow": {

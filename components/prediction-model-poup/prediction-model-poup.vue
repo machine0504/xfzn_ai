@@ -10,7 +10,7 @@
 						<image class="img" :src="poupData.inputData" @click="previewImage(poupData.inputData)"></image>
 					</template>
 					<template v-else-if="predictionObj.ywxlxh==='30010122'">
-						<free-audio  audioId="" :audio="poupData.inputData"></free-audio>
+						<voice-play ref="voicePlayRef"></voice-play>
 					</template>
 					
 				</view>
@@ -29,10 +29,8 @@
 
 <script>
 	import newUploadList from '@/common/newUploadList.js';
-	import freeAudio from '@/components/chengpeng-audio/free-audio.vue'
-	
 	export default{
-		components: {freeAudio},
+		components: {},
 		data(){
 			return{
 				isSy:false,
@@ -97,6 +95,12 @@
 								this.poupData = res;
 								this.poupData.modelid = this.predictionObj.modelid;
 								await this.$com.hideLoading();
+								if(this.predictionObj.ywxlxh==='30010122'){
+									if(this.$refs.voicePlayRef){
+										this.$refs.voicePlayRef.voiceSrc = this.poupData.inputData;
+										this.$refs.voicePlayRef.init();
+									}
+								}
 								this.$refs.popup.open('center');
 								if(this.predictionObj.callBack){this.predictionObj.callBack()}
 							}).catch(async (err) => {
@@ -108,6 +112,9 @@
 			},
 			//关闭弹框
 			closePopupFn() {
+				if(this.$refs.voicePlayRef){
+					this.$refs.voicePlayRef.destroyFn();
+				}
 				this.$refs.popup.close();
 			},
 			//预览图片
@@ -162,6 +169,9 @@
 				position: relative;
 				width: 100%;
 				box-sizing: border-box;
+				display: flex;
+				justify-content: center;
+				align-items: center;
 				.img {
 					width: 100%;
 					height: 100%;

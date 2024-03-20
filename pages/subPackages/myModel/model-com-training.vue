@@ -81,6 +81,7 @@
 							<view class="training-item">
 								<view class="l"></view>
 								<view class="r" style="display: flex; justify-content: flex-end; align-items: center; margin-top: 10px">
+									<view v-if="item.sfqy != 3" class="training-item-btn" @click="delModelFn(item)" style="background-color: #dd524d;">删除</view>
 									<view v-if="item.sfqy != 3" class="training-item-btn" @click="deploymentFn(item)">去发布</view>
 									<view class="training-item-btn" @click="predictionFn(item)">点击测试</view>
 									<view v-if="item.sfqy === 3" class="training-item-btn" @click="deploymentFn(item)">查看详情</view>
@@ -212,6 +213,20 @@ export default {
 		async deploymentFn(item) {
 			uni.navigateTo({
 				url:`/pages/subPackages/myModel/model-detail?ywbh=${item.ywbh}&modelid=${item.modelid}`
+			})
+		},
+		//删除模型
+		async delModelFn(item){
+			await this.$com.showModal(`确定删除此次训练成果?模型ID:${item.modelid}`,['取消','确定删除']).then(async r=>{
+				if(r.btnIndex===1){
+					await this.$api.delTrainModel({ywbh:item.ywbh,modelId:item.modelid}).then(async res=>{
+						await this.$com.showToast('删除成功!');
+						let delIndex = this.trainingList.findIndex(val=> val.modelid===item.modelid);
+						if(delIndex>-1){
+							this.trainingList.splice(delIndex,1);
+						}
+					})
+				}
 			})
 		}
 	}

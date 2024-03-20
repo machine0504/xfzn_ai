@@ -143,6 +143,11 @@
 						</view>
 					</view>
 				</view>
+				<view class="del-view"  v-if="canEdit&&appData.isfb!=1">
+					<button class="fww-btn-error detail-view-btn" style="width: 90%;" type="error" @click="delModelAppFn">
+						<text style="font-size: 16px;letter-spacing: 2px;">删除应用</text>
+					</button>
+				</view>
 			</view>
 			<view class="btn-view">
 				<template v-if="canEdit">
@@ -302,6 +307,20 @@ export default {
 				}
 			})
 		},
+		//删除应用
+		async delModelAppFn(){
+			await this.$com.showModal(`确定要删除此应用(应用名称:${this.appData.zgmc})?`,['取消','确定删除']).then(async r=>{
+				if(r.btnIndex==1){
+					await this.$api.delModelApp({ywbh:this.appData.ywbh}).then(async res=>{
+						await this.$com.showModal('应用已删除!').then(async()=>{
+							uni.switchTab({
+								url:'/pages/index/index'
+							})
+						})
+					})
+				}
+			})
+		}
 	}
 };
 </script>
@@ -512,6 +531,10 @@ export default {
 		}
 	}
 }
+.del-view{
+	box-sizing: border-box;
+	padding: 10px 20px 20px;
+}
 .btn-view{
 	position: fixed;
 	left: 0;
@@ -533,5 +556,4 @@ export default {
 		margin: 0 5px;
 	}
 }
-
 </style>
