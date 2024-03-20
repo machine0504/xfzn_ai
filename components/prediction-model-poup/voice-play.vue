@@ -57,10 +57,6 @@
 <script>
 export default {
 	props:{
-		voiceSrc: {
-		  type: String,
-		  default: ''
-		},
 		lineHeight: {
 		  type: String,
 		  default: '40px'
@@ -87,13 +83,10 @@ export default {
 			isPlay:false,
 			canPlay:false,
 			audioContext:null,
+			voiceSrc:'',
 			currentTime:'',
 			errStr:''
 		};
-	},
-	async onShow() {
-		console.log('开始初始化!')
-		await this.init();
 	},
 	destroyed () {
 		this.destroyFn();
@@ -121,6 +114,8 @@ export default {
 		},
 		//初始化
 		async init(){
+			this.canPlay = false;
+			this.isPlay =false;
 			this.audioContext = await uni.createInnerAudioContext();
 			this.audioContext.autoplay = false;
 			this.audioContext.src = this.voiceSrc;
@@ -140,6 +135,10 @@ export default {
 			this.audioContext.onStop(async () => {
 			  console.log('停止播放');
 				this.isPlay = false;
+			});
+			this.audioContext.onEnded(async () => {
+			  console.log('播放结束');
+				await this.init();
 			});
 			this.audioContext.onTimeUpdate(async () => {
 			  console.log('更新进度');
