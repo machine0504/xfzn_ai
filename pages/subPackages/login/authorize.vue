@@ -27,8 +27,8 @@
 				</view>
 			</view>
 			<view class="btn-view">
-				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 36px;font-size: 16px;" v-if="!checked" @click="alertFn">手机号快捷登录</button>
-				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 36px;font-size: 16px;" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber" v-else>手机号快捷登录</button>
+				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 42px;font-size: 16px;" v-if="!checked" @click="alertFn">一键登录</button>
+				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 42px;font-size: 16px;" @click="loginFn" v-else>一键登录</button>
 			</view>
 			<view class="" style="margin-top: 12px;">
 				<checkbox-group @change="checkChange">
@@ -66,39 +66,34 @@ export default {
 				duration:1500
 			})
 		},
-		//小程序 获取手机号的code 登录
-		async getPhoneNumber(e){
-			if(e.detail.errMsg==='getPhoneNumber:ok'){
-				this.$http.get('/zt/gr/getPhonenumberByWx',{code:e.detail.code}).then(async res=>{
-					await this.$http.post('/zt/gr/grxj', {
-							grqch: '',
-							zjlb: '居民身份证',
-							zjhm: '',
-							yddhhm: res.phoneNumber,
-							dlzh: res.phoneNumber,
-							openid:this.$store.getters['moduleLogin/getOpenid'],
-							dlmm:'',
-							wxh: '',
-							lxxxdz:'',
-							smrz: 0,
-							yzbm: '',
-							xzqhxh:''
-						}).then(async res1 => {
-							await this.$api.login({ openid: this.$store.getters['moduleLogin/getOpenid'] }).then(async res2 => {
-								//保存token
-								await this.$store.commit('moduleLogin/setToken', res2.token);
-								await this.$store.commit('moduleLogin/setLogin', true);
-								await this.$api.getLoginedUserInfo().then(async res3 => {
-									res3.userinfo.dqdwlb = res3.dwinfo.dwlb;
-									await this.$store.commit('moduleGrInfo/setGrInfo', res3);
-									uni.switchTab({
-										url: '/pages/index/index'
-									});
-								});
+		async loginFn(){
+			await this.$http.post('/zt/gr/grxj', {
+					grqch: '',
+					zjlb: '居民身份证',
+					zjhm: '',
+					yddhhm: '',
+					dlzh: this.$store.getters['moduleLogin/getOpenid'],
+					openid:this.$store.getters['moduleLogin/getOpenid'],
+					dlmm:'',
+					wxh: '',
+					lxxxdz:'',
+					smrz: 0,
+					yzbm: '',
+					xzqhxh:''
+				}).then(async res1 => {
+					await this.$api.login({ openid: this.$store.getters['moduleLogin/getOpenid'] }).then(async res2 => {
+						//保存token
+						await this.$store.commit('moduleLogin/setToken', res2.token);
+						await this.$store.commit('moduleLogin/setLogin', true);
+						await this.$api.getLoginedUserInfo().then(async res3 => {
+							res3.userinfo.dqdwlb = res3.dwinfo.dwlb;
+							await this.$store.commit('moduleGrInfo/setGrInfo', res3);
+							uni.switchTab({
+								url: '/pages/index/index'
 							});
 						});
-				})
-			}
+					});
+				});
 		},
 		//跳转协议
 		goAgreementFn(type){
