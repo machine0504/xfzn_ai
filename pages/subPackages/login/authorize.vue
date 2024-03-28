@@ -72,7 +72,7 @@ export default {
 					zjlb: '居民身份证',
 					zjhm: '',
 					yddhhm: '',
-					dlzh: this.$store.getters['moduleLogin/getOpenid'],
+					dlzh: '',
 					openid:this.$store.getters['moduleLogin/getOpenid'],
 					dlmm:'',
 					wxh: '',
