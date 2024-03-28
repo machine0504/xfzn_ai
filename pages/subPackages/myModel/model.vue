@@ -108,7 +108,7 @@
 				<view class='model-table-border'></view>
 				<view class='model-table-button'>
 					<view class='model-button-query' @click='goDetail(item)'>查看</view>
-					<!-- <view class='model-button-delete'>删除</view> -->
+					<view class='model-button-delete' v-if='item.isfb== 0' @click='deleteYy(item)'>删除</view>
 				</view>
 			</view>
 		</view>
@@ -242,6 +242,22 @@
 				})
 
 
+			},
+			deleteYy(item){
+				uni.showModal({
+					title: `确认删除${item.zgmc}`,
+					content: `是否删除该应用,以及该应用下的所有数据!`,
+					confirmText: '确定',
+					success: (res) => {
+						if(res.confirm){
+							this.$http.post('/model/application/delModelApp',{ywbh:item.ywbh}).then(wj=>{
+								this.queryModel()
+							})
+							
+						}
+					
+					}
+				});
 			},
 
 		}

@@ -134,6 +134,23 @@ export default {
 	 */
 	queryModelAppDetail:(data,config) => Http.post('/model/application/queryModelAppDetail', data, config),
 	/**
+	 * 删除模型
+	 * @param {Object} data 请求的data
+	 * @param {String} data.ywbh 业务编号
+	 * @param {String} data.modelId 模型ID
+	 * @param {Object} config 配置object
+	 * @author 王小天
+	 */
+	delTrainModel:(data,config) => Http.post('/model/application/delTrainModel', data, config),
+	/**
+	 * 删除应用
+	 * @param {Object} data 请求的data
+	 * @param {String} data.ywbh 业务编号
+	 * @param {Object} config 配置object
+	 * @author 王小天
+	 */
+	delModelApp:(data,config) => Http.post('/model/application/delModelApp', data, config),
+	/**
 	 * 模型分类上传图片
 	 * @author 李成洪
 	 */
