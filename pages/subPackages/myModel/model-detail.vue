@@ -77,7 +77,7 @@
 								<text class="zd">销售价格</text>
 							</view>
 							<view class="r">
-								<text style="color: #dd524d;font-size: 18px;margin-right: 2px;">{{appData.zgdj}}</text>元
+								<text style="color: #dd524d;font-size: 18px;margin-right: 2px;margin-top: -1.5px;">{{appData.zgdj}}</text>元
 							</view>
 						</view>
 					</view>
@@ -143,19 +143,14 @@
 						</view>
 					</view>
 				</view>
-				<view class="del-view"  v-if="canEdit&&appData.isfb!=1">
-					<button class="fww-btn-error detail-view-btn" style="width: 90%;" type="error" @click="delModelAppFn">
-						<text style="font-size: 16px;letter-spacing: 2px;">删除应用</text>
-					</button>
-				</view>
 			</view>
 			<view class="btn-view">
 				<template v-if="canEdit">
-					<button class="fww-btn-warning detail-view-btn" type="warning" style="flex: 2;" @click="saveAnddeploymentFn">
-						<text style="font-size: 16px;letter-spacing: 0;">发布(更新)</text>
+					<button v-if="!isDeployment" class="fww-btn-warning detail-view-btn" type="warning" style="flex: 2;" @click="predictionFn">
+						<text style="font-size: 16px;letter-spacing: 0;">立即推理</text>
 					</button>
-					<button class="fww-btn-primary detail-view-btn" type="primary" style="flex: 2;" @click="predictionFn">
-						<text style="font-size: 16px;letter-spacing: 0;">立即使用</text>
+					<button class="fww-btn-primary detail-view-btn" type="primary" style="flex: 2;" @click="saveAnddeploymentFn">
+						<text style="font-size: 16px;letter-spacing: 0;">发布(更新)</text>
 					</button>
 				</template>
 				<template v-else-if="appData.isbuy===0">
@@ -172,8 +167,8 @@
 					<button class="fww-btn-warning detail-view-btn" type="warning" style="flex: 1;" disable>
 						<text style="font-size: 16px;letter-spacing: 0;">已购买</text>
 					</button>
-					<button class="fww-btn-primary detail-view-btn" type="primary" style="flex: 2;" @click="predictionFn">
-						<text style="font-size: 16px;letter-spacing: 0;">立即使用</text>
+					<button class="fww-btn-primary detail-view-btn" type="primary" style="flex: 3;" @click="predictionFn">
+						<text style="font-size: 16px;letter-spacing: 0;">立即推理</text>
 					</button>
 				</template>
 			</view>
@@ -193,6 +188,7 @@ export default {
 			appData:{},
 			canEdit:false,
 			tryNum:0,
+			isDeployment:false
 		};
 	},
 	async onLoad(opt){
@@ -200,6 +196,9 @@ export default {
 		if(opt.ywbh&&opt.modelid){
 			this.ywbh = opt.ywbh;
 			this.modelid = opt.modelid;
+			if(opt.isDeployment){
+				this.isDeployment = true
+			}
 			await this.queryModelAppDetailFn();
 		}else{
 			await this.$com.showModal('参数错误!').then(()=>{

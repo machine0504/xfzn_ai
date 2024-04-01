@@ -119,6 +119,7 @@ export default {
 			this.audioContext = await uni.createInnerAudioContext();
 			this.audioContext.autoplay = false;
 			this.audioContext.src = this.voiceSrc;
+			this.currentTime = '';
 			console.log('播放的数据:',this.voiceSrc)
 			this.audioContext.onCanplay(async () => {
 				console.log('可以播放');
