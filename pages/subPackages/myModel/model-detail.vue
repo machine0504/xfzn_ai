@@ -146,11 +146,11 @@
 			</view>
 			<view class="btn-view">
 				<template v-if="canEdit">
-					<button v-if="!isDeployment" class="fww-btn-warning detail-view-btn" type="warning" style="flex: 2;" @click="predictionFn">
-						<text style="font-size: 16px;letter-spacing: 0;">立即推理</text>
+					<button class="fww-btn-warning detail-view-btn" type="warning" style="flex: 2;" @click="saveAnddeploymentFn">
+						<text style="font-size: 16px;letter-spacing: 0;">{{appData.isfb==1?'重新发布':'立即发布'}}</text>
 					</button>
-					<button class="fww-btn-primary detail-view-btn" type="primary" style="flex: 2;" @click="saveAnddeploymentFn">
-						<text style="font-size: 16px;letter-spacing: 0;">发布(更新)</text>
+					<button v-if="!isDeployment" class="fww-btn-primary detail-view-btn" type="primary" style="flex: 2;" @click="predictionFn">
+						<text style="font-size: 16px;letter-spacing: 0;">立即推理</text>
 					</button>
 				</template>
 				<template v-else-if="appData.isbuy===0">
