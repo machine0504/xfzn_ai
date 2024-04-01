@@ -87,6 +87,7 @@
 		
 		methods: {
 			init(){
+				this.pageNum = 1
 				this.$http.post('/iinew/file/queryFile',{pageNum:this.pageNum,pageSize:this.pageSize,ywbh:this.ywbh,shm:this.zgxh}).then(res=>{
 					if(this.type=='图片'){
 						this.imglist = res
@@ -143,7 +144,7 @@
 			async deleteimage(index){
 				uni.showLoading({ })
 				await this.$api.DeleteModelList({classification:this.zgxh+'', ywbh:this.ywbh,filenames:[{filename:this.imglist[index].wjmc,filetype:this.imglist[index].wjlb}] })
-				this.init()
+				this.imglist.splice(index,1)
 			},
 			downFileList(list){
 				let that = this
