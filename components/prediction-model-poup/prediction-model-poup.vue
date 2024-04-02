@@ -1,43 +1,50 @@
 <template>
-	<uni-popup ref="popup" background-color="transparent" :is-mask-click="false">
-		<view class="popup-content-container">
-			<view class="popup-content-title">
-				<view style="flex: 1; white-space: nowrap; display: flex; justify-content: center; align-items: center; letter-spacing: 0px">{{ poupData.modelid }}</view>
-			</view>
-			<view class="popup-content-content">
-				<view class="popup-content-result">
-					<view class="popup-content-content-title popup-content-result-t">
-						<text class="hx"></text>
-						<text class="t">推理结果</text>
-						<text class="hx"></text>
+	<view>
+		<uni-popup ref="popup" background-color="transparent" :is-mask-click="false">
+			<view class="popup-content-container">
+				<view class="popup-content-title">
+					<view style="flex: 1; white-space: nowrap; display: flex; justify-content: center; align-items: center; letter-spacing: 0px">{{ poupData.modelid }}</view>
+				</view>
+				<view class="popup-content-content">
+					<view class="popup-content-result">
+						<view class="popup-content-content-title popup-content-result-t">
+							<text class="hx"></text>
+							<text class="t">推理结果</text>
+							<text class="hx"></text>
+						</view>
+						<view class="popup-content-result-b">
+							<text class="popup-content-result-label">{{ poupData.max_label }}</text>
+						</view>
 					</view>
-					<view class="popup-content-result-b">
-						<text class="popup-content-result-label">{{ poupData.max_label }}</text>
+				
+					<view class="popup-content-data">
+						<view class="popup-content-content-title">
+							<text class="hx"></text>
+							<text class="t">推理数据</text>
+							<text class="hx"></text>
+						</view>
+						<view class="popup-content-content-data">
+							<template v-if="predictionObj.ywxlxh==='30010121'">
+								<image class="img" :src="poupData.inputData" @click="previewImage(poupData.inputData)"></image>
+							</template>
+							<template v-else-if="predictionObj.ywxlxh==='30010122'">
+								<voice-play ref="voicePlayRef"></voice-play>
+							</template>
+						</view>
 					</view>
 				</view>
-			
-				<view class="popup-content-data">
-					<view class="popup-content-content-title">
-						<text class="hx"></text>
-						<text class="t">推理数据</text>
-						<text class="hx"></text>
-					</view>
-					<view class="popup-content-content-data">
-						<template v-if="predictionObj.ywxlxh==='30010121'">
-							<image class="img" :src="poupData.inputData" @click="previewImage(poupData.inputData)"></image>
-						</template>
-						<template v-else-if="predictionObj.ywxlxh==='30010122'">
-							<voice-play ref="voicePlayRef"></voice-play>
-						</template>
-					</view>
+				<view class="popup-content-btns">
+					<button class="fww-btn-error model-input-btn" style="flex: 1" type="error" @click="closePopupFn">关闭</button>
+					<button v-if="!isSy" class="fww-btn-primary model-input-btn" style="flex: 2" type="primary" @click="predictionFn(predictionObj)">再试一次</button>
 				</view>
 			</view>
-			<view class="popup-content-btns">
-				<button class="fww-btn-error model-input-btn" style="flex: 1" type="error" @click="closePopupFn">关闭</button>
-				<button v-if="!isSy" class="fww-btn-primary model-input-btn" style="flex: 2" type="primary" @click="predictionFn(predictionObj)">再试一次</button>
+		</uni-popup>
+		<uni-popup ref="popupRecord" background-color="transparent" :is-mask-click="false">
+			<view style="width: 100%;display: flex;justify-content: center;align-items: center;margin-bottom: 150px;">
+				<nb-voice-record class="bit-nb-voice-record" popupDefaultTips="松手完成录音" :recordOptions="recordOptions" @startRecord="startRecordFn" @endRecord="endRecordFn" @cancelRecord="cancelRecordFn"></nb-voice-record>
 			</view>
-		</view>
-	</uni-popup>
+		</uni-popup>
+	</view>
 </template>
 
 <script>
@@ -57,9 +64,41 @@
 					max_label: '',
 					modelid: ''
 				},
+				recordOptions:{
+					duration:600000,
+					format:'mp3'
+				}
 			}
 		},
 		methods:{
+			//开始录音
+			startRecordFn(e){
+				console.log('开始录音',e)
+			},
+			//完成录音
+			async endRecordFn(e){
+				console.log('完成录音',e)
+				await this.$com.showLoading();
+				this.$refs.popupRecord.close();
+				uni.getFileSystemManager().readFile({
+					filePath:e.tempFilePath,
+					encoding: 'base64',
+					success: async (base64Res) => {
+						await this.uploadAndpredictionFn([{
+							filecontent:base64Res.data,
+							filetype:this.recordOptions.format?this.recordOptions.format:'aac',
+						}])
+					},
+					fail:async err=>{
+						await this.$com.hideLoading();
+					}
+				})
+			},
+			//取消录音
+			cancelRecordFn(e){
+				console.log('取消录音',e)
+				this.$refs.popupRecord.close();
+			},
 			//预测
 			async predictionFn(predictionData) {
 				if(this.$refs.voicePlayRef){
@@ -73,10 +112,10 @@
 				if(predictionData.isSy===true){
 					this.isSy = true;
 				}
-				await this.$com.showLoading();
 				this.predictionObj = predictionData;
 				console.log(this.predictionObj)
 				if(this.predictionObj.ywxlxh==='30010121'){
+					await this.$com.showLoading();
 					await newUploadList.changeFile('img').then(async (imgBase64) => {
 							await this.uploadAndpredictionFn(imgBase64)
 						}).catch(async (err) => {
@@ -84,16 +123,27 @@
 							await this.$com.hideLoading();
 						});
 				}else if(this.predictionObj.ywxlxh==='30010122'){
-					newUploadList.changeFile('sound',`type=sound`);
-					uni.$once('soundData',async imgBase64=>{
-						if(imgBase64){
-							await this.uploadAndpredictionFn(imgBase64)
-						}else{
+					uni.showActionSheet({
+						itemList: ['录音', '上传音频文件'],
+						success: async(res)=>{
+							if(res.tapIndex==0){
+								this.$refs.popupRecord.open('bottom');
+							}else if(res.tapIndex==1){
+								newUploadList.changeFile('sound',`type=sound`);
+								uni.$once('soundData',async imgBase64=>{
+									if(imgBase64){
+										await this.uploadAndpredictionFn(imgBase64)
+									}else{
+										await this.$com.hideLoading();
+									}					
+								})
+							}
+						},
+						fail:async(res)=>{
 							await this.$com.hideLoading();
-						}					
-					})
-				}
-				
+						}
+					});	
+				}	
 			},
 			//上传数据并测试
 			async uploadAndpredictionFn(imgBase64,callBack){
