@@ -82,7 +82,45 @@
 						</view>
 					</view>
 				</view>
-				
+				<view class="view-setting" v-if="appData.ywxlxh=='30010121'">
+					<view class="view-setting-title">
+						<text class="hx"></text>
+						<text class="t">摄像头配置</text>
+						<text class="hx"></text>
+					</view>
+					<view class="view-setting-view">
+						<view class="device-t" style="display: flex;justify-content: flex-end;align-items: center;">
+							<text style="font-size: 16px;color: #4baffe;line-height: 25px;" @click="goWebCamFn">我的摄像头</text>
+						</view>
+						<template v-if="appData.equipments&&appData.equipments.length>0">
+						<view class="view-setting-item">
+							<view class="l">
+								<text class="zd no-m" style="color: #777;font-weight: 500;">设备名称</text>
+							</view>
+							<view class="r">
+								<text style="color: #777;font-weight: 500;">操作</text>
+							</view>
+						</view>
+							<template v-for="(device,index) in appData.equipments">
+								<view :key="index" class="view-setting-item device-item" style="font-size: 15px;">
+									<view class="l">
+										<text class="zd no-m">{{device.zgmc}}</text>
+									</view>
+									<view class="r">
+										<text style="color: #f0ad4e;margin-left: 8px;">查看详细></text>
+									</view>
+								</view>
+							</template>
+						</template>
+						<template v-else>
+							<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
+								<image src="@/static/webCam/sxt_wzc.png" style="width: 44px;height: 44px;margin-bottom: 2px;margin-left: 4px;"></image>
+								<text style="font-size: 14px;color: #999;line-height: 18px;">尚未绑定任何设备</text>
+								<text style="font-size: 14px;color: #999;line-height: 18px;">请前往" <text style="color: #4baffe;" @click="goWebCamFn">我的摄像头</text> "绑定</text>
+							</view>
+						</template>
+					</view>
+				</view>
 				<view class="view-setting" v-if="canEdit">
 					<view class="view-setting-title">
 						<text class="hx"></text>
@@ -224,8 +262,8 @@ export default {
 			})
 		},
 		//获取详情
-		async queryModelAppDetailFn(){
-			await this.$api.queryModelAppDetail({ywbh:this.ywbh,modelid:this.modelid}).then(async res=>{
+		async queryModelAppDetailFn(opt = {}){
+			await this.$api.queryModelAppDetail({ywbh:this.ywbh,modelid:this.modelid},opt).then(async res=>{
 				console.log('获取详情',res,this.grInfo)
 				if((res.cjgr&&this.grInfo.grxh&&res.cjgr===this.grInfo.grxh)||this.appData.isbuy===2){
 					this.canEdit = true;
@@ -319,6 +357,17 @@ export default {
 					})
 				}
 			})
+		},
+		//goWebCamFn
+		goWebCamFn(){
+			uni.navigateTo({
+				url:this.$util.objectToUrl('/pages/subPackages/webCam/list',{isBind:true,zgmc:this.appData.zgmc,appid:this.appData.appid,ywbh:this.appData.ywbh}),
+				events:{
+					acceptDataFromOpenedPage: async acceptData=>{
+						await this.queryModelAppDetailFn({noLoad:true,noHandle:true});
+					},
+				}
+			})
 		}
 	}
 };
@@ -351,8 +400,10 @@ export default {
 		position: absolute;
 		top: 0;
 		bottom: 0;
-		right: 0;
-		
+		right: 0;	
+	}
+	&.no-m::after{
+		content: none;
 	}
 }
 .fl-text{
@@ -525,6 +576,24 @@ export default {
 					justify-content: center;
 					align-items: flex-start;
 					min-height: 25px;
+				}
+				&.device-item{
+					.l{
+						overflow: hidden;
+						flex: 1;
+						.zd{
+							width: 100%;
+							overflow: hidden;
+							white-space: nowrap;
+							text-overflow: ellipsis;
+							margin-right: 15px;
+							text-align: initial;
+							text-align-last: initial;
+						}
+					}
+					.r{
+						white-space: nowrap;
+					}
 				}
 			}	
 		}
