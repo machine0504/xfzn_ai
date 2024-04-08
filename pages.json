@@ -304,9 +304,15 @@
 			}, {
 				"path": "webCam/list",
 				"style": {
-					"navigationBarTitleText": "萤石设备",
+					"navigationBarTitleText": "我的摄像头",
 					"enablePullDownRefresh": true,
 					"onReachBottomDistance": 50
+				}
+			}, {
+				"path": "webCam/detail",
+				"style": {
+					"navigationBarTitleText": "",
+					"enablePullDownRefresh": true
 				}
 			}, {
 				"path": "webCam/tplist",

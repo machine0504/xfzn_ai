@@ -31,9 +31,19 @@
 							</view>
 							<view class="devices-view-text uni-px-5">
 								<view class="l"><text class="l-text">{{device.deviceName}}</text></view>
-								<view class="r">
-									<uni-icons type="more-filled" size="34" color="#777" @click="inspectFn(device)"></uni-icons>
+								<view class="r" v-if="opt&&opt.isBind=='true'">
+									<template v-if="device.app&&device.app.length>0&&(device.app.findIndex(val=>val.ywbh==opt.ywbh)!=-1)">
+										<view style="font-size: 15px;white-space: nowrap;color: #dd524d;" @click="appRemoveEquipmentFn(device)">解除绑定</view>
+									</template>
+									<template v-else>
+										<view style="font-size: 15px;white-space: nowrap;color: #4cd964;" @click="appBindEquipmentFn(device)">绑定此设备</view>
+									</template>
 								</view>
+							</view>
+							<view class="devices-view-text uni-px-5" style="height: 44px; border-top: 1px solid #eee;">
+								<view class="l"></view>
+								<view class="c" @click="goWebCamDetail(device)"><text class="c-text">查看详细></text></view>
+								<view class="r" style="flex:1;"></view>
 							</view>
 						</view>
 						<!-- 设备离线 -->
@@ -51,6 +61,11 @@
 								<view class="r">
 									<uni-icons type="more-filled" size="34" color="#777"></uni-icons>
 								</view>
+							</view>
+							<view class="devices-view-text uni-px-5" style="height: 44px; border-top: 1px solid #eee;">
+								<view class="l"></view>
+								<view class="c" @click="goWebCamDetail(device)"><text class="c-text">查看详细></text></view>
+								<view class="r" style="flex:1;"></view>
 							</view>
 						</view>
 					</template>
@@ -112,10 +127,19 @@ export default {
 			refreshTime:60000,
 			canLoop:false,
 			isFirst:true,
+			eventChannel:null,
+			opt:{
+				zgmc:'',
+				appdi:'',
+				ywbh:''
+			}
 		};
 	},
-	onLoad() {
-		console.log('onLoad')
+	onLoad(opt) {
+		this.opt = opt;
+		this.opt.zgmc = decodeURIComponent(this.opt.zgmc);
+		this.eventChannel = this.getOpenerEventChannel();
+		console.log('onLoad',opt,this.eventChannel)
 	},
 	onReady(){
 		console.log('onReady')
@@ -237,26 +261,55 @@ export default {
 			await this.getDeviceList({},{noHandle:true});
 		},
 		//实时预览
-		viewFn(device){
+		async viewFn(device){
 			let parmData = {
 				appId:'wxf2b3a0262975d8c2',
-				accessToken:'at.57gure2fdy0bb7x3chavfxgd37iap6rr-1vydc8yz1k-0bftjvs-auegpbldk',
+				accessToken:'',
 				deviceSerial:device.deviceSerial,//设备序列号
 				channelNo:device.channelNo,//通道号，若为直连IPC通道号填写1
 			}
-			uni.openEmbeddedMiniProgram({
-				appId: parmData.appId,
-				path: `/pages/live/live?accessToken=${parmData.accessToken}&deviceSerial=${parmData.deviceSerial}&channelNo=${parmData.channelNo}`,
-				success:(res)=>{
-					console.log('打开成功：',res)
-				}
-			})	
+			await this.$http.post('/business/camera/getToken',{type:'user',state:this.grInfo.grxh,force:true}).then(async r=>{
+				parmData.accessToken = r;
+				uni.openEmbeddedMiniProgram({
+					appId: parmData.appId,
+					path: `/pages/live/live?accessToken=${parmData.accessToken}&deviceSerial=${parmData.deviceSerial}&channelNo=${parmData.channelNo}`,
+					success:(res)=>{
+						console.log('打开成功：',res)
+					}
+				})	
+			})
 		},
-		//识别测试
-		async inspectFn(device,config={}){
-			console.log(device)
-			await this.$http.post('/business/camera/inspect',{state:this.grInfo.grxh,deviceSerial:device.deviceSerial,channelNo:device.channelNo,isSave:false},{noLoad:true,...config}).then(res=>{
-				console.log('识别结果:',res)
+		//摄像头绑定/解绑应用
+		async appBindEquipmentFn(device){
+			this.$com.showModal(`是否将此设备(${device.deviceName})与应用(${this.opt.zgmc})进行绑定?)`,['取消','绑定']).then(async r=>{
+				if(r.btnIndex==1){
+					await this.$api.appBindEquipment({ywbh:this.opt.ywbh,appid:this.opt.appid,equid:device.zgxh}).then(async res=>{
+						if(!device.app){
+							device.app = [];
+						}
+						device.app.push(this.opt);
+						await this.eventChannel.emit('acceptDataFromOpenedPage', {});
+					})
+				}
+			})
+		},	
+		async appRemoveEquipmentFn(device){
+			this.$com.showModal(`是否解除此设备(${device.deviceName})与应用(${this.opt.zgmc})的绑定?)`,['取消','解除']).then(async r=>{
+				if(r.btnIndex==1){
+					await this.$api.appRemoveEquipment({ywbh:this.opt.ywbh,appid:this.opt.appid,equid:device.zgxh}).then(async res=>{
+						let delIndex = device.app.findIndex(val=>val.ywbh==this.opt.ywbh);
+						if(delIndex>-1){
+							device.app.splice(delIndex,1);
+						}
+						await this.eventChannel.emit('acceptDataFromOpenedPage', {});
+					})
+				}
+			})
+		},
+		//查看详情
+		goWebCamDetail(device){
+			uni.navigateTo({
+				url:'/pages/subPackages/webCam/detail'
 			})
 		}
 	}
@@ -383,13 +436,21 @@ export default {
 						line-height: 50px;
 					}
 				}
+				.c{
+					flex: 1;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					height: 36px;
+					.c-text{
+						color: #f0ad4e;
+					}
+				}
 				.r{
 					display: flex;
 					justify-content: center;
 					align-items: center;
 					height: 50px;
-					width: 40px;
-					margin-right: -5px;
 				}
 			}
 		}

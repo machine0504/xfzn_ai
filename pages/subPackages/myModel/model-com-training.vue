@@ -82,7 +82,7 @@
 								<view class="l"></view>
 								<view class="r" style="display: flex; justify-content: flex-end; align-items: center; margin-top: 10px">
 									<view v-if="item.sfqy != 3" class="training-item-btn" @click="delModelFn(item)" style="background-color: #dd524d;">删除</view>
-									<view v-if="item.sfqy != 3" class="training-item-btn" @click="deploymentFn(item)">去发布</view>
+									<view v-if="item.sfqy != 3" class="training-item-btn" @click="deploymentFn(item,true)">去发布</view>
 									<view class="training-item-btn" @click="predictionFn(item)">点击测试</view>
 									<view v-if="item.sfqy === 3" class="training-item-btn" @click="deploymentFn(item)">查看详情</view>
 								</view>
@@ -210,10 +210,16 @@ export default {
 			})
 		},
 		//发布
-		async deploymentFn(item) {
-			uni.navigateTo({
-				url:`/pages/subPackages/myModel/model-detail?ywbh=${item.ywbh}&modelid=${item.modelid}`
-			})
+		async deploymentFn(item,isDeployment) {
+			if(isDeployment){
+				uni.navigateTo({
+					url:`/pages/subPackages/myModel/model-detail?ywbh=${item.ywbh}&modelid=${item.modelid}&isDeployment=true`
+				})
+			}else{
+				uni.navigateTo({
+					url:`/pages/subPackages/myModel/model-detail?ywbh=${item.ywbh}&modelid=${item.modelid}`
+				})
+			}	
 		},
 		//删除模型
 		async delModelFn(item){

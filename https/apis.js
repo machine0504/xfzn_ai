@@ -151,6 +151,36 @@ export default {
 	 */
 	delModelApp:(data,config) => Http.post('/model/application/delModelApp', data, config),
 	/**
+	 * 摄像头绑定应用
+	 * @param {Object} data 请求的data
+	 * @param {String} data.ywbh 业务编号
+	 * @param {String} data.appid 小模型应用id
+	 * @param {String} data.equid 设备id
+	 * @param {Object} config 配置object
+	 * @author 王小天
+	 */
+	appBindEquipment:(data,config) => Http.post('/model/application/appBindEquipment', data, config),
+	/**
+	 * 摄像头解除应用
+	 * @param {Object} data 请求的data
+	 * @param {String} data.ywbh 业务编号
+	 * @param {String} data.appid 小模型应用id
+	 * @param {String} data.equid 设备id
+	 * @param {Object} config 配置object
+	 * @author 王小天
+	 */
+	appRemoveEquipment:(data,config) => Http.post('/model/application/appRemoveEquipment', data, config),
+	/**
+	 * 查询推理结果
+	 * @param {Object} data 请求的data
+	 * @param {String} data.ywxlxh 业务细类序号（可以不传，不传就查全部）
+	 * @param {String} data.ywbh 业务编号，非必填（一个应用有唯一的编号，实际是查询的这个应用的推理结果）
+	 * @param {String} data.equid 设备id(非必填，主要是摄像头抓取的要用到)
+	 * @param {Object} config 配置object
+	 * @author 王小天
+	 */
+	queryAppResult:(data,config) => Http.post('/model/application/queryAppResult', data, config),
+	/**
 	 * 模型分类上传图片
 	 * @author 李成洪
 	 */
