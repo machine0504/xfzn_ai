@@ -327,22 +327,34 @@ export default {
 			}
 			await this.$com.showModal(`应用名称:${this.appData.zgmc},试用次数${this.appData.zgsl},销售价格${this.appData.zgdj}元!是否发布(更新)此应用?`,['取消','确定']).then(async(btnIndex)=>{
 				if(btnIndex.btnIndex===1){
-					await this.$com.showLoading();
-					await this.$api.upAppName(this.appData,{noLoad:false}).then(async res=>{
-						await this.$api.deployment({ ywbh: this.appData.ywbh, modelId: this.appData.modelid, xlzt: 3 },{noLoad:false}).then(async (res) => {
-								await this.$com.showModal('恭喜您,应用发布(更新)成功!').then(async()=>{
-									uni.switchTab({
-										url:'/pages/index/index'
-									})
-								})
-							}).catch(async (err) => {
-								await this.$com.hideLoading();
-							});
+					await this.$api.upAppName(this.appData).then(async res=>{
+						uni.navigateTo({
+							url:`/pages/subPackages/grinfo/bankcard?ywbh=${this.appData.ywbh}`,
+							events:{
+								emitDeploymentFn: async acceptData=>{
+									if(acceptData.ywbh===this.appData.ywbh){
+										await this.deploymentFn();
+									}
+								},
+							}
+						})
 					}).catch(async (err) => {
 						await this.$com.hideLoading();
 					});	
 				}
 			})
+		},
+		//发布应用
+		async deploymentFn(){
+			await this.$api.deployment({ ywbh: this.appData.ywbh, modelId: this.appData.modelid, xlzt: 3 }).then(async (res) => {
+					await this.$com.showModal('恭喜您,应用发布(更新)成功!').then(async()=>{
+						uni.switchTab({
+							url:'/pages/index/index'
+						})
+					})
+				}).catch(async (err) => {
+					await this.$com.hideLoading();
+				});
 		},
 		//删除应用
 		async delModelAppFn(){
