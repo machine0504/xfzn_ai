@@ -115,6 +115,20 @@
 				}
 			},
 			{
+				"path": "grinfo/idcard",
+				"style": {
+					"navigationBarTitleText": "个人信息维护",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "grinfo/bankcard",
+				"style": {
+					"navigationBarTitleText": "分润信息维护",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
 				"path": "unitregister/unitregister",
 				"style": {
 					"navigationBarTitleText": "单位注册",
