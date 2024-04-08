@@ -40,6 +40,11 @@
 									</template>
 								</view>
 							</view>
+							<view class="devices-view-text uni-px-5" style="height: 44px; border-top: 1px solid #eee;">
+								<view class="l"></view>
+								<view class="c" @click="goWebCamDetail(device)"><text class="c-text">查看详细></text></view>
+								<view class="r" style="flex:1;"></view>
+							</view>
 						</view>
 						<!-- 设备离线 -->
 						<view :key="index" v-else class="devices-view-item uni-ma-8">
@@ -56,6 +61,11 @@
 								<view class="r">
 									<uni-icons type="more-filled" size="34" color="#777"></uni-icons>
 								</view>
+							</view>
+							<view class="devices-view-text uni-px-5" style="height: 44px; border-top: 1px solid #eee;">
+								<view class="l"></view>
+								<view class="c" @click="goWebCamDetail(device)"><text class="c-text">查看详细></text></view>
+								<view class="r" style="flex:1;"></view>
 							</view>
 						</view>
 					</template>
@@ -251,20 +261,23 @@ export default {
 			await this.getDeviceList({},{noHandle:true});
 		},
 		//实时预览
-		viewFn(device){
+		async viewFn(device){
 			let parmData = {
 				appId:'wxf2b3a0262975d8c2',
-				accessToken:'at.57gure2fdy0bb7x3chavfxgd37iap6rr-1vydc8yz1k-0bftjvs-auegpbldk',
+				accessToken:'',
 				deviceSerial:device.deviceSerial,//设备序列号
 				channelNo:device.channelNo,//通道号，若为直连IPC通道号填写1
 			}
-			uni.openEmbeddedMiniProgram({
-				appId: parmData.appId,
-				path: `/pages/live/live?accessToken=${parmData.accessToken}&deviceSerial=${parmData.deviceSerial}&channelNo=${parmData.channelNo}`,
-				success:(res)=>{
-					console.log('打开成功：',res)
-				}
-			})	
+			await this.$http.post('/business/camera/getToken',{type:'user',state:this.grInfo.grxh,force:true}).then(async r=>{
+				parmData.accessToken = r;
+				uni.openEmbeddedMiniProgram({
+					appId: parmData.appId,
+					path: `/pages/live/live?accessToken=${parmData.accessToken}&deviceSerial=${parmData.deviceSerial}&channelNo=${parmData.channelNo}`,
+					success:(res)=>{
+						console.log('打开成功：',res)
+					}
+				})	
+			})
 		},
 		//摄像头绑定/解绑应用
 		async appBindEquipmentFn(device){
@@ -293,6 +306,12 @@ export default {
 				}
 			})
 		},
+		//查看详情
+		goWebCamDetail(device){
+			uni.navigateTo({
+				url:'/pages/subPackages/webCam/detail'
+			})
+		}
 	}
 };
 </script>
@@ -415,6 +434,16 @@ export default {
 					flex: 1;
 					.l-text{
 						line-height: 50px;
+					}
+				}
+				.c{
+					flex: 1;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					height: 36px;
+					.c-text{
+						color: #f0ad4e;
 					}
 				}
 				.r{

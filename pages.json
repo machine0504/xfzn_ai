@@ -295,6 +295,12 @@
 					"onReachBottomDistance": 50
 				}
 			}, {
+				"path": "webCam/detail",
+				"style": {
+					"navigationBarTitleText": "",
+					"enablePullDownRefresh": true
+				}
+			}, {
 				"path": "webCam/tplist",
 				"style": {
 					"navigationBarTitleText": "TP-LINK设备",
