@@ -156,6 +156,18 @@
 						<text class="slot-box slot-text color-666 font-15">意见反馈</text>
 					</template>
 				</uni-list-item> -->
+				<uni-list-item :ellipsis="1" link @click="goGrInfo">
+					<template v-slot:body>
+						<uni-icons type="person-filled" style="margin-right: 8px;"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15">个人基本信息维护</text>
+					</template>
+				</uni-list-item>
+<!-- 				<uni-list-item :ellipsis="1" link @click="goBankInfo">
+					<template v-slot:body>
+						<uni-icons type="gear-filled" style="margin-right: 8px;"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15">收款账号信息</text>
+					</template>
+				</uni-list-item> -->
 				<uni-list-item :ellipsis="1" link @click="goAbout">
 					<template v-slot:body>
 						<uni-icons type="phone-filled" style="margin-right: 8px;"></uni-icons>
@@ -203,10 +215,10 @@ export default {
 		this.current_openid = this.$store.getters['moduleLogin/getOpenid'];
 		this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
 		console.log(this.isLogin,this.grInfo)
-		await this.$http.get('/zt/gr/getVipInfo').then(res=>{
-			console.log(res)
-			this.vipinfo=res
-		})
+		// await this.$http.get('/zt/gr/getVipInfo').then(res=>{
+		// 	console.log(res)
+		// 	this.vipinfo=res
+		// })
 	},
 	methods:{
 		goMyAssets(){
@@ -222,6 +234,16 @@ export default {
 		goAbout(){
 			uni.navigateTo({
 				url:'/pages/subPackages/about/about'
+			})
+		},
+		goGrInfo(){
+			uni.navigateTo({
+				url:'/pages/subPackages/grinfo/idcard'
+			})
+		},
+		goBankInfo(){
+			uni.navigateTo({
+				url:'/pages/subPackages/grinfo/bankcard'
 			})
 		},
 		goUnitRrgister(){
