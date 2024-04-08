@@ -4,7 +4,7 @@
 		<!-- 基础用法，不包含校验规则 -->
 		<uni-forms ref="form" :modelValue="baseFormData" labelPosition="left">
 			<uni-forms-item name="qc" required>
-				<uni-easyinput v-model="baseFormData.qc" placeholder="请输入银行卡持卡人的全称" />
+				<uni-easyinput v-model="baseFormData.qc" placeholder="请输入银行卡持卡人的全称" style="font-size: 16px;" />
 			</uni-forms-item>
 			<uni-forms-item name="zjmc" required>
 				<uni-data-select v-model="baseFormData.zjmc" :localdata="zjitems" placeholder="请选择银行卡持卡人的证件名称"></uni-data-select>
@@ -25,7 +25,7 @@
 				<uni-forms-item name="zjsxrq" required>
 					<uni-easyinput v-model="baseFormData.zjsxrq" type="number" placeholder="请输入银行卡持卡人的证件生效日期,例19960801" />
 				</uni-forms-item>
-			<template v-if="baseFormData.zjyxqlx==1">
+			<template v-if="baseFormData.zjyxqlx==0">
 				<uni-forms-item name="zjsxrq2" required>
 					<uni-easyinput v-model="baseFormData.zjsxrq2" type="number" placeholder="请输入银行卡持卡人的证件失效日期,例20220801" />
 				</uni-forms-item>
@@ -42,7 +42,7 @@
 				</pick-regions>
 			</uni-forms-item>
 		</uni-forms>
-		<button class="fww-btn-primary" type="primary" @click="save">保存</button>
+		<button class="fww-btn-primary" type="primary" @click="save">保存并发布</button>
 	</view>
 </template>
 
@@ -66,19 +66,20 @@ export default {
 			},
 			zjitems: [],
 			zjyxqlxArr:[
-			  { value: 0, text: "长期有效" },
-			  { value: 1, text: "非长期有效" },
+			  { value: 1, text: "长期有效" },
+			  { value: 0, text: "非长期有效" },
 			],
 			region: [],
 			grInfo:{},
-			ywbh:''
+			ywbh:'',
+			eventChannel:null
 		};
 	},
 	computed: {
 		regionName() {
 			// 转为字符串
 			console.log(23, this.region);
-			return this.region.map(item => item.name).join(' ');
+			return this.region.map(item => item.dickey).join(' ');
 		}
 	},
 	onReady() {
@@ -156,6 +157,7 @@ export default {
 	onLoad(option){
 		this.baseFormData.yddhhm=option.yddhhm
 		this.ywbh=option.ywbh
+		this.eventChannel = this.getOpenerEventChannel();
 	},
 	async onShow() {
 		this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
@@ -166,7 +168,6 @@ export default {
 			this.baseFormData.lxdh=this.grInfo.yddhhm
 			this.baseFormData.yhkh=this.grInfo.yhzh
 		}
-		console.log(512,this.grInfo)
 		if(this.$store.getters['moduleLogin/getTempSelectList']){
 			this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
 		}else{
@@ -203,8 +204,8 @@ export default {
 		// 获取选择的地区
 		handleGetRegion(region) {
 			console.log(12, region);
-			if (region[2].code.length == 6) {
-				this.baseFormData.xzqhxh = region[2].code;
+			if (String(region[2].dicvalue).length == 6) {
+				this.baseFormData.xzqhxh = region[2].dicvalue;
 			}
 			this.region = region;
 		},
@@ -223,21 +224,29 @@ export default {
 		async save() {
 			await this.validate().then(async res => {
 				if (res) {
-					await this.$http
-						.post('/model/application/saveShareProfitInfo', {
-							ywbh:this.ywbh,
-							qc: this.baseFormData.qc,
-							zjmc: this.zjitems[this.baseFormData.zjmc].text,
-							zjhm: this.baseFormData.zjhm.toLocaleUpperCase(),
-							lxdh: this.baseFormData.lxdh,
-							zjyxqlx: this.zjyxqlxArr[this.baseFormData.zjyxqlx].text,
-							zjsxrq:this.baseFormData.zjsxrq,
-							zjsxrq2:this.baseFormData.zjsxrq2,
-							yhkh:this.baseFormData.yhkh,
-							xzqhxh: this.baseFormData.xzqhxh,
-						}).then(async res1 => {
-							
-						})
+					// if(this.region){
+						await this.$http
+							.post('/model/application/saveShareProfitInfo', {
+								ywbh:this.ywbh,
+								qc: this.baseFormData.qc,
+								zjmc: this.zjitems[this.baseFormData.zjmc].text,
+								zjhm: this.baseFormData.zjhm.toLocaleUpperCase(),
+								lxdh: this.baseFormData.lxdh,
+								zjyxqlx: this.baseFormData.zjyxqlx,
+								zjsxrq:this.baseFormData.zjsxrq,
+								zjsxrq2:this.baseFormData.zjsxrq2,
+								yhkh:this.baseFormData.yhkh,
+								xzqhxh: this.baseFormData.xzqhxh,
+							}).then(async res1 => {
+								await this.eventChannel.emit('emitDeploymentFn', {ywbh:this.ywbh});
+							})
+					// }else{
+					// 	uni.showModal({
+					// 		title:'提示',
+					// 		content:'银行卡所在省/市/区为必填项',
+					// 		showCancel:false
+					// 	})
+					// }
 				}
 			});
 		},

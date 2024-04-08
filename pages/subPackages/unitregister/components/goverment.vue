@@ -37,7 +37,7 @@
 </template>
 
 <script>
-	import pickRegions from '@/components/pick-regions/pick-regions.vue'
+	import pickRegions from '../../components/pick-regions/pick-regions.vue'
 	export default{
 		components:{ pickRegions },
 		data(){
@@ -69,7 +69,7 @@
 			regionName(){
 				// 转为字符串
 				console.log(23,this.region)
-				return this.region.map(item=>item.name).join(' ')
+				return this.region.map(item=>item.dickey).join(' ')
 			}
 		},
 		onReady() {
@@ -128,11 +128,11 @@
 		methods:{
 			// 获取选择的地区
 			handleGetRegion(region){
-				console.log(12,region)
-				if(region[2].code.length==6){
-					this.formData.xzqhxh=region[2].code
+				console.log(12, region);
+				if (String(region[2].dicvalue).length == 6) {
+					this.baseFormData.xzqhxh = region[2].dicvalue;
 				}
-				this.region = region
+				this.region = region;
 			},
 			validate(){
 				return new Promise((resolve,reject)=>{

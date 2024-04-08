@@ -9,7 +9,7 @@
 </template>
 
 <script>
-    const CHINA_REGIONS = require('./regions.json')
+    // const CHINA_REGIONS = require('./regions.json')
 	export default {
         props:{
             defaultRegions:{
@@ -25,10 +25,22 @@
         },
 		data() {
 			return {
-                cityArr:CHINA_REGIONS[0].childs,
-                districtArr:CHINA_REGIONS[0].childs[0].childs,
+                // cityArr:CHINA_REGIONS[0].childs,
+                // districtArr:CHINA_REGIONS[0].childs[0].childs,
+				cityArr:[],
+				districtArr:[],
                 multiIndex: [0, 0, 0],
                 isInitMultiArray:true,
+				//
+				CHINA_REGIONS:[]
+			}
+		},
+		created() {
+			if(this.$store.getters['moduleLogin/getXzqh']){
+				console.log(123456,this.$store.getters['moduleLogin/getXzqh'])
+				this.CHINA_REGIONS=this.$store.getters['moduleLogin/getXzqh']
+				this.cityArr=this.CHINA_REGIONS[0].shiList
+				this.districtArr=this.CHINA_REGIONS[0].shiList[0].qxList
 			}
 		},
         watch:{
@@ -51,18 +63,18 @@
         },
         computed:{
             multiArray(){
-                return this.pickedArr.map(arr=>arr.map(item=>item.name))
+                return this.pickedArr.map(arr=>arr.map(item=>item.dickey))
             },
             pickedArr(){
                 // 进行初始化
                 if(this.isInitMultiArray){
                     return [
-                        CHINA_REGIONS,
-                        CHINA_REGIONS[0].childs,
-                        CHINA_REGIONS[0].childs[0].childs
+                        this.CHINA_REGIONS,
+                        this.CHINA_REGIONS[0].shiList,
+                        this.CHINA_REGIONS[0].shiList[0].qxList
                     ]
                 }
-                return [CHINA_REGIONS,this.cityArr,this.districtArr];
+                return [this.CHINA_REGIONS,this.cityArr,this.districtArr];
             }
         },
 		methods: {
@@ -76,22 +88,22 @@
                 try{
                     switch(col){
                         case 0:
-                            if(CHINA_REGIONS[that.multiIndex[0]].childs.length==0){
-                                that.cityArr = that.districtArr = [CHINA_REGIONS[that.multiIndex[0]]]
+                            if(that.CHINA_REGIONS[that.multiIndex[0]].shiList.length==0){
+                                that.cityArr = that.districtArr = [that.CHINA_REGIONS[that.multiIndex[0]]]
                                 break;
                             }
-                            that.cityArr = CHINA_REGIONS[that.multiIndex[0]].childs
-                            that.districtArr = CHINA_REGIONS[that.multiIndex[0]].childs[that.multiIndex[1]].childs
+                            that.cityArr = that.CHINA_REGIONS[that.multiIndex[0]].shiList
+                            that.districtArr = that.CHINA_REGIONS[that.multiIndex[0]].shiList[that.multiIndex[1]].qxList
                             break;
                         case 1:
-                            that.districtArr = CHINA_REGIONS[that.multiIndex[0]].childs[that.multiIndex[1]].childs
+                            that.districtArr = that.CHINA_REGIONS[that.multiIndex[0]].shiList[that.multiIndex[1]].qxList
                             break;
                         case 2:
                             break;
                     }
                 }catch(e){
                     // console.log(e);
-                    that.districtArr = CHINA_REGIONS[that.multiIndex[0]].childs[0].childs
+                    that.districtArr = that.CHINA_REGIONS[that.multiIndex[0]].shiList[0].qxList
                 }
                 
             },
@@ -105,14 +117,14 @@
             handleDefaultRegion(region){
                 const isCode = !Array.isArray(region)
                 this.isInitMultiArray = false;
-                let children = CHINA_REGIONS
+                let children = this.CHINA_REGIONS
                 for(let i=0;i<3;i++){
                     for(let j=0;j<children.length;j++){
-                       let condition = isCode?children[j].code==region.slice(0,(i+1)*2):children[j].name.includes(region[i]);
+                       let condition = isCode?children[j].dicvalue==region.slice(0,(i+1)*2):children[j].dickey.includes(region[i]);
                        if(condition){
                            // 匹配成功进行赋值
                            // console.log(i,j,children.length-1);
-                           children = children[j].childs;
+                           children = children[j].shiList;
                            if(i==0){
                                this.cityArr = children
                            }else if(i==1){
