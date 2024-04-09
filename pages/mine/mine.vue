@@ -159,7 +159,7 @@
 				<uni-list-item :ellipsis="1" link @click="goGrInfo">
 					<template v-slot:body>
 						<uni-icons type="person-filled" style="margin-right: 8px;"></uni-icons>
-						<text class="slot-box slot-text color-666 font-15">个人基本信息维护</text>
+						<text class="slot-box slot-text color-666 font-15">个人信息</text>
 					</template>
 				</uni-list-item>
 <!-- 				<uni-list-item :ellipsis="1" link @click="goBankInfo">

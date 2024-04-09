@@ -5,24 +5,24 @@
 		<uni-forms ref="form" :modelValue="baseFormData" labelPosition="left">
 			<uni-forms-item name="qc" required>
 				<view class="custom-input-wrapper">
-					<uni-easyinput v-model="baseFormData.qc" placeholder="请输入银行卡持卡人的全称" />
+					<uni-easyinput v-model="baseFormData.qc" placeholder="请输入银行卡持卡人的全称" :disabled="grInfo.grqch != grInfo.zjhm?true:false"/>
 				</view>
 			</uni-forms-item>
 			<uni-forms-item name="zjmc" required>
-				<uni-data-select style="font-size: 16px;" v-model="baseFormData.zjmc" :localdata="zjitems"
+				<uni-data-select style="font-size: 16px;" v-model="baseFormData.zjmc" :localdata="zjitems" :disabled="grInfo.grqch != grInfo.zjhm?true:false"
 					placeholder="请选择银行卡持卡人的证件名称"></uni-data-select>
 			</uni-forms-item>
 			<template v-if="baseFormData.zjmc === '居民身份证'">
 				<uni-forms-item name="idzjhm" required>
 					<view class="custom-input-wrapper">
-						<uni-easyinput v-model="baseFormData.zjhm" type="idcard" placeholder="请输入银行卡持卡人的证件号码" />
+						<uni-easyinput v-model="baseFormData.zjhm" type="idcard" placeholder="请输入银行卡持卡人的证件号码" :disabled="grInfo.grqch != grInfo.zjhm?true:false"/>
 					</view>
 				</uni-forms-item>
 			</template>
 			<template v-else>
 				<uni-forms-item name="zjhm" required>
 					<view class="custom-input-wrapper">
-						<uni-easyinput v-model="baseFormData.zjhm" placeholder="请输入银行卡持卡人的证件号码" />
+						<uni-easyinput v-model="baseFormData.zjhm" placeholder="请输入银行卡持卡人的证件号码" :disabled="grInfo.grqch != grInfo.zjhm?true:false"/>
 					</view>
 				</uni-forms-item>
 			</template>
@@ -44,9 +44,14 @@
 					</view>
 				</uni-forms-item>
 			</template>
+			<uni-forms-item name="khyh" required>
+				<view class="custom-input-wrapper">
+					<uni-easyinput v-model="baseFormData.khyh"  placeholder="请输入开户银行" :disabled="grInfo.khyh?true:false"/>
+				</view>
+			</uni-forms-item>
 			<uni-forms-item name="yhkh" required>
 				<view class="custom-input-wrapper">
-					<uni-easyinput v-model="baseFormData.yhkh" type="number" placeholder="请输入银行卡号" />
+					<uni-easyinput v-model="baseFormData.yhkh" type="number" placeholder="请输入银行卡号" :disabled="grInfo.yhzh?true:false"/>
 				</view>
 			</uni-forms-item>
 			<uni-forms-item name="lxdh" required>
@@ -83,6 +88,7 @@
 					zjsxrq: '',
 					zjsxrq2: '',
 					lxdh: '',
+					khyh:'',
 					yhkh: '',
 					xzqhxh: '',
 				},
@@ -139,6 +145,10 @@
 					label: '证件失效日期',
 					rules: ['required']
 				}),
+				khyh: this.$util.rules({
+					label: '开户银行',
+					rules: ['required']
+				}),
 				yhkh: this.$util.rules({
 					label: '银行卡号',
 					rules: ['required']
@@ -193,6 +203,7 @@
 				this.baseFormData.zjmc = this.grInfo.zjlb
 				this.baseFormData.zjhm = this.grInfo.zjhm
 				this.baseFormData.lxdh = this.grInfo.yddhhm
+				this.baseFormData.khyh = this.grInfo.khyh
 				this.baseFormData.yhkh = this.grInfo.yhzh
 			}
 			if (this.$store.getters['moduleLogin/getTempSelectList']) {
@@ -264,12 +275,17 @@
 								zjyxqlx: this.baseFormData.zjyxqlx,
 								zjsxrq: this.baseFormData.zjsxrq,
 								zjsxrq2: this.baseFormData.zjsxrq2,
+								khyh: this.baseFormData.khyh,
 								yhkh: this.baseFormData.yhkh,
 								xzqhxh: this.baseFormData.xzqhxh,
 							}).then(async res1 => {
-								await this.eventChannel.emit('emitDeploymentFn', {
-									ywbh: this.ywbh
-								});
+								await this.$api.getLoginedUserInfo().then(async res2 => {
+									res2.userinfo.dqdwlb = res2.dwinfo.dwlb
+									this.$store.commit('moduleGrInfo/setGrInfo', res2);
+									await this.eventChannel.emit('emitDeploymentFn', {
+										ywbh: this.ywbh
+									});
+								})
 							})
 						// }else{
 						// 	uni.showModal({
