@@ -4,40 +4,88 @@
 		<!-- 基础用法，不包含校验规则 -->
 		<uni-forms ref="form" :modelValue="baseFormData" labelPosition="left">
 			<uni-forms-item label="姓名" name="grqch" required>
-				<uni-easyinput v-model="baseFormData.grqch" placeholder="请输入" />
+				<view class="custom-input-wrapper">
+					<uni-easyinput v-model="baseFormData.grqch" placeholder="请输入" />
+				</view>
 			</uni-forms-item>
-			<uni-forms-item label="证件类别" name="zjlb" required><uni-data-select v-model="baseFormData.zjlb" :localdata="zjitems"></uni-data-select></uni-forms-item>
+			<uni-forms-item label="证件类别" name="zjlb" required>
+				<uni-data-select v-model="baseFormData.zjlb" :localdata="zjitems" style="font-size: 16px;"></uni-data-select>
+			</uni-forms-item>
 			<template v-if="baseFormData.zjlb === '居民身份证'">
-			<uni-forms-item label="证件号码" name="idzjhm" required>
-				<uni-easyinput v-model="baseFormData.zjhm" type="idcard" placeholder="请输入" />
-			</uni-forms-item>
+				<uni-forms-item label="证件号码" name="idzjhm" required>
+					<view class="custom-input-wrapper">
+						<uni-easyinput v-model="baseFormData.zjhm" type="idcard" placeholder="请输入" />
+					</view>
+				</uni-forms-item>
 			</template>
 			<template v-else>
-				<uni-forms-item label="证件号码" name="zjhm" required><uni-easyinput v-model="baseFormData.zjhm" placeholder="请输入" /></uni-forms-item>
+				<uni-forms-item label="证件号码" name="zjhm" required>
+					<view class="custom-input-wrapper">
+						<uni-easyinput v-model="baseFormData.zjhm" placeholder="请输入" />
+					</view>
+				</uni-forms-item>
 			</template>
-<!-- 			<view style="width: 100%;height: auto;display: flex;justify-content: flex-end;margin-bottom: 8px;">
+			<!-- 			<view style="width: 100%;height: auto;display: flex;justify-content: flex-end;margin-bottom: 8px;">
 				<button class="fww-btn-primary" type="primary" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber" size="mini">获取本机号码</button>
 			</view> -->
 			<uni-forms-item label="联系电话" name="yddhhm" required>
-				<uni-easyinput v-model="baseFormData.yddhhm" type="number" placeholder="请输入" />
+				<view class="custom-input-wrapper">
+					<uni-easyinput v-model="baseFormData.yddhhm" type="number" placeholder="请输入" />
+				</view>
 			</uni-forms-item>
-			<uni-forms-item label="联系地址" name="lxxxdz"><uni-easyinput v-model="baseFormData.lxxxdz" placeholder="请输入" /></uni-forms-item>
-<!-- 			<uni-forms-item name="dlmm" required><uni-easyinput type="password" v-model="baseFormData.dlmm" placeholder="请输入密码"></uni-easyinput></uni-forms-item>
+			<uni-forms-item label="联系地址" name="lxxxdz">
+				<view class="custom-input-wrapper">
+					<uni-easyinput v-model="baseFormData.lxxxdz" placeholder="请输入" />
+				</view>
+			</uni-forms-item>
+			<!-- 			<uni-forms-item name="dlmm" required><uni-easyinput type="password" v-model="baseFormData.dlmm" placeholder="请输入密码"></uni-easyinput></uni-forms-item>
 			<uni-forms-item name="dlmmSet" required><uni-easyinput type="password" v-model="baseFormData.dlmmSet" placeholder="请再次输入密码"></uni-easyinput></uni-forms-item> -->
-			<uni-forms-item label="国家" name="lxgj"><uni-easyinput v-model="baseFormData.lxgj" placeholder="请输入" /></uni-forms-item>
-			<uni-forms-item label="民族" name="mz"><uni-easyinput v-model="baseFormData.mz" placeholder="请输入" /></uni-forms-item>
-			<uni-forms-item label="户籍" name="hj"><uni-easyinput v-model="baseFormData.hj" placeholder="请输入" /></uni-forms-item>
-			<uni-forms-item label="开户银行" name="khyh"><uni-easyinput v-model="baseFormData.khyh" placeholder="请输入" /></uni-forms-item>
-			<uni-forms-item label="银行账号" name="yhzh"><uni-easyinput v-model="baseFormData.yhzh" placeholder="请输入" /></uni-forms-item>
-			<uni-forms-item label="省/市/区" name="xzqhxh">
-				<pick-regions @getRegion="handleGetRegion"><uni-easyinput v-model="regionName" placeholder="点击选择行政区划" disabled /></pick-regions>
+			<uni-forms-item label="国家" name="lxgj">
+				<view class="custom-input-wrapper">
+					<uni-easyinput v-model="baseFormData.lxgj" placeholder="请输入" />
+				</view>
 			</uni-forms-item>
-			<uni-forms-item label="邮政编码" name="yzbm" ><uni-easyinput type="number" v-model="baseFormData.yzbm" placeholder="请输入" /></uni-forms-item>
+			<uni-forms-item label="民族" name="mz">
+				<view class="custom-input-wrapper">
+					<uni-easyinput v-model="baseFormData.mz" placeholder="请输入" />
+				</view>
+			</uni-forms-item>
+			<uni-forms-item label="户籍" name="hj">
+				<view class="custom-input-wrapper">
+					<uni-easyinput v-model="baseFormData.hj" placeholder="请输入" />
+				</view>
+			</uni-forms-item>
+			<uni-forms-item label="开户银行" name="khyh">
+				<view class="custom-input-wrapper">
+					<uni-easyinput v-model="baseFormData.khyh" placeholder="请输入" />
+				</view>
+			</uni-forms-item>
+			<uni-forms-item label="银行账号" name="yhzh">
+				<view class="custom-input-wrapper">
+					<uni-easyinput v-model="baseFormData.yhzh" placeholder="请输入" />
+				</view>
+			</uni-forms-item>
+			<uni-forms-item label="省/市/区" name="xzqhxh">
+				<pick-regions @getRegion="handleGetRegion">
+					<view class="custom-input-wrapper custom-input-wrapper-picker">
+						<uni-easyinput v-model="regionName" placeholder="点击选择行政区划" disabled />
+					</view>
+				</pick-regions>
+			</uni-forms-item>
+			<uni-forms-item label="邮政编码" name="yzbm">
+				<view class="custom-input-wrapper">
+					<uni-easyinput type="number" v-model="baseFormData.yzbm" placeholder="请输入" />
+				</view>
+			</uni-forms-item>
 			<uni-forms-item label="邮箱" name="yx">
-				<uni-easyinput v-model="baseFormData.yx" placeholder="请输入" />
+				<view class="custom-input-wrapper">
+					<uni-easyinput v-model="baseFormData.yx" placeholder="请输入" />
+				</view>
 			</uni-forms-item>
 			<uni-forms-item label="微信号" name="wxh">
-				<uni-easyinput v-model="baseFormData.wxh" placeholder="请输入" />
+				<view class="custom-input-wrapper">
+					<uni-easyinput v-model="baseFormData.wxh" placeholder="请输入" />
+				</view>
 			</uni-forms-item>
 		</uni-forms>
 		<button class="fww-btn-primary" type="primary" @click="save">保存</button>
@@ -45,216 +93,226 @@
 </template>
 
 <script>
-import pickRegions from '../components/pick-regions/pick-regions.vue';
-export default {
-	components: { pickRegions },
-	data() {
-		return {
-			// 基础表单数据
-			baseFormData: {
-				grqch: '',
-				zjlb: '居民身份证',
-				zjhm: '',
-				yddhhm: '',
-				dlmm: '',
-				khyh:'',
-				yhzh:'',
-				lxgj:'',
-				mz:'',
-				hj:'',
-				lxxxdz: '',
-				yx:'',
-				yzbm: '',
-				xzqhxh: '',
-				wxh: '',
-			},
-			zjitems: [],
-			region: [],
-			grInfo:{}
-		};
-	},
-	computed: {
-		regionName() {
-			// 转为字符串
-			console.log(23, this.region);
-			return this.region.map(item => item.dickey).join(' ');
-		}
-	},
-	onReady() {
-		this.$refs.form.setRules({
-			grqch: this.$util.rules({
-				label: '个人全称',
-				rules: ['required', 'minLength:2']
-			}),
-			zjlb: this.$util.rules({
-				label: '证件类别',
-				rules: ['required']
-			}),
-			idzjhm: this.$util.rules({
-				label: '证件号码',
-				rules: ['length:18||15', 'idRules']
-			}),
-			zjhm: this.$util.rules({
-				label: '证件号码',
-				rules: ['required']
-			}),
-			// lxxxdz: this.$util.rules({
-			// 	label: '联系地址',
-			// 	rules: ['required']
-			// }),
-			yx: this.$util.rules({
-				label: '邮箱',
-				rules: ['emailRules']
-			}),
-			// dlmm: this.$util.rules({
-			// 	label: '登录密码',
-			// 	rules: ['required','minLength:8','maxLength:15','pasRules']
-			// }),
-			// dlmmSet: this.$util.rules({
-			// 	label: '确认密码',
-			// 	rules: ['required','minLength:8','maxLength:15','pasRules']
-			// }),
-			// yzbm: this.$util.rules({
-			// 	label: '邮政编码',
-			// 	rules: ['required']
-			// }),
-			// xzqhxh: this.$util.rules({
-			// 	label: '行政区划',
-			// 	rules: ['required']
-			// }),
-			yddhhm: this.$util.rules({
-				label: '联系电话',
-				rules: ['required', 'length:11', 'phoneRules']
-			}),
-			// wxh: this.$util.rules({
-			// 	label: '微信号',
-			// 	rules: ['required']
-			// })
-		});
-	},
-	onLoad(option){
-		this.baseFormData.yddhhm=option.yddhhm
-	},
-	async onShow() {
-		this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
-		if(this.grInfo.grqch!=this.grInfo.zjhm){
-			this.baseFormData.grqch=this.grInfo.grqch
-			this.baseFormData.zjlb=this.grInfo.zjlb
-			this.baseFormData.zjhm=this.grInfo.zjhm
-			this.baseFormData.yddhhm=this.grInfo.yddhhm
-			this.baseFormData.khyh=this.grInfo.khyh
-			this.baseFormData.yhzh=this.grInfo.yhzh
-		}
-		console.log(512,this.grInfo)
-		if(this.$store.getters['moduleLogin/getTempSelectList']){
-			this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
-		}else{
-			await this.$http.get('/dictionary/bzzdzAll').then(async res => {
-				let tempSelectList={}
-				res.forEach(val=>{
-					if(val.sfyx==='有效'){
-						if(tempSelectList[val.zddm]){
-							tempSelectList[val.zddm].push(val)
-						}else{
-							tempSelectList[val.zddm] = [];
-							tempSelectList[val.zddm].push(val);
+	import pickRegions from '../components/pick-regions/pick-regions.vue';
+	export default {
+		components: {
+			pickRegions
+		},
+		data() {
+			return {
+				// 基础表单数据
+				baseFormData: {
+					grqch: '',
+					zjlb: '居民身份证',
+					zjhm: '',
+					yddhhm: '',
+					dlmm: '',
+					khyh: '',
+					yhzh: '',
+					lxgj: '',
+					mz: '',
+					hj: '',
+					lxxxdz: '',
+					yx: '',
+					yzbm: '',
+					xzqhxh: '',
+					wxh: '',
+				},
+				zjitems: [],
+				region: [],
+				grInfo: {},
+				placeholderStyle: "font-size:16px !important",
+				// styles: {
+				// 	color: '#2979FF',
+				// 	borderColor: '#2979FF',
+				// 	fontSize:'16px'
+				// }
+			};
+		},
+		computed: {
+			regionName() {
+				// 转为字符串
+				console.log(23, this.region);
+				return this.region.map(item => item.dickey).join(' ');
+			}
+		},
+		onReady() {
+			this.$refs.form.setRules({
+				grqch: this.$util.rules({
+					label: '个人全称',
+					rules: ['required', 'minLength:2']
+				}),
+				zjlb: this.$util.rules({
+					label: '证件类别',
+					rules: ['required']
+				}),
+				idzjhm: this.$util.rules({
+					label: '证件号码',
+					rules: ['length:18||15', 'idRules']
+				}),
+				zjhm: this.$util.rules({
+					label: '证件号码',
+					rules: ['required']
+				}),
+				// lxxxdz: this.$util.rules({
+				// 	label: '联系地址',
+				// 	rules: ['required']
+				// }),
+				yx: this.$util.rules({
+					label: '邮箱',
+					rules: ['emailRules']
+				}),
+				// dlmm: this.$util.rules({
+				// 	label: '登录密码',
+				// 	rules: ['required','minLength:8','maxLength:15','pasRules']
+				// }),
+				// dlmmSet: this.$util.rules({
+				// 	label: '确认密码',
+				// 	rules: ['required','minLength:8','maxLength:15','pasRules']
+				// }),
+				// yzbm: this.$util.rules({
+				// 	label: '邮政编码',
+				// 	rules: ['required']
+				// }),
+				// xzqhxh: this.$util.rules({
+				// 	label: '行政区划',
+				// 	rules: ['required']
+				// }),
+				yddhhm: this.$util.rules({
+					label: '联系电话',
+					rules: ['required', 'length:11', 'phoneRules']
+				}),
+				// wxh: this.$util.rules({
+				// 	label: '微信号',
+				// 	rules: ['required']
+				// })
+			});
+		},
+		onLoad(option) {
+			this.baseFormData.yddhhm = option.yddhhm
+		},
+		async onShow() {
+			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
+			if (this.grInfo.grqch != this.grInfo.zjhm) {
+				this.baseFormData.grqch = this.grInfo.grqch
+				this.baseFormData.zjlb = this.grInfo.zjlb
+				this.baseFormData.zjhm = this.grInfo.zjhm
+				this.baseFormData.yddhhm = this.grInfo.yddhhm
+				this.baseFormData.khyh = this.grInfo.khyh
+				this.baseFormData.yhzh = this.grInfo.yhzh
+			}
+			console.log(512, this.grInfo)
+			if (this.$store.getters['moduleLogin/getTempSelectList']) {
+				this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
+			} else {
+				await this.$http.get('/dictionary/bzzdzAll').then(async res => {
+					let tempSelectList = {}
+					res.forEach(val => {
+						if (val.sfyx === '有效') {
+							if (tempSelectList[val.zddm]) {
+								tempSelectList[val.zddm].push(val)
+							} else {
+								tempSelectList[val.zddm] = [];
+								tempSelectList[val.zddm].push(val);
+							}
+
 						}
-						
-					}
-				})
-				console.log(159,tempSelectList)
-				this.zjitems=tempSelectList.jyzzjmc
-			})
-		}
-		if (this.zjitems) {
-			let copyData = [];
-			this.zjitems.forEach((v, m) => {
-				copyData.push({
-					value: m,
-					text: v.zdz
-				});
-			});
-			this.zjitems = copyData;
-			this.baseFormData.zjlb = this.zjitems[0].value;
-		}
-	},
-	methods: {
-		// 获取选择的地区
-		handleGetRegion(region) {
-			console.log(12, region);
-			if (String(region[2].dicvalue).length == 6) {
-				this.baseFormData.xzqhxh = region[2].dicvalue;
-			}
-			this.region = region;
-		},
-		//获取手机号
-		getPhoneNumber(e){
-			if(e.detail.errMsg==='getPhoneNumber:ok'){
-				this.$http.get('/zt/gr/getPhonenumberByWx',{code:e.detail.code}).then(res=>{
-					this.baseFormData.yddhhm=res.phoneNumber
-				})
-			}
-		},
-		// navigateBack() {
-		// 	uni.navigateBack();
-		// },
-		//绑定
-		async save() {
-			await this.validate().then(async res => {
-				if (res) {
-					await this.$http
-						.post('/zt/gr/editGrInfo', {
-							grqch: this.baseFormData.grqch,
-							zjlb: this.zjitems[this.baseFormData.zjlb].text,
-							zjhm: this.baseFormData.zjhm.toLocaleUpperCase(),
-							yddhhm: this.baseFormData.yddhhm,
-							dlmm: this.baseFormData.dlmm,
-							khyh:this.baseFormData.khyh,
-							yhzh:this.baseFormData.yhzh,
-							lxgj:this.baseFormData.lxgj,
-							mz:this.baseFormData.mz,
-							hj:this.baseFormData.hj,
-							lxxxdz: this.baseFormData.lxxxdz,
-							yx:this.baseFormData.yx,
-							yzbm: this.baseFormData.yzbm,
-							xzqhxh: this.baseFormData.xzqhxh,
-							wxh: this.baseFormData.wxh
-						}).then(async res1 => {
-							await this.$api.getLoginedUserInfo().then(async res2=>{
-								res2.userinfo.dqdwlb = res2.dwinfo.dwlb
-								this.$store.commit('moduleGrInfo/setGrInfo',res2);
-								await uni.showModal({
-									title:'提示',
-									content:'保存成功',
-									showCancel:false,
-									success:(res3)=>{
-										if(res3.confirm){
-											uni.switchTab({
-												url:'/pages/mine/mine'
-											})
-										}
-									}
-								})
-							})	
-						})
-				}
-			});
-		},
-		//校验
-		validate() {
-			return new Promise((resolve, reject) => {
-				this.$refs.form
-					.validate()
-					.then(res => {
-						resolve(1);
 					})
-					.catch(err => {
-						resolve(0);
+					console.log(159, tempSelectList)
+					this.zjitems = tempSelectList.jyzzjmc
+				})
+			}
+			if (this.zjitems) {
+				let copyData = [];
+				this.zjitems.forEach((v, m) => {
+					copyData.push({
+						value: m,
+						text: v.zdz
 					});
-			});
+				});
+				this.zjitems = copyData;
+				this.baseFormData.zjlb = this.zjitems[0].value;
+			}
 		},
-	}
-};
+		methods: {
+			// 获取选择的地区
+			handleGetRegion(region) {
+				console.log(12, region);
+				if (String(region[2].dicvalue).length == 6) {
+					this.baseFormData.xzqhxh = region[2].dicvalue;
+				}
+				this.region = region;
+			},
+			//获取手机号
+			getPhoneNumber(e) {
+				if (e.detail.errMsg === 'getPhoneNumber:ok') {
+					this.$http.get('/zt/gr/getPhonenumberByWx', {
+						code: e.detail.code
+					}).then(res => {
+						this.baseFormData.yddhhm = res.phoneNumber
+					})
+				}
+			},
+			// navigateBack() {
+			// 	uni.navigateBack();
+			// },
+			//绑定
+			async save() {
+				await this.validate().then(async res => {
+					if (res) {
+						await this.$http
+							.post('/zt/gr/editGrInfo', {
+								grqch: this.baseFormData.grqch,
+								zjlb: this.zjitems[this.baseFormData.zjlb].text,
+								zjhm: this.baseFormData.zjhm.toLocaleUpperCase(),
+								yddhhm: this.baseFormData.yddhhm,
+								dlmm: this.baseFormData.dlmm,
+								khyh: this.baseFormData.khyh,
+								yhzh: this.baseFormData.yhzh,
+								lxgj: this.baseFormData.lxgj,
+								mz: this.baseFormData.mz,
+								hj: this.baseFormData.hj,
+								lxxxdz: this.baseFormData.lxxxdz,
+								yx: this.baseFormData.yx,
+								yzbm: this.baseFormData.yzbm,
+								xzqhxh: this.baseFormData.xzqhxh,
+								wxh: this.baseFormData.wxh
+							}).then(async res1 => {
+								await this.$api.getLoginedUserInfo().then(async res2 => {
+									res2.userinfo.dqdwlb = res2.dwinfo.dwlb
+									this.$store.commit('moduleGrInfo/setGrInfo', res2);
+									await uni.showModal({
+										title: '提示',
+										content: '保存成功',
+										showCancel: false,
+										success: (res3) => {
+											if (res3.confirm) {
+												uni.switchTab({
+													url: '/pages/mine/mine'
+												})
+											}
+										}
+									})
+								})
+							})
+					}
+				});
+			},
+			//校验
+			validate() {
+				return new Promise((resolve, reject) => {
+					this.$refs.form
+						.validate()
+						.then(res => {
+							resolve(1);
+						})
+						.catch(err => {
+							resolve(0);
+						});
+				});
+			},
+		}
+	};
 </script>
 <style>
 	page {
@@ -262,7 +320,17 @@ export default {
 	}
 </style>
 <style lang="scss">
-.example {
-	padding: 15px;
-}
+	.example {
+		padding: 15px;
+	}
+
+	/* 使用深度选择器来更改uni-easyinput内部input的字体大小 */
+	.custom-input-wrapper /deep/ input {
+		font-size: 16px;
+		/* 设置为需要的字体大小 */
+	}
+	.custom-input-wrapper-picker /deep/ input {
+		background-color: #fff;
+	}
+	
 </style>
