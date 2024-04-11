@@ -38,7 +38,7 @@ export default function initApp( ) {
 				})
 			}
 			//if (storageXzqhVersion != xzqhVersion) {
-			if (false) {
+			if (!store.getters['moduleLogin/getXzqh']) {
 				 _this.$http.post('/iinew/xzqh/getAllXzqh').then(resxz=>{
 					let sheng = []
 					let shi = []

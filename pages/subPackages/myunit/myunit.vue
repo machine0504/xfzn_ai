@@ -1,7 +1,7 @@
 <template>
 	<view class="content">
 		<view class="wrap">
-			<uni-group title="个人基本信息展示" v-if="grInfo && grInfo.dqdwinfo.dwlb == '有房家庭'" mode="card">
+			<uni-group title="个人基本信息展示" v-if="grInfo && grInfo.dwinfo.dwlb == '有房家庭'" mode="card">
 				<view class="item" v-if="grInfo.grlb">
 					<view class="title">个人类别:</view>
 					<view class="input"><fww-input :value="grInfo.grlb" disabled autoHeight type="textarea"></fww-input></view>
@@ -18,54 +18,54 @@
 					<view class="title">证件号码:</view>
 					<view class="input"><fww-input :value="grInfo.zjhm.replace(/^(.{6})(?:\w+)(.{4})$/, '\$1******\$2')" disabled autoHeight type="textarea"></fww-input></view>
 				</view>
-				<view class="item" v-if="grInfo.lxdh">
+				<view class="item" v-if="grInfo.yddhhm">
 					<view class="title">联系电话:</view>
-					<view class="input"><fww-input :value="grInfo.lxdh" disabled autoHeight type="textarea"></fww-input></view>
+					<view class="input"><fww-input :value="grInfo.yddhhm" disabled autoHeight type="textarea"></fww-input></view>
 				</view>
 				<view class="item" v-if="grInfo.grxh">
 					<view class="title">个人序号:</view>
 					<view class="input"><fww-input :value="grInfo.grxh" disabled autoHeight type="textarea"></fww-input></view>
 				</view>
 			</uni-group>
-			<uni-group title="单位基本信息展示" v-if="grInfo && grInfo.dqdwinfo.dwlb != '有房家庭'" mode="card">
-				<view class="item" v-if="grInfo.dqdwinfo.alldwinfo.dwlb">
+			<uni-group title="单位基本信息展示" v-if="grInfo && grInfo.dwinfo.dwlb != '有房家庭'" mode="card">
+				<view class="item" v-if="grInfo.dwinfo.dwlb">
 					<view class="title">单位类别:</view>
-					<view class="input"><fww-input :value="grInfo.dqdwinfo.alldwinfo.dwlb" disabled autoHeight type="textarea"></fww-input></view>
+					<view class="input"><fww-input :value="grInfo.dwinfo.dwlb" disabled autoHeight type="textarea"></fww-input></view>
 				</view>
-				<view class="item" v-if="grInfo.dqdwinfo.alldwinfo.dwqch">
+				<view class="item" v-if="grInfo.dwinfo.dwqch">
 					<view class="title">单位全称:</view>
-					<view class="input"><fww-input :value="grInfo.dqdwinfo.alldwinfo.dwqch" disabled autoHeight type="textarea"></fww-input></view>
+					<view class="input"><fww-input :value="grInfo.dwinfo.dwqch" disabled autoHeight type="textarea"></fww-input></view>
 				</view>
-				<view class="item" v-if="grInfo.dqdwinfo.alldwinfo.zjlb">
+				<view class="item" v-if="grInfo.dwinfo.zjlb">
 					<view class="title">证件类别:</view>
-					<view class="input"><fww-input :value="grInfo.dqdwinfo.alldwinfo.zjlb" disabled autoHeight type="textarea"></fww-input></view>
+					<view class="input"><fww-input :value="grInfo.dwinfo.zjlb" disabled autoHeight type="textarea"></fww-input></view>
 				</view>
-				<view class="item" v-if="grInfo.dqdwinfo.alldwinfo.zjhm">
+				<view class="item" v-if="grInfo.dwinfo.zjhm">
 					<view class="title">证件号码:</view>
-					<view class="input"><fww-input :value="grInfo.dqdwinfo.alldwinfo.zjhm" disabled autoHeight type="textarea"></fww-input></view>
+					<view class="input"><fww-input :value="grInfo.dwinfo.zjhm" disabled autoHeight type="textarea"></fww-input></view>
 				</view>
-				<view class="item" v-if="grInfo.dqdwinfo.alldwinfo.dwxh">
+				<view class="item" v-if="grInfo.dwinfo.dwxh">
 					<view class="title">单位序号:</view>
-					<view class="input"><fww-input :value="grInfo.dqdwinfo.alldwinfo.dwxh" disabled autoHeight type="textarea"></fww-input></view>
+					<view class="input"><fww-input :value="grInfo.dwinfo.dwxh" disabled autoHeight type="textarea"></fww-input></view>
 				</view>
 			</uni-group>
-			<uni-group title="家庭成员" mode="card">
+			<uni-group :title="grInfo.dwinfo.dwlb != '有房家庭'?'单位成员':'家庭成员'" mode="card">
 				<uniCollapse accordion>
-					<uniCollapseitem :title="item.grqch + '(' + item.grdwj + ')'" v-for="(item, index) in dwPersonList" :key="index">
+					<uniCollapseitem :title="item.grqch + '(' + item.js + ')'" v-for="(item, index) in dwPersonList.gr" :key="index">
 						<view style="padding: 15px;">
 							<text style="font-size: 14px;color: #666;line-height: 20px;border-bottom: 1px solid #000;">个人序号:{{ item.grxh }}</text>
 						</view>
 						<view style="padding: 15px;">
-							<text style="font-size: 14px;color: #666;line-height: 20px;border-bottom: 1px solid #000;">联系电话:{{ item.lxdh }}</text>
+							<text style="font-size: 14px;color: #666;line-height: 20px;border-bottom: 1px solid #000;">联系电话:{{ item.yddhhm }}</text>
 						</view>
 					</uniCollapseitem>
 				</uniCollapse>
 			</uni-group>
 			<uni-group title="单位切换" mode="card">
 				<radio-group @change="radioChange">
-					<label class="uni-list-cell uni-list-cell-pd" v-for="(item, index) in dwList" :key="index" style="display: flex;">
-						<view style="margin-bottom: 16px;"><radio :value="item.dwqch" :checked="index === current" /></view>
-						<view>{{ item.dwlb.indexOf('有房家庭') == -1 ? item.dwlb + '-' : '' }}{{ item.dwqch }}</view>
+					<label @click="changeDw(item)" class="uni-list-cell uni-list-cell-pd" v-for="(item, index) in dwList" :key="index" style="display: flex;">
+						<view style="margin-bottom: 16px;"><radio color="#4baffe" :value="item.dwqch" :checked="index === current" /></view>
+						<view>{{ item.dwlb.indexOf('有房家庭') == -1 ? item.dwlb + '-' : '' }}{{ item.dwlb.indexOf('有房家庭') == -1 ?item.dwqch:item.dwlb }}</view>
 					</label>
 				</radio-group>
 			</uni-group>
@@ -99,104 +99,40 @@ export default {
 		uniCollapseitem
 	},
 	async onShow() {
-		await this.$com.showLoading();
-		//通过token获取用户信息
-		await this.$http
-			.post('/user/getUserInfoByToken')
-			.then(async res => {
-				await this.$com.hideLoading();
+		this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
+		this.dwList=this.grInfo.ssdwlb
+		////获取单位成员列表
+		await this.$http.get('/zt/dw/getDwAndAllGr').then(async res => {
 				console.log(123, res);
-				this.grInfo = res;
-			})
-			.catch(async err => {
-				await this.$com.hideLoading();
-				await this.$com.showModal(`${err}`);
-			});
-		await this.$com.showLoading();
-		//查询当前用户的所有单位
-		await this.$http
-			.post('/user/getSsdwlbByGrxhPage', {
-				currPageNo: this.dwcurrPageNo,
-				pageSize: this.dwpageSize
-			})
-			.then(async res => {
-				await this.$com.hideLoading();
-				console.log(res);
-				this.dwList = res.rows;
-				this.dwpageTotal = res.pageTotal;
-				await this.$com.showLoading();
-				//获取当前单位信息
-				await this.$http
-					.get('/user/getDqdwlbByGrxh')
-					.then(async res1 => {
-						await this.$com.hideLoading();
-						console.log(res);
-						this.dwList.forEach((v, m) => {
-							if (v.dwxh == res1.dwxh) {
-								this.current = m;
-							}
-						});
-					})
-					.catch(async err1 => {
-						await this.$com.hideLoading();
-						await this.$com.showModal(`${err1}`);
-					});
-			})
-			.catch(async err => {
-				await this.$com.hideLoading();
-				await this.$com.showModal(`${err}`);
-			});
-		await this.$com.showLoading();
-		//获取当前登录人的单位下面的所有人
-		await this.$http
-			.post('/user/getCurrentLoggedDwAllPerson', {
-				currPageNo: this.personcurrPageNo,
-				pageSize: this.personpageSize
-			})
-			.then(async res => {
-				await this.$com.hideLoading();
-				console.log(res);
-				this.dwPersonList = res.rows;
-				this.personpageTotal = res.pageTotal;
-			})
-			.catch(async err => {
-				await this.$com.hideLoading();
-				await this.$com.showModal(`${err}`);
-			});
+				this.dwPersonList = res;
+		})
+		  //当前单位对应
+		  this.dwList.map((v, i) => {
+			  if (v.dwxh === this.grInfo.dwinfo.dwxh) {
+				this.current = i;
+				return
+			  }
+		  });
 	},
 	methods: {
-		async radioChange(evt) {
-			console.log(evt.detail.value);
-			//查找当前单位的grxh
-			let grxh = '';
-			this.dwList.forEach(v => {
-				if (v.dwqch == evt.detail.value) {
-					grxh = v.grxh;
-				}
-			});
-			await this.$com.showLoading();
-			this.$http
-				.get(`/user/login/changeRoleType?grxh=${grxh}`)
-				.then(async res => {
-					//获取当前单位信息
-					await this.$http
-						.get('/user/getDqdwlbByGrxh')
-						.then(async res1 => {
-							await this.$com.hideLoading();
-							res1.dwInfo=res1.alldwinfo
-							await store.commit('moduleGrInfo/setGrInfo',{...res1});
-							await store.commit('moduleLogin/setLogin',true);
-							await uni.navigateBack();
+		async changeDw(item) {
+	      await this.$http.post('/zt/dw/changeNewDw',item).then(async res=>{
+			//保存token
+			await this.$store.commit('moduleLogin/setToken', res.token);
+			await this.$store.commit('moduleLogin/setLogin', true);
+			await this.$api.getLoginedUserInfo().then(async res5 => {
+				res5.userinfo.dqdwlb = res5.dwinfo.dwlb;
+				await this.$store.commit('moduleGrInfo/setGrInfo', res5);
+				uni.showToast({
+					title:'单位切换成功',
+					success() {
+						uni.switchTab({
+							url:'/pages/mine/mine'
 						})
-						.catch(async err1 => {
-							await this.$com.hideLoading();
-							await this.$com.showModal(`${err1}`);
-						});
+					}
 				})
-				.catch(async err => {
-					await this.$com.hideLoading();
-					await this.$com.showModal(`${err}`);
-				});
+			});
+	      })
 		}
 	}
 };

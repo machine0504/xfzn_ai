@@ -65,7 +65,7 @@ export default {
 		regionName() {
 			// 转为字符串
 			console.log(23, this.region);
-			return this.region.map(item => item.name).join(' ');
+			return this.region.map(item => item.dickey).join(' ');
 		}
 	},
 	onReady() {
@@ -159,8 +159,8 @@ export default {
 		// 获取选择的地区
 		handleGetRegion(region) {
 			console.log(12, region);
-			if (region[2].code.length == 6) {
-				this.baseFormData.xzqhxh = region[2].code;
+			if (String(region[2].dicvalue).length == 6) {
+				this.baseFormData.xzqhxh = region[2].dicvalue;
 			}
 			this.region = region;
 		},
