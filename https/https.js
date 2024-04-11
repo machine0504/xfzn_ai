@@ -244,7 +244,7 @@ uni.addInterceptor('request',{
 		//请求头
 		e.header = {
 			AITTUSERTOKEN:store.getters['moduleLogin/getToken'],
-			bitfrom:'Mobile',
+			bitfrom:'wxxcx',
 			...e.header
 		}
 		//超时 10分钟

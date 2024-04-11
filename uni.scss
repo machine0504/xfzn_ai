@@ -274,7 +274,18 @@ button[type=primary]{
 	}
 }
 .edit-icon .uni-icons{
-	font-size: 20px !important;
+	font-size: 22px !important;
 	color: #4baffe !important;
 	margin-left: 2px !important;
+}
+.bit-tab-segmented{
+	.segmented-control{
+		height: 40px !important;
+		.segmented-control__item--button{
+			border-radius: 0 !important;
+			.segmented-control__text{
+				font-size: 15px !important;
+			}
+		}
+	}
 }
