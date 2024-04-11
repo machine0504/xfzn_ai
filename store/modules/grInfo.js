@@ -19,6 +19,7 @@ export default {
 			if(data.userinfo){
 				if(data.dwinfo){
 					data.userinfo.dwinfo = data.dwinfo;
+					data.userinfo.ssdwlb=data.ssdwlb
 					data.userinfo.dwinfo.dwid = data.dwid;
 				}
 				// uni.setStorageSync('_userinfo', JSON.stringify(data.userinfo))

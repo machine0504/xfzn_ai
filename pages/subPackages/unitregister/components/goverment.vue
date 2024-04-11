@@ -5,16 +5,9 @@
 			<uni-forms ref="form" :modelValue="formData">
 				<uni-card title="单位基本信息">
 					<uni-forms-item name="xzqhxh">
-						<view class="item">
-							<view class="title">
-								<text class="fww-input-com-label-text">行政区划:</text>
-							</view>
-							<view class="input" style="border-bottom: 1px solid #ccc;">
-								<pick-regions  @getRegion="handleGetRegion">
-									<h2>{{regionName?regionName:'点击选择省市区'}}</h2>
-								</pick-regions>
-							</view>
-						</view>
+						<pick-regions @getRegion="handleGetRegion">
+							<fww-input label="行政区划:" v-model="regionName" type="textarea" autoHeight placeholder="点击选择省市区" placeholderStyle="font-size:14px" disabled></fww-input>
+						</pick-regions>
 					</uni-forms-item>
 					<uni-forms-item name="dwqch"><fww-input label="单位全称:" v-model="formData.dwqch" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
 					<uni-forms-item name="zjhm"><fww-input maxlength="18" label="统一社会信用代码:" v-model="formData.zjhm" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
@@ -27,9 +20,9 @@
 					<uni-forms-item name="fddbrlxdh"><fww-input maxlength="11" label="法定代表人联系电话:" v-model="formData.fddbrlxdh" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
 				</uni-card>
 				<uni-card title="单位管理员信息">
-					<uni-forms-item name="fzrqch"><fww-input label="单位管理员姓名:" v-model="formData.fzrqch" type="textarea" autoHeight></fww-input></uni-forms-item>
-					<uni-forms-item name="fzrzjhm"><fww-input maxlength="18" label="单位管理员证件号码:" type="textarea" autoHeight v-model="formData.fzrzjhm"></fww-input></uni-forms-item>
-					<uni-forms-item name="fzrlxdh"><fww-input maxlength="11" label="单位管理员联系电话:" v-model="formData.fzrlxdh" type="textarea" autoHeight></fww-input></uni-forms-item>
+					<uni-forms-item name="fzrqch"><fww-input label="单位管理员姓名:" v-model="formData.fzrqch" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
+					<uni-forms-item name="fzrzjhm"><fww-input maxlength="18" label="单位管理员证件号码:" type="textarea" autoHeight v-model="formData.fzrzjhm" placeholder="请输入"></fww-input></uni-forms-item>
+					<uni-forms-item name="fzrlxdh"><fww-input maxlength="11" label="单位管理员联系电话:" v-model="formData.fzrlxdh" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
 				</uni-card>
 			</uni-forms>
 		</view>
@@ -62,14 +55,20 @@
 					fzrlxdh: '',
 					dwlxdh: '',
 					xzqhxh:''
-				}
+				},
 			}
 		},
-		computed:{
-			regionName(){
+		computed: {
+			regionName() {
 				// 转为字符串
-				console.log(23,this.region)
-				return this.region.map(item=>item.dickey).join(' ')
+				console.log(23, this.region);
+				return this.region.map(item => item.dickey).join(' ');
+			}
+		},
+		props:{
+			zjitems:{
+				type:Array,
+				default:[]
 			}
 		},
 		onReady() {
@@ -127,10 +126,10 @@
 		},
 		methods:{
 			// 获取选择的地区
-			handleGetRegion(region){
+			handleGetRegion(region) {
 				console.log(12, region);
 				if (String(region[2].dicvalue).length == 6) {
-					this.baseFormData.xzqhxh = region[2].dicvalue;
+					this.formData.xzqhxh = region[2].dicvalue;
 				}
 				this.region = region;
 			},

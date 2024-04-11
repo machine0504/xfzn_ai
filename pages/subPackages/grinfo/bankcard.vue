@@ -9,7 +9,7 @@
 				</view>
 			</uni-forms-item>
 			<uni-forms-item name="zjmc" required>
-				<uni-data-select style="font-size: 16px;" v-model="baseFormData.zjmc" :localdata="zjitems" :disabled="grInfo.grqch != grInfo.zjhm?true:false"
+				<uni-data-select style="font-size: 16px;" v-model="baseFormData.zjmc" :localdata="zjitems" :disabled="grInfo.grqch != grInfo.zjhm?true:false" :clear="false"
 					placeholder="请选择银行卡持卡人的证件名称"></uni-data-select>
 			</uni-forms-item>
 			<template v-if="baseFormData.zjmc === '居民身份证'">

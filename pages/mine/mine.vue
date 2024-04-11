@@ -22,14 +22,14 @@
 					<view class="c" style="font-size: 14px;color: #fff;">
 						用户ID:{{grInfo.grxh}}
 					</view>
-<!-- 					<view class="b">
+					<view class="b">
 						<view class="b-l">
-							<text style="text-indent: -2px;">{{grInfo.dwInfo.dwlb}}</text>
+							<text style="text-indent: -2px;">{{grInfo.dwinfo.dwlb}}</text>
 						</view>
 						<view class="b-r" @click="goMyunit">
 							<text>点击切换</text>
 						</view>
-					</view> -->
+					</view>
 				</template>
 				<template v-else>
 					<view class="t"  @click="goLogin">
@@ -168,18 +168,25 @@
 						<text class="slot-box slot-text color-666 font-15">收款账号信息</text>
 					</template>
 				</uni-list-item> -->
+				<uni-list-item :ellipsis="1" link @click="goUnitRrgister">
+					<template v-slot:body>
+						<uni-icons type="auth-filled" style="margin-right: 8px;"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15">单位注册</text>
+					</template>
+				</uni-list-item>
+				<uni-list-item :ellipsis="1" link @click="goSeeYe">
+					<template v-slot:body>
+						<uni-icons type="shop-filled" style="margin-right: 8px;"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15">余额查询</text>
+					</template>
+				</uni-list-item>
 				<uni-list-item :ellipsis="1" link @click="goAbout">
 					<template v-slot:body>
 						<uni-icons type="phone-filled" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">关于我们</text>
 					</template>
 				</uni-list-item>
-<!-- 				<uni-list-item :ellipsis="1" link @click="goUnitRrgister">
-					<template v-slot:body>
-						<text class="slot-box slot-text color-666 font-15">单位注册</text>
-					</template>
-				</uni-list-item>
-				<uni-list-item :ellipsis="1" link @click="goShList">
+<!-- 				<uni-list-item :ellipsis="1" link @click="goShList">
 					<template v-slot:body>
 						<text class="slot-box slot-text color-666 font-15">审核列表</text>
 					</template>
@@ -229,6 +236,11 @@ export default {
 		goCardList(){
 			uni.navigateTo({
 				url:'/pages/subPackages/cardlist/cardlist'
+			})
+		},
+		goSeeYe(){
+			uni.navigateTo({
+				url:'/pages/subPackages/zf/ye'
 			})
 		},
 		goAbout(){

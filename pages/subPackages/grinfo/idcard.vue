@@ -9,7 +9,7 @@
 				</view>
 			</uni-forms-item>
 			<uni-forms-item label="证件类别" name="zjlb" required>
-				<uni-data-select v-model="baseFormData.zjlb" :localdata="zjitems" style="font-size: 16px;"></uni-data-select>
+				<uni-data-select v-model="baseFormData.zjlb" :localdata="zjitems" style="font-size: 16px;" :clear="false"></uni-data-select>
 			</uni-forms-item>
 			<template v-if="baseFormData.zjlb === '居民身份证'">
 				<uni-forms-item label="证件号码" name="idzjhm" required>
@@ -260,41 +260,80 @@
 			async save() {
 				await this.validate().then(async res => {
 					if (res) {
-						await this.$http
-							.post('/zt/gr/editGrInfo', {
-								grqch: this.baseFormData.grqch,
-								zjlb: this.zjitems[this.baseFormData.zjlb].text,
-								zjhm: this.baseFormData.zjhm.toLocaleUpperCase(),
-								yddhhm: this.baseFormData.yddhhm,
-								dlmm: this.baseFormData.dlmm,
-								khyh: this.baseFormData.khyh,
-								yhzh: this.baseFormData.yhzh,
-								lxgj: this.baseFormData.lxgj,
-								mz: this.baseFormData.mz,
-								hj: this.baseFormData.hj,
-								lxxxdz: this.baseFormData.lxxxdz,
-								yx: this.baseFormData.yx,
-								yzbm: this.baseFormData.yzbm,
-								xzqhxh: this.baseFormData.xzqhxh,
-								wxh: this.baseFormData.wxh
-							}).then(async res1 => {
-								await this.$api.getLoginedUserInfo().then(async res2 => {
-									res2.userinfo.dqdwlb = res2.dwinfo.dwlb
-									this.$store.commit('moduleGrInfo/setGrInfo', res2);
-									await uni.showModal({
-										title: '提示',
-										content: '保存成功',
-										showCancel: false,
-										success: (res3) => {
-											if (res3.confirm) {
-												uni.switchTab({
-													url: '/pages/mine/mine'
-												})
+						if(this.zjitems[this.baseFormData.zjlb].text=='居民身份证'){
+							//await this.$util.face({grqch:this.baseFormData.grqch,zjhm:this.baseFormData.zjhm},{token:this.$store.getters['moduleLogin/getToken']});
+							await this.$http
+								.post('/zt/gr/editGrInfo', {
+									grqch: this.baseFormData.grqch,
+									zjlb: this.zjitems[this.baseFormData.zjlb].text,
+									zjhm: this.baseFormData.zjhm.toLocaleUpperCase(),
+									yddhhm: this.baseFormData.yddhhm,
+									dlmm: this.baseFormData.dlmm,
+									khyh: this.baseFormData.khyh,
+									yhzh: this.baseFormData.yhzh,
+									lxgj: this.baseFormData.lxgj,
+									mz: this.baseFormData.mz,
+									hj: this.baseFormData.hj,
+									lxxxdz: this.baseFormData.lxxxdz,
+									yx: this.baseFormData.yx,
+									yzbm: this.baseFormData.yzbm,
+									xzqhxh: this.baseFormData.xzqhxh,
+									wxh: this.baseFormData.wxh
+								}).then(async res1 => {
+									await this.$api.getLoginedUserInfo().then(async res2 => {
+										res2.userinfo.dqdwlb = res2.dwinfo.dwlb
+										this.$store.commit('moduleGrInfo/setGrInfo', res2);
+										await uni.showModal({
+											title: '提示',
+											content: '保存成功',
+											showCancel: false,
+											success: (res3) => {
+												if (res3.confirm) {
+													uni.switchTab({
+														url: '/pages/mine/mine'
+													})
+												}
 											}
-										}
+										})
 									})
 								})
-							})
+						}else{
+							await this.$http
+								.post('/zt/gr/editGrInfo', {
+									grqch: this.baseFormData.grqch,
+									zjlb: this.zjitems[this.baseFormData.zjlb].text,
+									zjhm: this.baseFormData.zjhm.toLocaleUpperCase(),
+									yddhhm: this.baseFormData.yddhhm,
+									dlmm: this.baseFormData.dlmm,
+									khyh: this.baseFormData.khyh,
+									yhzh: this.baseFormData.yhzh,
+									lxgj: this.baseFormData.lxgj,
+									mz: this.baseFormData.mz,
+									hj: this.baseFormData.hj,
+									lxxxdz: this.baseFormData.lxxxdz,
+									yx: this.baseFormData.yx,
+									yzbm: this.baseFormData.yzbm,
+									xzqhxh: this.baseFormData.xzqhxh,
+									wxh: this.baseFormData.wxh
+								}).then(async res1 => {
+									await this.$api.getLoginedUserInfo().then(async res2 => {
+										res2.userinfo.dqdwlb = res2.dwinfo.dwlb
+										this.$store.commit('moduleGrInfo/setGrInfo', res2);
+										await uni.showModal({
+											title: '提示',
+											content: '保存成功',
+											showCancel: false,
+											success: (res3) => {
+												if (res3.confirm) {
+													uni.switchTab({
+														url: '/pages/mine/mine'
+													})
+												}
+											}
+										})
+									})
+								})
+						}
 					}
 				});
 			},

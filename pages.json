@@ -129,6 +129,13 @@
 				}
 			},
 			{
+				"path": "zf/ye",
+				"style": {
+					"navigationBarTitleText": "我的余额",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
 				"path": "unitregister/unitregister",
 				"style": {
 					"navigationBarTitleText": "单位注册",
