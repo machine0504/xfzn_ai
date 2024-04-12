@@ -309,7 +309,7 @@ export default {
 		//查看详情
 		goWebCamDetail(device){
 			uni.navigateTo({
-				url:'/pages/subPackages/webCam/detail'
+				url:this.$util.objectToUrl('/pages/subPackages/webCam/detail',{deviceSerial:device.deviceSerial,channelNo:device.channelNo})
 			})
 		}
 	}

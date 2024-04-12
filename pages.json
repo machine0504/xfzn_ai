@@ -319,7 +319,7 @@
 				"path": "webCam/detail",
 				"style": {
 					"navigationBarTitleText": "",
-					"enablePullDownRefresh": true
+					"enablePullDownRefresh": false
 				}
 			}, {
 				"path": "webCam/tplist",

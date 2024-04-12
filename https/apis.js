@@ -176,10 +176,22 @@ export default {
 	 * @param {String} data.ywxlxh 业务细类序号（可以不传，不传就查全部）
 	 * @param {String} data.ywbh 业务编号，非必填（一个应用有唯一的编号，实际是查询的这个应用的推理结果）
 	 * @param {String} data.equid 设备id(非必填，主要是摄像头抓取的要用到)
+	 * @param {String} data.pageNum 分页第几页
+	 * @param {String} data.pageSize 分页每页多少条
 	 * @param {Object} config 配置object
 	 * @author 王小天
 	 */
 	queryAppResult:(data,config) => Http.post('/model/application/queryAppResult', data, config),
+	/**
+	 * 查询单个摄像头信息
+	 * @param {Object} data 请求的data
+	 * @param {String} data.state 个人序号
+	 * @param {String} data.deviceSerial 业务序号
+	 * @param {String} data.channelNo 设备通道
+	 * @param {Object} config 配置object
+	 * @author 王小天
+	 */
+	getDeviceInfo:(data,config) => Http.post('/business/camera/getDeviceInfo', data, config),
 	/**
 	 * 模型分类上传图片
 	 * @author 李成洪

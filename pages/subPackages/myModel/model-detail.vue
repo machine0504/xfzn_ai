@@ -107,7 +107,7 @@
 										<text class="zd no-m">{{device.zgmc}}</text>
 									</view>
 									<view class="r">
-										<text style="color: #f0ad4e;margin-left: 8px;">查看详细></text>
+										<text style="color: #f0ad4e;margin-left: 8px;" @click="goWebCamDetail(device)">查看详细></text>
 									</view>
 								</view>
 							</template>
@@ -370,7 +370,7 @@ export default {
 				}
 			})
 		},
-		//goWebCamFn
+		//我的摄像头
 		goWebCamFn(){
 			uni.navigateTo({
 				url:this.$util.objectToUrl('/pages/subPackages/webCam/list',{isBind:true,zgmc:this.appData.zgmc,appid:this.appData.appid,ywbh:this.appData.ywbh}),
@@ -379,6 +379,13 @@ export default {
 						await this.queryModelAppDetailFn({noLoad:true,noHandle:true});
 					},
 				}
+			})
+		},
+		//查看详情
+		goWebCamDetail(device){
+			let dataArr = device.zgnr.split(':');
+			uni.navigateTo({
+				url:this.$util.objectToUrl('/pages/subPackages/webCam/detail',{deviceSerial:dataArr[0],channelNo:dataArr[1]})
 			})
 		}
 	}
