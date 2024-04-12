@@ -60,7 +60,7 @@ export default {
 			//更新用户信息-姓名证件号码
 			await this.$com.showLoading();
 			this.formData = {...this.formData,...{zjhm:this.formData.zjhm.toLocaleUpperCase()}};
-			await this.$util.face({grqch:this.formData.grqch,zjhm:this.formData.zjhm},{token:this.token},this.tyep);
+			await this.$util.face({grqch:this.formData.grqch,zjhm:this.formData.zjhm},{token:this.token},this.type);
 		},
 	}
 };
