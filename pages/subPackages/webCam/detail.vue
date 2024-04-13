@@ -10,7 +10,7 @@
 				<view class="devices-view-item">
 					<template v-if="device.status===1">
 						<view class="devices-view-img">
-							<image class="devices-img" lazy-load mode="widthFix" :src="device.picUrl" v-if="device.picUrl" @load="loadImage" @error="errorImage($event,device)"></image>
+							<image class="devices-img" lazy-load mode="widthFix" :src="device.picUrl" v-if="device.picUrl" @error="errorImage($event,device)"></image>
 							<view class="play-view" @click="viewFn(device)">
 								<image class="play-img" mode="widthFix" src="@/static/webCam/play.png"></image>
 								<view class="zt-view">
@@ -33,16 +33,16 @@
 				</view>
 				<!-- 基本信息 -->
 				<view style="background-color: #fff;border-bottom-left-radius: 4px;border-bottom-right-radius: 4px;">
-					<view class="devices-view-info" style="padding-top: 10px;">
+					<view class="devices-view-info">
 						<view class="l">
 							<text class="zd">设备名称</text>
 						</view>
 						<view class="r">
 							<text>{{device.deviceName}}</text>
-							<uni-icons @click="showInputModalFn('设备名称',device.deviceName,'deviceName')" type="compose" class="edit-icon"></uni-icons>
+							<uni-icons v-if="false" @click="showInputModalFn('设备名称',device.deviceName,'deviceName')" type="compose" class="edit-icon"></uni-icons>
 						</view>
 					</view>
-					<view class="devices-view-info" style="padding-bottom: 10px;">
+					<view class="devices-view-info">
 						<view class="l">
 							<text class="zd">设备序号</text>
 						</view>
@@ -60,36 +60,56 @@
 				<template v-if="device.app&&device.app.length>0">
 					<template v-for="(item,index) in device.app">
 						<view class="bind-app" :key="index">
-							<view class="bind-app-item bind-app-item-1">
-								<view class="l">
-									<text class="zd">应用名称</text>
+							<view>
+								<view class="bind-app-item bind-app-item-row">
+									<view class="l">
+										<text class="zd">应用名称</text>
+									</view>
+									<view class="r">
+										{{item.zgmc}}
+									</view>
 								</view>
-								<view class="r">
-									{{item.zgmc}}
+								<view class="bind-app-item bind-app-item-row">
+									<view class="l">
+										<text class="zd">业务编号</text>
+									</view>
+									<view class="r">
+										{{item.ywbh}}
+									</view>
+								</view>
+								<view class="bind-app-item bind-app-item-row" v-if="false">
+									<view class="l">
+										<text class="zd">通知分类</text>
+									</view>
+									<view class="r">
+										<checkbox-group style="display: flex;flex-wrap: wrap;" @change="checkboxChange">
+											<label class="bit-checkbox-label" v-for="tzfl in tzflCheckboxList" :key="tzfl.value">
+												<view class="bit-checkbox-label-checkbox">
+													<checkbox :value="tzfl.value"/>
+												</view>
+												<view class="bit-checkbox-label-text">{{tzfl.text}}</view>
+											</label>
+										</checkbox-group>
+									</view>
+								</view>
+								<view class="bind-app-item bind-app-item-row" v-if="false">
+									<view class="l">
+										<text class="zd">通知方式</text>
+									</view>
+									<view class="r">
+										<radio-group style="display: flex;flex-wrap: wrap;" @change="radioChange">
+											<label class="bit-radio-label" v-for="tzfs in tzfsCheckboxList" :key="tzfs.value">
+												<view class="bit-radio-label-radio">
+													<radio :value="tzfs.value" :checked="tzfs.value==='wxtz'"/>
+												</view>
+												<view class="bit-radio-label-text">{{tzfs.text}}</view>
+											</label>
+										</radio-group>
+									</view>
 								</view>
 							</view>
-							<view class="bind-app-item bind-app-item-1">
-								<view class="l">
-									<text class="zd">业务编号</text>
-								</view>
-								<view class="r">
-									{{item.ywbh}}
-								</view>
-							</view>
-							<view class="bind-app-item bind-app-item-2">
-								<view class="l">
-									<text class="zd">通知方式</text>
-								</view>
-								<view class="r">
-									<checkbox-group @change="checkboxChange">
-										<label class="uni-list-cell uni-list-cell-pd" v-for="tzfs in tzfsCheckboxList" :key="item.value">
-											<view>
-												<checkbox :value="item.value" :checked="item.checked" />
-											</view>
-											<view>{{item.text}}</view>
-										</label>
-									</checkbox-group>
-								</view>
+							<view style="box-sizing: border-box;display: flex;justify-content: center;align-items: center;min-height: 40px;border-top: 1px solid #eee;">
+								<text style="line-height: 30ox;color: #dd524d;padding: 3px 10px;" @click="appRemoveEquipmentFn(item)">解除绑定</text>
 							</view>
 						</view>
 					</template>
@@ -100,25 +120,18 @@
 					</view>
 				</template>
 				<!-- 按钮 -->
-				<view class="btn-view">
-					<button class="fww-btn-primary detail-view-btn" type="primary">
+				<view class="btn-view" v-if="false">
+					<button class="fww-btn-primary detail-view-btn" type="primary" @click="saveFn">
 						<text>保存</text>
 					</button>
 				</view>
 			</view>
 		</template>
 		<template v-else-if="tabCurrent===1">
-			<view style="width: 100%;min-height: 300px;margin-bottom: 10px;background-color: red;">
-				1
-			</view>
-			<view style="width: 100%;min-height: 300px;margin-bottom: 10px;background-color: red;">
-				2
-			</view>
-			<view style="width: 100%;min-height: 300px;margin-bottom: 10px;background-color: red;">
-				3
-			</view>
-			<view style="width: 100%;min-height: 300px;margin-bottom: 10px;background-color: red;">
-				4
+			<view class="content-list">
+				<view style="display: flex;justify-content: center;align-items: center;min-height: 300px;color: #999;">
+					暂未获取到推理数据
+				</view>
 			</view>
 		</template>
 	</view>
@@ -142,19 +155,29 @@ export default {
 			},
 			tzfsCheckboxList:[
 				{
-					value:'xcx',
-					text:'小程序通知',
-					checked: 'true'
+					value:'btz',
+					text:'不通知',
 				},
 				{
-					value:'dx',
-					text:'短信通知'
+					value:'wxtz',
+					text:'微信通知',
+				}
+			],
+			tzflCheckboxList:[
+				{
+					value:'fl1',
+					text:'分类1',
+				},
+				{
+					value:'fl2',
+					text:'分类2分类2',
 				}
 			]
 		};
 	},
 	onLoad(opt) {
 		this.opt = opt;
+		this.eventChannel = this.getOpenerEventChannel();
 	},
 	onReady(){
 		console.log('onReady')
@@ -188,10 +211,28 @@ export default {
 			await this.$com.showLoading();
 			await this.$api.getDeviceInfo({state:this.grInfo.grxh,deviceSerial:this.opt.deviceSerial,channelNo:this.opt.channelNo},config).then(async res=>{
 				this.device = res;
+				this.device.channelNo = this.opt.channelNo;
 				uni.setNavigationBarTitle({
 					title:this.device.deviceName
 				})
 				this.isShow =true;
+				await this.$com.hideLoading();
+			}).catch(async err=>{
+				await this.$com.hideLoading();
+			})
+		},
+		//单个设备抓图
+		async getDevicePic(data={},config={noLoad:true,noHandle:true}){
+			await this.$http.post(`/business/camera/capture?timestamp=${this.$util.uuid()}`,{state:this.grInfo.grxh,deviceSerial:this.device.deviceSerial,channelNo:this.device.channelNo,isSave:false},{noLoad:true,...config}).then(async res=>{
+				data.picUrl = res.picUrl;
+			})
+		},
+		//保存配置
+		async saveFn(){
+			await this.$com.showLoading();
+			await this.$http.post(`/business/camera/update`,{state:this.grInfo.grxh,deviceSerial:this.device.deviceSerial,deviceName:this.device.deviceName},{noLoad:true}).then(async res=>{
+				await this.getDeviceDetail({state:this.grInfo.grxh,deviceSerial:this.device.deviceSerial,channelNo:this.device.channelNo});
+				await this.eventChannel.emit('acceptDataFromOpenedPage', {});
 			}).catch(async err=>{
 				await this.$com.hideLoading();
 			})
@@ -200,13 +241,10 @@ export default {
 		async queryAppResult(data={},config={noLoad:true}){
 			await this.$api.queryAppResult({equid:this.opt.deviceSerial,...this.pageData,...data},config)
 		},
-		//loadImage
-		async loadImage(){
-			await this.$com.hideLoading();
-		},
 		//errorImage
 		async errorImage(e,device){
-			await this.getDeviceDetail({},{noLoad:true});
+			console.log('errorImage')
+			await this.getDevicePic(device);
 		},
 		//实时预览
 		async viewFn(device){
@@ -227,27 +265,14 @@ export default {
 				})	
 			})
 		},
-		//摄像头绑定/解绑应用
-		async appBindEquipmentFn(device){
-			this.$com.showModal(`是否将此设备(${device.deviceName})与应用(${this.opt.zgmc})进行绑定?)`,['取消','绑定']).then(async r=>{
+		//摄像头解绑应用
+		async appRemoveEquipmentFn(data){
+			this.$com.showModal(`是否解除此设备(${this.device.deviceName})与应用(${data.zgmc})的绑定?)`,['取消','解除']).then(async r=>{
 				if(r.btnIndex==1){
-					await this.$api.appBindEquipment({ywbh:this.opt.ywbh,appid:this.opt.appid,equid:device.zgxh}).then(async res=>{
-						if(!device.app){
-							device.app = [];
-						}
-						device.app.push(this.opt);
-						await this.eventChannel.emit('acceptDataFromOpenedPage', {});
-					})
-				}
-			})
-		},	
-		async appRemoveEquipmentFn(device){
-			this.$com.showModal(`是否解除此设备(${device.deviceName})与应用(${this.opt.zgmc})的绑定?)`,['取消','解除']).then(async r=>{
-				if(r.btnIndex==1){
-					await this.$api.appRemoveEquipment({ywbh:this.opt.ywbh,appid:this.opt.appid,equid:device.zgxh}).then(async res=>{
-						let delIndex = device.app.findIndex(val=>val.ywbh==this.opt.ywbh);
+					await this.$api.appRemoveEquipment({ywbh:data.ywbh,appid:data.appid,equid:this.device.zgxh}).then(async res=>{
+						let delIndex = this.device.app.findIndex(val=>val.ywbh==data.ywbh);
 						if(delIndex>-1){
-							device.app.splice(delIndex,1);
+							this.device.app.splice(delIndex,1);
 						}
 						await this.eventChannel.emit('acceptDataFromOpenedPage', {});
 					})
@@ -260,6 +285,8 @@ export default {
 				this.tabCurrent = e.currentIndex;
 				if(this.tabCurrent===1){
 					await this.queryAppResult();
+				}else{
+					await this.getDevicePic();
 				}
 			}
 		},
@@ -274,14 +301,13 @@ export default {
 	min-height: 100vh;
 	position: relative;
 	background-color: #eee;
-	padding: 0 10px 60px;
+	padding: 0 10px 30px;
 }
 .zd{
 	display: inline-block;
 	min-width: 50px;
 	text-justify:justify;
 	text-align-last: justify;
-	color: #666;
 	position: relative;
 	padding-right: 5px;
 	margin-right: 8px;
@@ -403,21 +429,24 @@ export default {
 		display: flex;
 		justify-content: space-between;
 		align-items: flex-start;
-		border-radius: 4px;
 		padding: 5px 8px;
 		width: 100%;
 		box-sizing: border-box;
+		&:first-child{
+			padding-top: 10px;
+		}
+		&:last-child{
+			padding-bottom: 10px;
+		}
 		.l{
-			color: #666;
+			color: #777;
 			white-space: nowrap;
 		}
 		.r{
 			word-break: break-all;
-			color: #555;
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			min-height: 25px;
 		}
 	}
 	.bind-app{
@@ -425,11 +454,36 @@ export default {
 		background-color: #fff;
 		border-radius: 4px;
 		overflow: hidden;
-		padding: 8px;
+		margin-bottom: 20px;
 		.bind-app-item{
 			display: flex;
 			justify-content: space-between;
 			align-items: flex-start;
+			padding: 5px 8px;
+			width: 100%;
+			box-sizing: border-box;
+			&:first-child{
+				padding-top: 10px;
+			}
+			&:last-child{
+				padding-bottom: 10px;
+			}
+			&.bind-app-item-row{
+				flex-direction: row;
+			}
+			&.bind-app-item-column{
+				flex-direction: column;
+			}
+			.l{
+				color: #777;
+				white-space: nowrap;
+			}
+			.r{
+				word-break: break-all;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
 		}
 	}
 	.bind-app-empty{

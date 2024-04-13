@@ -381,11 +381,16 @@ export default {
 				}
 			})
 		},
-		//查看详情
+		//查看详细
 		goWebCamDetail(device){
 			let dataArr = device.zgnr.split(':');
 			uni.navigateTo({
-				url:this.$util.objectToUrl('/pages/subPackages/webCam/detail',{deviceSerial:dataArr[0],channelNo:dataArr[1]})
+				url:this.$util.objectToUrl('/pages/subPackages/webCam/detail',{deviceSerial:dataArr[0],channelNo:dataArr[1]}),
+				events:{
+					acceptDataFromOpenedPage: async acceptData=>{
+						await this.queryModelAppDetailFn({noLoad:true,noHandle:true});
+					},
+				}
 			})
 		}
 	}
@@ -409,7 +414,6 @@ export default {
 	min-width: 50px;
 	text-justify:justify;
 	text-align-last: justify;
-	color: #666;
 	position: relative;
 	padding-right: 5px;
 	margin-right: 8px;
@@ -491,12 +495,11 @@ export default {
 			border-radius: 4px;
 			padding: 8px 10px;
 			.l{
-				color: #666;
+				color: #777;
 				white-space: nowrap;
 			}
 			.r{
 				word-break: break-all;
-				color: #555;
 			}
 		}
 	}
@@ -537,12 +540,11 @@ export default {
 				border-radius: 4px;
 				padding: 5px 0;
 				.l{
-					color: #666;
+					color: #777;
 					white-space: nowrap;
 				}
 				.r{
 					word-break: break-all;
-					color: #555;
 					letter-spacing: -0.1px;
 				}
 			}	
@@ -585,12 +587,11 @@ export default {
 				border-radius: 4px;
 				padding: 5px 0;
 				.l{
-					color: #666;
+					color: #777;
 					white-space: nowrap;
 				}
 				.r{
 					word-break: break-all;
-					color: #555;
 					display: flex;
 					justify-content: center;
 					align-items: flex-start;
