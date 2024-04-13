@@ -41,8 +41,8 @@
 			</radio-group>
 		</view>
 		<view class="">
-			<company v-if="companyshow" ref="company" :zjitems="zjitems"></company>
-			<goverment v-else-if="govermentshow" ref="goverment" :zjitems="zjitems"></goverment>
+			<company v-if="companyshow" ref="company"></company>
+			<goverment v-else-if="govermentshow" ref="goverment"></goverment>
 		</view>
 		<view class="btn"><button @click="submitDwRegister" style="background-color: #4baffe;color: #fff;">提交</button>
 		</view>

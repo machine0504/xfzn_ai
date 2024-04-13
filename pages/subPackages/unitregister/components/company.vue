@@ -18,6 +18,7 @@
 					<uni-forms-item name="zzzjhm"><fww-input label="资质证件号码:" v-model="formData.zzzjhm" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
 					<uni-forms-item name="khyh"><fww-input label="开户银行名称:"  v-model="formData.khyh" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
 					<uni-forms-item name="yhzh"><fww-input label="开户银行卡号:" v-model="formData.yhzh" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
+					<uni-forms-item name="zhlb"><fww-input label="账户类别:" v-model="formData.zhlb" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
 				</uni-card>
 				<uni-card title="法定代表人信息">
 					<uni-forms-item name="fddbrqc"><fww-input disabled label="法定代表人姓名:" v-model="formData.fddbrqc" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
@@ -67,6 +68,7 @@ export default {
 				zzzjhm:'',
 				khyh:'',
 				yhzh:'',
+				zhlb:'',
 				fddbrqc: '',
 				fddbrzjlb: '居民身份证',
 				fddbrzjhm: '',
@@ -127,19 +129,6 @@ export default {
 			this.formData.fddbrlxdh = this.grInfo.yddhhm
 			// this.formData.khyh = this.grInfo.khyh
 			// this.formData.yhzh = this.grInfo.yhzh
-		}else{
-			uni.showModal({
-				title:'提示',
-				content:'请先完善个人信息',
-				showCancel:false,
-				success: (res) => {
-					if(res.confirm){
-						uni.navigateTo({
-							url:'/pages/subPackages/grinfo/idcard'
-						})
-					}
-				}
-			})
 		}
 		this.$refs.form.setRules({
 			xzqhxh: this.$util.rules({
@@ -184,6 +173,10 @@ export default {
 			}),
 			yhzh: this.$util.rules({
 				label: '银行账号',
+				rules: ['required']
+			}),
+			zhlb: this.$util.rules({
+				label: '账户类别',
 				rules: ['required']
 			}),
 			fddbrqc: this.$util.rules({

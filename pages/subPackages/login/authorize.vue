@@ -3,7 +3,7 @@
 		<!-- 授权 -->
 		<view class="code-login-view uni-pa-10">
 			<view class="code-login-t uni-mb-10">
-				<text class="text-t uni-mb-4 font-20 iconfont1">欢迎使用“幸福智能”</text>
+<!-- 				<text class="text-t uni-mb-4 font-20 iconfont1">欢迎使用“幸福智能”</text> -->
 <!-- 				<view class="text-st font-15">
 					<text>为保障您的合法权益以及更好的为您提供服务,请知悉:</text>
 				</view>
@@ -19,16 +19,52 @@
 			</view>	
 			<view class="" style="width: 100%;display: flex;justify-content: center;align-items: center;flex-wrap: wrap;">
 				<image style="width: 160px;height: 120px;" src="../../../static/logo.png"></image>
-				<view class="iconfont1" style="color: #000;font-weight: bold;font-size: 22px;margin-top: 8px;width: 100%;height: 44px;line-height: 44px;text-align: center;">
+<!-- 				<view class="iconfont1" style="color: #000;font-weight: bold;font-size: 22px;margin-top: 8px;width: 100%;height: 44px;line-height: 44px;text-align: center;">
 					幸福智能
-				</view>
-				<view class="iconfont"  style="color: #000;font-weight: bold;font-size: 26px;margin-top: 8px;width: 100%;height: 52px;line-height: 52px;text-align: center;">
+				</view> -->
+				<view class="iconfont"  style="color: #000;font-weight: bold;font-size: 26px;width: 100%;height: 52px;line-height: 52px;text-align: center;">
 					人人都是创新者
 				</view>
 			</view>
+			<view>
+				<uni-forms ref="form" :modelValue="baseFormData" labelPosition="left">
+					<uni-forms-item label="联系电话" name="dlzh" required>
+						<view class="custom-input-wrapper">
+							<uni-easyinput v-model="baseFormData.dlzh" placeholder="请输入" />
+						</view>
+					</uni-forms-item>
+					<uni-forms-item label="登陆密码" name="dlmm" required>
+						<view class="custom-input-wrapper">
+							<uni-easyinput v-model="baseFormData.dlmm" placeholder="请输入" type="password"/>
+						</view>
+					</uni-forms-item>
+					<uni-forms-item label="个人全称" name="grqch" required>
+						<view class="custom-input-wrapper">
+							<uni-easyinput v-model="baseFormData.grqch" placeholder="请输入" />
+						</view>
+					</uni-forms-item>
+					<uni-forms-item label="证件类别" name="zjlb" required>
+						<uni-data-select v-model="baseFormData.zjlb" :localdata="zjitems" style="font-size: 16px;" :clear="false"></uni-data-select>
+					</uni-forms-item>
+					<template v-if="baseFormData.zjlb === '居民身份证'">
+						<uni-forms-item label="证件号码" name="idzjhm" required>
+							<view class="custom-input-wrapper">
+								<uni-easyinput v-model="baseFormData.zjhm" type="idcard" placeholder="请输入" />
+							</view>
+						</uni-forms-item>
+					</template>
+					<template v-else>
+						<uni-forms-item label="证件号码" name="zjhm" required>
+							<view class="custom-input-wrapper">
+								<uni-easyinput v-model="baseFormData.zjhm" placeholder="请输入" />
+							</view>
+						</uni-forms-item>
+					</template>
+				</uni-forms>
+			</view>
 			<view class="btn-view">
-				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 42px;font-size: 16px;" v-if="!checked" @click="alertFn">一键登录</button>
-				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 42px;font-size: 16px;" @click="loginFn" v-else>一键登录</button>
+				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 42px;font-size: 16px;" v-if="!checked" @click="alertFn">注册/登录</button>
+				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 42px;font-size: 16px;" @click="loginFn" v-else>注册/登录</button>
 			</view>
 			<view class="" style="margin-top: 12px;">
 				<checkbox-group @change="checkChange">
@@ -45,11 +81,88 @@
 export default {
 	data() {
 		return {
-			checked:false
+			checked:false,
+			baseFormData: {
+				grqch: '',
+				zjlb: '居民身份证',
+				zjhm: '',
+				dlzh: '',
+				dlmm: '',
+			},
+			zjitems: [],
 		};
 	},
-	onShow() {
+	async onShow() {
+		if (this.$store.getters['moduleLogin/getTempSelectList']) {
+			this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
+		} else {
+			await this.$http.get('/dictionary/bzzdzAll').then(async res => {
+				let tempSelectList = {}
+				res.forEach(val => {
+					if (val.sfyx === '有效') {
+						if (tempSelectList[val.zddm]) {
+							tempSelectList[val.zddm].push(val)
+						} else {
+							tempSelectList[val.zddm] = [];
+							tempSelectList[val.zddm].push(val);
+						}
 		
+					}
+				})
+				console.log(159, tempSelectList)
+				this.zjitems = tempSelectList.jyzzjmc
+			})
+		}
+		if (this.zjitems) {
+			let copyData = [];
+			this.zjitems.forEach((v, m) => {
+				copyData.push({
+					value: m,
+					text: v.zdz
+				});
+			});
+			this.zjitems = copyData;
+			this.baseFormData.zjlb = this.zjitems[0].value;
+		}
+		uni.showModal({
+			title:'提示',
+			content:'首次注册/登录,需要获取您的基本信息,用于验证是否已经在HAI应用其他平台(如PC/APP端)注册登录,以用于进行账号关联',
+			showCancel:false,
+			confirmText:'我已知晓',
+			success(res) {
+				if(res.confirm){
+					
+				}
+			}
+		})
+	},
+	onReady(){
+		this.$refs.form.setRules({
+			grqch: this.$util.rules({
+				label: '个人全称',
+				rules: ['required', 'minLength:2']
+			}),
+			zjlb: this.$util.rules({
+				label: '证件类别',
+				rules: ['required']
+			}),
+			idzjhm: this.$util.rules({
+				label: '证件号码',
+				rules: ['length:18||15', 'idRules']
+			}),
+			zjhm: this.$util.rules({
+				label: '证件号码',
+				rules: ['required']
+			}),
+			dlmm: this.$util.rules({
+				label: '登录密码',
+				rules: ['required','minLength:8','maxLength:15','pasRules']
+			}),
+			dlzh: this.$util.rules({
+				label: '联系电话',
+				rules: ['required', 'length:11', 'phoneRules']
+			}),
+		});
 	},
 	methods: {
 		checkChange(e){
@@ -68,13 +181,13 @@ export default {
 		},
 		async loginFn(){
 			await this.$http.post('/zt/gr/grxj', {
-					grqch: '',
-					zjlb: '居民身份证',
-					zjhm: '',
-					yddhhm: '',
-					dlzh: '',
+					grqch: this.baseFormData.grqch,
+					zjlb: this.zjitems[this.baseFormData.zjlb].text,
+					zjhm: this.baseFormData.zjhm,
+					yddhhm: this.baseFormData.dlzh,
+					dlzh: this.baseFormData.dlzh,
 					openid:this.$store.getters['moduleLogin/getOpenid'],
-					dlmm:'',
+					dlmm:this.baseFormData.dlmm,
 					wxh: '',
 					lxxxdz:'',
 					smrz: 0,

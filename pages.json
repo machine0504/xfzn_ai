@@ -33,7 +33,7 @@
 			{
 				"path": "login/authorize",
 				"style": {
-					"navigationBarTitleText": "登录",
+					"navigationBarTitleText": "注册/登录",
 					"enablePullDownRefresh": false
 				}
 			},
