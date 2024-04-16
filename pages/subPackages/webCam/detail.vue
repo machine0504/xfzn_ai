@@ -39,7 +39,7 @@
 						</view>
 						<view class="r">
 							<text>{{device.deviceName}}</text>
-							<uni-icons v-if="false" @click="showInputModalFn('设备名称',device.deviceName,'deviceName')" type="compose" class="edit-icon"></uni-icons>
+							<uni-icons @click="showInputModalFn('设备名称',device.deviceName,'deviceName')" type="compose" class="edit-icon"></uni-icons>
 						</view>
 					</view>
 					<view class="devices-view-info">
@@ -77,7 +77,7 @@
 										{{item.ywbh}}
 									</view>
 								</view>
-								<view class="bind-app-item bind-app-item-row" v-if="false">
+								<view class="bind-app-item bind-app-item-row">
 									<view class="l">
 										<text class="zd">通知分类</text>
 									</view>
@@ -92,7 +92,7 @@
 										</checkbox-group>
 									</view>
 								</view>
-								<view class="bind-app-item bind-app-item-row" v-if="false">
+								<view class="bind-app-item bind-app-item-row">
 									<view class="l">
 										<text class="zd">通知方式</text>
 									</view>
@@ -120,7 +120,7 @@
 					</view>
 				</template>
 				<!-- 按钮 -->
-				<view class="btn-view" v-if="false">
+				<view class="btn-view">
 					<button class="fww-btn-primary detail-view-btn" type="primary" @click="saveFn">
 						<text>保存</text>
 					</button>
