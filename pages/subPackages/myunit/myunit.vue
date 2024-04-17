@@ -62,7 +62,7 @@
 				</uniCollapse>
 			</uni-group>
 			<uni-group title="单位切换" mode="card">
-				<radio-group @change="radioChange">
+				<radio-group>
 					<label @click="changeDw(item)" class="uni-list-cell uni-list-cell-pd" v-for="(item, index) in dwList" :key="index" style="display: flex;">
 						<view style="margin-bottom: 16px;"><radio color="#4baffe" :value="item.dwqch" :checked="index === current" /></view>
 						<view>{{ item.dwlb.indexOf('有房家庭') == -1 ? item.dwlb + '-' : '' }}{{ item.dwlb.indexOf('有房家庭') == -1 ?item.dwqch:item.dwlb }}</view>
