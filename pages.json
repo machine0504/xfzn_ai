@@ -370,7 +370,7 @@
 			}, {
 				"path": "myModel/model-detail",
 				"style": {
-					"navigationBarTitleText": "应用详情",
+					"navigationBarTitleText": "应用详细",
 					"enablePullDownRefresh": false
 				}
 			}, {

@@ -167,7 +167,7 @@ export default {
 		if(this.timer){
 			await clearTimeout(this.timer);
 		}
-		await this.getDeviceList();
+		await this.getDeviceList({},{noLoad:false});
 		uni.stopPullDownRefresh();
 	},
 	async onHide(){
@@ -252,13 +252,15 @@ export default {
 				},this.refreshTime);
 			})
 		},
+		//单个设备抓图
+		async getDevicePic(data={},config={noLoad:true,noHandle:true}){
+			await this.$http.post(`/business/camera/capture?timestamp=${this.$util.uuid()}`,{state:this.grInfo.grxh,deviceSerial:data.deviceSerial,channelNo:data.channelNo,isSave:false},{noLoad:true,...config}).then(async res=>{
+				data.picUrl = res.picUrl;
+			})
+		},
 		//errorImage
 		async errorImage(e,device){
-			console.log(e,device)
-			if(this.timer){
-				clearTimeout(this.timer);
-			}
-			await this.getDeviceList({},{noHandle:true});
+			await this.getDevicePic(device);
 		},
 		//实时预览
 		async viewFn(device){

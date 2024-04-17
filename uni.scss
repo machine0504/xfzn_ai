@@ -289,3 +289,31 @@ button[type=primary]{
 		}
 	}
 }
+.bit-checkbox-label{
+	display: flex;
+	justify-content: flex-start;
+	align-items: flex-start;
+	padding:0 5px;
+	.bit-checkbox-label-checkbox{
+		scale: 0.8;
+		margin-top: -1px;
+		margin-right: -2px;
+	}
+	.bit-checkbox-label-text{
+		word-break: break-all;
+	}
+}
+.bit-radio-label{
+	display: flex;
+	justify-content: flex-start;
+	align-items: flex-start;
+	padding:0 5px;
+	.bit-radio-label-radio{
+		scale: 0.8;
+		margin-top: -1px;
+		margin-right: -2px;
+	}
+	.bit-radio-label-text{
+		word-break: break-all;
+	}
+}
