@@ -5,7 +5,7 @@
 				<uni-card title="单位基本信息">
 					<uni-forms-item name="xzqhxh">
 						<pick-regions @getRegion="handleGetRegion">
-							<fww-input label="行政区划:" v-model="regionName" type="textarea" autoHeight placeholder="点击选择省市区" placeholderStyle="font-size:14px" disabled></fww-input>
+							<fww-input label="企业注册所在省/市/区:" v-model="regionName" type="textarea" autoHeight placeholder="点击选择" placeholderStyle="font-size:14px" disabled></fww-input>
 						</pick-regions>
 					</uni-forms-item>
 					<uni-forms-item name="dwqch"><fww-input label="单位全称:" v-model="formData.dwqch" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
@@ -28,7 +28,7 @@
 							</view>
 						</uni-forms-item>
 					</template>
-					<uni-forms-item name="qysh"><fww-input maxlength="18" label="单位税号:" v-model="formData.qysh" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
+					<uni-forms-item name="qysh"><fww-input maxlength="18" label="纳税人识别号:" v-model="formData.qysh" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
 					<uni-forms-item name="sshy"><fww-input label="所属行业:" v-model="formData.sshy" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
 					<uni-forms-item name="lxxxdz"><fww-input label="通讯地址:" v-model="formData.lxxxdz" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
 					<uni-forms-item name="yx"><fww-input label="单位邮箱:" v-model="formData.yx" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
@@ -42,7 +42,12 @@
 					<uni-forms-item name="khzh">
 						<fww-select label="开户银行" v-model="formData.khzh" :items="khyhitems" @change="yhChange"></fww-select>
 					</uni-forms-item>
-					<uni-forms-item name="khyh" v-if="!iconClickShow"><fww-input label="开户支行:" v-model="formData.khyh" placeholder="请输入关键词,点击右侧图标搜索" type="textarea" autoHeight placeholderStyle="font-size:14px" suffixIcon="search" @iconClick="onClick"></fww-input></uni-forms-item>
+					<uni-forms-item name="yhkxzqh">
+						<pick-regions @getRegion="handleGetRegion_yh">
+							<fww-input label="银行卡所在省/市/区:" v-model="regionName_yh" type="textarea" autoHeight placeholder="点击选择" placeholderStyle="font-size:14px" disabled></fww-input>
+						</pick-regions>
+					</uni-forms-item>
+					<uni-forms-item name="khyh"><fww-input label="开户支行:" v-model="formData.khyh" placeholder="请输入关键词,点击右侧图标搜索" type="textarea" autoHeight placeholderStyle="font-size:14px" suffixIcon="search" @iconClick="onClick"></fww-input></uni-forms-item>
 					<uni-forms-item name="yhzh"><fww-input label="银行卡号:" v-model="formData.yhzh" type="textarea" autoHeight placeholder="请输入" placeholderStyle="font-size:14px"></fww-input></uni-forms-item>
 					<uni-forms-item name="zhlb">
 						<fww-select label="账户类别" v-model="formData.zhlb" :items="zhlbitems"></fww-select>
@@ -94,8 +99,10 @@ export default {
 		return {
 			grInfo: null,
 			region:[],
+			region_yh:[],
 			formData: {
 				xzqhxh:'',
+				yhkxzqh:'',
 				dwqch: '',
 				zjmc: '统一社会信用代码',
 				zjhm: '',
@@ -159,6 +166,11 @@ export default {
 			// 转为字符串
 			console.log(23, this.region);
 			return this.region.map(item => item.dickey).join(' ');
+		},
+		regionName_yh() {
+			// 转为字符串
+			console.log(23, this.region_yh);
+			return this.region_yh.map(item => item.dickey).join(' ');
 		}
 	},
 	async created() {
@@ -231,7 +243,11 @@ export default {
 		}
 		this.$refs.form.setRules({
 			xzqhxh: this.$util.rules({
-				label: '行政区划',
+				label: '企业注册所在省/市/区',
+				rules: ['required']
+			}),
+			yhkxzqh: this.$util.rules({
+				label: '银行卡所在省/市/区',
 				rules: ['required']
 			}),
 			dwqch: this.$util.rules({
@@ -243,7 +259,7 @@ export default {
 				rules: ['required', 'length:18']
 			}),
 			qysh: this.$util.rules({
-				label: '企业税号',
+				label: '纳税人识别号',
 				rules: ['required']
 			}),
 			sshy: this.$util.rules({
@@ -373,6 +389,14 @@ export default {
 				this.formData.xzqhxh = region[2].dicvalue;
 			}
 			this.region = region;
+		},
+		// 获取选择的地区
+		handleGetRegion_yh(region_yh) {
+			console.log(12, region_yh);
+			if (String(region_yh[2].dicvalue).length == 6) {
+				this.formData.yhkxzqh = region_yh[2].dicvalue;
+			}
+			this.region_yh = region_yh;
 		},
 		validate() {
 			return new Promise((resolve, reject) => {

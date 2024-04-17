@@ -74,7 +74,40 @@
 							</view>
 						</uni-forms-item>
 					</template>
+					<uni-forms-item name="khzh" required>
+						<view class="custom-input-wrapper">
+							<uni-data-select @change="yhChange" v-model="baseFormData.khzh" :localdata="khyhitems" placeholder="请选择开户银行" style="font-size: 16px;" :clear="false"></uni-data-select>
+						</view>
+					</uni-forms-item>
+					<uni-forms-item name="khyh" required>
+						<view class="custom-input-wrapper">
+							<uni-easyinput v-model="baseFormData.khyh" placeholder="请输入关键词,点击搜索支行名称,支持模糊搜索" type="textarea" placeholderStyle="font-size:14px" suffixIcon="search" @iconClick="onClick"></uni-easyinput>
+						</view>
+					</uni-forms-item>
+					<uni-forms-item name="yhzh" required>
+						<view class="custom-input-wrapper">
+							<uni-easyinput v-model="baseFormData.yhzh" type="number"
+								placeholder="请输入开户银行卡号" />
+						</view>
+					</uni-forms-item>
+					<uni-forms-item name="yhkxzqh" required>
+						<pick-regions @getRegion="handleGetRegion">
+							<view class="custom-input-wrapper custom-input-wrapper-picker">
+								<uni-easyinput v-model="regionName" placeholder="点击选择银行卡所在省/市/区" disabled />
+							</view>
+						</pick-regions>
+					</uni-forms-item>
 				</uni-forms>
+				<view class="mask" v-if="iconClickShow">
+					<view class="mask-wrap">
+						<view class="mask-btn">
+							<button size="mini" @click="btnClick">重新搜索</button>
+						</view>
+						<view class="mask-content">
+							<cus-selects placeholder="点击选择支行名称" :filterable='true' :searchType='1' :size="300" :closeSelect.sync='close' :data="selectList" v-model="value" @change='change' :clearable='true' :valueType="alias"></cus-selects>
+						</view>
+					</view>
+				</view>
 			</view>
 			<view class="btn-view">
 				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 42px;font-size: 16px;" v-if="!checked" @click="alertFn">注册/登录</button>
@@ -92,7 +125,12 @@
 </template>
 
 <script>
+import pickRegions from '../components/pick-regions/pick-regions.vue';
+import cusSelects from '@/components/cus-selects-fan/cus-selects-fan.vue'
 export default {
+	components: {
+		pickRegions,cusSelects
+	},
 	data() {
 		return {
 			checked:false,
@@ -102,12 +140,20 @@ export default {
 				zjhm: '',
 				dlzh: '',
 				wxh:'',
+				//
+				khzh:'',//开户总行，数据库无此字段
+				khzhxh:'',
+				//
+				khyh:'',
+				yhzh:'',
+				yhkxzqh:'',
 				dlmm: '',
 				zjyxqlx: '0',
 				zjsxrq: '',
 				zjsxrq2: '',
 			},
 			zjitems: [],
+			khyhitems:[],
 			zjyxqlxArr: [
 				{
 					value: "0",
@@ -117,40 +163,73 @@ export default {
 					text: "长期有效"
 				},
 			],
+			region: [],
+			//
+			  value:'',
+			  selectList:[ //根据自己需求获得的下拉数据，如果数据不是{label:'',value:''}结构的就需要起一个别名来代指一下，就需要valueType
+			  ],
+			  alias:{ //别名来代指一下
+				label:'zdz',
+				value:'xh'
+			  },
+			close:false,
+			iconClickShow:false,
 		};
 	},
+	computed: {
+		regionName() {
+			// 转为字符串
+			console.log(23, this.region);
+			return this.region.map(item => item.dickey).join(' ');
+		}
+	},
 	async onShow() {
-		// if (this.$store.getters['moduleLogin/getTempSelectList']) {
-		// 	this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
-		// } else {
-		// 	await this.$http.get('/dictionary/bzzdzAll').then(async res => {
-		// 		let tempSelectList = {}
-		// 		res.forEach(val => {
-		// 			if (val.sfyx === '有效') {
-		// 				if (tempSelectList[val.zddm]) {
-		// 					tempSelectList[val.zddm].push(val)
-		// 				} else {
-		// 					tempSelectList[val.zddm] = [];
-		// 					tempSelectList[val.zddm].push(val);
-		// 				}
+		if (this.$store.getters['moduleLogin/getTempSelectList']) {
+			this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
+			this.khyhitems = this.$store.getters['moduleLogin/getTempSelectList'].khyh;
+		} else {
+			await this.$http.get('/dictionary/bzzdzAll').then(async res => {
+				let tempSelectList = {}
+				res.forEach(val => {
+					if (val.sfyx === '有效') {
+						if (tempSelectList[val.zddm]) {
+							tempSelectList[val.zddm].push(val)
+						} else {
+							tempSelectList[val.zddm] = [];
+							tempSelectList[val.zddm].push(val);
+						}
 		
-		// 			}
-		// 		})
-		// 		console.log(159, tempSelectList)
-		// 		this.zjitems = tempSelectList.jyzzjmc
-		// 	})
-		// }
-		// if (this.zjitems) {
-		// 	let copyData = [];
-		// 	this.zjitems.forEach((v, m) => {
-		// 		copyData.push({
-		// 			value: m,
-		// 			text: v.zdz
-		// 		});
-		// 	});
-		// 	this.zjitems = copyData;
-		// 	this.baseFormData.zjlb = this.zjitems[0].value;
-		// }
+					}
+				})
+				console.log(159, tempSelectList)
+				this.zjitems = tempSelectList.jyzzjmc
+				this.khyhitems = tempSelectList.khyh
+			})
+		}
+		if (this.zjitems) {
+			let copyData = [];
+			this.zjitems.forEach((v, m) => {
+				copyData.push({
+					value: v.zdz,
+					text: v.zdz
+				});
+			});
+			this.zjitems = copyData;
+			this.baseFormData.zjlb = this.zjitems[0].value;
+		}
+		if (this.khyhitems) {
+			let copyData = [];
+			this.khyhitems.forEach((v, m) => {
+				copyData.push({
+					value: v.zdz,
+					text: v.zdz,
+					xh:v.xh
+				});
+			});
+			this.khyhitems = copyData;
+			this.baseFormData.khzh = this.khyhitems[0].value;
+			this.baseFormData.khzhxh = this.khyhitems[0].xh;
+		}
 		uni.showModal({
 			title:'提示',
 			content:'首次注册/登录,需要获取您的基本信息,用于验证是否已经在HAI应用其他平台(如PC/APP端)注册登录,以用于进行账号关联',
@@ -175,6 +254,18 @@ export default {
 			}),
 			zjlb: this.$util.rules({
 				label: '证件类别',
+				rules: ['required']
+			}),
+			khyh: this.$util.rules({
+				label: '开户银行',
+				rules: ['required']
+			}),
+			yhzh: this.$util.rules({
+				label: '银行卡号',
+				rules: ['required']
+			}),
+			yhkxzqh: this.$util.rules({
+				label: '银行卡所在省/市/区',
 				rules: ['required']
 			}),
 			idzjhm: this.$util.rules({
@@ -204,6 +295,55 @@ export default {
 		});
 	},
 	methods: {
+		async onClick(){
+			if(this.baseFormData.khyh){
+				await this.$http.post('/zt/bank/list/zh',{
+					bankName:this.baseFormData.khzh,
+					fjxh:this.baseFormData.khzhxh,
+					zhName:this.baseFormData.khyh
+				}).then(res=>{
+					console.log(res)
+					if(res&&res.length>0){
+						this.iconClickShow=true
+						this.selectList=res
+					}
+				})
+			}else{
+				uni.showToast({
+					title:'搜索内容为空',
+					icon:'error',
+					duration:2000
+				})
+			}
+		},
+		btnClick(){
+			this.iconClickShow=false
+		},
+		change(e) {
+		  this.selectList.forEach(v=>{
+			  if(v.xh==e){
+				  this.baseFormData.khyh=v.zdz
+				  this.iconClickShow=false
+			  }
+		  })
+		},
+		yhChange(e){
+			console.log(127,e)
+			this.khyhitems.forEach(v=>{
+				if(v.text==e){
+					this.baseFormData.khzh=v.text
+					this.baseFormData.khzhxh=v.xh
+				}
+			})
+		},
+		// 获取选择的地区
+		handleGetRegion(region) {
+			console.log(12, region);
+			if (String(region[2].dicvalue).length == 6) {
+				this.baseFormData.yhkxzqh = region[2].dicvalue;
+			}
+			this.region = region;
+		},
 		checkChange(e){
 			if(e.detail.value[0]=='cb'){
 				this.checked=true
@@ -231,10 +371,12 @@ export default {
 					lxxxdz:'',
 					smrz: 0,
 					yzbm: '',
-					xzqhxh:'',
+					yhkxzqh:this.baseFormData.yhkxzqh,
 					zjyxqlx: this.baseFormData.zjyxqlx,
 					zjsxrq: this.baseFormData.zjsxrq,
 					zjsxrq2: this.baseFormData.zjsxrq2,
+					khyh:this.baseFormData.khyh,
+					yhzh:this.baseFormData.yhzh,
 				}).then(async res1 => {
 					await this.$api.login({ openid: this.$store.getters['moduleLogin/getOpenid'] }).then(async res2 => {
 						//保存token
@@ -284,6 +426,49 @@ export default {
 }
 .iconfont1{
 	font-family: "仓耳渔阳体 W02";font-weight: 400;src: url("//at.alicdn.com/wf/webfont/5MFHOvUSgkDx/zawUqkPYt63v.woff2") format("woff2");
+}
+/* 使用深度选择器来更改uni-easyinput内部input的字体大小 */
+.custom-input-wrapper /deep/ input {
+	font-size: 16px;
+	/* 设置为需要的字体大小 */
+}
+.custom-input-wrapper-picker /deep/ input {
+	background-color: #fff;
+}
+.mask{
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	background: rgba(0, 0, 0, 0.2);
+	z-index: 900;
+	position: fixed;
+	top: 0;
+	left: 0;
+	.mask-wrap{
+		padding: 16px;
+		width: 90%;
+		max-width: 350px;
+		height: auto;
+		background-color: #fff;
+		position: absolute;
+		z-index: 1;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		border-radius: 5px;
+		.mask-btn{
+			display: flex;
+			justify-content: center;
+			width: 100%;
+			margin: 16px 0;
+		}
+		.mask-content{
+			display: flex;
+			justify-content: center;
+			width: 100%;
+			margin: 16px 0;
+		}
+	}
 }
 .code-login-t {
 	display: flex;
