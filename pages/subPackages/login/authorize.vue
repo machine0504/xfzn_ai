@@ -1,7 +1,7 @@
 <template>
 	<view>
 		<!-- 授权 -->
-		<view class="code-login-view uni-pa-10">
+		<view class="code-login-view" style="padding: 0 20px 20px 20px;">
 			<view class="code-login-t uni-mb-10">
 <!-- 				<text class="text-t uni-mb-4 font-20 iconfont1">欢迎使用“幸福智能”</text> -->
 <!-- 				<view class="text-st font-15">
@@ -22,41 +22,55 @@
 <!-- 				<view class="iconfont1" style="color: #000;font-weight: bold;font-size: 22px;margin-top: 8px;width: 100%;height: 44px;line-height: 44px;text-align: center;">
 					幸福智能
 				</view> -->
-				<view class="iconfont"  style="color: #000;font-weight: bold;font-size: 26px;width: 100%;height: 52px;line-height: 52px;text-align: center;">
+				<view class="iconfont"  style="color: #000;font-weight: bold;font-size: 26px;width: 100%;height: 40px;line-height: 40px;text-align: center;">
 					人人都是创新者
 				</view>
 			</view>
 			<view>
 				<uni-forms ref="form" :modelValue="baseFormData" labelPosition="left">
-					<uni-forms-item label="联系电话" name="dlzh" required>
+					<uni-forms-item name="dlzh" required>
 						<view class="custom-input-wrapper">
-							<uni-easyinput v-model="baseFormData.dlzh" placeholder="请输入" />
+							<uni-easyinput v-model="baseFormData.dlzh" placeholder="请输入联系电话" />
 						</view>
 					</uni-forms-item>
-					<uni-forms-item label="登陆密码" name="dlmm" required>
+					<uni-forms-item name="wxh" required>
 						<view class="custom-input-wrapper">
-							<uni-easyinput v-model="baseFormData.dlmm" placeholder="请输入" type="password"/>
+							<uni-easyinput v-model="baseFormData.wxh" placeholder="请输入微信号" />
 						</view>
 					</uni-forms-item>
-					<uni-forms-item label="个人全称" name="grqch" required>
+					<uni-forms-item name="dlmm" required>
 						<view class="custom-input-wrapper">
-							<uni-easyinput v-model="baseFormData.grqch" placeholder="请输入" />
+							<uni-easyinput v-model="baseFormData.dlmm" placeholder="请输入登陆密码" type="password"/>
 						</view>
 					</uni-forms-item>
-					<uni-forms-item label="证件类别" name="zjlb" required>
+					<uni-forms-item name="grqch" required>
+						<view class="custom-input-wrapper">
+							<uni-easyinput v-model="baseFormData.grqch" placeholder="请输入个人全称" />
+						</view>
+					</uni-forms-item>
+<!-- 					<uni-forms-item label="证件类别" name="zjlb" required>
 						<uni-data-select v-model="baseFormData.zjlb" :localdata="zjitems" style="font-size: 16px;" :clear="false"></uni-data-select>
+					</uni-forms-item> -->
+					<uni-forms-item name="idzjhm" required>
+						<view class="custom-input-wrapper">
+							<uni-easyinput v-model="baseFormData.zjhm" type="idcard" placeholder="请输入居民身份证号码" />
+						</view>
 					</uni-forms-item>
-					<template v-if="baseFormData.zjlb === '居民身份证'">
-						<uni-forms-item label="证件号码" name="idzjhm" required>
+					<uni-forms-item name="zjyxqlx" required>
+						<uni-data-select v-model="baseFormData.zjyxqlx" :localdata="zjyxqlxArr"
+							placeholder="请选择证件有效期类型"></uni-data-select>
+					</uni-forms-item>
+					<uni-forms-item name="zjsxrq" required>
+						<view class="custom-input-wrapper">
+							<uni-easyinput v-model="baseFormData.zjsxrq" type="number"
+								placeholder="证件生效日期,例19960801" />
+						</view>
+					</uni-forms-item>
+					<template v-if="baseFormData.zjyxqlx=='0'">
+						<uni-forms-item name="zjsxrq2" required>
 							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="baseFormData.zjhm" type="idcard" placeholder="请输入" />
-							</view>
-						</uni-forms-item>
-					</template>
-					<template v-else>
-						<uni-forms-item label="证件号码" name="zjhm" required>
-							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="baseFormData.zjhm" placeholder="请输入" />
+								<uni-easyinput v-model="baseFormData.zjsxrq2" type="number"
+									placeholder="证件失效日期,例20220801" />
 							</view>
 						</uni-forms-item>
 					</template>
@@ -87,43 +101,56 @@ export default {
 				zjlb: '居民身份证',
 				zjhm: '',
 				dlzh: '',
+				wxh:'',
 				dlmm: '',
+				zjyxqlx: '0',
+				zjsxrq: '',
+				zjsxrq2: '',
 			},
 			zjitems: [],
+			zjyxqlxArr: [
+				{
+					value: "0",
+					text: "非长期有效"
+				},{
+					value: "1",
+					text: "长期有效"
+				},
+			],
 		};
 	},
 	async onShow() {
-		if (this.$store.getters['moduleLogin/getTempSelectList']) {
-			this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
-		} else {
-			await this.$http.get('/dictionary/bzzdzAll').then(async res => {
-				let tempSelectList = {}
-				res.forEach(val => {
-					if (val.sfyx === '有效') {
-						if (tempSelectList[val.zddm]) {
-							tempSelectList[val.zddm].push(val)
-						} else {
-							tempSelectList[val.zddm] = [];
-							tempSelectList[val.zddm].push(val);
-						}
+		// if (this.$store.getters['moduleLogin/getTempSelectList']) {
+		// 	this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
+		// } else {
+		// 	await this.$http.get('/dictionary/bzzdzAll').then(async res => {
+		// 		let tempSelectList = {}
+		// 		res.forEach(val => {
+		// 			if (val.sfyx === '有效') {
+		// 				if (tempSelectList[val.zddm]) {
+		// 					tempSelectList[val.zddm].push(val)
+		// 				} else {
+		// 					tempSelectList[val.zddm] = [];
+		// 					tempSelectList[val.zddm].push(val);
+		// 				}
 		
-					}
-				})
-				console.log(159, tempSelectList)
-				this.zjitems = tempSelectList.jyzzjmc
-			})
-		}
-		if (this.zjitems) {
-			let copyData = [];
-			this.zjitems.forEach((v, m) => {
-				copyData.push({
-					value: m,
-					text: v.zdz
-				});
-			});
-			this.zjitems = copyData;
-			this.baseFormData.zjlb = this.zjitems[0].value;
-		}
+		// 			}
+		// 		})
+		// 		console.log(159, tempSelectList)
+		// 		this.zjitems = tempSelectList.jyzzjmc
+		// 	})
+		// }
+		// if (this.zjitems) {
+		// 	let copyData = [];
+		// 	this.zjitems.forEach((v, m) => {
+		// 		copyData.push({
+		// 			value: m,
+		// 			text: v.zdz
+		// 		});
+		// 	});
+		// 	this.zjitems = copyData;
+		// 	this.baseFormData.zjlb = this.zjitems[0].value;
+		// }
 		uni.showModal({
 			title:'提示',
 			content:'首次注册/登录,需要获取您的基本信息,用于验证是否已经在HAI应用其他平台(如PC/APP端)注册登录,以用于进行账号关联',
@@ -142,6 +169,10 @@ export default {
 				label: '个人全称',
 				rules: ['required', 'minLength:2']
 			}),
+			wxh: this.$util.rules({
+				label: '个人全称',
+				rules: ['required']
+			}),
 			zjlb: this.$util.rules({
 				label: '证件类别',
 				rules: ['required']
@@ -150,10 +181,6 @@ export default {
 				label: '证件号码',
 				rules: ['length:18||15', 'idRules']
 			}),
-			zjhm: this.$util.rules({
-				label: '证件号码',
-				rules: ['required']
-			}),
 			dlmm: this.$util.rules({
 				label: '登录密码',
 				rules: ['required','minLength:8','maxLength:15','pasRules']
@@ -161,6 +188,18 @@ export default {
 			dlzh: this.$util.rules({
 				label: '联系电话',
 				rules: ['required', 'length:11', 'phoneRules']
+			}),
+			zjyxqlx: this.$util.rules({
+				label: '证件有效期类型',
+				rules: ['required']
+			}),
+			zjsxrq: this.$util.rules({
+				label: '证件生效日期',
+				rules: ['required']
+			}),
+			zjsxrq2: this.$util.rules({
+				label: '证件失效日期',
+				rules: ['required']
 			}),
 		});
 	},
@@ -182,17 +221,20 @@ export default {
 		async loginFn(){
 			await this.$http.post('/zt/gr/grxj', {
 					grqch: this.baseFormData.grqch,
-					zjlb: this.zjitems[this.baseFormData.zjlb].text,
+					zjlb: this.baseFormData.zjlb,
 					zjhm: this.baseFormData.zjhm,
 					yddhhm: this.baseFormData.dlzh,
 					dlzh: this.baseFormData.dlzh,
 					openid:this.$store.getters['moduleLogin/getOpenid'],
 					dlmm:this.baseFormData.dlmm,
-					wxh: '',
+					wxh: this.baseFormData.wxh,
 					lxxxdz:'',
 					smrz: 0,
 					yzbm: '',
-					xzqhxh:''
+					xzqhxh:'',
+					zjyxqlx: this.baseFormData.zjyxqlx,
+					zjsxrq: this.baseFormData.zjsxrq,
+					zjsxrq2: this.baseFormData.zjsxrq2,
 				}).then(async res1 => {
 					await this.$api.login({ openid: this.$store.getters['moduleLogin/getOpenid'] }).then(async res2 => {
 						//保存token
@@ -201,9 +243,11 @@ export default {
 						await this.$api.getLoginedUserInfo().then(async res3 => {
 							res3.userinfo.dqdwlb = res3.dwinfo.dwlb;
 							await this.$store.commit('moduleGrInfo/setGrInfo', res3);
-							uni.switchTab({
-								url: '/pages/index/index'
-							});
+							await this.$http.post('/model/application/saveShareProfitInfo',{}).then(res4=>{
+								uni.switchTab({
+									url: '/pages/index/index'
+								});
+							})
 						});
 					});
 				});

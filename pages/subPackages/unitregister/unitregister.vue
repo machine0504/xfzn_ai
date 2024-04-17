@@ -2,7 +2,10 @@
 	<view class="content">
 		<!-- 		<uni-section title="请选择需要注册的单位类别" type="line"> -->
 		<view class="wrap">
-			<view class="title">
+<!-- 			<uni-search-bar @confirm="search" v-model="searchValue"
+				 @cancel="cancel" @clear="clear" placeholder="请输入完整单位全称">
+			</uni-search-bar> -->
+			<!-- 			<view class="title">
 				请选择需要注册的单位类别
 			</view>
 			<radio-group @change="getDwlb">
@@ -27,8 +30,8 @@
 							</view>
 						</uni-col>
 					</uni-row>
-				</template>
-				<!-- 					<template v-if="customer.length > 0">
+				</template> -->
+			<!-- 					<template v-if="customer.length > 0">
 						<view class="tag-view">消费者</view>
 						<uni-row :gutter="16">
 							<uni-col :xs="8" :sm="6" :md="6" :lg="4" v-for="(item, index) in customer" :key="index">
@@ -38,7 +41,7 @@
 							</uni-col>
 						</uni-row>
 					</template> -->
-			</radio-group>
+			<!-- 		</radio-group> -->
 		</view>
 		<view class="">
 			<company v-if="companyshow" ref="company"></company>
@@ -56,7 +59,7 @@
 	export default {
 		data() {
 			return {
-				firstValue: '开发企业',
+				firstValue: '',
 				dwlbList: [],
 				zjitems: [],
 				goverment: [],
@@ -68,7 +71,8 @@
 					'装修企业', '设计企业', '施工企业', '监理企业', '测绘企业', '物管企业', '勘察企业', '勘测企业', '租赁企业'
 				],
 				customer: [],
-				grInfo:null
+				grInfo: null,
+				searchValue: ''
 			};
 		},
 		components: {
@@ -77,15 +81,15 @@
 		},
 		async onShow() {
 			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
-			if(this.grInfo.grqch == this.grInfo.zjhm){
+			if (this.grInfo.grqch == this.grInfo.zjhm) {
 				uni.showModal({
-					title:'提示',
-					content:'请先完善个人信息',
-					showCancel:false,
+					title: '提示',
+					content: '请先完善个人信息',
+					showCancel: false,
 					success: (res) => {
-						if(res.confirm){
+						if (res.confirm) {
 							uni.navigateTo({
-								url:'/pages/subPackages/grinfo/idcard'
+								url: '/pages/subPackages/grinfo/idcard'
 							})
 						}
 					}
@@ -125,6 +129,39 @@
 			});
 		},
 		methods: {
+			search(res) {
+				uni.showToast({
+					title: '搜索：' + res.value,
+					icon: 'none'
+				})
+			},
+			input(res) {
+				console.log('----input:', res)
+			},
+			clear(res) {
+				uni.showToast({
+					title: 'clear事件，清除值为：' + res.value,
+					icon: 'none'
+				})
+			},
+			blur(res) {
+				uni.showToast({
+					title: 'blur事件，输入值为：' + res.value,
+					icon: 'none'
+				})
+			},
+			focus(e) {
+				uni.showToast({
+					title: 'focus事件，输出值为：' + e.value,
+					icon: 'none'
+				})
+			},
+			cancel(res) {
+				uni.showToast({
+					title: '点击取消，输入值为：' + res.value,
+					icon: 'none'
+				})
+			},
 			async submitDwRegister() {
 				let formData = '';
 				let companyData = {};
@@ -141,60 +178,40 @@
 					if (this.companyshow) {
 						await this.$refs.company.validate().then(async response => {
 							if (response) {
-								//校验总负责人是否已经注册了-没有就提示 注册完成以后才能进行下一步
-								await this.$http.post('/zt/gr/getGrInfo', {
-									grqch: formData.fzrqc,
-									zjlb: formData.fzrzjlb,
-									zjhm: formData.fzrzjhm
-								}).then(async res1 => {
-									if (res1 && JSON.stringify(res1) != "{}") {
-										formData.fzrlxdh = res1.yddhhm
-										await this.$http
-											.post("/zt/dw/dwxj", formData)
-											.then(async (res2) => {
-												// await this.share1(res.ywbh, res.dw);
-												await this.$http.post("/iinew/workflow/submit",{
-													ywbh: res2.ywbh,
-													yjnr: '同意',
-												}).then(async res3=>{
-													await this.$http.post('/zt/dw/changeNewDw',res2.dw).then(async res4=>{
-														//保存token
-														await this.$store.commit('moduleLogin/setToken', res4.token);
-														await this.$store.commit('moduleLogin/setLogin', true);
-														await this.$api.getLoginedUserInfo().then(async res5 => {
-															res5.userinfo.dqdwlb = res5.dwinfo.dwlb;
-															await this.$store.commit('moduleGrInfo/setGrInfo', res5);
-															await uni.showModal({
-																title: '提示',
-																content: '注册成功!',
-																showCancel: false,
-																success: res6 => {
-																	if (res6.confirm) {
-																		uni.switchTab({
-																			url: '/pages/mine/mine'
-																		});
-																	}
-																}
-															});
+								await this.$http
+									.post("/zt/dw/dwxj", formData)
+									.then(async (res2) => {
+										// await this.share1(res.ywbh, res.dw);
+										await this.$http.post(
+										"/iinew/workflow/submit", {
+											ywbh: res2.ywbh,
+											yjnr: '同意',
+										}).then(async res3 => {
+											await this.$http.post(
+												'/zt/dw/changeNewDw',
+												res2.dw).then(
+											async res4 => {
+													//保存token
+													await this.$store.commit('moduleLogin/setToken',res4.token);
+													await this.$store.commit('moduleLogin/setLogin',true);
+													await this.$api.getLoginedUserInfo().then(async res5 => {
+															res5.userinfo.dqdwlb =res5.dwinfo.dwlb;
+															await this.$store.commit('moduleGrInfo/setGrInfo',res5);
+															await this.$http.post('/model/application/saveShareProfitInfo',{}).then(async res6=>{
+																await uni.showModal({title: '提示',content: '注册成功!',showCancel: false,
+																		success: res7 => {
+																			if (res7.confirm) {
+																				uni.switchTab({
+																					url: '/pages/mine/mine'
+																				});
+																			}
+																		}
+																	});
+															})
 														});
-													})
 												})
-											});
-									} else {
-										uni.showModal({
-											title: '提示',
-											content: '请总负责人进行注册并完善个人信息以后,再进行单位注册!',
-											showCancel: false,
-											success: (respon) => {
-												if (respon.confirm) {
-													uni.switchTab({
-														url: '/pages/mine/mine'
-													})
-												}
-											}
 										})
-									}
-								})
+									});
 							}
 						});
 					} else {
@@ -266,7 +283,11 @@
 		}
 	};
 </script>
-
+<style>
+	page {
+		background-color: #ffffff;
+	}
+</style>
 <style lang="scss" scoped>
 	.content {
 		.wrap {

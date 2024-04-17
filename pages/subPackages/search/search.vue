@@ -33,7 +33,7 @@
         onLoad() {
 
             this.search_list_hot = [
-                'AI','声音','视频','图片','文本'
+                '声音','视频','图片','文本'
             ]
         },
         methods: {

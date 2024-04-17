@@ -24,7 +24,7 @@
 					</view>
 					<view class="b">
 						<view class="b-l">
-							<text style="text-indent: -2px;">{{grInfo.dwinfo.dwlb}}</text>
+							<text style="text-indent: -2px;">{{grInfo.dwinfo.dwlb=='有房家庭'?'个人':grInfo.dwinfo.dwlb}}</text>
 						</view>
 						<view class="b-r" @click="goMyunit">
 							<text>点击切换</text>
@@ -156,7 +156,7 @@
 						<text class="slot-box slot-text color-666 font-15">意见反馈</text>
 					</template>
 				</uni-list-item> -->
-				<uni-list-item :ellipsis="1" link @click="goGrInfo">
+				<uni-list-item :ellipsis="1" link @click="goGrInfo" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
 					<template v-slot:body>
 						<uni-icons type="person-filled" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">个人信息</text>
