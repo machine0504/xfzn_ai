@@ -5,10 +5,10 @@
 				<uni-card title="单位基本信息">
 					<uni-forms-item name="xzqhxh">
 						<pick-regions @getRegion="handleGetRegion">
-							<fww-input label="企业注册所在省/市/区:" v-model="regionName" type="textarea" autoHeight placeholder="点击选择" disabled></fww-input>
+							<fww-input label="单位注册所在省/市/区:" v-model="regionName" type="textarea" autoHeight placeholder="点击选择" disabled></fww-input>
 						</pick-regions>
 					</uni-forms-item>
-					<uni-forms-item name="dwqch"><fww-input label="单位全称:" v-model="formData.dwqch" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
+					<uni-forms-item name="dwqch"><fww-input label="全称:" v-model="formData.dwqch" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
 					<uni-forms-item name="zjhm"><fww-input maxlength="18" label="统一社会信用代码:" v-model="formData.zjhm" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
 					<uni-forms-item name="zjyxqlx" required>
 						<fww-select v-model="formData.zjyxqlx" :items="zjyxqlxArr"
@@ -31,10 +31,10 @@
 					<uni-forms-item name="qysh"><fww-input maxlength="18" label="纳税人识别号:" v-model="formData.qysh" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
 					<uni-forms-item name="sshy"><fww-input label="所属行业:" v-model="formData.sshy" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
 					<uni-forms-item name="lxxxdz"><fww-input label="通讯地址:" v-model="formData.lxxxdz" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
-					<uni-forms-item name="yx"><fww-input label="单位邮箱:" v-model="formData.yx" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
-					<uni-forms-item name="wxh"><fww-input label="微信号:" v-model="formData.wxh" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
-					<uni-forms-item name="yzbm"><fww-input label="邮政编码:" v-model="formData.yzbm" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
-					<uni-forms-item name="yddhhm"><fww-input label="单位联系电话:" v-model="formData.yddhhm" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
+					<uni-forms-item name="yx"><fww-input label="邮箱:" v-model="formData.yx" placeholder="请输入"></fww-input></uni-forms-item>
+					<uni-forms-item name="wxh"><fww-input label="微信号:" v-model="formData.wxh"  placeholder="请输入"></fww-input></uni-forms-item>
+					<uni-forms-item name="yzbm"><fww-input label="邮政编码:" v-model="formData.yzbm" placeholder="请输入"></fww-input></uni-forms-item>
+					<uni-forms-item name="yddhhm"><fww-input label="联系电话:" v-model="formData.yddhhm" placeholder="请输入" type="number"></fww-input></uni-forms-item>
 					<!-- <uni-forms-item name="zzzjqc"><fww-input label="资质证件全称:" v-model="formData.zzzjqc" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
 					<uni-forms-item name="zzzjhm"><fww-input label="资质证件号码:" v-model="formData.zzzjhm" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item> -->
 				</uni-card>
@@ -47,17 +47,17 @@
 							<fww-input label="银行卡所在省/市/区:" v-model="regionName_yh" type="textarea" autoHeight placeholder="点击选择" disabled></fww-input>
 						</pick-regions>
 					</uni-forms-item>
-					<uni-forms-item name="khyh"><fww-input label="开户支行:" v-model="formData.khyh" placeholder="请输入关键词搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClick"></fww-input></uni-forms-item>
-					<uni-forms-item name="yhzh"><fww-input label="银行卡号:" v-model="formData.yhzh" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
+					<uni-forms-item name="khyh"><fww-input label="开户支行:" v-model="formData.khyh" placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClick"></fww-input></uni-forms-item>
+					<uni-forms-item name="yhzh"><fww-input label="银行卡号:" v-model="formData.yhzh"  placeholder="请输入"></fww-input></uni-forms-item>
 					<uni-forms-item name="zhlb">
 						<fww-select label="账户类别" v-model="formData.zhlb" :items="zhlbitems"></fww-select>
 					</uni-forms-item>
 				</uni-card>
 				<uni-card title="法定代表人信息">
-					<uni-forms-item name="fddbrqc"><fww-input disabled label="法定代表人姓名:" v-model="formData.fddbrqc" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
-					<uni-forms-item name="fddbrzjlb"><fww-input disabled label="法定代表人证件类别:" v-model="formData.fddbrzjlb" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
-					<uni-forms-item name="fddbrzjhm"><fww-input disabled maxlength="18" label="法定代表人证件号码:" v-model="formData.fddbrzjhm" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
-					<uni-forms-item name="fddbrlxdh"><fww-input disabled maxlength="11" label="法定代表人联系电话:" v-model="formData.fddbrlxdh" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
+					<uni-forms-item name="fddbrqc"><fww-input disabled label="姓名:" v-model="formData.fddbrqc"  placeholder="请输入"></fww-input></uni-forms-item>
+					<uni-forms-item name="fddbrzjlb"><fww-input disabled label="证件类别:" v-model="formData.fddbrzjlb" placeholder="请输入"></fww-input></uni-forms-item>
+					<uni-forms-item name="fddbrzjhm"><fww-input disabled maxlength="18" label="证件号码:" v-model="formData.fddbrzjhm" placeholder="请输入"></fww-input></uni-forms-item>
+					<uni-forms-item name="fddbrlxdh"><fww-input disabled maxlength="11" label="联系电话:" v-model="formData.fddbrlxdh" placeholder="请输入"></fww-input></uni-forms-item>
 				</uni-card>
 <!-- 				<uni-card title="总负责人信息">
 					<uni-forms-item name="fzrqc"><fww-input label="总负责人姓名:" v-model="formData.fzrqc" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item>
@@ -126,7 +126,7 @@ export default {
 				fddbrzjlb: '居民身份证',
 				fddbrzjhm: '',
 				fddbrlxdh: '',
-				zjyxqlx:'0',
+				zjyxqlx:'1',
 				zjsxrq:'',
 				zjsxrq2:'',
 				fzrqc: '',
