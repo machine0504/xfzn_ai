@@ -328,16 +328,20 @@ export default {
 			await this.$com.showModal(`应用名称:${this.appData.zgmc},试用次数${this.appData.zgsl},销售价格${this.appData.zgdj}元!是否发布(更新)此应用?`,['取消','确定']).then(async(btnIndex)=>{
 				if(btnIndex.btnIndex===1){
 					await this.$api.upAppName(this.appData).then(async res=>{
-						uni.navigateTo({
-							url:`/pages/subPackages/grinfo/bankcard?ywbh=${this.appData.ywbh}`,
-							events:{
-								emitDeploymentFn: async acceptData=>{
-									if(acceptData.ywbh===this.appData.ywbh){
-										await this.deploymentFn();
-									}
-								},
-							}
-						})
+						if(this.grInfo.dwinfo.isrz==='1'){
+							await this.deploymentFn();
+						}else{
+							uni.navigateTo({
+								url:`/pages/subPackages/grinfo/bankcard?ywbh=${this.appData.ywbh}`,
+								events:{
+									emitDeploymentFn: async acceptData=>{
+										if(acceptData.ywbh===this.appData.ywbh){
+											await this.deploymentFn();
+										}
+									},
+								}
+							})
+						}
 					}).catch(async (err) => {
 						await this.$com.hideLoading();
 					});	
