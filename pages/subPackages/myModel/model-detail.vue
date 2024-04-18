@@ -15,7 +15,7 @@
 							</view>
 						</view>
 						<view class="view-app-r-t">
-							<text class="zd">所属者</text>{{appData.grqch}}
+							<text class="zd">所属者</text>{{appData.dwqch}}
 						</view>
 						<view class="view-app-r-t">
 							<text class="zd">类型</text>{{appData.sjywmc}}
@@ -469,7 +469,7 @@ export default {
 		}
 		.view-app-r{
 			flex: 1;
-			height: 85px;
+			min-height: 85px;
 			display: flex;
 			flex-direction: column;
 			justify-content: space-between;
