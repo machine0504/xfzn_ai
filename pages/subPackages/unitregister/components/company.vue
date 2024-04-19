@@ -42,6 +42,11 @@
 					<uni-forms-item name="khzh">
 						<fww-select label="开户银行" v-model="formData.khzh" :items="khyhitems" @change="yhChange"></fww-select>
 					</uni-forms-item>
+					<template v-if="formData.khzh=='其他银行'">
+						<uni-forms-item name="khyh">
+							<fww-input label="总行名称:" v-model="formData.qtyh" placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClickZh"></fww-input>
+						</uni-forms-item>
+					</template>
 					<uni-forms-item name="yhkxzqh">
 						<pick-regions @getRegion="handleGetRegion_yh">
 							<fww-input label="银行卡所在省/市/区:" v-model="regionName_yh" type="textarea" autoHeight placeholder="点击选择" disabled></fww-input>
@@ -49,9 +54,9 @@
 					</uni-forms-item>
 					<uni-forms-item name="khyh"><fww-input label="开户支行:" v-model="formData.khyh" placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClick"></fww-input></uni-forms-item>
 					<uni-forms-item name="yhzh"><fww-input label="银行卡号:" v-model="formData.yhzh"  placeholder="请输入"></fww-input></uni-forms-item>
-					<uni-forms-item name="zhlb">
+<!-- 					<uni-forms-item name="zhlb">
 						<fww-select label="账户类别" v-model="formData.zhlb" :items="zhlbitems"></fww-select>
-					</uni-forms-item>
+					</uni-forms-item> -->
 				</uni-card>
 				<uni-card title="法定代表人信息">
 					<uni-forms-item name="fddbrqc"><fww-input disabled label="姓名:" v-model="formData.fddbrqc"  placeholder="请输入"></fww-input></uni-forms-item>
@@ -83,6 +88,16 @@
 					</view>
 					<view class="mask-content">
 						<cus-selects placeholder="点击选择支行名称" :filterable='true' :searchType='1' :size="300" :closeSelect.sync='close' :data="selectList" v-model="value" @change='change' :clearable='true' :valueType="alias"></cus-selects>
+					</view>
+				</view>
+			</view>
+			<view class="mask" v-if="qticonClickShow">
+				<view class="mask-wrap">
+					<view class="mask-btn">
+						<button size="mini" @click="qtbtnClick">重新搜索</button>
+					</view>
+					<view class="mask-content">
+						<cus-selects placeholder="点击选择总行名称" :filterable='true' :searchType='1' :size="300" :closeSelect.sync='close' :data="qtselectList" v-model="value" @change='changeQt' :clearable='true' :valueType="alias"></cus-selects>
 					</view>
 				</view>
 			</view>
@@ -118,6 +133,7 @@ export default {
 				//
 				khzh:'',//开户总行，数据库无此字段
 				khzhxh:'',
+				qtyh:'',
 				//
 				khyh:'',
 				yhzh:'',
@@ -153,12 +169,15 @@ export default {
 			  value:'',
 			  selectList:[ //根据自己需求获得的下拉数据，如果数据不是{label:'',value:''}结构的就需要起一个别名来代指一下，就需要valueType
 			  ],
+			  qtselectList:[ //根据自己需求获得的下拉数据，如果数据不是{label:'',value:''}结构的就需要起一个别名来代指一下，就需要valueType
+			  ],
 			  alias:{ //别名来代指一下
 				label:'zdz',
 				value:'xh'
 			  },
 			close:false,
 			iconClickShow:false,
+			qticonClickShow:false,
 		};
 	},
 	computed: {
@@ -341,10 +360,38 @@ export default {
 		});
 	},
 	methods: {
+		async onClickZh(){
+			if(this.formData.qtyh){
+				await this.$http.post('/zt/bank/list',{
+					bankName:this.formData.qtyh,
+				}).then(res=>{
+					console.log(res)
+					if(res&&res.length>0){
+						this.qticonClickShow=true
+						this.qtselectList=res
+					}else{
+						uni.showModal({
+							title:'提示',
+							content:'无搜索结果,请检查关键词是否输入正确',
+							showCancel:false,
+							success() {
+								
+							}
+						})
+					}
+				})
+			}else{
+				uni.showToast({
+					title:'搜索内容为空',
+					icon:'error',
+					duration:2000
+				})
+			}
+		},
 		async onClick(){
 			if(this.formData.khyh){
 				await this.$http.post('/zt/bank/list/zh',{
-					bankName:this.formData.khzh,
+					bankName:this.formData.khzh!='其他银行'?this.formData.khzh:this.formData.qtyh,
 					fjxh:this.formData.khzhxh,
 					zhName:this.formData.khyh
 				}).then(res=>{
@@ -352,6 +399,15 @@ export default {
 					if(res&&res.length>0){
 						this.iconClickShow=true
 						this.selectList=res
+					}else{
+						uni.showModal({
+							title:'提示',
+							content:'无搜索结果,请检查关键词是否输入正确',
+							showCancel:false,
+							success() {
+								
+							}
+						})
 					}
 				})
 			}else{
@@ -365,11 +421,22 @@ export default {
 		btnClick(){
 			this.iconClickShow=false
 		},
+		qtbtnClick(){
+			this.qticonClickShow=false
+		},
 		change(e) {
 		  this.selectList.forEach(v=>{
 			  if(v.xh==e){
 				  this.formData.khyh=v.zdz
 				  this.iconClickShow=false
+			  }
+		  })
+		},
+		changeQt(e) {
+		  this.qtselectList.forEach(v=>{
+			  if(v.xh==e){
+				  this.formData.qtyh=v.zdz
+				  this.qticonClickShow=false
 			  }
 		  })
 		},

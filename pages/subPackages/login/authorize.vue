@@ -74,7 +74,7 @@
 							</view>
 						</uni-forms-item>
 					</template>
-					<uni-forms-item name="khzh" required>
+<!-- 					<uni-forms-item name="khzh" required>
 						<view class="custom-input-wrapper">
 							<uni-data-select @change="yhChange" v-model="baseFormData.khzh" :localdata="khyhitems" placeholder="请选择开户银行" style="font-size: 16px;" :clear="false"></uni-data-select>
 						</view>
@@ -83,11 +83,11 @@
 						<view class="custom-input-wrapper">
 							<uni-easyinput v-model="baseFormData.khyh" placeholder="请输入关键词,点击搜索支行名称,支持模糊搜索" type="textarea" placeholderStyle="font-size:14px" suffixIcon="search" @iconClick="onClick"></uni-easyinput>
 						</view>
-					</uni-forms-item>
+					</uni-forms-item> -->
 					<uni-forms-item name="yhzh" required>
 						<view class="custom-input-wrapper">
 							<uni-easyinput v-model="baseFormData.yhzh" type="number"
-								placeholder="请输入开户银行卡号" />
+								placeholder="请输入银行卡号" />
 						</view>
 					</uni-forms-item>
 					<uni-forms-item name="yhkxzqh" required>
@@ -183,6 +183,19 @@ export default {
 			return this.region.map(item => item.dickey).join(' ');
 		}
 	},
+	onLoad() {
+		uni.showModal({
+			title:'提示',
+			content:'首次注册/登录,需要获取您的基本信息,用于验证是否已经在HAI应用其他平台(如PC/APP端)注册登录,以用于进行账号关联',
+			showCancel:false,
+			confirmText:'我已知晓',
+			success(res) {
+				if(res.confirm){
+					
+				}
+			}
+		})
+	},
 	async onShow() {
 		if (this.$store.getters['moduleLogin/getTempSelectList']) {
 			this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
@@ -230,17 +243,6 @@ export default {
 			this.baseFormData.khzh = this.khyhitems[0].value;
 			this.baseFormData.khzhxh = this.khyhitems[0].xh;
 		}
-		uni.showModal({
-			title:'提示',
-			content:'首次注册/登录,需要获取您的基本信息,用于验证是否已经在HAI应用其他平台(如PC/APP端)注册登录,以用于进行账号关联',
-			showCancel:false,
-			confirmText:'我已知晓',
-			success(res) {
-				if(res.confirm){
-					
-				}
-			}
-		})
 	},
 	onReady(){
 		this.$refs.form.setRules({
@@ -377,6 +379,7 @@ export default {
 					zjsxrq2: this.baseFormData.zjsxrq2,
 					khyh:this.baseFormData.khyh,
 					yhzh:this.baseFormData.yhzh,
+					zcfs:'wx_xcx'
 				}).then(async res1 => {
 					await this.$api.login({ openid: this.$store.getters['moduleLogin/getOpenid'] }).then(async res2 => {
 						//保存token
