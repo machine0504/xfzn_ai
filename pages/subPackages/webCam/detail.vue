@@ -107,6 +107,16 @@
 										</radio-group>
 									</view>
 								</view>
+								<view class="bind-app-item bind-app-item-row">
+									<view class="l">
+										<text class="zd">重复</text>
+									</view>
+									<view class="r">
+										<picker  :value="tzfsIndex" :range="tzfsCheckboxList" range-key="text">
+											<view >{{tzfsCheckboxList[tzfsIndex].text}}</view>
+										</picker>
+									</view>
+								</view>
 							</view>
 							<view style="box-sizing: border-box;display: flex;justify-content: center;align-items: center;min-height: 40px;border-top: 1px solid #eee;">
 								<text style="line-height: 30ox;color: #dd524d;padding: 3px 10px;" @click="appRemoveEquipmentFn(item)">解除绑定</text>
@@ -153,6 +163,7 @@ export default {
 				pageNum:1,
 				pageSize:10
 			},
+			tzfsIndex:0,
 			tzfsCheckboxList:[
 				{
 					value:'btz',
@@ -355,6 +366,7 @@ export default {
 	box-sizing: border-box;
 	width: 100%;
 	height: 100%;
+	padding-bottom: 20px;
 	.devices-view-item{
 		box-sizing: border-box;
 		width: 100%;
