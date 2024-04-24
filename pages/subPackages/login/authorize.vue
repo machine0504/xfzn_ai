@@ -391,7 +391,8 @@ export default {
 							await this.$http.post('/model/application/saveShareProfitInfo',{}).then(async res4=>{
 								await this.$api.getLoginedUserInfo().then(async res5 => {
 									res5.userinfo.dqdwlb = res5.dwinfo.dwlb;
-									uni.switchTab({
+									await this.$store.commit('moduleGrInfo/setGrInfo', res5);
+									await uni.switchTab({
 										url: '/pages/index/index'
 									});
 								})
