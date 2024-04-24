@@ -4,11 +4,11 @@
 			<uni-group title="个人基本信息展示" v-if="grInfo && grInfo.dwinfo.dwlb == '有房家庭'" mode="card">
 				<view class="item" v-if="grInfo.grlb">
 					<view class="title">个人类别:</view>
-					<view class="input"><fww-input :value="grInfo.grlb" disabled autoHeight type="textarea"></fww-input></view>
+					<view class="input"><fww-input :value="grInfo.grlb" disabled></fww-input></view>
 				</view>
 				<view class="item" v-if="grInfo.grqch">
 					<view class="title">个人全称:</view>
-					<view class="input"><fww-input :value="grInfo.grqch" disabled autoHeight type="textarea"></fww-input></view>
+					<view class="input"><fww-input :value="grInfo.grqch" disabled></fww-input></view>
 				</view>
 				<view class="item" v-if="grInfo.zjlb">
 					<view class="title">证件类别:</view>
@@ -28,10 +28,10 @@
 				</view>
 			</uni-group>
 			<uni-group title="单位基本信息展示" v-if="grInfo && grInfo.dwinfo.dwlb != '有房家庭'" mode="card">
-				<view class="item" v-if="grInfo.dwinfo.dwlb">
+<!-- 				<view class="item" v-if="grInfo.dwinfo.dwlb">
 					<view class="title">单位类别:</view>
 					<view class="input"><fww-input :value="grInfo.dwinfo.dwlb" disabled autoHeight type="textarea"></fww-input></view>
-				</view>
+				</view> -->
 				<view class="item" v-if="grInfo.dwinfo.dwqch">
 					<view class="title">单位全称:</view>
 					<view class="input"><fww-input :value="grInfo.dwinfo.dwqch" disabled autoHeight type="textarea"></fww-input></view>
@@ -65,7 +65,7 @@
 				<radio-group>
 					<label @click="changeDw(item)" class="uni-list-cell uni-list-cell-pd" v-for="(item, index) in dwList" :key="index" style="display: flex;">
 						<view style="margin-bottom: 16px;"><radio color="#4baffe" :value="item.dwqch" :checked="index === current" /></view>
-						<view>{{ item.dwlb.indexOf('有房家庭') == -1 ? item.dwlb + '-' : '' }}{{ item.dwlb.indexOf('有房家庭') == -1 ?item.dwqch:item.dwlb }}</view>
+						<view>{{ item.dwlb.indexOf('有房家庭') == -1 ?item.dwqch:'个人' }}</view>
 					</label>
 				</radio-group>
 			</uni-group>

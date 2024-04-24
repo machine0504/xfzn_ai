@@ -212,11 +212,16 @@
 			</view>
 		</template>
 		<prediction-model-poup ref="predictionModelPoupRef"></prediction-model-poup>
+		<pay-type ref="payType" @payResult="payResult"></pay-type>
 	</view>
 </template>
 
 <script>
+import payType from '../components/pay-type/index.vue'
 export default {
+	components:{
+		payType
+	},
 	data() {
 		return {
 			grInfo:this.$store.getters['moduleGrInfo/getGrInfo'],
@@ -298,17 +303,25 @@ export default {
 			let orderObj={}
 			orderObj={
 				openid:this.$store.getters['moduleLogin/getOpenid'],
-				paytype:'wxpay',
-				ywbh:this.appData.ywbh
+				ywbh:this.appData.ywbh,
+				zffs:'ali'
 			}
-			await this.$api.createVipOrder(orderObj,{method:'POST'}).then(async order=>{
-				await this.$util.pay(order).then(async res=>{
-					await this.$com.showModal(res).then(async()=>{
-						await this.queryModelAppDetailFn();
-					})
-				}).catch(err=>{
-					this.$com.showToast(err)
-				})
+			console.log(this.$refs.payType)
+			this.$refs.payType.openPopup(this.appData.ywbh)
+			// await this.$api.createVipOrder(orderObj,{method:'POST'}).then(async order=>{
+			// 	await this.$util.pay(order).then(async res=>{
+			// 		await this.$com.showModal(res).then(async()=>{
+			// 			await this.queryModelAppDetailFn();
+			// 		})
+			// 	}).catch(err=>{
+			// 		this.$com.showToast(err)
+			// 	})
+			// })
+		},
+		//子组件回调事件
+		async payResult(res){
+			await this.$com.showModal(res).then(async()=>{
+				await this.queryModelAppDetailFn();
 			})
 		},
 		//保存并发布

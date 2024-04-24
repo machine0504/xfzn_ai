@@ -52,7 +52,7 @@
 							<fww-input label="银行卡所在省/市/区:" v-model="regionName_yh" type="textarea" autoHeight placeholder="点击选择" disabled></fww-input>
 						</pick-regions>
 					</uni-forms-item>
-					<uni-forms-item name="khyh"><fww-input label="开户支行:" v-model="formData.khyh" placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClick"></fww-input></uni-forms-item>
+					<uni-forms-item name="khyh"><fww-input @blur="inputFnContext" label="开户支行:" v-model="formData.khyh" placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClick"></fww-input></uni-forms-item>
 					<uni-forms-item name="yhzh"><fww-input label="银行卡号:" v-model="formData.yhzh"  placeholder="请输入"></fww-input></uni-forms-item>
 <!-- 					<uni-forms-item name="zhlb">
 						<fww-select label="账户类别" v-model="formData.zhlb" :items="zhlbitems"></fww-select>
@@ -193,6 +193,12 @@ export default {
 		}
 	},
 	async created() {
+		//企查查接口
+		// await this.$http.post('/zt/dw/queryOrgByOther',{
+		// 	dwbs:'成都弗里得科技有限公司'
+		// }).then(res=>{
+		// 	console.log(res)
+		// })
 		if (this.$store.getters['moduleLogin/getTempSelectList']) {
 			this.khyhitems = this.$store.getters['moduleLogin/getTempSelectList'].khyh;
 			this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
@@ -360,6 +366,11 @@ export default {
 		});
 	},
 	methods: {
+		inputFnContext(){
+			if(!this.iconClickShow){
+				this.onClick()
+			}
+		},
 		async onClickZh(){
 			if(this.formData.qtyh){
 				await this.$http.post('/zt/bank/list',{
@@ -375,7 +386,7 @@ export default {
 							content:'无搜索结果,请检查关键词是否输入正确',
 							showCancel:false,
 							success() {
-								
+								this.formData.khyh=''
 							}
 						})
 					}
