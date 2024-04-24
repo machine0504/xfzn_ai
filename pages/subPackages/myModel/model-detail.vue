@@ -82,7 +82,7 @@
 						</view>
 					</view>
 				</view>
-				<view class="view-setting" v-if="appData.ywxlxh=='30010121'">
+				<view class="view-setting" v-if="appData.ywxlxh=='30010121'&&appData.sfqy===3&&(appData.isbuy===1||appData.isbuy===2)">
 					<view class="view-setting-title">
 						<text class="hx"></text>
 						<text class="t">摄像头配置</text>
