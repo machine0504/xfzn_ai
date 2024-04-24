@@ -112,8 +112,8 @@
 										<text class="zd">重复</text>
 									</view>
 									<view class="r">
-										<picker  :value="tzfsIndex" :range="tzfsCheckboxList" range-key="text">
-											<view >{{tzfsCheckboxList[tzfsIndex].text}}</view>
+										<picker :value="tzfs.value" :range="tzfsCheckboxList" range-key="text">
+											<view class="bit-picker-result-view">{{tzfsCheckboxList[tzfsIndex].text}}</view>
 										</picker>
 									</view>
 								</view>
