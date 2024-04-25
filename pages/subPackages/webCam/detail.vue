@@ -77,46 +77,7 @@
 										{{item.ywbh}}
 									</view>
 								</view>
-								<view class="bind-app-item bind-app-item-row">
-									<view class="l">
-										<text class="zd">通知分类</text>
-									</view>
-									<view class="r">
-										<checkbox-group style="display: flex;flex-wrap: wrap;" @change="checkboxChange">
-											<label class="bit-checkbox-label" v-for="tzfl in tzflCheckboxList" :key="tzfl.value">
-												<view class="bit-checkbox-label-checkbox">
-													<checkbox :value="tzfl.value"/>
-												</view>
-												<view class="bit-checkbox-label-text">{{tzfl.text}}</view>
-											</label>
-										</checkbox-group>
-									</view>
-								</view>
-								<view class="bind-app-item bind-app-item-row">
-									<view class="l">
-										<text class="zd">通知方式</text>
-									</view>
-									<view class="r">
-										<radio-group style="display: flex;flex-wrap: wrap;" @change="radioChange">
-											<label class="bit-radio-label" v-for="tzfs in tzfsCheckboxList" :key="tzfs.value">
-												<view class="bit-radio-label-radio">
-													<radio :value="tzfs.value" :checked="tzfs.value==='wxtz'"/>
-												</view>
-												<view class="bit-radio-label-text">{{tzfs.text}}</view>
-											</label>
-										</radio-group>
-									</view>
-								</view>
-								<view class="bind-app-item bind-app-item-row">
-									<view class="l">
-										<text class="zd">重复</text>
-									</view>
-									<view class="r">
-										<picker  :value="tzfsIndex" :range="tzfsCheckboxList" range-key="text">
-											<view >{{tzfsCheckboxList[tzfsIndex].text}}</view>
-										</picker>
-									</view>
-								</view>
+								
 							</view>
 							<view style="box-sizing: border-box;display: flex;justify-content: center;align-items: center;min-height: 40px;border-top: 1px solid #eee;">
 								<text style="line-height: 30ox;color: #dd524d;padding: 3px 10px;" @click="appRemoveEquipmentFn(item)">解除绑定</text>
@@ -139,9 +100,43 @@
 		</template>
 		<template v-else-if="tabCurrent===1">
 			<view class="content-list">
-				<view style="display: flex;justify-content: center;align-items: center;min-height: 300px;color: #999;">
-					暂未获取到推理数据
-				</view>
+				<template v-if="resultList.length<1">
+					<view style="display: flex;justify-content: center;align-items: center;min-height: 300px;color: #999;">
+						暂未获取到推理数据
+					</view>
+				</template>
+				<template v-else>
+					<template v-for="(list,index) in resultList">
+						<view :key="index" class="content-list-view">
+							<view class="content-list-view-item">
+								<view class="l">
+									<text class="zd">推理时间</text>
+								</view>
+								<view class="r">
+									{{list.cjsj}}
+								</view>
+							</view>
+							<view class="content-list-view-item" style="align-items: center;">
+								<view class="l">
+									<text class="zd">推理结果</text>
+								</view>
+								<view class="r">
+									<view class="fl-text">
+										{{list.zgnr.max_label}}
+									</view>
+								</view>
+							</view>
+							<view class="content-list-view-item">
+								<view class="l">
+									<text class="zd">推理数据</text>
+								</view>
+								<view class="r">
+									<view style="color: #4baffe;padding: 0 5px;" @click="previewImage(list.zgnr.inputData)">点击查看</view>
+								</view>
+							</view>
+						</view>
+					</template>
+				</template>
 			</view>
 		</template>
 	</view>
@@ -159,11 +154,13 @@ export default {
 			tabItems:['详细信息','推理记录'],
 			tabCurrent:0,
 			swiperCurrent:0,
+			isResultLoad:false,
+			isResultLoadDone:false,
 			pageData:{
 				pageNum:1,
-				pageSize:10
+				pageSize:20
 			},
-			tzfsIndex:0,
+			resultList:[],
 			tzfsCheckboxList:[
 				{
 					value:'btz',
@@ -186,15 +183,9 @@ export default {
 			]
 		};
 	},
-	onLoad(opt) {
+	async onLoad(opt) {
 		this.opt = opt;
 		this.eventChannel = this.getOpenerEventChannel();
-	},
-	onReady(){
-		console.log('onReady')
-	},
-	async onShow() {
-		console.log('onShow')
 		await this.$com.showLoading('获取设备信息');
 		this.isLogin = this.$store.getters['moduleLogin/getLogin'];
 		this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
@@ -207,8 +198,23 @@ export default {
 		}
 		await this.getDeviceDetail();
 	},
+	onReady(){
+		console.log('onReady')
+	},
 	async onPullDownRefresh() {
+		if(this.tabCurrent===1){
+			this.pageData.pageNum = 1;
+			this.isResultLoadDone = false;
+			this.resultList = [];
+			await this.queryAppResult({},{noLoad:false});
+		}
 		uni.stopPullDownRefresh();
+	},
+	onReachBottom(){
+		if(!this.isResultLoadDone&&!this.isResultLoad&&this.tabCurrent===1){
+			this.pageData.pageNum++;
+			this.queryAppResult()
+		}
 	},
 	methods:{
 		//修改弹框
@@ -250,7 +256,23 @@ export default {
 		},
 		//获取推理结果
 		async queryAppResult(data={},config={noLoad:true}){
-			await this.$api.queryAppResult({equid:this.opt.deviceSerial,...this.pageData,...data},config)
+			this.isResultLoad = true;
+			await this.$api.queryAppResult({equid:this.opt.deviceSerial,...this.pageData,...data},config).then(async res=>{
+				if(res.length<this.pageData.pageNum){
+					this.isResultLoadDone = true;
+				}
+				res.forEach(val=>{
+					val.zgnr = JSON.parse(val.zgnr)
+				});
+				if(this.pageData.pageNum===1){
+					this.resultList = res;
+				}else{
+					this.resultList=[...this.resultList,...res];
+				}
+				this.isResultLoad = false;
+			}).catch(err=>{
+				this.isResultLoad = false;
+			})
 		},
 		//errorImage
 		async errorImage(e,device){
@@ -295,11 +317,23 @@ export default {
 			if (this.tabCurrent !== e.currentIndex) {
 				this.tabCurrent = e.currentIndex;
 				if(this.tabCurrent===1){
-					await this.queryAppResult();
+					this.pageData.pageNum = 1;
+					this.isResultLoadDone = false;
+					this.resultList = [];
+					await this.queryAppResult({},{noLoad:false});
 				}else{
 					await this.getDevicePic();
 				}
 			}
+		},
+		//预览图片
+		previewImage(imgsrc) {
+			if (!imgsrc) {
+				return false;
+			}
+			uni.previewImage({
+				urls: [imgsrc]
+			});
 		},
 	}
 };
@@ -530,4 +564,45 @@ export default {
 		}
 	}
 }
+.fl-text{
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	background-color: #4baffe;
+	color: #fff;
+	border-radius: 4px;
+	padding: 2px 5px;
+	min-width: 60px;
+	word-break: break-all;
+}
+.content-list-view{
+	background-color: #fff;
+	border-radius: 4px;
+	margin:10px 0;
+	.content-list-view-item{
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		padding: 5px 8px;
+		width: 100%;
+		box-sizing: border-box;
+		&:first-child{
+			padding-top: 10px;
+		}
+		&:last-child{
+			padding-bottom: 10px;
+		}
+		.l{
+			color: #777;
+			white-space: nowrap;
+		}
+		.r{
+			word-break: break-all;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+	}
+}
+
 </style>

@@ -317,3 +317,18 @@ button[type=primary]{
 		word-break: break-all;
 	}
 }
+.bit-picker-result-view{
+	position: relative;
+	padding-right: 20px;
+	&::after{
+		font-family: uniicons;
+		content: '\e6b5';
+		position: absolute;
+		font-size: 20px;
+		width: 20px;
+		height: 20px;
+		right: 0;
+		top: 1.5px;
+		color: #999;
+	}
+}
