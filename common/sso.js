@@ -47,8 +47,7 @@ export default {
 	 */
 	wxLogin:async (openid,vipTip=true)=>{
 		//根据openid 登陆
-		let openId = 'o0utL5dP4LI7d-teVfGZJS3m97EM'
-		// let openId = openid?openid:store.getters['moduleLogin/getOpenid'];
+		let openId = openid?openid:store.getters['moduleLogin/getOpenid'];
 		if(!openId){
 			return false;
 		}
