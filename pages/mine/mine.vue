@@ -24,7 +24,7 @@
 					</view>
 					<view class="b">
 						<view class="b-l">
-							<text style="text-indent: -2px;">{{grInfo.dwinfo.dwlb=='有房家庭'?'个人':grInfo.dwinfo.dwlb}}</text>
+							<text style="text-indent: -2px;">{{grInfo.dwinfo.dwlb=='有房家庭'?'个人':grInfo.dwinfo.dwqch}}</text>
 						</view>
 						<view class="b-r" @click="goMyunit">
 							<text>点击切换</text>
@@ -177,7 +177,7 @@
 				<uni-list-item :ellipsis="1" link @click="goSeeYe">
 					<template v-slot:body>
 						<uni-icons type="shop-filled" style="margin-right: 8px;"></uni-icons>
-						<text class="slot-box slot-text color-666 font-15">余额查询</text>
+						<text class="slot-box slot-text color-666 font-15">{{grInfo.dwinfo.dwlb == '有房家庭'?'个人余额':'单位余额'}}</text>
 					</template>
 				</uni-list-item>
 				<uni-list-item :ellipsis="1" link @click="goAbout">

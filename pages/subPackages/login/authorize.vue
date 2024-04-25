@@ -388,10 +388,14 @@ export default {
 						await this.$api.getLoginedUserInfo().then(async res3 => {
 							res3.userinfo.dqdwlb = res3.dwinfo.dwlb;
 							await this.$store.commit('moduleGrInfo/setGrInfo', res3);
-							await this.$http.post('/model/application/saveShareProfitInfo',{}).then(res4=>{
-								uni.switchTab({
-									url: '/pages/index/index'
-								});
+							await this.$http.post('/model/application/saveShareProfitInfo',{}).then(async res4=>{
+								await this.$api.getLoginedUserInfo().then(async res5 => {
+									res5.userinfo.dqdwlb = res5.dwinfo.dwlb;
+									await this.$store.commit('moduleGrInfo/setGrInfo', res5);
+									await uni.switchTab({
+										url: '/pages/index/index'
+									});
+								})
 							})
 						});
 					});
