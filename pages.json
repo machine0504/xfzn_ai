@@ -313,13 +313,14 @@
 				"style": {
 					"navigationBarTitleText": "我的摄像头",
 					"enablePullDownRefresh": true,
-					"onReachBottomDistance": 50
+					"onReachBottomDistance": 100
 				}
 			}, {
 				"path": "webCam/detail",
 				"style": {
 					"navigationBarTitleText": "",
-					"enablePullDownRefresh": false
+					"enablePullDownRefresh": true,
+					"onReachBottomDistance": 100
 				}
 			}, {
 				"path": "webCam/tplist",
