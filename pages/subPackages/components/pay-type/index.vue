@@ -32,8 +32,10 @@
 					<uni-icons type="closeempty" size="24" color="#000" @click="closePopup"></uni-icons>
 				</view>
 				<uni-section class="mb-10" title="1.请长按复制链接地址,在浏览器中打开" type="line"></uni-section>
-				<textarea style="margin-bottom: 16px;border: 1px dashed #ccc;width: 90%;padding: 8px;"
-					v-model="aliPayUrl" :auto-height="true"></textarea>
+<!-- 				<textarea style="margin-bottom: 16px;width: 90%;margin-left: 5%;"
+					v-model="aliPayUrl" :auto-height="true"></textarea> -->
+					<!-- <uni-easyinput  type="textarea" autoHeight v-model="aliPayUrl"></uni-easyinput> -->
+				<text style="word-wrap: break-word;display: block;width: 90%;margin-left: 5%;">{{aliPayUrl}}</text>
 				<button @longpress.stop="copy" class="fww-btn-primary" type="primary" style="margin-bottom: 16px;">长按复制</button>
 				<uni-section class="mb-10" title="2.如已支付完成,请点击我已支付按钮" type="line"></uni-section>
 				<button @click="aliPayResult" class="fww-btn-primary" type="primary" style="margin-bottom: 16px;">我已支付</button>
@@ -185,7 +187,7 @@
 <style lang="scss" scoped>
 	.popup-content-container-ali{
 		width: 92vw;
-		height: 50vh;
+		height: auto;
 		min-width: 300px;
 		max-width: 600px;
 		margin-top: -3vh;
@@ -207,7 +209,7 @@
 	}
 	.popup-content-container {
 			width: 92vw;
-			height: 50vh;
+			height: auto;
 			min-width: 300px;
 			max-width: 600px;
 			margin-top: -3vh;
@@ -238,6 +240,7 @@
 				display: flex;
 				justify-content: space-around;
 				margin-top: 16px;
+				margin-bottom: 16px;
 				.wx-pay{
 					width: 45%;
 					height: 100px;

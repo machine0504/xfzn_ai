@@ -341,17 +341,52 @@ export default {
 			await this.$com.showModal(`应用名称:${this.appData.zgmc},试用次数${this.appData.zgsl},销售价格${this.appData.zgdj}元!是否发布(更新)此应用?`,['取消','确定']).then(async(btnIndex)=>{
 				if(btnIndex.btnIndex===1){
 					await this.$api.upAppName(this.appData).then(async res=>{
-						if(this.grInfo.dwinfo.isrz==='1'){
-							await this.deploymentFn();
-						}else{
-							uni.navigateTo({
-								url:`/pages/subPackages/grinfo/bankcard?ywbh=${this.appData.ywbh}`,
-								events:{
-									emitDeploymentFn: async acceptData=>{
-										if(acceptData.ywbh===this.appData.ywbh){
-											await this.deploymentFn();
+						//是否实名
+						if(this.grInfo.smrz=='1'){
+							//是否有银行卡信息
+							if(this.grInfo.yhzh){
+								//是否开通入驻
+								if(this.grInfo.dwinfo.isrz=='1'){
+									await this.deploymentFn();
+								}else{
+									uni.showModal({
+										title:'提示',
+										content:'发布应用需先开通分账入驻功能',
+										confirmText:'前往',
+										success: (resp) => {
+											if(resp.confirm){
+												uni.navigateTo({
+													url:'/pages/subPackages/grinfo/fzinfo'
+												})
+											}
 										}
-									},
+									})
+								}
+							}else{
+								uni.showModal({
+									title:'提示',
+									content:'发布应用需先完善银行卡基本信息',
+									confirmText:'前往',
+									success: (resp) => {
+										if(resp.confirm){
+											uni.navigateTo({
+												url:'/pages/subPackages/grinfo/bkcard'
+											})
+										}
+									}
+								})
+							}
+						}else{
+							uni.showModal({
+								title:'提示',
+								content:'发布应用需先完善个人实名信息',
+								confirmText:'前往',
+								success: (resp) => {
+									if(resp.confirm){
+										uni.navigateTo({
+											url:'/pages/subPackages/grinfo/idcard'
+										})
+									}
 								}
 							})
 						}

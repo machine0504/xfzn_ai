@@ -33,14 +33,32 @@
 					<uni-easyinput v-model="baseFormData.yddhhm" type="number" placeholder="请输入" />
 				</view>
 			</uni-forms-item>
-			<uni-forms-item label="联系地址" name="lxxxdz">
+			<uni-forms-item label="证件有效期类型" name="zjyxqlx" required>
+				<uni-data-select v-model="baseFormData.zjyxqlx" :localdata="zjyxqlxArr"
+					placeholder="请选择"></uni-data-select>
+			</uni-forms-item>
+			<uni-forms-item label="证件生效日期" name="zjsxrq" required>
+				<view class="custom-input-wrapper">
+					<uni-easyinput v-model="baseFormData.zjsxrq" type="number"
+						placeholder="例19960801" />
+				</view>
+			</uni-forms-item>
+			<template v-if="baseFormData.zjyxqlx=='0'">
+				<uni-forms-item label="证件失效日期" name="zjsxrq2" required>
+					<view class="custom-input-wrapper">
+						<uni-easyinput v-model="baseFormData.zjsxrq2" type="number"
+							placeholder="例20220801" />
+					</view>
+				</uni-forms-item>
+			</template>
+<!-- 			<uni-forms-item label="联系地址" name="lxxxdz">
 				<view class="custom-input-wrapper">
 					<uni-easyinput v-model="baseFormData.lxxxdz" placeholder="请输入" />
 				</view>
-			</uni-forms-item>
+			</uni-forms-item> -->
 			<!-- 			<uni-forms-item name="dlmm" required><uni-easyinput type="password" v-model="baseFormData.dlmm" placeholder="请输入密码"></uni-easyinput></uni-forms-item>
 			<uni-forms-item name="dlmmSet" required><uni-easyinput type="password" v-model="baseFormData.dlmmSet" placeholder="请再次输入密码"></uni-easyinput></uni-forms-item> -->
-			<uni-forms-item label="国家" name="lxgj">
+<!-- 			<uni-forms-item label="国家" name="lxgj">
 				<view class="custom-input-wrapper">
 					<uni-easyinput v-model="baseFormData.lxgj" placeholder="请输入" />
 				</view>
@@ -86,7 +104,7 @@
 				<view class="custom-input-wrapper">
 					<uni-easyinput v-model="baseFormData.wxh" placeholder="请输入" />
 				</view>
-			</uni-forms-item>
+			</uni-forms-item> -->
 		</uni-forms>
 		<button class="fww-btn-primary" type="primary" @click="save">保存</button>
 	</view>
@@ -106,22 +124,23 @@
 					zjlb: '居民身份证',
 					zjhm: '',
 					yddhhm: '',
-					dlmm: '',
-					khyh: '',
-					yhzh: '',
-					lxgj: '',
-					mz: '',
-					hj: '',
-					lxxxdz: '',
-					yx: '',
-					yzbm: '',
-					xzqhxh: '',
-					wxh: '',
+					zjyxqlx: '0',
+					zjsxrq: '',
+					zjsxrq2: '',
 				},
 				zjitems: [],
 				region: [],
 				grInfo: {},
 				placeholderStyle: "font-size:16px !important",
+				zjyxqlxArr: [
+					{
+						value: "0",
+						text: "非长期有效"
+					},{
+						value: "1",
+						text: "长期有效"
+					},
+				],
 				// styles: {
 				// 	color: '#2979FF',
 				// 	borderColor: '#2979FF',
@@ -158,10 +177,10 @@
 				// 	label: '联系地址',
 				// 	rules: ['required']
 				// }),
-				yx: this.$util.rules({
-					label: '邮箱',
-					rules: ['emailRules']
-				}),
+				// yx: this.$util.rules({
+				// 	label: '邮箱',
+				// 	rules: ['emailRules']
+				// }),
 				// dlmm: this.$util.rules({
 				// 	label: '登录密码',
 				// 	rules: ['required','minLength:8','maxLength:15','pasRules']
@@ -182,6 +201,18 @@
 					label: '联系电话',
 					rules: ['required', 'length:11', 'phoneRules']
 				}),
+				zjyxqlx: this.$util.rules({
+					label: '证件有效期类型',
+					rules: ['required']
+				}),
+				zjsxrq: this.$util.rules({
+					label: '证件生效日期',
+					rules: ['required']
+				}),
+				zjsxrq2: this.$util.rules({
+					label: '证件失效日期',
+					rules: ['required']
+				}),
 				// wxh: this.$util.rules({
 				// 	label: '微信号',
 				// 	rules: ['required']
@@ -198,8 +229,12 @@
 				this.baseFormData.zjlb = this.grInfo.zjlb
 				this.baseFormData.zjhm = this.grInfo.zjhm
 				this.baseFormData.yddhhm = this.grInfo.yddhhm
-				this.baseFormData.khyh = this.grInfo.khyh
-				this.baseFormData.yhzh = this.grInfo.yhzh
+				if(this.grInfo.dwinfo.lxshm){
+					let lxshm=JSON.parse(this.grInfo.dwinfo.lxshm)
+					this.baseFormData.zjyxqlx=lxshm.zjyxqlx
+					this.baseFormData.zjsxrq=lxshm.zjsxrq
+					this.baseFormData.zjsxrq2=lxshm.zjsxrq2
+				}
 			}
 			console.log(512, this.grInfo)
 			if (this.$store.getters['moduleLogin/getTempSelectList']) {
@@ -263,22 +298,14 @@
 						if(this.zjitems[this.baseFormData.zjlb].text=='居民身份证'){
 							//await this.$util.face({grqch:this.baseFormData.grqch,zjhm:this.baseFormData.zjhm},{token:this.$store.getters['moduleLogin/getToken']});
 							await this.$http
-								.post('/zt/gr/editGrInfo', {
+								.post('/zt/gr/grRealname', {
 									grqch: this.baseFormData.grqch,
 									zjlb: this.zjitems[this.baseFormData.zjlb].text,
 									zjhm: this.baseFormData.zjhm.toLocaleUpperCase(),
 									yddhhm: this.baseFormData.yddhhm,
-									dlmm: this.baseFormData.dlmm,
-									khyh: this.baseFormData.khyh,
-									yhzh: this.baseFormData.yhzh,
-									lxgj: this.baseFormData.lxgj,
-									mz: this.baseFormData.mz,
-									hj: this.baseFormData.hj,
-									lxxxdz: this.baseFormData.lxxxdz,
-									yx: this.baseFormData.yx,
-									yzbm: this.baseFormData.yzbm,
-									xzqhxh: this.baseFormData.xzqhxh,
-									wxh: this.baseFormData.wxh
+									zjyxqlx: this.baseFormData.zjyxqlx,
+									zjsxrq: this.baseFormData.zjsxrq,
+									zjsxrq2: this.baseFormData.zjsxrq2,
 								}).then(async res1 => {
 									await this.$api.getLoginedUserInfo().then(async res2 => {
 										res2.userinfo.dqdwlb = res2.dwinfo.dwlb
@@ -299,22 +326,14 @@
 								})
 						}else{
 							await this.$http
-								.post('/zt/gr/editGrInfo', {
+								.post('/zt/gr/grRealname', {
 									grqch: this.baseFormData.grqch,
 									zjlb: this.zjitems[this.baseFormData.zjlb].text,
 									zjhm: this.baseFormData.zjhm.toLocaleUpperCase(),
 									yddhhm: this.baseFormData.yddhhm,
-									dlmm: this.baseFormData.dlmm,
-									khyh: this.baseFormData.khyh,
-									yhzh: this.baseFormData.yhzh,
-									lxgj: this.baseFormData.lxgj,
-									mz: this.baseFormData.mz,
-									hj: this.baseFormData.hj,
-									lxxxdz: this.baseFormData.lxxxdz,
-									yx: this.baseFormData.yx,
-									yzbm: this.baseFormData.yzbm,
-									xzqhxh: this.baseFormData.xzqhxh,
-									wxh: this.baseFormData.wxh
+									zjyxqlx: this.baseFormData.zjyxqlx,
+									zjsxrq: this.baseFormData.zjsxrq,
+									zjsxrq2: this.baseFormData.zjsxrq2,
 								}).then(async res1 => {
 									await this.$api.getLoginedUserInfo().then(async res2 => {
 										res2.userinfo.dqdwlb = res2.dwinfo.dwlb

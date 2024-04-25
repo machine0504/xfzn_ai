@@ -129,6 +129,20 @@
 				}
 			},
 			{
+				"path": "grinfo/bkcard",
+				"style": {
+					"navigationBarTitleText": "银行信息维护",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "grinfo/fzinfo",
+				"style": {
+					"navigationBarTitleText": "分账功能开通",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
 				"path": "zf/ye",
 				"style": {
 					"navigationBarTitleText": "我的余额",
