@@ -182,15 +182,67 @@
 			if (this.grInfo.grqch != this.grInfo.zjhm) {
 				if(this.grInfo.dwinfo.dwlb=='有房家庭'){
 					this.baseFormData.yhzh = this.grInfo.yhzh
+					if(this.grInfo.lxshm){
+						let lxshm=JSON.parse(this.grInfo.lxshm)
+						this.baseFormData.yhkxzqh=lxshm.yhkxzqh
+						let allxzqh=this.$store.getters['moduleLogin/getXzqh']
+						let sheng=[]
+						let shiarr=[]
+						let qxarr=[]
+						allxzqh.map(v=>{
+							if(v.dicvalue==lxshm.yhkxzqh.substring(0,2)+'0000'){
+								sheng.push(v)
+								shiarr=v.shiList
+							}
+						})
+						shiarr.map(v=>{
+							if(v.dicvalue==lxshm.yhkxzqh.substring(0,4)+'00'){
+								sheng.push(v)
+								qxarr=v.qxList
+							}
+						})
+						qxarr.map(v=>{
+							if(v.dicvalue==lxshm.yhkxzqh){
+								sheng.push(v)
+							}
+						})
+						this.region=sheng
+					}
 				}else{
 					this.formData.dwqch = this.grInfo.dwinfo.dwqch
 					this.formData.zjlb = this.grInfo.dwinfo.zjmc
 					this.formData.zjhm = this.grInfo.dwinfo.zjhm
+					this.formData.khyh = this.grInfo.dwinfo.khyh
+					this.formData.yhzh = this.grInfo.dwinfo.yhzh
 					if(this.grInfo.dwinfo.lxshm){
 						let lxshm=JSON.parse(this.grInfo.dwinfo.lxshm)
 						this.formData.zjyxqlx=lxshm.zjyxqlx
 						this.formData.zjsxrq=lxshm.zjsxrq
 						this.formData.zjsxrq2=lxshm.zjsxrq2
+						this.formData.yhkxzqh=lxshm.yhkxzqh
+						console.log(123456, this.$store.getters['moduleLogin/getXzqh'])
+						let allxzqh=this.$store.getters['moduleLogin/getXzqh']
+						let sheng=[]
+						let shiarr=[]
+						let qxarr=[]
+						allxzqh.map(v=>{
+							if(v.dicvalue==lxshm.yhkxzqh.substring(0,2)+'0000'){
+								sheng.push(v)
+								shiarr=v.shiList
+							}
+						})
+						shiarr.map(v=>{
+							if(v.dicvalue==lxshm.yhkxzqh.substring(0,4)+'00'){
+								sheng.push(v)
+								qxarr=v.qxList
+							}
+						})
+						qxarr.map(v=>{
+							if(v.dicvalue==lxshm.yhkxzqh){
+								sheng.push(v)
+							}
+						})
+						this.region_yh=sheng
 					}
 				}
 			}

@@ -174,7 +174,7 @@
 						<text class="slot-box slot-text color-666 font-15">分账入驻</text>
 					</template>
 				</uni-list-item>
-				<uni-list-item :ellipsis="1" link @click="goUnitRrgister">
+				<uni-list-item :ellipsis="1" link @click="goUnitRrgister"  v-if="grInfo.dwinfo.dwlb=='有房家庭'">
 					<template v-slot:body>
 						<uni-icons type="auth-filled" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">单位注册</text>

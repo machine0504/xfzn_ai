@@ -26,7 +26,7 @@
 					人人都是创新者
 				</view>
 			</view>
-			<view>
+<!-- 			<view>
 				<uni-forms ref="form" :modelValue="baseFormData" labelPosition="left">
 					<uni-forms-item name="dlzh" required>
 						<view class="custom-input-wrapper">
@@ -48,9 +48,6 @@
 							<uni-easyinput v-model="baseFormData.grqch" placeholder="请输入个人全称" />
 						</view>
 					</uni-forms-item>
-<!-- 					<uni-forms-item label="证件类别" name="zjlb" required>
-						<uni-data-select v-model="baseFormData.zjlb" :localdata="zjitems" style="font-size: 16px;" :clear="false"></uni-data-select>
-					</uni-forms-item> -->
 					<uni-forms-item name="idzjhm" required>
 						<view class="custom-input-wrapper">
 							<uni-easyinput v-model="baseFormData.zjhm" type="idcard" placeholder="请输入居民身份证号码" />
@@ -74,16 +71,6 @@
 							</view>
 						</uni-forms-item>
 					</template>
-<!-- 					<uni-forms-item name="khzh" required>
-						<view class="custom-input-wrapper">
-							<uni-data-select @change="yhChange" v-model="baseFormData.khzh" :localdata="khyhitems" placeholder="请选择开户银行" style="font-size: 16px;" :clear="false"></uni-data-select>
-						</view>
-					</uni-forms-item>
-					<uni-forms-item name="khyh" required>
-						<view class="custom-input-wrapper">
-							<uni-easyinput v-model="baseFormData.khyh" placeholder="请输入关键词,点击搜索支行名称,支持模糊搜索" type="textarea" placeholderStyle="font-size:14px" suffixIcon="search" @iconClick="onClick"></uni-easyinput>
-						</view>
-					</uni-forms-item> -->
 					<uni-forms-item name="yhzh" required>
 						<view class="custom-input-wrapper">
 							<uni-easyinput v-model="baseFormData.yhzh" type="number"
@@ -108,10 +95,10 @@
 						</view>
 					</view>
 				</view>
-			</view>
+			</view> -->
 			<view class="btn-view">
-				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 42px;font-size: 16px;" v-if="!checked" @click="alertFn">注册/登录</button>
-				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 42px;font-size: 16px;" @click="loginFn" v-else>注册/登录</button>
+				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 42px;font-size: 16px;" v-if="!checked" @click="alertFn">一键登录</button>
+				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 42px;font-size: 16px;" @click="loginFn" v-else>一键登录</button>
 			</view>
 			<view class="" style="margin-top: 12px;">
 				<checkbox-group @change="checkChange">
@@ -183,66 +170,66 @@ export default {
 			return this.region.map(item => item.dickey).join(' ');
 		}
 	},
-	onLoad() {
-		uni.showModal({
-			title:'提示',
-			content:'首次注册/登录,需要获取您的基本信息,用于验证是否已经在HAI应用其他平台(如PC/APP端)注册登录,以用于进行账号关联',
-			showCancel:false,
-			confirmText:'我已知晓',
-			success(res) {
-				if(res.confirm){
+	// onLoad() {
+	// 	uni.showModal({
+	// 		title:'提示',
+	// 		content:'首次注册/登录,需要获取您的基本信息,用于验证是否已经在HAI应用其他平台(如PC/APP端)注册登录,以用于进行账号关联',
+	// 		showCancel:false,
+	// 		confirmText:'我已知晓',
+	// 		success(res) {
+	// 			if(res.confirm){
 					
-				}
-			}
-		})
-	},
+	// 			}
+	// 		}
+	// 	})
+	// },
 	async onShow() {
-		if (this.$store.getters['moduleLogin/getTempSelectList']) {
-			this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
-			this.khyhitems = this.$store.getters['moduleLogin/getTempSelectList'].khyh;
-		} else {
-			await this.$http.get('/dictionary/bzzdzAll').then(async res => {
-				let tempSelectList = {}
-				res.forEach(val => {
-					if (val.sfyx === '有效') {
-						if (tempSelectList[val.zddm]) {
-							tempSelectList[val.zddm].push(val)
-						} else {
-							tempSelectList[val.zddm] = [];
-							tempSelectList[val.zddm].push(val);
-						}
+		// if (this.$store.getters['moduleLogin/getTempSelectList']) {
+		// 	this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
+		// 	this.khyhitems = this.$store.getters['moduleLogin/getTempSelectList'].khyh;
+		// } else {
+		// 	await this.$http.get('/dictionary/bzzdzAll').then(async res => {
+		// 		let tempSelectList = {}
+		// 		res.forEach(val => {
+		// 			if (val.sfyx === '有效') {
+		// 				if (tempSelectList[val.zddm]) {
+		// 					tempSelectList[val.zddm].push(val)
+		// 				} else {
+		// 					tempSelectList[val.zddm] = [];
+		// 					tempSelectList[val.zddm].push(val);
+		// 				}
 		
-					}
-				})
-				console.log(159, tempSelectList)
-				this.zjitems = tempSelectList.jyzzjmc
-				this.khyhitems = tempSelectList.khyh
-			})
-		}
-		if (this.zjitems) {
-			let copyData = [];
-			this.zjitems.forEach((v, m) => {
-				copyData.push({
-					value: v.zdz,
-					text: v.zdz
-				});
-			});
-			this.zjitems = copyData;
-			this.baseFormData.zjlb = this.zjitems[0].value;
-		}
-		if (this.khyhitems) {
-			let copyData = [];
-			this.khyhitems.forEach((v, m) => {
-				copyData.push({
-					value: v.zdz,
-					text: v.zdz,
-					xh:v.xh
-				});
-			});
-			this.khyhitems = copyData;
-			this.baseFormData.khzh = this.khyhitems[0].value;
-			this.baseFormData.khzhxh = this.khyhitems[0].xh;
-		}
+		// 			}
+		// 		})
+		// 		console.log(159, tempSelectList)
+		// 		this.zjitems = tempSelectList.jyzzjmc
+		// 		this.khyhitems = tempSelectList.khyh
+		// 	})
+		// }
+		// if (this.zjitems) {
+		// 	let copyData = [];
+		// 	this.zjitems.forEach((v, m) => {
+		// 		copyData.push({
+		// 			value: v.zdz,
+		// 			text: v.zdz
+		// 		});
+		// 	});
+		// 	this.zjitems = copyData;
+		// 	this.baseFormData.zjlb = this.zjitems[0].value;
+		// }
+		// if (this.khyhitems) {
+		// 	let copyData = [];
+		// 	this.khyhitems.forEach((v, m) => {
+		// 		copyData.push({
+		// 			value: v.zdz,
+		// 			text: v.zdz,
+		// 			xh:v.xh
+		// 		});
+		// 	});
+		// 	this.khyhitems = copyData;
+		// 	this.baseFormData.khzh = this.khyhitems[0].value;
+		// 	this.baseFormData.khzhxh = this.khyhitems[0].xh;
+		// }
 	},
 	onReady(){
 		this.$refs.form.setRules({
@@ -362,23 +349,23 @@ export default {
 		},
 		async loginFn(){
 			await this.$http.post('/zt/gr/grxj', {
-					grqch: this.baseFormData.grqch,
-					zjlb: this.baseFormData.zjlb,
-					zjhm: this.baseFormData.zjhm,
-					yddhhm: this.baseFormData.dlzh,
-					dlzh: this.baseFormData.dlzh,
+					// grqch: this.baseFormData.grqch,
+					// zjlb: this.baseFormData.zjlb,
+					// zjhm: this.baseFormData.zjhm,
+					// yddhhm: this.baseFormData.dlzh,
+					// dlzh: this.baseFormData.dlzh,
 					openid:this.$store.getters['moduleLogin/getOpenid'],
-					dlmm:this.baseFormData.dlmm,
-					wxh: this.baseFormData.wxh,
-					lxxxdz:'',
-					smrz: 0,
-					yzbm: '',
-					yhkxzqh:this.baseFormData.yhkxzqh,
-					zjyxqlx: this.baseFormData.zjyxqlx,
-					zjsxrq: this.baseFormData.zjsxrq,
-					zjsxrq2: this.baseFormData.zjsxrq2,
-					khyh:this.baseFormData.khyh,
-					yhzh:this.baseFormData.yhzh,
+					// dlmm:this.baseFormData.dlmm,
+					// wxh: this.baseFormData.wxh,
+					// lxxxdz:'',
+					// smrz: 0,
+					// yzbm: '',
+					// yhkxzqh:this.baseFormData.yhkxzqh,
+					// zjyxqlx: this.baseFormData.zjyxqlx,
+					// zjsxrq: this.baseFormData.zjsxrq,
+					// zjsxrq2: this.baseFormData.zjsxrq2,
+					// khyh:this.baseFormData.khyh,
+					// yhzh:this.baseFormData.yhzh,
 					zcfs:'wx_xcx'
 				}).then(async res1 => {
 					await this.$api.login({ openid: this.$store.getters['moduleLogin/getOpenid'] }).then(async res2 => {
@@ -388,15 +375,18 @@ export default {
 						await this.$api.getLoginedUserInfo().then(async res3 => {
 							res3.userinfo.dqdwlb = res3.dwinfo.dwlb;
 							await this.$store.commit('moduleGrInfo/setGrInfo', res3);
-							await this.$http.post('/model/application/saveShareProfitInfo',{}).then(async res4=>{
-								await this.$api.getLoginedUserInfo().then(async res5 => {
-									res5.userinfo.dqdwlb = res5.dwinfo.dwlb;
-									await this.$store.commit('moduleGrInfo/setGrInfo', res5);
-									await uni.switchTab({
-										url: '/pages/index/index'
-									});
-								})
-							})
+							await uni.switchTab({
+								url: '/pages/index/index'
+							});
+							// await this.$http.post('/model/application/saveShareProfitInfo',{}).then(async res4=>{
+							// 	await this.$api.getLoginedUserInfo().then(async res5 => {
+							// 		res5.userinfo.dqdwlb = res5.dwinfo.dwlb;
+							// 		await this.$store.commit('moduleGrInfo/setGrInfo', res5);
+							// 		await uni.switchTab({
+							// 			url: '/pages/index/index'
+							// 		});
+							// 	})
+							// })
 						});
 					});
 				});

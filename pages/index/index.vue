@@ -237,14 +237,16 @@ export default {
 		this.pageNum=1
 		this.pageSize=5
 		this.ywxlxh=''
-		await this.$http.post('/model/application/queryPublishedAppResult',{
-			pageNum:this.pageNum,
-			pageSize:this.pageSize,
-			ywxlxh:this.ywxlxh
-		}).then(res=>{
-			console.log(res)
-			this.aiData=res
-		})
+		if(this.$store.getters['moduleLogin/getToken']){
+			await this.$http.post('/model/application/queryPublishedAppResult',{
+				pageNum:this.pageNum,
+				pageSize:this.pageSize,
+				ywxlxh:this.ywxlxh
+			}).then(res=>{
+				console.log(res)
+				this.aiData=res
+			})
+		}
 		// #ifdef MP-WEIXIN
 			// const selectedCity = citySelector.getCity(); // 选择城市后返回城市信息对象，若未选择返回null
 			// if(selectedCity){

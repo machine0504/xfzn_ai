@@ -54,7 +54,7 @@
 					<uni-card title="单位基本信息">
 						<uni-forms-item label="全称" required>
 							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="formData.dwqch" disabled />
+								<uni-easyinput v-model="formData.dwqch" disabled  type="textarea"/>
 							</view>
 						</uni-forms-item>
 						<uni-forms-item label="证件类别" required>
@@ -96,13 +96,13 @@
 					</uni-card>
 					<uni-card title="结算账户信息">
 						<uni-forms-item label="开户银行" required>
-							<uni-easyinput v-model="formData.khyh" disabled />
+							<uni-easyinput v-model="formData.khyh" disabled type="textarea"/>
 						</uni-forms-item>
 						<uni-forms-item label="银行卡号" required>
 							<uni-easyinput v-model="formData.yhzh" disabled />
 						</uni-forms-item>
 						<uni-forms-item label="账户类别" required>
-							<uni-easyinput v-model="formData.zhlb" disabled />
+							<uni-easyinput v-model="formData.zhlb"  disabled />
 						</uni-forms-item>
 					</uni-card>
 				</uni-forms>
