@@ -2,9 +2,6 @@
 	<view class="content">
 		<!-- 		<uni-section title="请选择需要注册的单位类别" type="line"> -->
 		<view class="wrap">
-<!-- 			<uni-search-bar @confirm="search" v-model="searchValue"
-				 @cancel="cancel" @clear="clear" placeholder="请输入完整单位全称">
-			</uni-search-bar> -->
 			<!-- 			<view class="title">
 				请选择需要注册的单位类别
 			</view>
@@ -81,10 +78,10 @@
 		},
 		async onShow() {
 			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
-			if (this.grInfo.grqch == this.grInfo.zjhm) {
+			if (this.grInfo.smrz==0) {
 				uni.showModal({
 					title: '提示',
-					content: '请先完善个人信息',
+					content: '请先实名,完善个人信息',
 					showCancel: false,
 					success: (res) => {
 						if (res.confirm) {
@@ -94,74 +91,42 @@
 						}
 					}
 				})
-			}
-			if (this.$store.getters['moduleLogin/getTempSelectList']) {
-				this.dwlbList = this.$store.getters['moduleLogin/getTempSelectList'].dwlb;
-				this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
-			} else {
-				await this.$http.get('/dictionary/bzzdzAll').then(async res => {
-					let tempSelectList = {}
-					res.forEach(val => {
-						if (val.sfyx === '有效') {
-							if (tempSelectList[val.zddm]) {
-								tempSelectList[val.zddm].push(val)
-							} else {
-								tempSelectList[val.zddm] = [];
-								tempSelectList[val.zddm].push(val);
-							}
-
-						}
-					})
-					this.dwlbList = tempSelectList.dwlb
-					this.zjitems = tempSelectList.jyzzjmc
-				})
-			}
-			console.log(159, this.dwlbList)
-			console.log(160, this.zjitems)
-			this.dwlbList.forEach(v => {
-				if (this.goverment_name.indexOf(v.zdz) != -1) {
-					this.goverment.push(v);
-				} else if (this.company_name.indexOf(v.zdz) != -1) {
-					this.company.push(v);
+			}else{
+				if (this.$store.getters['moduleLogin/getTempSelectList']) {
+					this.dwlbList = this.$store.getters['moduleLogin/getTempSelectList'].dwlb;
+					this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
 				} else {
-					this.customer.push(v);
+					await this.$http.get('/dictionary/bzzdzAll').then(async res => {
+						let tempSelectList = {}
+						res.forEach(val => {
+							if (val.sfyx === '有效') {
+								if (tempSelectList[val.zddm]) {
+									tempSelectList[val.zddm].push(val)
+								} else {
+									tempSelectList[val.zddm] = [];
+									tempSelectList[val.zddm].push(val);
+								}
+				
+							}
+						})
+						this.dwlbList = tempSelectList.dwlb
+						this.zjitems = tempSelectList.jyzzjmc
+					})
 				}
-			});
+				console.log(159, this.dwlbList)
+				console.log(160, this.zjitems)
+				this.dwlbList.forEach(v => {
+					if (this.goverment_name.indexOf(v.zdz) != -1) {
+						this.goverment.push(v);
+					} else if (this.company_name.indexOf(v.zdz) != -1) {
+						this.company.push(v);
+					} else {
+						this.customer.push(v);
+					}
+				});
+			}
 		},
 		methods: {
-			search(res) {
-				uni.showToast({
-					title: '搜索：' + res.value,
-					icon: 'none'
-				})
-			},
-			input(res) {
-				console.log('----input:', res)
-			},
-			clear(res) {
-				uni.showToast({
-					title: 'clear事件，清除值为：' + res.value,
-					icon: 'none'
-				})
-			},
-			blur(res) {
-				uni.showToast({
-					title: 'blur事件，输入值为：' + res.value,
-					icon: 'none'
-				})
-			},
-			focus(e) {
-				uni.showToast({
-					title: 'focus事件，输出值为：' + e.value,
-					icon: 'none'
-				})
-			},
-			cancel(res) {
-				uni.showToast({
-					title: '点击取消，输入值为：' + res.value,
-					icon: 'none'
-				})
-			},
 			async submitDwRegister() {
 				let formData = '';
 				let companyData = {};
@@ -197,17 +162,15 @@
 													await this.$api.getLoginedUserInfo().then(async res5 => {
 															res5.userinfo.dqdwlb =res5.dwinfo.dwlb;
 															await this.$store.commit('moduleGrInfo/setGrInfo',res5);
-															await this.$http.post('/model/application/saveShareProfitInfo',{}).then(async res6=>{
 																await uni.showModal({title: '提示',content: '注册成功!',showCancel: false,
 																		success: res7 => {
 																			if (res7.confirm) {
 																				uni.switchTab({
 																					url: '/pages/mine/mine'
-																				});
-																			}
-																		}
-																	});
-															})
+																			});
+																	}
+																}
+															});
 														});
 												})
 										})

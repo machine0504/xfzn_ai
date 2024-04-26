@@ -25,9 +25,9 @@
 					</view>
 				</uni-forms-item>
 			</template>
-			<!-- 			<view style="width: 100%;height: auto;display: flex;justify-content: flex-end;margin-bottom: 8px;">
+			<view style="width: 100%;height: auto;display: flex;justify-content: flex-end;margin-bottom: 8px;">
 				<button class="fww-btn-primary" type="primary" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber" size="mini">获取本机号码</button>
-			</view> -->
+			</view>
 			<uni-forms-item label="联系电话" name="yddhhm" required>
 				<view class="custom-input-wrapper">
 					<uni-easyinput v-model="baseFormData.yddhhm" type="number" placeholder="请输入" />
@@ -296,7 +296,7 @@
 				await this.validate().then(async res => {
 					if (res) {
 						if(this.zjitems[this.baseFormData.zjlb].text=='居民身份证'){
-							//await this.$util.face({grqch:this.baseFormData.grqch,zjhm:this.baseFormData.zjhm},{token:this.$store.getters['moduleLogin/getToken']});
+							await this.$util.face({grqch:this.baseFormData.grqch,zjhm:this.baseFormData.zjhm},{token:this.$store.getters['moduleLogin/getToken']});
 							await this.$http
 								.post('/zt/gr/grRealname', {
 									grqch: this.baseFormData.grqch,

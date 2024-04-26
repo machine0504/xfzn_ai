@@ -162,13 +162,13 @@
 						<text class="slot-box slot-text color-666 font-15">个人信息</text>
 					</template>
 				</uni-list-item>
-				<uni-list-item :ellipsis="1" link @click="goBankInfo" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
+				<uni-list-item :ellipsis="1" link @click="goBankInfo">
 					<template v-slot:body>
 						<uni-icons type="gear-filled" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">银行信息</text>
 					</template>
 				</uni-list-item>
-				<uni-list-item :ellipsis="1" link @click="goFzInfo" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
+				<uni-list-item :ellipsis="1" link @click="goFzInfo">
 					<template v-slot:body>
 						<uni-icons type="gift-filled" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">分账入驻</text>
