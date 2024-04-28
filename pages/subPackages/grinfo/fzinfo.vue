@@ -4,6 +4,11 @@
 		<view class="example" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
 			<template>
 				<uni-forms ref="form" :modelValue="baseFormData" labelPosition="left">
+					<uni-forms-item label="入驻状态" required>
+						<view class="custom-input-wrapper">
+							<uni-easyinput :value="baseFormData.isrz==0?'未入驻':'已入驻'" disabled />
+						</view>
+					</uni-forms-item>
 					<uni-forms-item label="姓名" required>
 						<view class="custom-input-wrapper">
 							<uni-easyinput v-model="baseFormData.grqch" disabled />
@@ -45,12 +50,19 @@
 						</view>
 					</uni-forms-item>
 				</uni-forms>
-				<button class="fww-btn-primary" type="primary" @click="submit">开通</button>
+				<button class="fww-btn-primary" type="primary" @click="submit" v-if="baseFormData.isrz=='0'">开通</button>
 			</template>
 		</view>
 		<view v-else>
 			<template>
 				<uni-forms ref="form" :modelValue="formData" labelPosition="left">
+					<uni-card title="入驻信息">
+						<uni-forms-item label="入驻状态" required>
+							<view class="custom-input-wrapper">
+								<uni-easyinput :value="formData.dw.isrz==0?'未入驻':'已入驻'" disabled/>
+							</view>
+						</uni-forms-item>
+					</uni-card>
 					<uni-card title="单位基本信息">
 						<uni-forms-item label="全称" required>
 							<view class="custom-input-wrapper">
@@ -106,7 +118,7 @@
 						</uni-forms-item>
 					</uni-card>
 				</uni-forms>
-				<button class="fww-btn-primary" type="primary" @click="dwsubmit">开通</button>
+				<button type="primary" @click="dwsubmit" v-if="formData.dw.isrz=='0'">开通</button>
 			</template>
 		</view>
 	</view>
@@ -125,7 +137,8 @@
 					zjyxqlx: '0',
 					zjsxrq: '',
 					zjsxrq2: '',
-					yhzh:''
+					yhzh:'',
+					isrz:''
 				},
 				formData:{
 					dwqch:'',
@@ -138,6 +151,9 @@
 						grqch:'',
 						zjlb:'',
 						zjhm:''
+					},
+					dw:{
+						isrz:0
 					},
 					yhkxzqh:'',
 					khyh:'',
@@ -270,6 +286,7 @@
 					this.baseFormData.zjhm = this.grInfo.zjhm
 					this.baseFormData.yddhhm = this.grInfo.yddhhm
 					this.baseFormData.yhzh = this.grInfo.yhzh
+					this.baseFormData.isrz=this.grInfo.isrz
 					if(this.grInfo.lxshm){
 						let lxshm=JSON.parse(this.grInfo.lxshm)
 						this.baseFormData.zjyxqlx=lxshm.zjyxqlx
@@ -282,6 +299,7 @@
 					this.formData.zjhm = this.grInfo.dwinfo.zjhm
 					this.formData.khyh = this.grInfo.dwinfo.khyh
 					this.formData.yhzh = this.grInfo.dwinfo.yhzh
+					this.formData.dw.isrz=this.grInfo.dwinfo.isrz
 					this.formData.gr.grqch = this.grInfo.grqch
 					this.formData.gr.zjlb = this.grInfo.zjlb
 					this.formData.gr.zjhm = this.grInfo.zjhm

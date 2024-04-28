@@ -172,6 +172,47 @@
 					</view>
 				</view> -->
 		</view>
+		<uni-popup ref="popup" background-color="transparent" :is-mask-click="false">
+			<view class="popup-content-container">
+				<view class="pay-type">
+					选择角色
+				</view>
+				<view class="content">
+					<view class="type" @click="jsFn('0')">
+						<view class="image">
+							<image src="../../static/index/yk.png" mode=""></image>
+						</view>
+						<view class="name">
+							我想逛逛
+						</view>
+					</view>
+					<view class="type" @click="jsFn('1')">
+						<view class="image">
+							<image src="../../static/index/cx.png" mode=""></image>
+						</view>
+						<view class="name">
+							创新者
+						</view>
+					</view>
+					<view class="type" @click="jsFn('0')">
+						<view class="image">
+							<image src="../../static/index/support.png" mode=""></image>
+						</view>
+						<view class="name">
+							销售代理
+						</view>
+					</view>
+					<view class="type" @click="jsFn('0')">
+						<view class="image">
+							<image src="../../static/index/user.png" mode=""></image>
+						</view>
+						<view class="name">
+							使用者
+						</view>
+					</view>
+				</view>
+			</view>
+		</uni-popup>
 		<u-returnTop ref="returnTop" :scrollTop="return_top" class="return-top"></u-returnTop>
 	</view>
 </template>
@@ -212,6 +253,9 @@ export default {
 	},
 	async onLoad(opt) {
 		console.log('首页：',opt)
+	},
+	onReady() {
+		this.$refs.popup.open('center')
 	},
 	onReachBottom() {
 		if(this.aiData.length>4){
@@ -321,6 +365,14 @@ export default {
 		this.$refs.returnTop.topData(e.scrollTop);
 	},
 	methods: {
+		jsFn(type){
+			if(type=='1'){
+				this.$refs.popup.close()
+				this.goDo()
+			}else{
+				this.$refs.popup.close()
+			}
+		},
 		selectClick(text){
 			this.popupShow=!this.popupShow
 			this.selectList.forEach(v=>{
@@ -594,6 +646,60 @@ export default {
 .view-search {
 	flex: 1;
 }
+	.popup-content-container {
+			width: 92vw;
+			height: auto;
+			min-width: 300px;
+			max-width: 600px;
+			margin-top: -3vh;
+			overflow: hidden;
+			box-sizing: border-box;
+			background-color: #f3f3f3;
+			border-radius: 4px;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: flex-start;
+			.pay-type{
+				width: 100%;
+				height: 44px;
+				line-height: 44px;
+				text-align: center;
+				font-size: 14px;
+			}
+			.content{
+				width: 100%;
+				display: flex;
+				justify-content: space-around;
+				margin-top: 16px;
+				margin-bottom: 16px;
+				flex-wrap: wrap;
+				.type{
+					width: 45%;
+					height: 100px;
+					border-radius: 5px;
+					background-color: #fff;
+					display: flex;
+					flex-direction: column;
+					margin-top: 8px;
+					.image{
+						margin-top: 16px;
+						width: 100%;
+						display: flex;
+						justify-content: center;
+						image{
+							width: 40px;
+							height: 40px;
+						}
+					}
+					.name{
+						margin-top: 16px;
+						width: 100%;
+						text-align: center;
+					}
+				}
+			}
+		}
 .model-class {
 		.model-class-item {
 			height: auto;

@@ -45,16 +45,16 @@
 								label="证件有效期类型:"></fww-select>
 						</uni-forms-item>
 						<uni-forms-item name="zjsxrq" required>
-							<view class="custom-input-wrapper">
+							<view class="custom-input-wrapper" @click="datetimeFn">
 								<fww-input v-model="formData.zjsxrq" type="number" label="证件生效日期:"
-									placeholder="例19960801" ></fww-input>
+									placeholder="例19960801" disabled></fww-input>
 							</view>
 						</uni-forms-item>
 						<template v-if="formData.zjyxqlx=='0'">
 							<uni-forms-item name="zjsxrq2" required>
-								<view class="custom-input-wrapper">
+								<view class="custom-input-wrapper" @click="datetimeFn1">
 									<fww-input v-model="formData.zjsxrq2" type="number"
-										placeholder="例20220801" label="证件失效日期:"></fww-input>
+										placeholder="例20220801" label="证件失效日期:" disabled></fww-input>
 								</view>
 							</uni-forms-item>
 						</template>
@@ -98,6 +98,12 @@
 						</view>
 					</view>
 				</view>
+				<view v-show="datetimeShow">
+					<uni-datetime-picker ref="datetime" type="date" :clear-icon="false" v-model="formData.zjsxrq" @change="maskClick" />
+				</view>
+				<view v-show="datetimeShow1">
+					<uni-datetime-picker ref="datetimenew" type="date" :clear-icon="false" v-model="formData.zjsxrq2" @change="maskClick1" />
+				</view>
 			</view>
 		</view>
 	</view>
@@ -112,6 +118,8 @@
 		},
 		data() {
 			return {
+				datetimeShow:false,
+				datetimeShow1:false,
 				// 基础表单数据
 				baseFormData: {
 					yhzh: '',
@@ -177,6 +185,32 @@
 			}
 		},
 		onReady() {
+			this.$refs.form.setRules({
+				yhkxzqh: this.$util.rules({
+					label: '银行卡所在省/市/区',
+					rules: ['required']
+				}),
+				khyh: this.$util.rules({
+					label: '开户银行',
+					rules: ['required']
+				}),
+				yhzh: this.$util.rules({
+					label: '银行账号',
+					rules: ['required']
+				}),
+			});
+		},
+		// onLoad(option) {
+		// 	this.baseFormData.yddhhm = option.yddhhm
+		// 	this.ywbh = option.ywbh
+		// 	this.eventChannel = this.getOpenerEventChannel();
+		// },
+		async onShow() {
+			// this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
+			// console.log(5122,this.grInfo)
+			// if (this.grInfo.grqch != this.grInfo.zjhm) {
+			// 	this.baseFormData.yhzh = this.grInfo.yhzh
+			// }
 			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
 			console.log(513,this.grInfo)
 			if (this.grInfo.grqch != this.grInfo.zjhm) {
@@ -217,10 +251,9 @@
 					if(this.grInfo.dwinfo.lxshm){
 						let lxshm=JSON.parse(this.grInfo.dwinfo.lxshm)
 						this.formData.zjyxqlx=lxshm.zjyxqlx
-						this.formData.zjsxrq=lxshm.zjsxrq
-						this.formData.zjsxrq2=lxshm.zjsxrq2
+						this.formData.zjsxrq=lxshm.zjsxrq.substring(0,4)+'-'+lxshm.zjsxrq.substring(4,6)+'-'+lxshm.zjsxrq.substring(6,8)
+						this.formData.zjsxrq2=lxshm.zjsxrq2.substring(0,4)+'-'+lxshm.zjsxrq2.substring(4,6)+'-'+lxshm.zjsxrq2.substring(6,8)
 						this.formData.yhkxzqh=lxshm.yhkxzqh
-						console.log(123456, this.$store.getters['moduleLogin/getXzqh'])
 						let allxzqh=this.$store.getters['moduleLogin/getXzqh']
 						let sheng=[]
 						let shiarr=[]
@@ -246,32 +279,6 @@
 					}
 				}
 			}
-			this.$refs.form.setRules({
-				yhkxzqh: this.$util.rules({
-					label: '银行卡所在省/市/区',
-					rules: ['required']
-				}),
-				khyh: this.$util.rules({
-					label: '开户银行',
-					rules: ['required']
-				}),
-				yhzh: this.$util.rules({
-					label: '银行账号',
-					rules: ['required']
-				}),
-			});
-		},
-		// onLoad(option) {
-		// 	this.baseFormData.yddhhm = option.yddhhm
-		// 	this.ywbh = option.ywbh
-		// 	this.eventChannel = this.getOpenerEventChannel();
-		// },
-		async onShow() {
-			// this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
-			// console.log(5122,this.grInfo)
-			// if (this.grInfo.grqch != this.grInfo.zjhm) {
-			// 	this.baseFormData.yhzh = this.grInfo.yhzh
-			// }
 			if (this.$store.getters['moduleLogin/getTempSelectList']) {
 				this.khyhitems = this.$store.getters['moduleLogin/getTempSelectList'].khyh;
 			} else {
@@ -306,6 +313,26 @@
 			}
 		},
 		methods: {
+			datetimeFn(){
+				this.datetimeShow=true
+				this.$refs.datetime.show()
+			},
+			maskClick(e){
+				this.datetimeShow=false
+				this.formData.zjsxrq=e
+				this.$refs.datetime.close()
+				this.$forceUpdate()
+			},
+			datetimeFn1(){
+				this.datetimeShow1=true
+				this.$refs.datetimenew.show()
+			},
+			maskClick1(e){
+				this.datetimeShow1=false
+				this.formData.zjsxrq2=e
+				this.$refs.datetimenew.close()
+				this.$forceUpdate()
+			},
 			// 获取选择的地区
 			handleGetRegion(region) {
 				console.log(12, region);
@@ -344,8 +371,8 @@
 					await this.$http
 						.post(' /zt/dw/editDwInfo', {
 							zjyxqlx: this.formData.zjyxqlx,
-							zjsxrq: this.formData.zjsxrq,
-							zjsxrq2: this.formData.zjsxrq2,
+							zjsxrq: this.formData.zjsxrq.replace(/-/g,''),
+							zjsxrq2: this.formData.zjsxrq2.replace(/-/g,''),
 							khyh: this.formData.khyh,
 							yhzh: this.formData.yhzh,
 							zhlb: this.formData.zhlb,

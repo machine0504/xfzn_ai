@@ -15,16 +15,16 @@
 							label="证件有效期类型:"></fww-select>
 					</uni-forms-item>
 					<uni-forms-item name="zjsxrq" required>
-						<view class="custom-input-wrapper">
+						<view class="custom-input-wrapper" @click="datetimeFn">
 							<fww-input v-model="formData.zjsxrq" type="number" label="证件生效日期:"
-								placeholder="例19960801" ></fww-input>
+								placeholder="例19960801" disabled></fww-input>
 						</view>
 					</uni-forms-item>
 					<template v-if="formData.zjyxqlx=='0'">
 						<uni-forms-item name="zjsxrq2" required>
-							<view class="custom-input-wrapper">
+							<view class="custom-input-wrapper" @click="datetimeFn1">
 								<fww-input v-model="formData.zjsxrq2" type="number"
-									placeholder="例20220801" label="证件失效日期:"></fww-input>
+									placeholder="例20220801" label="证件失效日期:" disabled></fww-input>
 							</view>
 						</uni-forms-item>
 					</template>
@@ -101,6 +101,12 @@
 					</view>
 				</view>
 			</view>
+			<view v-show="datetimeShow">
+				<uni-datetime-picker ref="datetime" type="date" :clear-icon="false" v-model="formData.zjsxrq" @change="maskClick" />
+			</view>
+			<view v-show="datetimeShow1">
+				<uni-datetime-picker ref="datetimenew" type="date" :clear-icon="false" v-model="formData.zjsxrq2" @change="maskClick1" />
+			</view>
 		</view>
 	</view>
 </template>
@@ -112,6 +118,8 @@ export default {
 	components:{ pickRegions,cusSelects },
 	data() {
 		return {
+			datetimeShow:false,
+			datetimeShow1:false,
 			grInfo: null,
 			region:[],
 			region_yh:[],
@@ -366,6 +374,26 @@ export default {
 		});
 	},
 	methods: {
+		datetimeFn(){
+			this.datetimeShow=true
+			this.$refs.datetime.show()
+		},
+		maskClick(e){
+			this.datetimeShow=false
+			this.formData.zjsxrq=e
+			this.$refs.datetime.close()
+			this.$forceUpdate()
+		},
+		datetimeFn1(){
+			this.datetimeShow1=true
+			this.$refs.datetimenew.show()
+		},
+		maskClick1(e){
+			this.datetimeShow1=false
+			this.formData.zjsxrq2=e
+			this.$refs.datetimenew.close()
+			this.$forceUpdate()
+		},
 		inputFnContext(){
 			if(!this.iconClickShow){
 				this.onClick()

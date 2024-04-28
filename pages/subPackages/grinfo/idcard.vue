@@ -38,16 +38,16 @@
 					placeholder="请选择"></uni-data-select>
 			</uni-forms-item>
 			<uni-forms-item label="证件生效日期" name="zjsxrq" required>
-				<view class="custom-input-wrapper">
+				<view class="custom-input-wrapper" @click="datetimeFn">
 					<uni-easyinput v-model="baseFormData.zjsxrq" type="number"
-						placeholder="例19960801" />
+						placeholder="例19960801" disabled/>
 				</view>
 			</uni-forms-item>
 			<template v-if="baseFormData.zjyxqlx=='0'">
 				<uni-forms-item label="证件失效日期" name="zjsxrq2" required>
-					<view class="custom-input-wrapper">
+					<view class="custom-input-wrapper" @click="datetimeFn1">
 						<uni-easyinput v-model="baseFormData.zjsxrq2" type="number"
-							placeholder="例20220801" />
+							placeholder="例20220801" disabled/>
 					</view>
 				</uni-forms-item>
 			</template>
@@ -106,6 +106,12 @@
 				</view>
 			</uni-forms-item> -->
 		</uni-forms>
+		<view v-show="datetimeShow">
+			<uni-datetime-picker ref="datetime" type="date" :clear-icon="false" v-model="baseFormData.zjsxrq" @change="maskClick" />
+		</view>
+		<view v-show="datetimeShow1">
+			<uni-datetime-picker ref="datetimenew" type="date" :clear-icon="false" v-model="baseFormData.zjsxrq2" @change="maskClick1" />
+		</view>
 		<button class="fww-btn-primary" type="primary" @click="save">保存</button>
 	</view>
 </template>
@@ -118,6 +124,8 @@
 		},
 		data() {
 			return {
+				datetimeShow:false,
+				datetimeShow1:false,
 				// 基础表单数据
 				baseFormData: {
 					grqch: '',
@@ -232,8 +240,8 @@
 				if(this.grInfo.dwinfo.lxshm){
 					let lxshm=JSON.parse(this.grInfo.dwinfo.lxshm)
 					this.baseFormData.zjyxqlx=lxshm.zjyxqlx
-					this.baseFormData.zjsxrq=lxshm.zjsxrq
-					this.baseFormData.zjsxrq2=lxshm.zjsxrq2
+					this.baseFormData.zjsxrq=lxshm.zjsxrq.substring(0,4)+'-'+lxshm.zjsxrq.substring(4,6)+'-'+lxshm.zjsxrq.substring(6,8)
+					this.baseFormData.zjsxrq2=lxshm.zjsxrq2.substring(0,4)+'-'+lxshm.zjsxrq2.substring(4,6)+'-'+lxshm.zjsxrq2.substring(6,8)
 				}
 			}
 			console.log(512, this.grInfo)
@@ -270,6 +278,26 @@
 			}
 		},
 		methods: {
+			datetimeFn(){
+				this.datetimeShow=true
+				this.$refs.datetime.show()
+			},
+			maskClick(e){
+				this.datetimeShow=false
+				this.baseFormData.zjsxrq=e
+				this.$refs.datetime.close()
+				this.$forceUpdate()
+			},
+			datetimeFn1(){
+				this.datetimeShow1=true
+				this.$refs.datetimenew.show()
+			},
+			maskClick1(e){
+				this.datetimeShow1=false
+				this.baseFormData.zjsxrq2=e
+				this.$refs.datetimenew.close()
+				this.$forceUpdate()
+			},
 			// 获取选择的地区
 			handleGetRegion(region) {
 				console.log(12, region);
@@ -304,8 +332,8 @@
 									zjhm: this.baseFormData.zjhm.toLocaleUpperCase(),
 									yddhhm: this.baseFormData.yddhhm,
 									zjyxqlx: this.baseFormData.zjyxqlx,
-									zjsxrq: this.baseFormData.zjsxrq,
-									zjsxrq2: this.baseFormData.zjsxrq2,
+									zjsxrq: this.baseFormData.zjsxrq.replace(/-/g,''),
+									zjsxrq2: this.baseFormData.zjsxrq2.replace(/-/g,''),
 								}).then(async res1 => {
 									await this.$api.getLoginedUserInfo().then(async res2 => {
 										res2.userinfo.dqdwlb = res2.dwinfo.dwlb
@@ -332,8 +360,8 @@
 									zjhm: this.baseFormData.zjhm.toLocaleUpperCase(),
 									yddhhm: this.baseFormData.yddhhm,
 									zjyxqlx: this.baseFormData.zjyxqlx,
-									zjsxrq: this.baseFormData.zjsxrq,
-									zjsxrq2: this.baseFormData.zjsxrq2,
+									zjsxrq: this.baseFormData.zjsxrq.replace(/-/g,''),
+									zjsxrq2: this.baseFormData.zjsxrq2.replace(/-/g,''),
 								}).then(async res1 => {
 									await this.$api.getLoginedUserInfo().then(async res2 => {
 										res2.userinfo.dqdwlb = res2.dwinfo.dwlb

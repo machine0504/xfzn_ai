@@ -132,8 +132,12 @@
 				let companyData = {};
 				if (this.companyshow) {
 					formData = this.$refs.company.formData;
+					formData.zjsxrq.replace(/-/g,'')
+					formData.zjsxrq2.replace(/-/g,'')
 				} else {
 					formData = this.$refs.goverment.formData;
+					formData.zjsxrq.replace(/-/g,'')
+					formData.zjsxrq2.replace(/-/g,'')
 				}
 				await this.$http.post('/iinew/business/getSsywxx', {
 					bsllywmc: '单位实名注册新建'
