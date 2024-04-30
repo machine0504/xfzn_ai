@@ -114,6 +114,9 @@ export default {
 										}else if(noAccept){	
 											await _this.$com.showModal('为了您更好的体验服务,需要您在设置中接受相关通知!')
 										}
+										uni.switchTab({
+											url:'/pages/index/index'
+										})
 								   }
 								})
 							}

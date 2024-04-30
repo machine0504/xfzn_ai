@@ -252,7 +252,7 @@
 			{
 				"path": "test/test",
 				"style": {
-					"navigationBarTitleText": "测试",
+					"navigationBarTitleText": "功能测试",
 					"enablePullDownRefresh": false
 				}
 			}, {

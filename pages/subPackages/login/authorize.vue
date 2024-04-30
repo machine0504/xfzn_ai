@@ -161,6 +161,9 @@ export default {
 			  },
 			close:false,
 			iconClickShow:false,
+			//分享过来的参数
+			xsdlgrxh:'',
+			xsdldwxh:''
 		};
 	},
 	computed: {
@@ -183,6 +186,14 @@ export default {
 	// 		}
 	// 	})
 	// },
+	onLoad(option) {
+		if(option.xsdlgrxh){
+			this.xsdlgrxh=option.xsdlgrxh
+		}
+		if(option.xsdldwxh){
+			this.xsdldwxh=option.xsdldwxh
+		}
+	},
 	async onShow() {
 		// if (this.$store.getters['moduleLogin/getTempSelectList']) {
 		// 	this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
@@ -366,7 +377,9 @@ export default {
 					// zjsxrq2: this.baseFormData.zjsxrq2,
 					// khyh:this.baseFormData.khyh,
 					// yhzh:this.baseFormData.yhzh,
-					zcfs:'wx_xcx'
+					zcfs:'wx_xcx',
+					xsdlgrxh:this.xsdlgrxh,
+					xsdldwxh:this.xsdldwxh,
 				}).then(async res1 => {
 					await this.$api.login({ openid: this.$store.getters['moduleLogin/getOpenid'] }).then(async res2 => {
 						//保存token

@@ -192,6 +192,12 @@
 						<text class="slot-box slot-text color-666 font-15">关于我们</text>
 					</template>
 				</uni-list-item>
+				<uni-list-item :ellipsis="1" link @click="goTest">
+					<template v-slot:body>
+						<uni-icons type="phone-filled" style="margin-right: 8px;"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15">测试功能</text>
+					</template>
+				</uni-list-item>
 <!-- 				<uni-list-item :ellipsis="1" link @click="goShList">
 					<template v-slot:body>
 						<text class="slot-box slot-text color-666 font-15">审核列表</text>
@@ -252,6 +258,11 @@ export default {
 		goAbout(){
 			uni.navigateTo({
 				url:'/pages/subPackages/about/about'
+			})
+		},
+		goTest(){
+			uni.navigateTo({
+				url:'/pages/subPackages/test/test'
 			})
 		},
 		goGrInfo(){
