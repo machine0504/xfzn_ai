@@ -5,23 +5,23 @@
 		<uni-forms ref="form" :modelValue="baseFormData" labelPosition="left">
 			<uni-forms-item label="姓名" name="grqch" required>
 				<view class="custom-input-wrapper">
-					<uni-easyinput v-model="baseFormData.grqch" placeholder="请输入" />
+					<uni-easyinput v-model="baseFormData.grqch" placeholder="请输入" :disabled="smrz==1?true:false"/>
 				</view>
 			</uni-forms-item>
 			<uni-forms-item label="证件类别" name="zjlb" required>
-				<uni-data-select v-model="baseFormData.zjlb" :localdata="zjitems" style="font-size: 16px;" :clear="false"></uni-data-select>
+				<uni-data-select v-model="baseFormData.zjlb" :localdata="zjitems" style="font-size: 16px;" :clear="false" :disabled="smrz==1?true:false"></uni-data-select>
 			</uni-forms-item>
 			<template v-if="baseFormData.zjlb === '居民身份证'">
 				<uni-forms-item label="证件号码" name="idzjhm" required>
 					<view class="custom-input-wrapper">
-						<uni-easyinput v-model="baseFormData.zjhm" type="idcard" placeholder="请输入" />
+						<uni-easyinput v-model="baseFormData.zjhm" type="idcard" placeholder="请输入" :disabled="smrz==1?true:false"/>
 					</view>
 				</uni-forms-item>
 			</template>
 			<template v-else>
 				<uni-forms-item label="证件号码" name="zjhm" required>
 					<view class="custom-input-wrapper">
-						<uni-easyinput v-model="baseFormData.zjhm" placeholder="请输入" />
+						<uni-easyinput v-model="baseFormData.zjhm" placeholder="请输入" :disabled="smrz==1?true:false"/>
 					</view>
 				</uni-forms-item>
 			</template>
@@ -40,14 +40,14 @@
 			<uni-forms-item label="证件生效日期" name="zjsxrq" required>
 				<view class="custom-input-wrapper" @click="datetimeFn">
 					<uni-easyinput v-model="baseFormData.zjsxrq" type="number"
-						placeholder="例19960801" disabled/>
+						placeholder="点击选择" disabled/>
 				</view>
 			</uni-forms-item>
 			<template v-if="baseFormData.zjyxqlx=='0'">
 				<uni-forms-item label="证件失效日期" name="zjsxrq2" required>
 					<view class="custom-input-wrapper" @click="datetimeFn1">
 						<uni-easyinput v-model="baseFormData.zjsxrq2" type="number"
-							placeholder="例20220801" disabled/>
+							placeholder="点击选择" disabled/>
 					</view>
 				</uni-forms-item>
 			</template>
@@ -107,10 +107,10 @@
 			</uni-forms-item> -->
 		</uni-forms>
 		<view v-show="datetimeShow">
-			<uni-datetime-picker ref="datetime" type="date" :clear-icon="false" v-model="baseFormData.zjsxrq" @change="maskClick" />
+			<uni-datetime-picker ref="datetime" type="date" :clear-icon="false" v-model="baseFormData.zjsxrq" @change="maskClick" @maskClick="maskFn"/>
 		</view>
 		<view v-show="datetimeShow1">
-			<uni-datetime-picker ref="datetimenew" type="date" :clear-icon="false" v-model="baseFormData.zjsxrq2" @change="maskClick1" />
+			<uni-datetime-picker ref="datetimenew" type="date" :clear-icon="false" v-model="baseFormData.zjsxrq2" @change="maskClick1" @maskClick="maskFn1"/>
 		</view>
 		<button class="fww-btn-primary" type="primary" @click="save">保存</button>
 	</view>
@@ -149,6 +149,7 @@
 						text: "长期有效"
 					},
 				],
+				smrz:''
 				// styles: {
 				// 	color: '#2979FF',
 				// 	borderColor: '#2979FF',
@@ -237,6 +238,7 @@
 				this.baseFormData.zjlb = this.grInfo.zjlb
 				this.baseFormData.zjhm = this.grInfo.zjhm
 				this.baseFormData.yddhhm = this.grInfo.yddhhm
+				this.smrz=this.grInfo.smrz
 				if(this.grInfo.dwinfo.lxshm){
 					let lxshm=JSON.parse(this.grInfo.dwinfo.lxshm)
 					this.baseFormData.zjyxqlx=lxshm.zjyxqlx
@@ -288,6 +290,9 @@
 				this.$refs.datetime.close()
 				this.$forceUpdate()
 			},
+			maskFn(){
+				this.datetimeShow=false
+			},
 			datetimeFn1(){
 				this.datetimeShow1=true
 				this.$refs.datetimenew.show()
@@ -297,6 +302,9 @@
 				this.baseFormData.zjsxrq2=e
 				this.$refs.datetimenew.close()
 				this.$forceUpdate()
+			},
+			maskFn1(){
+				this.datetimeShow1=false
 			},
 			// 获取选择的地区
 			handleGetRegion(region) {

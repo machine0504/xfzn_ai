@@ -47,14 +47,14 @@
 						<uni-forms-item name="zjsxrq" required>
 							<view class="custom-input-wrapper" @click="datetimeFn">
 								<fww-input v-model="formData.zjsxrq" type="number" label="证件生效日期:"
-									placeholder="例19960801" disabled></fww-input>
+									placeholder="点击选择" disabled></fww-input>
 							</view>
 						</uni-forms-item>
 						<template v-if="formData.zjyxqlx=='0'">
 							<uni-forms-item name="zjsxrq2" required>
 								<view class="custom-input-wrapper" @click="datetimeFn1">
 									<fww-input v-model="formData.zjsxrq2" type="number"
-										placeholder="例20220801" label="证件失效日期:" disabled></fww-input>
+										placeholder="点击选择" label="证件失效日期:" disabled></fww-input>
 								</view>
 							</uni-forms-item>
 						</template>
@@ -99,10 +99,10 @@
 					</view>
 				</view>
 				<view v-show="datetimeShow">
-					<uni-datetime-picker ref="datetime" type="date" :clear-icon="false" v-model="formData.zjsxrq" @change="maskClick" />
+					<uni-datetime-picker ref="datetime" type="date" :clear-icon="false" v-model="formData.zjsxrq" @change="maskClick" @maskClick="maskFn"/>
 				</view>
 				<view v-show="datetimeShow1">
-					<uni-datetime-picker ref="datetimenew" type="date" :clear-icon="false" v-model="formData.zjsxrq2" @change="maskClick1" />
+					<uni-datetime-picker ref="datetimenew" type="date" :clear-icon="false" v-model="formData.zjsxrq2" @change="maskClick1" @maskClick="maskFn1"/>
 				</view>
 			</view>
 		</view>
@@ -323,6 +323,9 @@
 				this.$refs.datetime.close()
 				this.$forceUpdate()
 			},
+			maskFn(){
+				this.datetimeShow=false
+			},
 			datetimeFn1(){
 				this.datetimeShow1=true
 				this.$refs.datetimenew.show()
@@ -332,6 +335,9 @@
 				this.formData.zjsxrq2=e
 				this.$refs.datetimenew.close()
 				this.$forceUpdate()
+			},
+			maskFn1(){
+				this.datetimeShow1=false
 			},
 			// 获取选择的地区
 			handleGetRegion(region) {

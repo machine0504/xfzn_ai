@@ -255,6 +255,13 @@
 					"navigationBarTitleText": "功能测试",
 					"enablePullDownRefresh": false
 				}
+			},
+			{
+				"path": "xsdl/xsdl",
+				"style": {
+					"navigationBarTitleText": "开通销售代理",
+					"enablePullDownRefresh": false
+				}
 			}, {
 				"path": "houseInfo/houseInfo",
 				"style": {

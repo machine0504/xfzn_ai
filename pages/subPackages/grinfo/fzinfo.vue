@@ -30,7 +30,7 @@
 						</view>
 					</uni-forms-item>
 					<uni-forms-item label="证件有效期类型" required>
-						<uni-data-select v-model="baseFormData.zjyxqlx" :localdata="zjyxqlxArr" disabled></uni-data-select>
+						<uni-data-select v-model="baseFormData.zjyxqlx" :localdata="zjyxqlxArr" disabled :clear="false"></uni-data-select>
 					</uni-forms-item>
 					<uni-forms-item label="证件生效日期"  required>
 						<view class="custom-input-wrapper">
@@ -80,7 +80,7 @@
 							</uni-forms-item>
 						</template>
 						<uni-forms-item label="证件有效期类型" required>
-							<uni-data-select v-model="formData.zjyxqlx" :localdata="zjyxqlxArr" disabled></uni-data-select>
+							<uni-data-select v-model="formData.zjyxqlx" :localdata="zjyxqlxArr" disabled :clear="false"></uni-data-select>
 						</uni-forms-item>
 						<uni-forms-item label="证件生效日期"  required>
 							<view class="custom-input-wrapper">
@@ -185,12 +185,14 @@
 									this.$api.getLoginedUserInfo().then(res2 => {
 										res2.userinfo.dqdwlb = res2.dwinfo.dwlb
 										this.$store.commit('moduleGrInfo/setGrInfo', res2);
-										uni.showToast({
-											title:'开通成功',
-											icon:'success',
-											duration:1500,
-											success: () => {
-												uni.navigateBack()
+										uni.showModal({
+											title:'提示',
+											content:'开通成功',
+											showCancel:false,
+											success: (response) => {
+												if(response.confirm){
+													uni.navigateBack()
+												}
 											}
 										})
 									})
@@ -230,12 +232,14 @@
 										this.$api.getLoginedUserInfo().then(res2 => {
 											res2.userinfo.dqdwlb = res2.dwinfo.dwlb
 											this.$store.commit('moduleGrInfo/setGrInfo', res2);
-											uni.showToast({
-												title:'开通成功',
-												icon:'success',
-												duration:1500,
-												success: () => {
-													uni.navigateBack()
+											uni.showModal({
+												title:'提示',
+												content:'开通成功',
+												showCancel:false,
+												success: (response) => {
+													if(response.confirm){
+														uni.navigateBack()
+													}
 												}
 											})
 										})
@@ -286,7 +290,7 @@
 					this.baseFormData.zjhm = this.grInfo.zjhm
 					this.baseFormData.yddhhm = this.grInfo.yddhhm
 					this.baseFormData.yhzh = this.grInfo.yhzh
-					this.baseFormData.isrz=this.grInfo.isrz
+					this.baseFormData.isrz=this.grInfo.dwinfo.isrz
 					if(this.grInfo.lxshm){
 						let lxshm=JSON.parse(this.grInfo.lxshm)
 						this.baseFormData.zjyxqlx=lxshm.zjyxqlx

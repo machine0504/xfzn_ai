@@ -194,7 +194,7 @@
 							创新者
 						</view>
 					</view>
-					<view class="type" @click="jsFn('0')">
+					<view class="type" @click="jsFn('2')">
 						<view class="image">
 							<image src="../../static/index/support.png" mode=""></image>
 						</view>
@@ -369,7 +369,13 @@ export default {
 			if(type=='1'){
 				this.$refs.popup.close()
 				this.goDo()
-			}else{
+			}else if(type=='2'){
+				this.$refs.popup.close()
+				uni.navigateTo({
+					url:'/pages/subPackages/xsdl/xsdl'
+				})
+			}
+			else{
 				this.$refs.popup.close()
 			}
 		},
