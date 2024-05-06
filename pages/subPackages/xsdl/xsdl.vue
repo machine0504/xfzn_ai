@@ -1,19 +1,27 @@
 <template>
 	<view class="content">
-		<button open-type="share" class="share-btn">邀请微信好友</button>
-<!-- 		<button @click="ysShare">原生分享测试</button> -->
+		<button class="share-btn" @click="submit" v-if="!isdl">提交</button>
+		<button open-type="share" class="share-btn" v-else>邀请微信好友</button>
 <!-- 		<button @click="exitMiniProgram">按钮退出测试</button> -->
+		<Signature ref="sig" v-model="signval"></Signature>
 	</view>
 </template>
 <script>
+	import Signature from '@/components/sin-signature/sin-signature.vue'
 	export default{
 		data(){
 			return{
 				grInfo:null,
 				xsdldwxh:'',// 销售代理的单位序号
 				xsdlgrxh:'',//  销售代理的个人序号
-				xldlname:''
+				xldlname:'',
+				isdl:false,
+				ywbh:'',
+				signval:''
 			}
+		},
+		components:{
+			Signature,
 		},
 		onShow() {
 			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
@@ -25,6 +33,9 @@
 				}
 				this.xsdldwxh=this.grInfo.dwinfo.dwxh
 				this.xsdlgrxh=this.grInfo.grxh
+				this.$http.post('/business/dxxy/create',{}).then(res=>{
+					this.ywbh=res.ywbh
+				})
 			}else{
 				uni.showModal({
 					title:'提示',
@@ -41,12 +52,14 @@
 			}
 		},
 		onReady() {
-			uni.showShareMenu({
-				title:`[${this.xldlname}]邀请您加入幸福智能`,
-				path: `/pages/subPackages/login/authorize?xsdldwxh=${this.xsdldwxh}&xsdlgrxh=${this.xsdlgrxh}`,
-				imageUrl:'../../../static/logo.png',
-				content:'幸福智能,人人都是创新者'
-			})
+			if(this.isdl){
+				uni.showShareMenu({
+					title:`[${this.xldlname}]邀请您加入幸福智能`,
+					path: `/pages/subPackages/login/authorize?xsdldwxh=${this.xsdldwxh}&xsdlgrxh=${this.xsdlgrxh}`,
+					imageUrl:'../../../static/logo.png',
+					content:'幸福智能,人人都是创新者'
+				})
+			}
 		},
 		methods:{
 			async onShareAppMessage() {
@@ -57,14 +70,31 @@
 					content:'幸福智能,人人都是创新者'
 				}
 			},
-			// ysShare(){
-			// 	uni.showShareMenu({
-			// 		title:`[${this.grInfo.grqch}]邀请您加入幸福认知智能`,
-			// 		path: `/pages/subPackages/login/authorize'?xsdldwxh=${this.xsdldwxh}&xsdlgrxh=${this.xsdlgrxh}`,
-			// 		imageUrl:'../../../static/logo.png',
-			// 		content:'幸福智能,人人都是创新者'
-			// 	})
-			// },
+			async submit(){
+				let s = await this.$refs.sig.getSyncSignature();
+				console.log('组件版本', this.$refs.sig.VERSION);
+				console.log('签名数据', s);
+				await this.$http.post('/business/dxxy/saveData',{
+					ywbh:this.ywbh
+				}).then(async res=>{
+					await this.$api.getLoginedUserInfo().then(async res3 => {
+						res3.userinfo.dqdwlb = res3.dwinfo.dwlb;
+						await this.$store.commit('moduleGrInfo/setGrInfo', res3);
+						await uni.showModal({
+							title:'提示',
+							content:'销售代理开通成功',
+							showCancel:false,
+							success: (res4) => {
+								if(res4.confirm){
+									uni.switchTab({
+										url:'/pages/index/index'
+									})
+								}
+							}
+						})
+					});
+				})
+			},
 			exitMiniProgram(){
 				uni.exitMiniProgram()
 			}

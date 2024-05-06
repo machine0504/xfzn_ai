@@ -375,7 +375,7 @@
 				await this.validate().then(async res => {
 					if (res) {
 					await this.$http
-						.post(' /zt/dw/editDwInfo', {
+						.post('/zt/dw/editDwInfo', {
 							zjyxqlx: this.formData.zjyxqlx,
 							zjsxrq: this.formData.zjsxrq.replace(/-/g,''),
 							zjsxrq2: this.formData.zjsxrq2.replace(/-/g,''),
