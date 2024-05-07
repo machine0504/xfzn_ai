@@ -1,8 +1,11 @@
 <template>
 	<view class="signature-wrap">
-		<view class="img-wrap" @tap="showSignature()" @touchstart="touchSignature()">
+<!-- 		<view class="img-wrap" @tap="showSignature()" @touchstart="touchSignature()">
 			<image :src="absPrevView" mode="scaleToFill"></image>
-		</view>
+		</view> -->
+<!-- 		<view class="img-wrap">
+			<image :src="absPrevView" mode="scaleToFill"></image>
+		</view> -->
 		<view v-if="!disabled" v-show="show" class="signature-contain">
 			<view class="signature-main" style="z-index: 3000;">
 				<view class="signature-title"><text v-for="t in titles">{{t}}</text></view>
@@ -343,7 +346,6 @@
 			text-align: center;
 			align-content: center;
 			justify-content: center;
-
 			image {
 				width: 100%;
 			}

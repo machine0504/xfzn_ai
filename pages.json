@@ -262,6 +262,12 @@
 					"navigationBarTitleText": "开通销售代理",
 					"enablePullDownRefresh": false
 				}
+			},			{
+				"path": "xsdl/sign",
+				"style": {
+					"navigationBarTitleText": "签字确认",
+					"enablePullDownRefresh": false
+				}
 			}, {
 				"path": "houseInfo/houseInfo",
 				"style": {
