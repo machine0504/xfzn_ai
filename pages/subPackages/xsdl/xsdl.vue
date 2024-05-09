@@ -8,7 +8,6 @@
 </template>
 <script>
 	import Signature from '@/components/sin-signature/sin-signature.vue'
-	import {svgToPng} from './img.js'
 	export default{
 		data(){
 			return{
@@ -85,13 +84,6 @@
 				console.log('组件版本', this.$refs.sig.VERSION);
 				console.log('签名数据', s);
 				console.log(this.signval)
-				// svgToPng(s, (pngBase64) => {
-				//   if (pngBase64) {
-				// 	console.log('转换成功，PNG的base64：', pngBase64);
-				//   } else {
-				// 	console.error('转换失败');
-				//   }
-				// });
 				if(s){
 					await this.$http.post('/iinew/file/uploadAndCreateHd',{
 						imgdata:s.split(',')[1],
@@ -145,6 +137,7 @@
 			position: fixed;
 			bottom: 30px;
 			left: calc(50vw - 100px);
+
 		}
 	}
 </style>

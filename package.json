@@ -6,7 +6,5 @@
     "keywords": [
         "签名,签字,svg,canvas"
     ],
-    "dependencies": {
-        "canvg": "^4.0.2"
-    }
+    "dependencies": {}
 }
