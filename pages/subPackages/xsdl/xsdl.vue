@@ -1,6 +1,6 @@
 <template>
 	<view class="content">
-		<button class="share-btn" @click="submit" v-if="isdl==1">签字确认</button>
+		<button class="share-btn" @click="submit" v-if="isdl==0">签字确认</button>
 		<button open-type="share" class="share-btn" v-else>邀请微信好友</button>
 <!-- 		<button @click="exitMiniProgram">按钮退出测试</button> -->
 		<Signature ref="sig" v-model="signval"></Signature>
@@ -37,6 +37,11 @@
 				this.xsdlgrxh=this.grInfo.grxh
 				this.$http.post('/business/dxxy/create',{}).then(res=>{
 					this.ywbh=res.ywbh
+					this.$http.post('/iinewExport/xswtxy',{
+						ywbh:this.ywbh
+					}).then(res1=>{
+						console.log(res1)
+					})
 				})
 			}else{
 				uni.showModal({

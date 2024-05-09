@@ -1,9 +1,10 @@
 <template>
 	<view class="container">
-		<text style="margin-bottom: 16px;display: block;">如需下载,请长按复制,并粘贴到浏览器中下载</text>
+		<text style="margin-bottom: 16px;display: block;">如需下载发票,请长按复制,并粘贴到浏览器中打开</text>
 		<!-- 	  <text :user-select="true" style="margin-bottom: 16px;">{{imageurl}}</text> -->
-		<textarea style="margin-bottom: 16px;border: 1px dashed #ccc;width: 100%;padding: 8px;"
-			v-model="imageurl"></textarea>
+<!-- 		<textarea style="margin-bottom: 16px;border: 1px dashed #ccc;width: 100%;padding: 8px;"
+			v-model="imageurl"></textarea> -->
+<!-- 		<text style="word-wrap: break-word;display: block;width: 90%;margin-left: 5%;">{{imageurl}}</text> -->
 		<!-- 	  <view class="" @click="previewImage">
 	  	  	<image :src="imageurl" mode="widthFix" class="image" />
 	  </view>

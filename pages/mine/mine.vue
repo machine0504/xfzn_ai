@@ -94,11 +94,20 @@
 				</view> -->
 				<view class="services-items">
 					<view class="services-item">
+						<view class="item-view" @click="goMyAssets">
+							<view class="img com">
+								<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/asstes.png" mode="scaleToFill"></image>
+							</view>
+							<text class="uni-mt-2">我的应用</text>
+						</view>
+					</view>
+					<view class="services-item">
 						<view class="item-view" @click="goOrder">
 							<view class="img com">
 								<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/wddd.png" mode="scaleToFill"></image>
 							</view>
 							<text class="uni-mt-2">我的订单</text>
+							<text style="color: #ddd;font-size: 12px;">查看电子发票</text>
 						</view>
 					</view>
 					<!-- <view class="services-item">
@@ -109,14 +118,6 @@
 							<text class="uni-mt-2">我的制作</text>
 						</view>
 					</view> -->
-					<view class="services-item">
-						<view class="item-view" @click="goMyAssets">
-							<view class="img com">
-								<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/asstes.png" mode="scaleToFill"></image>
-							</view>
-							<text class="uni-mt-2">我的应用</text>
-						</view>
-					</view>
 <!-- 					<view class="services-item">
 						<view class="item-view" @click="goRecommendFn">
 							<view class="img com">
@@ -405,8 +406,8 @@ export default {
 	.fww-user-l{
 		display: flex;
 		flex-direction: column;
-		justify-content: flex-start;
-		align-items: flex-start;
+		justify-content: flex-end;
+		align-items: flex-end;
 		.t{
 			font-size: 24px;
 			color: #fff;
@@ -436,6 +437,7 @@ export default {
 				line-height: 14px;
 				margin-left: 10px;
 				font-size: 12px;
+				text-align: center;
 			}
 		}
 	}
