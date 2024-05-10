@@ -82,7 +82,7 @@
 					</view>
 				</view>
 				<view class="order-button">
-					<view class='create-button1' @click="goDoFp(item)" v-if="!item.kpzt">开具发票</view>
+					<view class='create-button1' @click="goDoFp(item)" v-if="!item.kpzt&&item.kpzt!=0">开具发票</view>
 					<view class='create-button2' @click="goSeeFp(item)" v-if="item.kpzt==1">查看发票</view>
 					<view class='create-button3' v-if="item.kpzt==0">正在开票</view>
 					<view class='create-button' @click="goDetail(item)">查看详情</view>
