@@ -62,25 +62,44 @@
 		onShow() {
 			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
 			if(this.grInfo.grqch != this.grInfo.zjhm){
-				this.isdl=this.grInfo.dwinfo.isdl
-				if(this.grInfo.dwinfo.dwlb=='有房家庭'){
-					this.xldlname=this.grInfo.grqch
+				//是否开通入驻
+				if(this.grInfo.dwinfo.isrz=='1'){
+					this.isdl=this.grInfo.dwinfo.isdl
+					if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+						this.xldlname=this.grInfo.grqch
+					}else{
+						this.xldlname=this.grInfo.dwinfo.dwqch
+					}
+					this.xsdldwxh=this.grInfo.dwinfo.dwxh
+					this.xsdlgrxh=this.grInfo.grxh
+					this.$http.post('/business/dxxy/create',{}).then(res=>{
+						this.ywbh=res.ywbh
+						this.$http.post('/iinewExport/xswtxy',{
+							ywbh:this.ywbh
+						}).then(res1=>{
+							console.log(res1)
+							if(res1.zjlj){
+								this.xsdlUrl=res1.zjlj
+							}
+						})
+					})
 				}else{
-					this.xldlname=this.grInfo.dwinfo.dwqch
-				}
-				this.xsdldwxh=this.grInfo.dwinfo.dwxh
-				this.xsdlgrxh=this.grInfo.grxh
-				this.$http.post('/business/dxxy/create',{}).then(res=>{
-					this.ywbh=res.ywbh
-					this.$http.post('/iinewExport/xswtxy',{
-						ywbh:this.ywbh
-					}).then(res1=>{
-						console.log(res1)
-						if(res1.zjlj){
-							this.xsdlUrl=res1.zjlj
+					uni.showModal({
+						title:'提示',
+						content:'开通销售代理需先开通分账入驻功能',
+						cancelText:'取消',
+						confirmText:'前往',
+						success: (resp) => {
+							if(resp.confirm){
+								uni.navigateTo({
+									url:'/pages/subPackages/grinfo/fzinfo'
+								})
+							}else{
+								uni.navigateBack()
+							}
 						}
 					})
-				})
+				}
 			}else{
 				uni.showModal({
 					title:'提示',

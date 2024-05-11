@@ -17,9 +17,9 @@
 					</pick-regions>
 				</uni-forms-item>
 			</uni-forms>
-			<button class="fww-btn-primary" type="primary" @click="save">保存</button>
+			<button class="save-btn" type="primary" @click="save">保存</button>
 		</view>
-		<view class="fww-house-info-view" v-else>
+		<view class="fww-house-info-view" style="padding: 16px;" v-else>
 			<view class="fww-forms">
 				<uni-forms ref="form" :modelValue="formData">
 						<uni-forms-item required>
@@ -76,7 +76,7 @@
 						<uni-forms-item name="zhlb">
 							<fww-input label="账户类别:" v-model="formData.zhlb" disabled></fww-input>
 						</uni-forms-item>
-						<button class="fww-btn-primary" type="primary" @click="dwsave">保存</button>
+						<button class="save-btn" type="primary" @click="dwsave">保存</button>
 				</uni-forms>
 				<view class="mask" v-if="iconClickShow">
 					<view class="mask-wrap">
@@ -537,7 +537,7 @@
 </style>
 <style lang="scss">
 	.example {
-		padding: 15px;
+		padding: 16px;
 	}
 	.mask{
 		width: 100vw;
@@ -581,5 +581,16 @@
 	}
 	.custom-input-wrapper-picker /deep/ input {
 		background-color: #fff;
+	}
+	.save-btn{
+		width: 200px;
+		height: 40px;
+		background-color: #4baffe;
+		border-radius: 10px;
+		color: white;
+		font-size: 16px;
+		text-align: center;
+		line-height: 40px;
+		margin-left: calc(50vw - 108px);
 	}
 </style>

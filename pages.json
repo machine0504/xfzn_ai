@@ -264,6 +264,13 @@
 				}
 			},
 			{
+				"path": "share/share",
+				"style": {
+					"navigationBarTitleText": "邀请好友",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
 				"path": "order/fpinfo",
 				"style": {
 					"navigationBarTitleText": "发票信息维护",

@@ -7,7 +7,11 @@
 				<text style="display: block;width: 100%;text-align: center;font-size: 14px;color: white;">开票</text>
 			</view>
 		</view>
-		<view class="example" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
+		<view class="uni-padding-wrap uni-common-mt" style="padding: 16px 16px 0 16px;">
+			<uni-segmented-control :current="current" :values="items" :style-type="styleType"
+				:active-color="activeColor" @clickItem="onClickItem" />
+		</view>
+		<view class="example" v-if="current == 1">
 			<template>
 				<uni-forms ref="form" :modelValue="baseFormData" labelPosition="left">
 					<uni-card title="新增开票信息">
@@ -31,7 +35,7 @@
 				<button class="btn" @click="submit">开具发票</button>
 			</template>
 		</view>
-		<view v-else>
+		<view v-if="current == 0">
 			<template>
 				<uni-forms ref="form" :modelValue="formData" labelPosition="left">
 					<uni-card title="新增开票信息">
@@ -113,6 +117,10 @@
 	export default{
 		data(){
 			return{
+				items: ['单位发票', '个人发票'],
+				activeColor: '#4baffe',
+				styleType: 'button',
+				current: 0,
 				grInfo:null,
 				baseFormData:{
 					ttlx:'个人',
@@ -189,6 +197,11 @@
 			console.log(8445,this.grInfo)
 		},
 		methods:{
+			onClickItem(e) {
+				if (this.current !== e.currentIndex) {
+					this.current = e.currentIndex
+				}
+			},
 			radioChangeGr(e){
 				let index=Number(e.detail.value)
 				this.baseFormData.grqch=this.copyKpInfo[index].grqch?this.copyKpInfo[index].grqch:''
@@ -211,6 +224,7 @@
 			},
 			async submit(){
 				await this.$http.post('/invoice/save/taxpayerInfo',this.baseFormData).then(async res=>{
+					this.zgxh=res.zgxh
 					await this.$http.post('/invoice/apply',{
 						ssywbh:this.ywbh,
 						zgxh:this.zgxh
@@ -230,6 +244,7 @@
 			},
 			async dwsubmit(){
 				await this.$http.post('/invoice/save/taxpayerInfo',this.formData).then(async res=>{
+					this.zgxh=res.zgxh
 					await this.$http.post('/invoice/apply',{
 						ssywbh:this.ywbh,
 						zgxh:this.zgxh
@@ -253,12 +268,29 @@
 					pageSize: this.pageSize,
 				}).then(res=>{
 					if(res && JSON.stringify(res) != "{}"){
-						if(this.grInfo.dwinfo.dwlb=='有房家庭'){
-							this.copyKpInfo=res.gr
+						if(this.current==1){
+							if(res.gr&&res.gr.length>0){
+								this.copyKpInfo=res.gr
+								this.$refs.popup.open('center')
+							}else{
+								uni.showModal({
+									title:'温馨提示',
+									content:'未查询到个人发票,历史开票信息,请新增!',
+									showCancel:false
+								})
+							}
 						}else{
-							this.copyKpInfo=res.dw
+							if(res.dw&&res.dw.length>0){
+								this.copyKpInfo=res.dw
+								this.$refs.popup.open('center')
+							}else{
+								uni.showModal({
+									title:'温馨提示',
+									content:'未查询到单位发票,历史开票信息,请新增!',
+									showCancel:false
+								})
+							}
 						}
-						this.$refs.popup.open('center')
 					}else{
 						uni.showModal({
 							title:'温馨提示',
@@ -305,7 +337,7 @@
 		background-color: #4baffe;
 		border-radius: 30px;
 		position: fixed;
-		top: 40px;
+		top: 80px;
 		right: 40px;
 		z-index: 99;
 		.copy-text{

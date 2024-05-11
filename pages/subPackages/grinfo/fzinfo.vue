@@ -50,7 +50,7 @@
 						</view>
 					</uni-forms-item>
 				</uni-forms>
-				<button class="fww-btn-primary" type="primary" @click="submit" v-if="baseFormData.isrz=='0'">开通</button>
+				<button class="save-btn" type="primary" @click="submit" v-if="baseFormData.isrz=='0'">开通</button>
 			</template>
 		</view>
 		<view v-else>
@@ -118,7 +118,7 @@
 						</uni-forms-item>
 					</uni-card>
 				</uni-forms>
-				<button type="primary" @click="dwsubmit" v-if="formData.dw.isrz=='0'">开通</button>
+				<button type="primary" @click="dwsubmit" v-if="formData.dw.isrz=='0'" class="save-btn1">开通</button>
 			</template>
 		</view>
 	</view>
@@ -322,6 +322,29 @@
 
 <style lang="scss" scoped>
 	.example {
-		padding: 15px;
+		padding: 16px;
+	}
+	.save-btn{
+		width: 200px;
+		height: 40px;
+		background-color: #4baffe;
+		border-radius: 10px;
+		color: white;
+		font-size: 16px;
+		text-align: center;
+		line-height: 40px;
+		margin-left: calc(50vw - 108px);
+	}
+	.save-btn1{
+		width: 200px;
+		height: 40px;
+		background-color: #4baffe;
+		border-radius: 10px;
+		color: white;
+		font-size: 16px;
+		text-align: center;
+		line-height: 40px;
+		margin-left: calc(50vw - 100px);
+		padding-bottom: 16px;
 	}
 </style>
