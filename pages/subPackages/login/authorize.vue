@@ -186,8 +186,7 @@ export default {
 	// 		}
 	// 	})
 	// },
-	onLoad(option) {
-		console.log(51223,option.xsdlgrxh,option.xsdldwxh)
+	async onLoad(option) {
 		if(option.xsdlgrxh){
 			this.xsdlgrxh=option.xsdlgrxh
 		}
@@ -243,58 +242,58 @@ export default {
 		// 	this.baseFormData.khzhxh = this.khyhitems[0].xh;
 		// }
 	},
-	onReady(){
-		this.$refs.form.setRules({
-			grqch: this.$util.rules({
-				label: '个人全称',
-				rules: ['required', 'minLength:2']
-			}),
-			wxh: this.$util.rules({
-				label: '个人全称',
-				rules: ['required']
-			}),
-			zjlb: this.$util.rules({
-				label: '证件类别',
-				rules: ['required']
-			}),
-			khyh: this.$util.rules({
-				label: '开户银行',
-				rules: ['required']
-			}),
-			yhzh: this.$util.rules({
-				label: '银行卡号',
-				rules: ['required']
-			}),
-			yhkxzqh: this.$util.rules({
-				label: '银行卡所在省/市/区',
-				rules: ['required']
-			}),
-			idzjhm: this.$util.rules({
-				label: '证件号码',
-				rules: ['length:18||15', 'idRules']
-			}),
-			dlmm: this.$util.rules({
-				label: '登录密码',
-				rules: ['required','minLength:8','maxLength:15','pasRules']
-			}),
-			dlzh: this.$util.rules({
-				label: '联系电话',
-				rules: ['required', 'length:11', 'phoneRules']
-			}),
-			zjyxqlx: this.$util.rules({
-				label: '证件有效期类型',
-				rules: ['required']
-			}),
-			zjsxrq: this.$util.rules({
-				label: '证件生效日期',
-				rules: ['required']
-			}),
-			zjsxrq2: this.$util.rules({
-				label: '证件失效日期',
-				rules: ['required']
-			}),
-		});
-	},
+	// onReady(){
+	// 	this.$refs.form.setRules({
+	// 		grqch: this.$util.rules({
+	// 			label: '个人全称',
+	// 			rules: ['required', 'minLength:2']
+	// 		}),
+	// 		wxh: this.$util.rules({
+	// 			label: '个人全称',
+	// 			rules: ['required']
+	// 		}),
+	// 		zjlb: this.$util.rules({
+	// 			label: '证件类别',
+	// 			rules: ['required']
+	// 		}),
+	// 		khyh: this.$util.rules({
+	// 			label: '开户银行',
+	// 			rules: ['required']
+	// 		}),
+	// 		yhzh: this.$util.rules({
+	// 			label: '银行卡号',
+	// 			rules: ['required']
+	// 		}),
+	// 		yhkxzqh: this.$util.rules({
+	// 			label: '银行卡所在省/市/区',
+	// 			rules: ['required']
+	// 		}),
+	// 		idzjhm: this.$util.rules({
+	// 			label: '证件号码',
+	// 			rules: ['length:18||15', 'idRules']
+	// 		}),
+	// 		dlmm: this.$util.rules({
+	// 			label: '登录密码',
+	// 			rules: ['required','minLength:8','maxLength:15','pasRules']
+	// 		}),
+	// 		dlzh: this.$util.rules({
+	// 			label: '联系电话',
+	// 			rules: ['required', 'length:11', 'phoneRules']
+	// 		}),
+	// 		zjyxqlx: this.$util.rules({
+	// 			label: '证件有效期类型',
+	// 			rules: ['required']
+	// 		}),
+	// 		zjsxrq: this.$util.rules({
+	// 			label: '证件生效日期',
+	// 			rules: ['required']
+	// 		}),
+	// 		zjsxrq2: this.$util.rules({
+	// 			label: '证件失效日期',
+	// 			rules: ['required']
+	// 		}),
+	// 	});
+	// },
 	methods: {
 		async onClick(){
 			if(this.baseFormData.khyh){
@@ -360,6 +359,7 @@ export default {
 			})
 		},
 		async loginFn(){
+			console.log(666,this.xsdldwxh,this.xsdlgrxh)
 			await this.$http.post('/zt/gr/grxj', {
 					// grqch: this.baseFormData.grqch,
 					// zjlb: this.baseFormData.zjlb,

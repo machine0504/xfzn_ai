@@ -49,7 +49,7 @@
 				grInfo:null,
 				xsdldwxh:'',// 销售代理的单位序号
 				xsdlgrxh:'',//  销售代理的个人序号
-				xldlname:'',
+				xsdlname:'',
 				isdl:0,
 				ywbh:'',
 				signval:'',
@@ -66,9 +66,9 @@
 				if(this.grInfo.dwinfo.isrz=='1'){
 					this.isdl=this.grInfo.dwinfo.isdl
 					if(this.grInfo.dwinfo.dwlb=='有房家庭'){
-						this.xldlname=this.grInfo.grqch
+						this.xsdlname=this.grInfo.grqch
 					}else{
-						this.xldlname=this.grInfo.dwinfo.dwqch
+						this.xsdlname=this.grInfo.dwinfo.dwqch
 					}
 					this.xsdldwxh=this.grInfo.dwinfo.dwxh
 					this.xsdlgrxh=this.grInfo.grxh
@@ -118,7 +118,7 @@
 		onReady() {
 			if(this.isdl){
 				uni.showShareMenu({
-					title:`[${this.xldlname}]邀请您加入幸福智能`,
+					title:`[${this.xsdlname}]邀请您加入幸福智能`,
 					path: `/pages/subPackages/login/authorize?xsdldwxh=${this.xsdldwxh}&xsdlgrxh=${this.xsdlgrxh}`,
 					imageUrl:'../../../static/logo.png',
 					content:'幸福智能,人人都是创新者'
@@ -183,9 +183,8 @@
 				});
 			},
 			async onShareAppMessage() {
-				console.log(12,this.xsdldwxh,this.xsdlgrxh)
 				return {
-					title:`[${this.xldlname}]邀请您加入幸福智能`,
+					title:`[${this.xsdlname}]邀请您加入幸福智能`,
 					path: `/pages/subPackages/login/authorize?xsdldwxh=${this.xsdldwxh}&xsdlgrxh=${this.xsdlgrxh}`,
 					imageUrl:'../../../static/logo.png',
 					content:'幸福智能,人人都是创新者'
