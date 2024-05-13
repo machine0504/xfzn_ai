@@ -132,12 +132,12 @@
 				let companyData = {};
 				if (this.companyshow) {
 					formData = this.$refs.company.formData;
-					formData.zjsxrq.replace(/-/g,'')
-					formData.zjsxrq2.replace(/-/g,'')
+					formData.zjsxrq=formData.zjsxrq.replace(/-/g,'')
+					formData.zjsxrq2=formData.zjsxrq2.replace(/-/g,'')
 				} else {
 					formData = this.$refs.goverment.formData;
-					formData.zjsxrq.replace(/-/g,'')
-					formData.zjsxrq2.replace(/-/g,'')
+					formData.zjsxrq=formData.zjsxrq.replace(/-/g,'')
+					formData.zjsxrq2=formData.zjsxrq2.replace(/-/g,'')
 				}
 				await this.$http.post('/iinew/business/getSsywxx', {
 					bsllywmc: '单位实名注册新建'
@@ -147,9 +147,7 @@
 					if (this.companyshow) {
 						await this.$refs.company.validate().then(async response => {
 							if (response) {
-								await this.$http
-									.post("/zt/dw/dwxj", formData)
-									.then(async (res2) => {
+								await this.$http.post("/zt/dw/dwxj", formData).then(async (res2) => {
 										// await this.share1(res.ywbh, res.dw);
 										await this.$http.post(
 										"/iinew/workflow/submit", {

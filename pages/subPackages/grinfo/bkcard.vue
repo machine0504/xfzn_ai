@@ -17,9 +17,9 @@
 					</pick-regions>
 				</uni-forms-item>
 			</uni-forms>
-			<button class="fww-btn-primary" type="primary" @click="save">保存</button>
+			<button class="save-btn" type="primary" @click="save">保存</button>
 		</view>
-		<view class="fww-house-info-view" v-else>
+		<view class="fww-house-info-view" style="padding: 16px;" v-else>
 			<view class="fww-forms">
 				<uni-forms ref="form" :modelValue="formData">
 						<uni-forms-item required>
@@ -58,10 +58,10 @@
 								</view>
 							</uni-forms-item>
 						</template>
-						<uni-forms-item name="khzh">
-							<fww-select label="开户银行" v-model="formData.khzh" :items="khyhitems" @change="yhChange"></fww-select>
+						<uni-forms-item name="khzhmc">
+							<fww-select label="开户银行" v-model="formData.khzhmc" :items="khyhitems" @change="yhChange"></fww-select>
 						</uni-forms-item>
-						<template v-if="formData.khzh=='其他银行'">
+						<template v-if="formData.khzhmc=='其他银行'">
 							<uni-forms-item name="khyh">
 								<fww-input label="总行名称:" v-model="formData.qtyh" placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClickZh"></fww-input>
 							</uni-forms-item>
@@ -76,7 +76,7 @@
 						<uni-forms-item name="zhlb">
 							<fww-input label="账户类别:" v-model="formData.zhlb" disabled></fww-input>
 						</uni-forms-item>
-						<button class="fww-btn-primary" type="primary" @click="dwsave">保存</button>
+						<button class="save-btn" type="primary" @click="dwsave">保存</button>
 				</uni-forms>
 				<view class="mask" v-if="iconClickShow">
 					<view class="mask-wrap">
@@ -133,7 +133,7 @@
 					zjsxrq: '',
 					zjsxrq2: '',
 					//
-					khzh:'',//开户总行，数据库无此字段
+					khzhmc:'',//开户总行，数据库无此字段
 					khzhxh:'',
 					qtyh:'',
 					//
@@ -254,6 +254,8 @@
 						this.formData.zjsxrq=lxshm.zjsxrq.substring(0,4)+'-'+lxshm.zjsxrq.substring(4,6)+'-'+lxshm.zjsxrq.substring(6,8)
 						this.formData.zjsxrq2=lxshm.zjsxrq2.substring(0,4)+'-'+lxshm.zjsxrq2.substring(4,6)+'-'+lxshm.zjsxrq2.substring(6,8)
 						this.formData.yhkxzqh=lxshm.yhkxzqh
+						//开户总行名称
+						this.formData.khzhmc=lxshm.khzhmc
 						let allxzqh=this.$store.getters['moduleLogin/getXzqh']
 						let sheng=[]
 						let shiarr=[]
@@ -302,14 +304,23 @@
 				let copyData = [];
 				this.khyhitems.forEach((v, m) => {
 					copyData.push({
-						value: v.zdz,
+						value: m,
 						text: v.zdz,
 						xh:v.xh
 					});
 				});
-				this.khyhitems = copyData;
-				this.formData.khzh = this.khyhitems[0].value;
-				this.formData.khzhxh = this.khyhitems[0].xh;
+				// this.khyhitems = JSON.parse(JSON.stringify(copyData))
+				this.khyhitems=copyData
+				console.log(5123,this.khyhitems)
+				this.khyhitems.forEach((v,m)=>{
+					if(v.text.indexOf(this.formData.khzhmc)!=-1){
+						this.formData.khzhmc=v.value
+						this.formData.khzhxh=v.text
+					}
+				})
+				// this.formData.khzhmc = this.khyhitems[0].value;
+				// this.formData.khzhxh = this.khyhitems[0].xh;
+				console.log(126,this.formData.khzhmc,this.formData.khzhxh)
 			}
 		},
 		methods: {
@@ -375,7 +386,7 @@
 				await this.validate().then(async res => {
 					if (res) {
 					await this.$http
-						.post(' /zt/dw/editDwInfo', {
+						.post('/zt/dw/editDwInfo', {
 							zjyxqlx: this.formData.zjyxqlx,
 							zjsxrq: this.formData.zjsxrq.replace(/-/g,''),
 							zjsxrq2: this.formData.zjsxrq2.replace(/-/g,''),
@@ -383,6 +394,7 @@
 							yhzh: this.formData.yhzh,
 							zhlb: this.formData.zhlb,
 							yhkxzqh:this.formData.yhkxzqh,
+							khzhmc:this.formData.khzhmc
 						}).then(async res1 => {
 							await this.$api.getLoginedUserInfo().then(async res2 => {
 								res2.userinfo.dqdwlb = res2.dwinfo.dwlb
@@ -444,7 +456,7 @@
 			async onClick(){
 				if(this.formData.khyh){
 					await this.$http.post('/zt/bank/list/zh',{
-						bankName:this.formData.khzh!='其他银行'?this.formData.khzh:this.formData.qtyh,
+						bankName:this.formData.khzhmc!='其他银行'?this.formData.khzhmc:this.formData.qtyh,
 						fjxh:this.formData.khzhxh,
 						zhName:this.formData.khyh
 					}).then(res=>{
@@ -496,8 +508,8 @@
 			yhChange(e){
 				console.log(127,e)
 				this.khyhitems.forEach(v=>{
-					if(v.text==e){
-						this.formData.khzh=v.text
+					if(v.value==e){
+						this.formData.khzhmc=v.text
 						this.formData.khzhxh=v.xh
 					}
 				})
@@ -525,7 +537,7 @@
 </style>
 <style lang="scss">
 	.example {
-		padding: 15px;
+		padding: 16px;
 	}
 	.mask{
 		width: 100vw;
@@ -569,5 +581,16 @@
 	}
 	.custom-input-wrapper-picker /deep/ input {
 		background-color: #fff;
+	}
+	.save-btn{
+		width: 200px;
+		height: 40px;
+		background-color: #4baffe;
+		border-radius: 10px;
+		color: white;
+		font-size: 16px;
+		text-align: center;
+		line-height: 40px;
+		margin-left: calc(50vw - 108px);
 	}
 </style>

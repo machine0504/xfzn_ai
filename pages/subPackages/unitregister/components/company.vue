@@ -39,10 +39,10 @@
 					<uni-forms-item name="zzzjhm"><fww-input label="资质证件号码:" v-model="formData.zzzjhm" type="textarea" autoHeight placeholder="请输入"></fww-input></uni-forms-item> -->
 				</uni-card>
 				<uni-card title="结算账户信息">
-					<uni-forms-item name="khzh">
-						<fww-select label="开户银行" v-model="formData.khzh" :items="khyhitems" @change="yhChange"></fww-select>
+					<uni-forms-item name="khzhmc">
+						<fww-select label="开户银行" v-model="formData.khzhmc" :items="khyhitems" @change="yhChange"></fww-select>
 					</uni-forms-item>
-					<template v-if="formData.khzh=='其他银行'">
+					<template v-if="formData.khzhmc=='其他银行'">
 						<uni-forms-item name="khyh">
 							<fww-input label="总行名称:" v-model="formData.qtyh" placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClickZh"></fww-input>
 						</uni-forms-item>
@@ -139,7 +139,7 @@ export default {
 				zzzjqc:'',
 				zzzjhm:'',
 				//
-				khzh:'',//开户总行，数据库无此字段
+				khzhmc:'',//开户总行，数据库无此字段
 				khzhxh:'',
 				qtyh:'',
 				//
@@ -251,11 +251,11 @@ export default {
 				});
 			});
 			this.khyhitems = copyData;
-			this.formData.khzh = this.khyhitems[0].value;
+			this.formData.khzhmc = this.khyhitems[0].value;
 			this.formData.khzhxh = this.khyhitems[0].xh;
 		}
 		// await this.$http.post('/zt/bank/list/zh',{
-		// 	bankName:this.formData.khzh,
+		// 	bankName:this.formData.khzhmc,
 		// 	fjxh:this.formData.khzhxh,
 		// 	zhName:''
 		// }).then(res=>{
@@ -436,7 +436,7 @@ export default {
 		async onClick(){
 			if(this.formData.khyh){
 				await this.$http.post('/zt/bank/list/zh',{
-					bankName:this.formData.khzh!='其他银行'?this.formData.khzh:this.formData.qtyh,
+					bankName:this.formData.khzhmc!='其他银行'?this.formData.khzhmc:this.formData.qtyh,
 					fjxh:this.formData.khzhxh,
 					zhName:this.formData.khyh
 				}).then(res=>{
@@ -489,7 +489,7 @@ export default {
 			console.log(127,e)
 			this.khyhitems.forEach(v=>{
 				if(v.text==e){
-					this.formData.khzh=v.text
+					this.formData.khzhmc=v.text
 					this.formData.khzhxh=v.xh
 				}
 			})

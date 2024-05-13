@@ -112,7 +112,7 @@
 		<view v-show="datetimeShow1">
 			<uni-datetime-picker ref="datetimenew" type="date" :clear-icon="false" v-model="baseFormData.zjsxrq2" @change="maskClick1" @maskClick="maskFn1"/>
 		</view>
-		<button class="fww-btn-primary" type="primary" @click="save">保存</button>
+		<button class="save-btn" type="primary" @click="save">保存</button>
 	</view>
 </template>
 
@@ -415,7 +415,7 @@
 </style>
 <style lang="scss">
 	.example {
-		padding: 15px;
+		padding: 16px;
 	}
 
 	/* 使用深度选择器来更改uni-easyinput内部input的字体大小 */
@@ -426,5 +426,15 @@
 	.custom-input-wrapper-picker /deep/ input {
 		background-color: #fff;
 	}
-	
+	.save-btn{
+		width: 200px;
+		height: 40px;
+		background-color: #4baffe;
+		border-radius: 10px;
+		color: white;
+		font-size: 16px;
+		text-align: center;
+		line-height: 40px;
+		margin-left: calc(50vw - 108px);
+	}
 </style>

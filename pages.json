@@ -262,6 +262,27 @@
 					"navigationBarTitleText": "开通销售代理",
 					"enablePullDownRefresh": false
 				}
+			},
+			{
+				"path": "share/share",
+				"style": {
+					"navigationBarTitleText": "邀请好友",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "order/fpinfo",
+				"style": {
+					"navigationBarTitleText": "发票信息维护",
+					"enablePullDownRefresh": false
+				}
+			},	
+			{
+				"path": "xsdl/sign",
+				"style": {
+					"navigationBarTitleText": "签字确认",
+					"enablePullDownRefresh": false
+				}
 			}, {
 				"path": "houseInfo/houseInfo",
 				"style": {

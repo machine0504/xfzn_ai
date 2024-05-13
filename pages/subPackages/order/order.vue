@@ -79,8 +79,13 @@
 							<text class="t1">￥</text>
 							<text class="t2">{{item.zgdj}}</text>
 						</view>
-						<view class='create-button' @click="goDetail(item)">查看详情</view>
 					</view>
+				</view>
+				<view class="order-button">
+					<view class='create-button1' @click="goDoFp(item)" v-if="!item.kpzt&&item.kpzt!=0">开具发票</view>
+					<view class='create-button2' @click="goSeeFp(item)" v-if="item.kpzt==1">查看发票</view>
+					<view class='create-button3' v-if="item.kpzt==0">正在开票</view>
+					<view class='create-button' @click="goDetail(item)">查看详情</view>
 				</view>
 				<view class='model-class-border1'></view>
 				<view class='model-class-border2'></view>
@@ -214,6 +219,16 @@
 			async goDetail(item) {
 				uni.navigateTo({
 					url: `/pages/subPackages/myModel/model-detail?ywbh=${item.ywbh}&modelid=${item.modelid}`
+				})
+			},
+			async goSeeFp(item){
+				uni.navigateTo({
+					url: `/pages/subPackages/order/seefp?ywbh=${item.ywbh}`
+				})
+			},
+			async goDoFp(item){
+				uni.navigateTo({
+					url: `/pages/subPackages/order/fpinfo?ywbh=${item.ywbh}`
 				})
 			}
 		}
@@ -426,38 +441,68 @@
 
 					.t1 {
 						color: #000000;
-						font-size: 24rpx;
+						font-size: 28rpx;
 						font-weight: 400;
 					}
 
 					.t2 {
 						color: #000000;
-						font-size: 28rpx;
+						font-size: 32rpx;
 						font-weight: bold;
 					}
 				}
-
-				.create-button {
-					height: 60rpx;
-					width: 138rpx;
-					background: #1e80ff;
-					color: #ffffff;
-					font-size: 24rpx;
-					text-align: center;
-					line-height: 58rpx;
-					border-radius: 40rpx;
-				}
-
-				.create-button1 {
-					height: 60rpx;
-					width: 138rpx;
-					background: #f0ad4e;
-					color: #ffffff;
-					font-size: 24rpx;
-					text-align: center;
-					line-height: 58rpx;
-					border-radius: 40rpx;
-				}
+			}
+		}
+		
+		.order-button{
+			height: auto;
+			width: 100%;
+			display: flex;
+			justify-content: flex-end;
+			.create-button {
+				height: 60rpx;
+				width: 138rpx;
+				background: #1e80ff;
+				color: #ffffff;
+				font-size: 24rpx;
+				text-align: center;
+				line-height: 58rpx;
+				border-radius: 40rpx;
+				margin-right: 16px;
+			}
+			
+			.create-button1 {
+				height: 60rpx;
+				width: 138rpx;
+				background: #f0ad4e;
+				color: #ffffff;
+				font-size: 24rpx;
+				text-align: center;
+				line-height: 58rpx;
+				border-radius: 40rpx;
+				margin-right: 16px;
+			}
+			.create-button2 {
+				height: 60rpx;
+				width: 138rpx;
+				background: #4cd964;
+				color: #ffffff;
+				font-size: 24rpx;
+				text-align: center;
+				line-height: 58rpx;
+				border-radius: 40rpx;
+				margin-right: 16px;
+			}
+			.create-button3 {
+				height: 60rpx;
+				width: 138rpx;
+				// background: #f0ad4e;
+				color: #f0ad4e;
+				font-size: 24rpx;
+				text-align: center;
+				line-height: 58rpx;
+				// border-radius: 40rpx;
+				margin-right: 16px;
 			}
 		}
 
