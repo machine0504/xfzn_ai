@@ -5,6 +5,7 @@ import Modal from "./modal.js";
 import Toast from "./toast.js";
 import Sso from "./sso.js";
 import InterceptFn from "./intercept-fn.js";
+import SubscribeStateFn from "./subscribe.js";
 
 
 export default {
@@ -13,4 +14,5 @@ export default {
 	...Toast,
 	...Sso,
 	...InterceptFn,
+	...SubscribeStateFn,
 }

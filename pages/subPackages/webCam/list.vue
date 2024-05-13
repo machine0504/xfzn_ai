@@ -283,7 +283,7 @@ export default {
 		},
 		//摄像头绑定/解绑应用
 		async appBindEquipmentFn(device){
-			this.$com.showModal(`是否将此设备(${device.deviceName})与应用(${this.opt.zgmc})进行绑定?)`,['取消','绑定']).then(async r=>{
+			this.$com.showModal(`是否将此设备(${device.deviceName})与应用(${this.opt.zgmc})进行绑定?`,['取消','绑定']).then(async r=>{
 				if(r.btnIndex==1){
 					await this.$api.appBindEquipment({ywbh:this.opt.ywbh,appid:this.opt.appid,equid:device.zgxh}).then(async res=>{
 						if(!device.app){
@@ -291,12 +291,17 @@ export default {
 						}
 						device.app.push(this.opt);
 						await this.eventChannel.emit('acceptDataFromOpenedPage', {});
+						this.$com.showModal(`恭喜您,绑定成功!是否前去详细配置?`,['暂不配置','去配置']).then(async re=>{
+							if(re.btnIndex==1){
+								this.goWebCamDetail(device)
+							}
+						})
 					})
 				}
 			})
 		},	
 		async appRemoveEquipmentFn(device){
-			this.$com.showModal(`是否解除此设备(${device.deviceName})与应用(${this.opt.zgmc})的绑定?)`,['取消','解除']).then(async r=>{
+			this.$com.showModal(`是否解除此设备(${device.deviceName})与应用(${this.opt.zgmc})的绑定?解除后您的自动推理配置将失效!`,['取消','解除']).then(async r=>{
 				if(r.btnIndex==1){
 					await this.$api.appRemoveEquipment({ywbh:this.opt.ywbh,appid:this.opt.appid,equid:device.zgxh}).then(async res=>{
 						let delIndex = device.app.findIndex(val=>val.ywbh==this.opt.ywbh);

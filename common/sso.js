@@ -86,41 +86,6 @@ export default {
 					await _this.$api.getLoginedUserInfo().then(async res1=>{
 						res1.userinfo.dqdwlb = res1.dwinfo.dwlb
 						store.commit('moduleGrInfo/setGrInfo',res1);
-						await _this.$api.queryMsgTmplates().then(async res=>{
-							await store.commit('moduleLogin/setMsgTmplates',res);
-							if(res.length>0){
-								uni.getSetting({
-									withSubscriptions:true,
-								   success:async(re)=>{
-										let subscriptionsSetting = re.subscriptionsSetting;
-										console.log('订阅消息:',subscriptionsSetting,res)
-										let noAccept = false;
-										let noSubscribe = false;
-										let noSubscribeIds = [];
-										let noAcceptIds = [];
-										res.forEach(val=>{
-											if(!subscriptionsSetting[`${val}`]){
-												noSubscribe = true;
-												noSubscribeIds.push(val);
-											}else if(subscriptionsSetting[`${val}`]!='accept'){
-												noAccept = true;
-												noAcceptIds.push(val)
-											}
-										})
-										console.log('未订阅...',noSubscribeIds)
-										console.log('拒收...',noAcceptIds)
-										if(noSubscribe){	
-											uni.requestSubscribeMessage({tmplIds:noSubscribeIds});
-										}else if(noAccept){	
-											await _this.$com.showModal('为了您更好的体验服务,需要您在设置中接受相关通知!')
-										}
-										uni.switchTab({
-											url:'/pages/index/index'
-										})
-								   }
-								})
-							}
-						})
 					})	
 				}
 			})

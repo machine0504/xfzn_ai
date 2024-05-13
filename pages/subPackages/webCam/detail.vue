@@ -1,4 +1,5 @@
 <template>
+	<page-meta :page-style="'overflow:'+(popShow?'hidden':'visible')"></page-meta>
 	<view class="container">
 		<!-- tab -->
 		<view class="datail-tab">
@@ -71,16 +72,89 @@
 								</view>
 								<view class="bind-app-item bind-app-item-row">
 									<view class="l">
-										<text class="zd">业务编号</text>
+										<text class="zd">应用描述</text>
 									</view>
 									<view class="r">
-										{{item.ywbh}}
+										{{item.zgnr}}
 									</view>
 								</view>
-								
+								<view class="bind-app-item bind-app-item-row" style="align-items: center;">
+									<view class="l">
+										<text class="zd">启用自动推理</text>
+									</view>
+									<view class="r">
+										<view style="display: flex;justify-content: center;align-items: center;">
+											<text style="font-size: 15px;margin-right: 2px;" :style="{color:item.yysbpz.sfqy?'#4cd964':'#dd524d'}">{{item.yysbpz.sfqy?'已启用':'已关闭'}}</text>
+											<zero-switch size="24" v-model="item.yysbpz.sfqy" :stopChange="true" borderColorOn="#4cd964" activeColor="#4cd964" borderColorOff="#dd524d" inactiveColor="#dd524d" @change="handleAsync($event,item)"></zero-switch>
+										</view>
+									</view>
+								</view>
+								<template>
+									<view class="bind-app-item bind-app-item-row" style="align-items: center;">
+										<view class="l" style="line-height: 30px;">
+											<text class="zd">通知分类</text>
+										</view>
+										<view class="r">
+											<text style="color: #4baffe;" @click="openSelectPopupFn(item)">管理分类</text>
+										</view>
+									</view>
+									<view class="bind-app-item bind-app-item-row">
+										<view class="l">
+											<text style="width: 50px;"></text>
+										</view>
+										<template v-if="item.yysbpz&&item.yysbpz.tzlx&&item.yysbpz.tzlx.length>0">
+											<view class="r" style="flex-wrap: wrap;justify-content: flex-end;">
+												<template v-for="(fl,flindex) in item.yysbpz.tzlx">
+													<view :key="flindex" class="fl-text" style="margin:2px 5px;">
+														{{fl.flmc}}
+													</view>
+												</template>
+											</view>
+										</template>
+										<template v-else>
+											<view class="r" style="flex: 1;min-height: 30px;">
+												<text style="font-size: 15px;color: #999;">未设置需要通知的分类</text>
+											</view>
+										</template>
+									</view>
+								</template>
+								<template>
+									<view class="bind-app-item bind-app-item-row" style="align-items: center;">
+										<view class="l" style="line-height: 30px;">
+											<text class="zd">通知时间段</text>
+										</view>
+										<view class="r">
+											<text style="color: #4baffe;" @click="openTimePopupFn(item)">添加时间段</text>
+										</view>
+									</view>
+									<view class="bind-app-item bind-app-item-row">
+										<view class="l">
+											<text style="width: 50px;"></text>
+										</view>
+										<template v-if="item.yysbpz&&item.yysbpz.tzsj&&item.yysbpz.tzsj.length>0">
+											<view class="r" style="flex-direction: column;justify-content: flex-end;align-items: center;">
+												<template v-for="(sj,sjindex) in item.yysbpz.tzsj">
+													<view :key="sjindex" style="display: flex;justify-content: center;align-items: center;margin-bottom: 5px;">
+														<text style="color: #999;margin-right: 5px;">时间段{{sjindex+1}}:</text>
+														<view class="fl-text" style="padding: 2px 8px;margin:2px 5px;">
+															{{sj.qssj}}-{{sj.jssj}}
+														</view>
+														<text style="color: #dd524d;padding: 2px 5px;font-size: 15px;" @click="tzsjDelFn(sj,item)">移除</text>
+													</view>
+												</template>
+											</view>
+										</template>
+										<template v-else>
+											<view class="r" style="flex: 1;min-height: 30px;">
+												<text style="font-size: 15px;color: #999;">未设置需要通知的时间段</text>
+											</view>
+										</template>
+									</view>
+								</template>
 							</view>
-							<view style="box-sizing: border-box;display: flex;justify-content: center;align-items: center;min-height: 40px;border-top: 1px solid #eee;">
+							<view style="box-sizing: border-box;display: flex;justify-content: space-around;align-items: center;min-height: 40px;border-top: 1px solid #eee;">
 								<text style="line-height: 30ox;color: #dd524d;padding: 3px 10px;" @click="appRemoveEquipmentFn(item)">解除绑定</text>
+								<text style="line-height: 30ox;color:#4baffe;padding: 3px 10px;" @click="saveYysbpzFn(item)">保存配置</text>
 							</view>
 						</view>
 					</template>
@@ -90,12 +164,6 @@
 						暂未绑定应用
 					</view>
 				</template>
-				<!-- 按钮 -->
-				<view class="btn-view">
-					<button class="fww-btn-primary detail-view-btn" type="primary" @click="saveFn">
-						<text>保存</text>
-					</button>
-				</view>
 			</view>
 		</template>
 		<template v-else-if="tabCurrent===1">
@@ -139,13 +207,20 @@
 				</template>
 			</view>
 		</template>
+		<view class="popup-components">
+			<time-popup ref="timePopup" @popShow="popShowFn" @timeChange="timeRangeFn"></time-popup>
+			<select-popup ref="selectPopup" @popShow="popShowFn" @changeItems="changeItemsFn"></select-popup>
+		</view>
 	</view>
 </template>
 
 <script>
+
 export default {
+	components:{},
 	data() {
 		return {
+			popShow:false,
 			isShow:false,
 			isLogin:false,
 			grInfo:{},
@@ -161,26 +236,11 @@ export default {
 				pageSize:20
 			},
 			resultList:[],
-			tzfsCheckboxList:[
-				{
-					value:'btz',
-					text:'不通知',
-				},
-				{
-					value:'wxtz',
-					text:'微信通知',
-				}
-			],
-			tzflCheckboxList:[
-				{
-					value:'fl1',
-					text:'分类1',
-				},
-				{
-					value:'fl2',
-					text:'分类2分类2',
-				}
-			]
+			tmplIds:[],
+			subscribeStates:{
+				noSubscribeIds:[],
+				noAcceptIds:[]
+			}
 		};
 	},
 	async onLoad(opt) {
@@ -198,8 +258,10 @@ export default {
 		}
 		await this.getDeviceDetail();
 	},
-	onReady(){
-		console.log('onReady')
+	async onShow(){
+		if(this.tmplIds.length>0){
+			this.subscribeStates = await this.$com.subscribeStates(this.tmplIds);
+		}
 	},
 	async onPullDownRefresh() {
 		if(this.tabCurrent===1){
@@ -217,23 +279,144 @@ export default {
 		}
 	},
 	methods:{
+		popShowFn(e){
+			this.popShow = e.show;
+		},
+		//打开弹出选择
+		openSelectPopupFn(item){
+			this.$refs.selectPopup.open({
+				title:'分类选择',
+				items:item.sjjfl,
+				itemsValue:'sjflxh',
+				itemsText:'flmc',
+				checked:this.retrnCheckedFn(item),
+				selectCallbackObj:item
+			})
+		},
+		changeItemsFn(arr,item){
+			if(!item.yysbpz){
+				item.yysbpz = {}
+			}
+			arr.forEach(val=>{
+				val.tzlxxh = val.sjflxh;
+			})
+			item.yysbpz.tzlx = arr
+		},
+		retrnCheckedFn(item){
+			if(item.yysbpz&&item.yysbpz.tzlx&&item.yysbpz.tzlx.length>0){
+				return item.yysbpz.tzlx.map(val=>val.tzlxxh);
+			}else{
+				return [];
+			}
+		},
+		handleAsync(e,item) {
+			if(e===true){
+				this.$com.showModal('关闭自动推理,需要点击下方"保存配置"后方可生效!').then(res=>{
+					item.yysbpz.sfqy = false;
+				})
+			}else{
+				console.log(this.subscribeStates)
+				if(this.subscribeStates.noSubscribeIds.length>0){
+					uni.requestSubscribeMessage({
+						tmplIds:this.subscribeStates.noSubscribeIds,
+						success:r=>{
+							console.log(r)
+						},
+						fail:e=>{
+							console.log(e)
+						},
+						complete:async ()=>{
+							this.subscribeStates = await this.$com.subscribeStates(this.tmplIds);
+						}
+					});
+					return false;
+				}else if(this.subscribeStates.noAcceptIds.length>0){	
+					this.$com.showModal('为了您更好的服务体验,需要您在设置中接受相关的订阅通知!',['去设置']).then(res=>{
+						uni.openSetting({
+							success:r=>{
+								console.log(r)
+							},
+							fail:e=>{
+								console.log(e)
+							},
+						})	
+					});
+					return false;
+				}
+				this.$com.showModal('开启自动推理,需要点击下方"保存配置"后方可生效!').then(async res=>{
+					item.yysbpz.sfqy = true;
+				})
+			}
+		},
+		//打开弹出时间
+		openTimePopupFn(item){
+			this.$refs.timePopup.open({
+				timeCallbackObj:item
+			});
+		},
+		timeRangeFn(arr,item){
+			item.yysbpz.tzsj.push({
+				qssj:`${arr[0]}:${arr[1]}`,
+				jssj:`${arr[2]}:${arr[3]}`
+			})
+		},
+		//移除时间段
+		tzsjDelFn(sj,item){
+			sj.sfyx = '0';
+			let delIndex = item.yysbpz.tzsj.findIndex(val=>val.sfyx && val.sfyx === '0');
+			item.yysbpz.tzsj.splice(delIndex,delIndex>-1?1:0);
+		},
+		//保存配置
+		async saveYysbpzFn(item){
+			await this.$http.post(`/model/application/editAppEquipmentConifg`,{...item,...{equid:this.device.zgxh}}).then(async res=>{
+				await this.$com.showModal('配置已生效!');
+			})
+		},
 		//修改弹框
 		showInputModalFn(title,content="",zd,tip=""){
-			this.$com.showInputModal(title,`${content}`,tip).then(res=>{
-				this.device[zd] = res;
+			this.$com.showInputModal(title,`${content}`,tip).then(async res=>{
+				if(zd==='deviceName'){
+					await this.$com.showLoading();
+					await this.$http.post(`/business/camera/update`,{state:this.grInfo.grxh,deviceSerial:this.device.deviceSerial,deviceName:res},{noLoad:true}).then(async res=>{
+						await this.getDeviceDetail({state:this.grInfo.grxh,deviceSerial:this.device.deviceSerial,channelNo:this.device.channelNo});
+						await this.eventChannel.emit('acceptDataFromOpenedPage', {});
+					}).catch(async err=>{
+						await this.$com.hideLoading();
+					})
+				}else{
+					this.device[zd] = res;
+				}	
 			})
 		},
 		//获取设备信息
 		async getDeviceDetail(data={},config={noLoad:true}){
 			await this.$com.showLoading();
 			await this.$api.getDeviceInfo({state:this.grInfo.grxh,deviceSerial:this.opt.deviceSerial,channelNo:this.opt.channelNo},config).then(async res=>{
-				this.device = res;
-				this.device.channelNo = this.opt.channelNo;
-				uni.setNavigationBarTitle({
-					title:this.device.deviceName
-				})
-				this.isShow =true;
-				await this.$com.hideLoading();
+				await this.$http.post('/wxxcj/notice/getDeviceToken',{sn:this.opt.deviceSerial},{noLoad:true}).then(async re=>{
+					this.tmplIds = re.tmplIds;
+					this.subscribeStates = await this.$com.subscribeStates(this.tmplIds);
+					this.device = res;
+					uni.setNavigationBarTitle({
+						title:this.device.deviceName
+					})
+					this.device.channelNo = this.opt.channelNo;
+					if(this.device.app&&this.device.app.length>0){
+						this.device.app.forEach(val=>{
+							val.yysbpz = JSON.parse(val.yysbpz);
+							if(!val.yysbpz){
+								val.yysbpz = {
+									sfqy:false,
+									tzlx:[],
+									tzsj:[]
+								}
+							}
+						})
+					}
+					this.isShow =true;
+					await this.$com.hideLoading();
+				}).catch(async er=>{
+					await this.$com.hideLoading();
+				})	
 			}).catch(async err=>{
 				await this.$com.hideLoading();
 			})
@@ -242,16 +425,6 @@ export default {
 		async getDevicePic(data={},config={noLoad:true,noHandle:true}){
 			await this.$http.post(`/business/camera/capture?timestamp=${this.$util.uuid()}`,{state:this.grInfo.grxh,deviceSerial:this.device.deviceSerial,channelNo:this.device.channelNo,isSave:false},{noLoad:true,...config}).then(async res=>{
 				data.picUrl = res.picUrl;
-			})
-		},
-		//保存配置
-		async saveFn(){
-			await this.$com.showLoading();
-			await this.$http.post(`/business/camera/update`,{state:this.grInfo.grxh,deviceSerial:this.device.deviceSerial,deviceName:this.device.deviceName},{noLoad:true}).then(async res=>{
-				await this.getDeviceDetail({state:this.grInfo.grxh,deviceSerial:this.device.deviceSerial,channelNo:this.device.channelNo});
-				await this.eventChannel.emit('acceptDataFromOpenedPage', {});
-			}).catch(async err=>{
-				await this.$com.hideLoading();
 			})
 		},
 		//获取推理结果
@@ -300,7 +473,7 @@ export default {
 		},
 		//摄像头解绑应用
 		async appRemoveEquipmentFn(data){
-			this.$com.showModal(`是否解除此设备(${this.device.deviceName})与应用(${data.zgmc})的绑定?)`,['取消','解除']).then(async r=>{
+			this.$com.showModal(`是否解除此设备(${device.deviceName})与应用(${this.opt.zgmc})的绑定?解除后您的自动推理配置将失效!`,['取消','解除']).then(async r=>{
 				if(r.btnIndex==1){
 					await this.$api.appRemoveEquipment({ywbh:data.ywbh,appid:data.appid,equid:this.device.zgxh}).then(async res=>{
 						let delIndex = this.device.app.findIndex(val=>val.ywbh==data.ywbh);
@@ -346,7 +519,7 @@ export default {
 	min-height: 100vh;
 	position: relative;
 	background-color: #eee;
-	padding: 0 10px 30px;
+	padding: 0 10px;
 }
 .zd{
 	display: inline-block;
