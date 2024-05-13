@@ -4,30 +4,30 @@
 		<view class="copy-btn" @click="copyInfo">
 			<view class="copy-text">
 				<text style="display: block;width: 100%;text-align: center;font-size: 14px;color: white;">复制</text>
-				<text style="display: block;width: 100%;text-align: center;font-size: 14px;color: white;">开票</text>
+				<text style="display: block;width: 100%;text-align: center;font-size: 14px;color: white;">抬头</text>
 			</view>
 		</view>
 		<view class="uni-padding-wrap uni-common-mt" style="padding: 16px 16px 0 16px;">
 			<uni-segmented-control :current="current" :values="items" :style-type="styleType"
 				:active-color="activeColor" @clickItem="onClickItem" />
 		</view>
-		<view class="example" v-if="current == 1">
+		<view v-if="current == 1">
 			<template>
 				<uni-forms ref="form" :modelValue="baseFormData" labelPosition="left">
-					<uni-card title="新增开票信息">
-						<uni-forms-item label="姓名">
+					<uni-card title="开票信息">
+						<uni-forms-item label="抬头名称">
 							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="baseFormData.grqch" />
+								<uni-easyinput v-model="baseFormData.grqch" placeholder="可选填"/>
 							</view>
 						</uni-forms-item>
-						<uni-forms-item label="联系电话">
+						<uni-forms-item label="注册电话">
 							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="baseFormData.yddhhm"  />
+								<uni-easyinput v-model="baseFormData.yddhhm" placeholder="可选填" />
 							</view>
 						</uni-forms-item>
-						<uni-forms-item label="邮箱">
+						<uni-forms-item label="收票邮箱">
 							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="baseFormData.yx"  />
+								<uni-easyinput v-model="baseFormData.yx" placeholder="请注意填写正确邮箱格式,可选填" />
 							</view>
 						</uni-forms-item>
 					</uni-card>
@@ -38,42 +38,46 @@
 		<view v-if="current == 0">
 			<template>
 				<uni-forms ref="form" :modelValue="formData" labelPosition="left">
-					<uni-card title="新增开票信息">
-						<uni-forms-item label="单位全称" required name="dwqch">
+					<uni-card title="开票信息">
+						<uni-forms-item label="抬头名称" required name="dwqch">
 							<view class="custom-input-wrapper">
 								<uni-easyinput v-model="formData.dwqch" type="textarea"/>
 							</view>
 						</uni-forms-item>
-						<uni-forms-item label="纳税人识别号" required name="zjhm">
+						<uni-forms-item label="单位税号" required name="zjhm">
 							<view class="custom-input-wrapper">
 								<uni-easyinput v-model="formData.zjhm" />
 							</view>
 						</uni-forms-item>
-						<uni-forms-item label="单位联系电话" required name="yddhhm">
+						<uni-forms-item label="收票邮箱" name="yx">
 							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="formData.yddhhm" />
+								<uni-easyinput v-model="formData.yx" placeholder="请注意填写正确邮箱格式,可选填"/>
 							</view>
 						</uni-forms-item>
-						<uni-forms-item label="单位邮箱" required name="yx">
-							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="formData.yx" />
-							</view>
-						</uni-forms-item>
-						<uni-forms-item label="开户银行">
-							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="formData.khyh" type="textarea"/>
-							</view>
-						</uni-forms-item>
-						<uni-forms-item label="银行卡号">
-							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="formData.yhzh" />
-							</view>
-						</uni-forms-item>
-						<uni-forms-item label="单位注册地址">
-							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="formData.lxxxdz" />
-							</view>
-						</uni-forms-item>
+						<uniCollapse accordion @change="openColFn">
+							<uniCollapseitem :title="coltitle">
+								<uni-forms-item label="注册电话" name="yddhhm">
+									<view class="custom-input-wrapper">
+										<uni-easyinput v-model="formData.yddhhm" />
+									</view>
+								</uni-forms-item>
+								<uni-forms-item label="开户银行">
+									<view class="custom-input-wrapper">
+										<uni-easyinput v-model="formData.khyh" type="textarea"/>
+									</view>
+								</uni-forms-item>
+								<uni-forms-item label="银行账号">
+									<view class="custom-input-wrapper">
+										<uni-easyinput v-model="formData.yhzh" />
+									</view>
+								</uni-forms-item>
+								<uni-forms-item label="注册地址">
+									<view class="custom-input-wrapper">
+										<uni-easyinput v-model="formData.lxxxdz" />
+									</view>
+								</uni-forms-item>
+							</uniCollapseitem>
+						</uniCollapse>
 					</uni-card>
 				</uni-forms>
 				<button class="btn" @click="dwsubmit">开具发票</button>
@@ -114,6 +118,8 @@
 </template>
 
 <script>
+	import uniCollapse from '@/uni_modules/uni-collapse/components/uni-collapse/uni-collapse.vue';
+	import uniCollapseitem from '@/uni_modules/uni-collapse/components/uni-collapse-item/uni-collapse-item.vue';
 	export default{
 		data(){
 			return{
@@ -143,8 +149,13 @@
 				zgxh:'',
 				pageSize: 10,
 				pageNum: 1,
-				copyKpInfo:[]
+				copyKpInfo:[],
+				coltitle:'更多选填项'
 			}
+		},
+		components: {
+			uniCollapse,
+			uniCollapseitem
 		},
 		onReady() {
 			this.$refs.form.setRules({
@@ -181,10 +192,8 @@
 		async onShow() {
 			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
 			if (this.grInfo.grqch != this.grInfo.zjhm) {
-				if(this.grInfo.dwinfo.dwlb=='有房家庭'){
 					this.baseFormData.grqch = this.grInfo.grqch
 					this.baseFormData.yddhhm = this.grInfo.yddhhm
-				}else{
 					this.formData.dwqch = this.grInfo.dwinfo.dwqch
 					this.formData.zjhm = this.grInfo.dwinfo.zjhm
 					this.formData.yddhhm = this.grInfo.dwinfo.yddhhm
@@ -192,11 +201,18 @@
 					this.formData.zjhm = this.grInfo.dwinfo.zjhm
 					this.formData.khyh = this.grInfo.dwinfo.khyh
 					this.formData.yhzh = this.grInfo.dwinfo.yhzh
-				}
 			}
 			console.log(8445,this.grInfo)
 		},
 		methods:{
+			openColFn(e){
+				console.log(e)
+				if(e=='0'){
+					this.coltitle='点击收起'
+				}else{
+					this.coltitle='更多选填项'
+				}
+			},
 			onClickItem(e) {
 				if (this.current !== e.currentIndex) {
 					this.current = e.currentIndex

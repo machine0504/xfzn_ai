@@ -187,6 +187,7 @@ export default {
 	// 	})
 	// },
 	onLoad(option) {
+		console.log(51223,option.xsdlgrxh,option.xsdldwxh)
 		if(option.xsdlgrxh){
 			this.xsdlgrxh=option.xsdlgrxh
 		}

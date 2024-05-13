@@ -345,6 +345,5 @@
 		text-align: center;
 		line-height: 40px;
 		margin-left: calc(50vw - 100px);
-		padding-bottom: 16px;
 	}
 </style>

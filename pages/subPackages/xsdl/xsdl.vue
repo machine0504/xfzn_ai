@@ -183,6 +183,7 @@
 				});
 			},
 			async onShareAppMessage() {
+				console.log(12,this.xsdldwxh,this.xsdlgrxh)
 				return {
 					title:`[${this.xldlname}]邀请您加入幸福智能`,
 					path: `/pages/subPackages/login/authorize?xsdldwxh=${this.xsdldwxh}&xsdlgrxh=${this.xsdlgrxh}`,
