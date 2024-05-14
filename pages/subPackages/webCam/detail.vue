@@ -236,7 +236,12 @@ export default {
 				pageSize:20
 			},
 			resultList:[],
-			tmplIds:[],
+			tmplData:{
+				tmplIds:[],
+				sn:'',
+				snTicket:'',
+				modelId:''
+			},
 			subscribeStates:{
 				noSubscribeIds:[],
 				noAcceptIds:[]
@@ -259,8 +264,8 @@ export default {
 		await this.getDeviceDetail();
 	},
 	async onShow(){
-		if(this.tmplIds.length>0){
-			this.subscribeStates = await this.$com.subscribeStates(this.tmplIds);
+		if(this.tmplData.tmplIds.length>0){
+			this.subscribeStates = await this.$com.subscribeStates(this.tmplData.tmplIds);
 		}
 	},
 	async onPullDownRefresh() {
@@ -315,10 +320,8 @@ export default {
 					item.yysbpz.sfqy = false;
 				})
 			}else{
-				console.log(this.subscribeStates)
 				if(this.subscribeStates.noSubscribeIds.length>0){
-					uni.requestSubscribeMessage({
-						tmplIds:this.subscribeStates.noSubscribeIds,
+					uni.requestSubscribeDeviceMessage({...this.tmplData,...{
 						success:r=>{
 							console.log(r)
 						},
@@ -326,9 +329,9 @@ export default {
 							console.log(e)
 						},
 						complete:async ()=>{
-							this.subscribeStates = await this.$com.subscribeStates(this.tmplIds);
+							this.subscribeStates = await this.$com.subscribeStates(this.tmplData.tmplIds);
 						}
-					});
+					}});
 					return false;
 				}else if(this.subscribeStates.noAcceptIds.length>0){	
 					this.$com.showModal('为了您更好的服务体验,需要您在设置中接受相关的订阅通知!',['去设置']).then(res=>{
@@ -393,8 +396,8 @@ export default {
 			await this.$com.showLoading();
 			await this.$api.getDeviceInfo({state:this.grInfo.grxh,deviceSerial:this.opt.deviceSerial,channelNo:this.opt.channelNo},config).then(async res=>{
 				await this.$http.post('/wxxcj/notice/getDeviceToken',{sn:this.opt.deviceSerial},{noLoad:true}).then(async re=>{
-					this.tmplIds = re.tmplIds;
-					this.subscribeStates = await this.$com.subscribeStates(this.tmplIds);
+					this.tmplData = re;
+					this.subscribeStates = await this.$com.subscribeStates(this.tmplData.tmplIds);
 					this.device = res;
 					uni.setNavigationBarTitle({
 						title:this.device.deviceName
