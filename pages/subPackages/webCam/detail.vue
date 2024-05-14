@@ -236,7 +236,7 @@ export default {
 				pageSize:20
 			},
 			resultList:[],
-			tmpData:{
+			tmplData:{
 				tmplIds:[],
 				sn:'',
 				snTicket:'',
@@ -264,8 +264,8 @@ export default {
 		await this.getDeviceDetail();
 	},
 	async onShow(){
-		if(this.tmpData.tmplIds.length>0){
-			this.subscribeStates = await this.$com.subscribeStates(this.tmpData.tmplIds);
+		if(this.tmplData.tmplIds.length>0){
+			this.subscribeStates = await this.$com.subscribeStates(this.tmplData.tmplIds);
 		}
 	},
 	async onPullDownRefresh() {
@@ -321,7 +321,7 @@ export default {
 				})
 			}else{
 				if(this.subscribeStates.noSubscribeIds.length>0){
-					uni.requestSubscribeDeviceMessage({...this.tmpData,...{
+					uni.requestSubscribeDeviceMessage({...this.tmplData,...{
 						success:r=>{
 							console.log(r)
 						},
@@ -329,7 +329,7 @@ export default {
 							console.log(e)
 						},
 						complete:async ()=>{
-							this.subscribeStates = await this.$com.subscribeStates(this.tmpData.tmplIds);
+							this.subscribeStates = await this.$com.subscribeStates(this.tmplData.tmplIds);
 						}
 					}});
 					return false;
@@ -396,8 +396,8 @@ export default {
 			await this.$com.showLoading();
 			await this.$api.getDeviceInfo({state:this.grInfo.grxh,deviceSerial:this.opt.deviceSerial,channelNo:this.opt.channelNo},config).then(async res=>{
 				await this.$http.post('/wxxcj/notice/getDeviceToken',{sn:this.opt.deviceSerial},{noLoad:true}).then(async re=>{
-					this.tmpData = re;
-					this.subscribeStates = await this.$com.subscribeStates(this.tmpData.tmplIds);
+					this.tmplData = re;
+					this.subscribeStates = await this.$com.subscribeStates(this.tmplData.tmplIds);
 					this.device = res;
 					uni.setNavigationBarTitle({
 						title:this.device.deviceName
