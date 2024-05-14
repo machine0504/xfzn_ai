@@ -83,12 +83,12 @@
 				<button class="btn" @click="dwsubmit">开具发票</button>
 			</template>
 		</view>
-		<uni-popup ref="popup" background-color="transparent" :is-mask-click="false">
+		<uni-popup ref="popup" background-color="transparent">
 			<view class="popup-content-container">
 				<view class="pay-type">
 					选择需要复制的开票信息
 				</view>
-				<template v-if="grInfo.dwinfo.dwlb=='有房家庭'">
+				<template v-if="current == 1">
 					<view class="content" v-if="copyKpInfo.length>0">
 						<radio-group @change="radioChangeGr">
 							<label class="content-label" v-for="(item, index) in copyKpInfo" :key="index">
