@@ -1,108 +1,128 @@
 <!-- 账号注册页 -->
 <template>
 	<view class="">
-		<view class="example" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
-			<!-- 基础用法，不包含校验规则 -->
-			<uni-forms ref="form" :modelValue="baseFormData" labelPosition="left">
-				<uni-forms-item name="yhzh" required label="银行卡号">
-					<view class="custom-input-wrapper">
-						<uni-easyinput v-model="baseFormData.yhzh" type="number" placeholder="请输入"/>
-					</view>
-				</uni-forms-item>
-				<uni-forms-item name="yhkxzqh" required label="银行卡所在省/市/区">
-					<pick-regions @getRegion="handleGetRegion">
-						<view class="custom-input-wrapper custom-input-wrapper-picker">
-							<uni-easyinput v-model="regionName" placeholder="点击选择" disabled />
+		<uni-section title="银行信息" type="line" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
+			<view class="example">
+				<!-- 基础用法，不包含校验规则 -->
+				<uni-forms ref="form" :modelValue="baseFormData">
+					<uni-forms-item name="yhzh" required label="银行卡号" label-width="100">
+						<view class="custom-input-wrapper">
+							<uni-easyinput v-model="baseFormData.yhzh" type="number" placeholder="请输入" :inputBorder="false"/>
 						</view>
-					</pick-regions>
-				</uni-forms-item>
-			</uni-forms>
-			<button class="save-btn" type="primary" @click="save">保存</button>
-		</view>
-		<view class="fww-house-info-view" style="padding: 16px;" v-else>
-			<view class="fww-forms">
-				<uni-forms ref="form" :modelValue="formData">
-						<uni-forms-item required>
+					</uni-forms-item>
+					<view class="line"></view>
+					<uni-forms-item name="yhkxzqh" required label="开户银行所在地" label-width="100">
+						<pick-regions @getRegion="handleGetRegion">
 							<view class="custom-input-wrapper">
-								<fww-input v-model="formData.dwqch" label="单位全称:"
-									disabled ></fww-input>
+								<uni-easyinput v-model="regionName" placeholder="点击选择" suffixIcon="right" disabled :inputBorder="false"/>
 							</view>
-						</uni-forms-item>
-						<uni-forms-item required>
-							<view class="custom-input-wrapper">
-								<fww-input v-model="formData.zjlb" label="证件类别:"
-									disabled ></fww-input>
-							</view>
-						</uni-forms-item>
-						<uni-forms-item required>
-							<view class="custom-input-wrapper">
-								<fww-input v-model="formData.zjhm" label="证件号码:"
-									disabled ></fww-input>
-							</view>
-						</uni-forms-item>
-						<uni-forms-item name="zjyxqlx" required>
-							<fww-select v-model="formData.zjyxqlx" :items="zjyxqlxArr"
-								label="证件有效期类型:"></fww-select>
-						</uni-forms-item>
-						<uni-forms-item name="zjsxrq" required>
-							<view class="custom-input-wrapper" @click="datetimeFn">
-								<fww-input v-model="formData.zjsxrq" type="number" label="证件生效日期:"
-									placeholder="点击选择" disabled></fww-input>
-							</view>
-						</uni-forms-item>
-						<template v-if="formData.zjyxqlx=='0'">
-							<uni-forms-item name="zjsxrq2" required>
-								<view class="custom-input-wrapper" @click="datetimeFn1">
-									<fww-input v-model="formData.zjsxrq2" type="number"
-										placeholder="点击选择" label="证件失效日期:" disabled></fww-input>
-								</view>
-							</uni-forms-item>
-						</template>
-						<uni-forms-item name="khzhmc">
-							<fww-select label="开户银行" v-model="formData.khzhmc" :items="khyhitems" @change="yhChange"></fww-select>
-						</uni-forms-item>
-						<template v-if="formData.khzhmc=='其他银行'">
-							<uni-forms-item name="khyh">
-								<fww-input label="总行名称:" v-model="formData.qtyh" placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClickZh"></fww-input>
-							</uni-forms-item>
-						</template>
-						<uni-forms-item name="yhkxzqh">
-							<pick-regions @getRegion="handleGetRegion_yh">
-								<fww-input label="银行卡所在省/市/区:" v-model="regionName_yh" type="textarea" autoHeight placeholder="点击选择" disabled></fww-input>
-							</pick-regions>
-						</uni-forms-item>
-						<uni-forms-item name="khyh"><fww-input @blur="inputFnContext" label="开户支行:" v-model="formData.khyh" placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClick"></fww-input></uni-forms-item>
-						<uni-forms-item name="yhzh"><fww-input label="银行卡号:" v-model="formData.yhzh"  placeholder="请输入"></fww-input></uni-forms-item>
-						<uni-forms-item name="zhlb">
-							<fww-input label="账户类别:" v-model="formData.zhlb" disabled></fww-input>
-						</uni-forms-item>
-						<button class="save-btn" type="primary" @click="dwsave">保存</button>
+						</pick-regions>
+					</uni-forms-item>
+					<view class="line"></view>
 				</uni-forms>
-				<view class="mask" v-if="iconClickShow">
-					<view class="mask-wrap">
-						<view class="mask-btn">
-							<button size="mini" @click="btnClick">重新搜索</button>
-						</view>
-						<view class="mask-content">
-							<cus-selects placeholder="点击选择支行名称" :filterable='true' :searchType='1' :size="300" :closeSelect.sync='close' :data="selectList" v-model="value" @change='change' :clearable='true' :valueType="alias"></cus-selects>
-						</view>
-					</view>
+				<button type="primary" @click="save" style="margin-top: 15px;">保存</button>
+			</view>
+		</uni-section>
+		<uni-section title="单位信息" v-if="grInfo.dwinfo.dwlb!='有房家庭'" type="line">
+			<view class="example">
+				<uni-forms ref="form" :modelValue="formData">
+						<uni-forms-item label="单位全称" label-width="100">
+							<view class="custom-input-wrapper">
+								<uni-easyinput v-model="formData.dwqch"  placeholder="请输入" :inputBorder="false" disabled/>
+							</view>
+						</uni-forms-item>
+						<view class="line"></view>
+						<uni-forms-item label="证件类别" label-width="100">
+							<view class="custom-input-wrapper">
+								<uni-easyinput v-model="formData.zjlb"  placeholder="请输入" :inputBorder="false" disabled/>
+							</view>
+						</uni-forms-item>
+						<view class="line"></view>
+						<uni-forms-item label="证件号码" label-width="100">
+							<view class="custom-input-wrapper">
+								<uni-easyinput v-model="formData.zjhm"  placeholder="请输入" :inputBorder="false" disabled/>
+							</view>
+						</uni-forms-item>
+						<view class="line"></view>
+						<uni-forms-item label="有效期类型" name="zjyxqlx" required label-width="100">
+							<uni-data-select v-model="formData.zjyxqlx" :localdata="zjyxqlxArr" :clear="false" :border="false"
+								placeholder="请选择证件有效期类型"></uni-data-select>
+						</uni-forms-item>
+						<view class="line"></view>
+						<uni-forms-item  label="生效日期" name="zjsxrq" required label-width="100">
+							<uni-datetime-picker :border="false" ref="datetime" type="date" :clear-icon="false" v-model="formData.zjsxrq" @change="maskClick"/>
+						</uni-forms-item>
+						<view class="line"></view>
+						<template v-if="formData.zjyxqlx=='0'">
+							<uni-forms-item label="失效日期" name="zjsxrq2" required label-width="100">
+								<uni-datetime-picker :border="false" ref="datetimenew" type="date" :clear-icon="false" v-model="formData.zjsxrq2" @change="maskClick1"/>
+							</uni-forms-item>
+							<view class="line"></view>
+						</template>
+				</uni-forms>
+			</view>
+		</uni-section>
+		<uni-section title="账户信息" type="line" v-if="grInfo.dwinfo.dwlb!='有房家庭'">
+			<view class="example">
+				<uni-forms ref="form1" :modelValue="formData">
+					<uni-forms-item label="开户银行" name="khzhmc" required label-width="100">
+						<uni-data-select v-model="formData.khzhmc" :localdata="khyhitems" :clear="false" :border="false"  @change="yhChange"
+							placeholder="请选择开户银行"></uni-data-select>
+	<!-- 					<fww-select label="开户银行" v-model="formData.khzhmc" :items="khyhitems" @change="yhChange"></fww-select> -->
+					</uni-forms-item>
+					<view class="line"></view>
+					<!-- 其他银行 -->
+					<template v-if="formData.khzhmc=='16'">
+						<uni-forms-item label="总行名称" name="qtyh" required label-width="100">
+							<uni-easyinput v-model="formData.qtyh"  placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClickZh"/>
+	<!-- 						<fww-input label="总行名称:" v-model="formData.qtyh" placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClickZh"></fww-input> -->
+						</uni-forms-item>
+						<view class="line"></view>
+					</template>
+					<uni-forms-item label="开户银行所在地" name="yhkxzqh" required label-width="100">
+						<pick-regions @getRegion="handleGetRegion_yh">
+							<view class="custom-input-wrapper">
+								<uni-easyinput v-model="regionName_yh" placeholder="点击选择" suffixIcon="right" disabled :inputBorder="false"/>
+							</view>
+	<!-- 						<fww-input label="银行卡所在省/市/区:" v-model="regionName_yh" type="textarea" autoHeight placeholder="点击选择" disabled></fww-input> -->
+						</pick-regions>
+					</uni-forms-item>
+					<view class="line"></view>
+					<uni-forms-item label="开户支行" name="khyh" required label-width="100">
+						<uni-easyinput v-model="formData.khyh" @blur="inputFnContext"  placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClick"/>
+<!-- 						<fww-input @blur="inputFnContext" label="开户支行:" v-model="formData.khyh" placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClick"></fww-input> -->
+					</uni-forms-item>
+					<view class="line"></view>
+					<uni-forms-item label="银行卡号" name="yhzh" required label-width="100">
+<!-- 						<fww-input label="银行卡号:" v-model="formData.yhzh"  placeholder="请输入"></fww-input> -->
+						<uni-easyinput v-model="formData.yhzh"  placeholder="请输入" :inputBorder="false"/>
+					</uni-forms-item>
+					<view class="line"></view>
+					<uni-forms-item label="账户类别" name="zhlb" label-width="100">
+<!-- 						<fww-input label="账户类别:" v-model="formData.zhlb" disabled></fww-input> -->
+						<uni-easyinput v-model="formData.zhlb"  placeholder="请输入" :inputBorder="false" disabled/>
+					</uni-forms-item>
+					<button type="primary" @click="dwsave" style="margin-top: 15px;">保存</button>
+				</uni-forms>
+			</view>
+		</uni-section>
+		<view class="mask" v-if="iconClickShow">
+			<view class="mask-wrap">
+				<view class="mask-btn">
+					<button size="mini" @click="btnClick">重新搜索</button>
 				</view>
-				<view class="mask" v-if="qticonClickShow">
-					<view class="mask-wrap">
-						<view class="mask-btn">
-							<button size="mini" @click="qtbtnClick">重新搜索</button>
-						</view>
-						<view class="mask-content">
-							<cus-selects placeholder="点击选择总行名称" :filterable='true' :searchType='1' :size="300" :closeSelect.sync='close' :data="qtselectList" v-model="value" @change='changeQt' :clearable='true' :valueType="alias"></cus-selects>
-						</view>
-					</view>
+				<view class="mask-content">
+					<cus-selects placeholder="点击选择支行名称" :filterable='true' :searchType='1' :size="300" :closeSelect.sync='close' :data="selectList" v-model="value" @change='change' :clearable='true' :valueType="alias"></cus-selects>
 				</view>
-				<view v-show="datetimeShow">
-					<uni-datetime-picker ref="datetime" type="date" :clear-icon="false" v-model="formData.zjsxrq" @change="maskClick" @maskClick="maskFn"/>
+			</view>
+		</view>
+		<view class="mask" v-if="qticonClickShow">
+			<view class="mask-wrap">
+				<view class="mask-btn">
+					<button size="mini" @click="qtbtnClick">重新搜索</button>
 				</view>
-				<view v-show="datetimeShow1">
-					<uni-datetime-picker ref="datetimenew" type="date" :clear-icon="false" v-model="formData.zjsxrq2" @change="maskClick1" @maskClick="maskFn1"/>
+				<view class="mask-content">
+					<cus-selects placeholder="点击选择总行名称" :filterable='true' :searchType='1' :size="300" :closeSelect.sync='close' :data="qtselectList" v-model="value" @change='changeQt' :clearable='true' :valueType="alias"></cus-selects>
 				</view>
 			</view>
 		</view>
@@ -118,8 +138,6 @@
 		},
 		data() {
 			return {
-				datetimeShow:false,
-				datetimeShow1:false,
 				// 基础表单数据
 				baseFormData: {
 					yhzh: '',
@@ -186,6 +204,20 @@
 		},
 		onReady() {
 			this.$refs.form.setRules({
+				zjyxqlx: this.$util.rules({
+					label: '证件有效期类型',
+					rules: ['required']
+				}),
+				zjsxrq: this.$util.rules({
+					label: '证件生效日期',
+					rules: ['required']
+				}),
+				zjsxrq2: this.$util.rules({
+					label: '证件失效日期',
+					rules: ['required']
+				}),
+			});
+			this.$refs.form1.setRules({
 				yhkxzqh: this.$util.rules({
 					label: '银行卡所在省/市/区',
 					rules: ['required']
@@ -198,19 +230,13 @@
 					label: '银行账号',
 					rules: ['required']
 				}),
+				qtyh:this.$util.rules({
+					label: '总行名称',
+					rules: ['required']
+				}),
 			});
 		},
-		// onLoad(option) {
-		// 	this.baseFormData.yddhhm = option.yddhhm
-		// 	this.ywbh = option.ywbh
-		// 	this.eventChannel = this.getOpenerEventChannel();
-		// },
 		async onShow() {
-			// this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
-			// console.log(5122,this.grInfo)
-			// if (this.grInfo.grqch != this.grInfo.zjhm) {
-			// 	this.baseFormData.yhzh = this.grInfo.yhzh
-			// }
 			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
 			console.log(513,this.grInfo)
 			if (this.grInfo.grqch != this.grInfo.zjhm) {
@@ -252,7 +278,7 @@
 						let lxshm=JSON.parse(this.grInfo.dwinfo.lxshm)
 						this.formData.zjyxqlx=lxshm.zjyxqlx
 						this.formData.zjsxrq=lxshm.zjsxrq.substring(0,4)+'-'+lxshm.zjsxrq.substring(4,6)+'-'+lxshm.zjsxrq.substring(6,8)
-						this.formData.zjsxrq2=lxshm.zjsxrq2.substring(0,4)+'-'+lxshm.zjsxrq2.substring(4,6)+'-'+lxshm.zjsxrq2.substring(6,8)
+						this.formData.zjsxrq2=lxshm.zjsxrq2?lxshm.zjsxrq2.substring(0,4)+'-'+lxshm.zjsxrq2.substring(4,6)+'-'+lxshm.zjsxrq2.substring(6,8):lxshm.zjsxrq2
 						this.formData.yhkxzqh=lxshm.yhkxzqh
 						//开户总行名称
 						this.formData.khzhmc=lxshm.khzhmc
@@ -315,40 +341,24 @@
 				this.khyhitems.forEach((v,m)=>{
 					if(v.text.indexOf(this.formData.khzhmc)!=-1){
 						this.formData.khzhmc=v.value
-						this.formData.khzhxh=v.text
+						this.formData.khzhxh=v.xh
 					}
 				})
 				// this.formData.khzhmc = this.khyhitems[0].value;
 				// this.formData.khzhxh = this.khyhitems[0].xh;
-				console.log(126,this.formData.khzhmc,this.formData.khzhxh)
+				console.log(126,this.khyhitems[this.formData.khzhmc].text,this.formData.khzhxh)
 			}
 		},
 		methods: {
-			datetimeFn(){
-				this.datetimeShow=true
-				this.$refs.datetime.show()
-			},
 			maskClick(e){
-				this.datetimeShow=false
 				this.formData.zjsxrq=e
 				this.$refs.datetime.close()
 				this.$forceUpdate()
 			},
-			maskFn(){
-				this.datetimeShow=false
-			},
-			datetimeFn1(){
-				this.datetimeShow1=true
-				this.$refs.datetimenew.show()
-			},
 			maskClick1(e){
-				this.datetimeShow1=false
 				this.formData.zjsxrq2=e
 				this.$refs.datetimenew.close()
 				this.$forceUpdate()
-			},
-			maskFn1(){
-				this.datetimeShow1=false
 			},
 			// 获取选择的地区
 			handleGetRegion(region) {
@@ -380,7 +390,13 @@
 							})
 						})
 					}
-				});
+				}).catch(err=>{
+					uni.showToast({
+						title:err,
+						icon:'error',
+						duration:3000
+					})
+				})
 			},
 			async dwsave(){
 				await this.validate().then(async res => {
@@ -394,7 +410,7 @@
 							yhzh: this.formData.yhzh,
 							zhlb: this.formData.zhlb,
 							yhkxzqh:this.formData.yhkxzqh,
-							khzhmc:this.formData.khzhmc
+							khzhmc:this.khyhitems[this.formData.khzhmc].text
 						}).then(async res1 => {
 							await this.$api.getLoginedUserInfo().then(async res2 => {
 								res2.userinfo.dqdwlb = res2.dwinfo.dwlb
@@ -410,7 +426,13 @@
 							})
 						})
 					}
-				});
+				}).catch(err=>{
+					uni.showToast({
+						title:err,
+						icon:'error',
+						duration:3000
+					})
+				})
 			},
 			inputFnContext(){
 				if(!this.iconClickShow){
@@ -456,7 +478,7 @@
 			async onClick(){
 				if(this.formData.khyh){
 					await this.$http.post('/zt/bank/list/zh',{
-						bankName:this.formData.khzhmc!='其他银行'?this.formData.khzhmc:this.formData.qtyh,
+						bankName:this.khyhitems[this.formData.khzhmc].text!='其他银行'?this.khyhitems[this.formData.khzhmc].text:this.formData.qtyh,
 						fjxh:this.formData.khzhxh,
 						zhName:this.formData.khyh
 					}).then(res=>{
@@ -509,22 +531,36 @@
 				console.log(127,e)
 				this.khyhitems.forEach(v=>{
 					if(v.value==e){
-						this.formData.khzhmc=v.text
+						this.formData.khzhmc=v.value
 						this.formData.khzhxh=v.xh
 					}
 				})
+				this.$forceUpdate()
 			},
 			//校验
 			validate() {
 				return new Promise((resolve, reject) => {
-					this.$refs.form
-						.validate()
-						.then(res => {
-							resolve(1);
-						})
-						.catch(err => {
-							resolve(0);
-						});
+					if(this.grInfo.dwinfo.dwlb!='有房家庭'){
+						this.$refs.form.validate()
+							.then(res => {
+								this.$refs.form1.validate()
+									.then(res => {
+										resolve('数据校验成功');
+									})
+									.catch(err => {
+										rejetc('数据校验失败')
+									});
+							})
+							.catch(err => {
+								rejetc('数据校验失败')
+							});
+					}else{
+						this.$refs.form.validate().then(res => {
+								resolve('数据校验成功');
+							}).catch(err => {
+								rejetc('数据校验失败')
+							});
+					}
 				});
 			},
 		}
@@ -592,5 +628,21 @@
 		text-align: center;
 		line-height: 40px;
 		margin-left: calc(50vw - 108px);
+	}
+	.uni-forms-item__label{
+		width: 100px !important;
+	}
+	.uni-forms-item__label text{
+		font-size: 16px !important;
+		// color: #303133 !important;
+	}
+	.uni-forms-item{
+		margin-bottom: 0px !important;
+		padding: 10px 0 !important;
+	}
+	.line{
+		width: 100%;
+		height: 1px;
+		background-color: rgb(214, 215, 217);
 	}
 </style>

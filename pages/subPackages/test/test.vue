@@ -1,74 +1,97 @@
 <template>
-	<view class="">
-		<button open-type="share">按钮分享测试</button>
-<!-- 		<button @click="ysShare">原生分享测试</button> -->
-		<button @click="exitMiniProgram">按钮退出测试</button>
+	<view>
+		<uv-form labelPosition="left" :model="model1" :rules="rules" ref="form">
+			<uv-form-item label="姓名" prop="userInfo.name" borderBottom>
+				<uv-input v-model="model1.userInfo.name" border="none">
+				</uv-input>
+			</uv-form-item>
+			<uv-form-item label="性别" prop="userInfo.sex" borderBottom @click="showSexSelect">
+				<uv-input v-model="model1.userInfo.sex" disabled disabledColor="#ffffff" placeholder="请选择性别" border="none">
+				</uv-input>
+				<template v-slot:right>
+					<uv-icon name="arrow-right"></uv-icon>
+				</template>
+			</uv-form-item>
+			<uv-button type="primary" text="提交" customStyle="margin-top: 10px" @click="submit"></uv-button>
+			<uv-button type="error" text="重置" customStyle="margin-top: 10px" @click="reset"></uv-button>
+		</uv-form>
+		<uv-action-sheet ref="sexSelect" :actions="actions" title="请选择性别" description="如果选择保密会报错" @select="sexSelect">
+		</uv-action-sheet>
 	</view>
 </template>
 <script>
-	export default{
-		data(){
-			return{
-				grInfo:null,
-				xsdldwxh:'',// 销售代理的单位序号
-				xsdlgrxh:'',//  销售代理的个人序号
-				xldlname:''
+	export default {
+		data() {
+			return {
+				model1: {
+					userInfo: {
+						name: 'uv-ui',
+						sex: '',
+					},
+				},
+				actions: [{
+					name: '男',
+				}, {
+					name: '女',
+				}, {
+					name: '保密',
+				}, ],
+				rules: {
+					'userInfo.name': {
+						type: 'string',
+						required: true,
+						message: '请填写姓名',
+						trigger: ['blur', 'change']
+					},
+					'userInfo.sex': {
+						type: 'string',
+						max: 1,
+						required: true,
+						message: '请选择男或女',
+						trigger: ['blur', 'change']
+					},
+				},
+				radio: '',
+				switchVal: false
 			}
 		},
-		onShow() {
-			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
-			if(this.grInfo.grqch){
-				if(this.grInfo.dwinfo.dwlb=='有房家庭'){
-					this.xldlname=this.grInfo.grqch
-				}else{
-					this.xldlname=this.grInfo.dwinfo.dwqch
-				}
-				this.xsdldwxh=this.grInfo.dwinfo.dwxh
-				this.xsdlgrxh=this.grInfo.grxh
-			}else{
-				uni.showModal({
-					title:'提示',
-					content:'请先完善个人实名信息',
-					showCancel:false,
-					success(res) {
-						if(res.confirm){
-							uni.navigateTo({
-								url:'/pages/subPackages/grinfo/idcard'
-							})
-						}
-					}
+		methods: {
+			// 提交
+			submit() {
+				// 如果有错误，会在catch中返回报错信息数组，校验通过则在then中返回true
+				this.$refs.form.validate().then(res => {
+					uni.showToast({
+						icon: 'success',
+						title: '校验通过'
+					})
+				}).catch(errors => {
+					uni.showToast({
+						icon: 'error',
+						title: '校验失败'
+					})
 				})
-			}
-		},
-		onReady() {
-			uni.showShareMenu({
-				title:`[${this.xldlname}]邀请您加入幸福认知智能`,
-				path: `/pages/subPackages/login/authorize?xsdldwxh=${this.xsdldwxh}&xsdlgrxh=${this.xsdlgrxh}`,
-				imageUrl:'../../../static/logo.png',
-				content:'幸福智能,人人都是创新者'
-			})
-		},
-		methods:{
-			async onShareAppMessage() {
-				return {
-					title:`[${this.xldlname}]邀请您加入幸福认知智能`,
-					path: `/pages/subPackages/login/authorize?xsdldwxh=${this.xsdldwxh}&xsdlgrxh=${this.xsdlgrxh}`,
-					imageUrl:'../../../static/logo.png',
-					content:'幸福智能,人人都是创新者'
-				}
 			},
-			// ysShare(){
-			// 	uni.showShareMenu({
-			// 		title:`[${this.grInfo.grqch}]邀请您加入幸福认知智能`,
-			// 		path: `/pages/subPackages/login/authorize'?xsdldwxh=${this.xsdldwxh}&xsdlgrxh=${this.xsdlgrxh}`,
-			// 		imageUrl:'../../../static/logo.png',
-			// 		content:'幸福智能,人人都是创新者'
-			// 	})
-			// },
-			exitMiniProgram(){
-				uni.exitMiniProgram()
+			// 重置
+			reset() {
+				this.$refs.form.resetFields();
+				this.$refs.form.clearValidate();
+			},
+			// 性别选择
+			showSexSelect() {
+				this.$refs.sexSelect.open();
+				this.hideKeyboard();
+			},
+			// 性别选择返回结果
+			sexSelect(e) {
+				this.model1.userInfo.sex = e.name;
+				// 对部分表单字段进行校验
+				this.$refs.form.validateField('userInfo.sex',err=>{
+					// 处理错误后的逻辑
+				})
+			},
+			hideKeyboard() {
+				uni.hideKeyboard()
 			}
 		}
 	}
 </script>
-<style lang="scss" scoped></style>

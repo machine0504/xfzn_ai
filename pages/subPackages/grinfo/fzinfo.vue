@@ -1,126 +1,168 @@
 <template>
 	<view>
 		<!-- 基础用法，不包含校验规则 -->
-		<view class="example" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
-			<template>
-				<uni-forms ref="form" :modelValue="baseFormData" labelPosition="left">
-					<uni-forms-item label="入驻状态" required>
-						<view class="custom-input-wrapper">
-							<uni-easyinput :value="baseFormData.isrz==0?'未入驻':'已入驻'" disabled />
-						</view>
-					</uni-forms-item>
-					<uni-forms-item label="姓名" required>
-						<view class="custom-input-wrapper">
-							<uni-easyinput v-model="baseFormData.grqch" disabled />
-						</view>
-					</uni-forms-item>
-					<uni-forms-item label="证件类别" required>
-						<uni-easyinput v-model="baseFormData.zjlb" disabled />
-					</uni-forms-item>
-					<template>
-						<uni-forms-item label="证件号码" required>
+		<uni-section title="入驻信息" type="line" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
+			<view class="example">
+					<uni-forms ref="form" :modelValue="baseFormData">
+						<uni-forms-item label="入驻状态" required label-width="100">
 							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="baseFormData.zjhm" disabled />
+								<uni-easyinput :value="baseFormData.isrz==0?'未入驻':'已入驻'" disabled :inputBorder="false"/>
 							</view>
 						</uni-forms-item>
-					</template>
+						<view class="line"></view>
+					</uni-forms>
+			</view>
+		</uni-section>
+		<uni-section title="个人信息" type="line" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
+			<view class="example">
+				<uni-forms ref="form1" :modelValue="baseFormData">
+					<uni-forms-item label="姓名" required label-width="100">
+						<view class="custom-input-wrapper">
+							<uni-easyinput v-model="baseFormData.grqch" disabled :inputBorder="false"/>
+						</view>
+					</uni-forms-item>
+					<view class="line"></view>
 					<uni-forms-item label="联系电话" required>
 						<view class="custom-input-wrapper">
-							<uni-easyinput v-model="baseFormData.yddhhm" disabled />
+							<uni-easyinput v-model="baseFormData.yddhhm" disabled :inputBorder="false"/>
 						</view>
 					</uni-forms-item>
-					<uni-forms-item label="证件有效期类型" required>
-						<uni-data-select v-model="baseFormData.zjyxqlx" :localdata="zjyxqlxArr" disabled :clear="false"></uni-data-select>
+					<view class="line"></view>
+					<uni-forms-item label="证件类别" required label-width="100">
+						<uni-easyinput v-model="baseFormData.zjlb" disabled :inputBorder="false"/>
 					</uni-forms-item>
-					<uni-forms-item label="证件生效日期"  required>
+					<view class="line"></view>
+					<uni-forms-item label="证件号码" required label-width="100">
 						<view class="custom-input-wrapper">
-							<uni-easyinput v-model="baseFormData.zjsxrq" disabled />
+							<uni-easyinput v-model="baseFormData.zjhm" disabled :inputBorder="false"/>
 						</view>
 					</uni-forms-item>
+					<view class="line"></view>
+					<uni-forms-item label="证件有效类型" required label-width="100">
+						<uni-data-select v-model="baseFormData.zjyxqlx" :localdata="zjyxqlxArr" disabled :clear="false" :border="false"></uni-data-select>
+					</uni-forms-item>
+					<view class="line"></view>
+					<uni-forms-item label="证件生效日期"  required label-width="100">
+						<view class="custom-input-wrapper">
+							<uni-easyinput v-model="baseFormData.zjsxrq" disabled :inputBorder="false"/>
+						</view>
+					</uni-forms-item>
+					<view class="line"></view>
 					<template v-if="baseFormData.zjyxqlx=='0'">
-						<uni-forms-item label="证件失效日期" required>
+						<uni-forms-item label="证件失效日期" required label-width="100">
 							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="baseFormData.zjsxrq2" disabled />
+								<uni-easyinput v-model="baseFormData.zjsxrq2" disabled :inputBorder="false"/>
 							</view>
 						</uni-forms-item>
+						<view class="line"></view>
 					</template>
-					<uni-forms-item required label="银行卡号">
+				</uni-forms>
+			</view>
+		</uni-section>
+		<uni-section title="银行信息" type="line" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
+			<view class="example">
+				<uni-forms ref="form2" :modelValue="baseFormData">
+					<uni-forms-item required label="银行卡号" label-width="100">
 						<view class="custom-input-wrapper">
-							<uni-easyinput v-model="baseFormData.yhzh" disabled/>
+							<uni-easyinput v-model="baseFormData.yhzh" disabled :inputBorder="false"/>
 						</view>
 					</uni-forms-item>
+					<view class="line"></view>
 				</uni-forms>
-				<button class="save-btn" type="primary" @click="submit" v-if="baseFormData.isrz=='0'">开通</button>
-			</template>
-		</view>
-		<view v-else>
-			<template>
-				<uni-forms ref="form" :modelValue="formData" labelPosition="left">
-					<uni-card title="入驻信息">
-						<uni-forms-item label="入驻状态" required>
+				<button type="primary" @click="submit" v-if="baseFormData.isrz=='0'" style="margin-top: 15px;">开通</button>
+			</view>
+		</uni-section>
+		<uni-section title="入驻信息" type="line" v-if="grInfo.dwinfo.dwlb!='有房家庭'">
+			<view class="example">
+					<uni-forms ref="form" :modelValue="formData">
+						<uni-forms-item label="入驻状态" required label-width="100">
 							<view class="custom-input-wrapper">
-								<uni-easyinput :value="formData.dw.isrz==0?'未入驻':'已入驻'" disabled/>
+								<uni-easyinput :value="formData.dw.isrz==0?'未入驻':'已入驻'" disabled :inputBorder="false"/>
 							</view>
 						</uni-forms-item>
-					</uni-card>
-					<uni-card title="单位基本信息">
-						<uni-forms-item label="全称" required>
+						<view class="line"></view>
+					</uni-forms>
+			</view>
+		</uni-section>
+		<uni-section title="单位信息" type="line" v-if="grInfo.dwinfo.dwlb!='有房家庭'">
+			<view class="example">
+					<uni-forms ref="form1" :modelValue="formData">
+						<uni-forms-item label="单位全称" required label-width="100">
 							<view class="custom-input-wrapper">
 								<uni-easyinput v-model="formData.dwqch" disabled  type="textarea"/>
 							</view>
 						</uni-forms-item>
-						<uni-forms-item label="证件类别" required>
-							<uni-easyinput v-model="formData.zjlb" disabled />
-						</uni-forms-item>
-						<template>
-							<uni-forms-item label="证件号码" required>
-								<view class="custom-input-wrapper">
-									<uni-easyinput v-model="formData.zjhm" disabled />
-								</view>
-							</uni-forms-item>
-						</template>
-						<uni-forms-item label="证件有效期类型" required>
-							<uni-data-select v-model="formData.zjyxqlx" :localdata="zjyxqlxArr" disabled :clear="false"></uni-data-select>
-						</uni-forms-item>
-						<uni-forms-item label="证件生效日期"  required>
+						<view class="line"></view>
+						<uni-forms-item label="证件类别" required label-width="100">
 							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="formData.zjsxrq" disabled />
+								<uni-easyinput v-model="formData.zjlb" disabled :inputBorder="false"/>
 							</view>
 						</uni-forms-item>
+						<view class="line"></view>
+						<uni-forms-item label="证件号码" required label-width="100">
+							<view class="custom-input-wrapper">
+								<uni-easyinput v-model="formData.zjhm" disabled :inputBorder="false"/>
+							</view>
+						</uni-forms-item>
+						<view class="line"></view>
+						<uni-forms-item label="证件有效类型" required label-width="100">
+							<uni-data-select v-model="formData.zjyxqlx" :localdata="zjyxqlxArr" disabled :clear="false" :border="false"></uni-data-select>
+						</uni-forms-item>
+						<view class="line"></view>
+						<uni-forms-item label="证件生效日期"  required label-width="100">
+							<view class="custom-input-wrapper">
+								<uni-easyinput v-model="formData.zjsxrq" disabled :inputBorder="false"/>
+							</view>
+						</uni-forms-item>
+						<view class="line"></view>
 						<template v-if="formData.zjyxqlx=='0'">
-							<uni-forms-item label="证件失效日期" required>
+							<uni-forms-item label="证件失效日期" required label-width="100">
 								<view class="custom-input-wrapper">
-									<uni-easyinput v-model="formData.zjsxrq2" disabled />
+									<uni-easyinput v-model="formData.zjsxrq2" disabled :inputBorder="false"/>
 								</view>
 							</uni-forms-item>
+							<view class="line"></view>
 						</template>
-					</uni-card>
-					<uni-card title="法定代表人信息">
-						<uni-forms-item label="姓名" required>
-							<uni-easyinput v-model="formData.gr.grqch" disabled />
-						</uni-forms-item>
-						<uni-forms-item label="证件类别" required>
-							<uni-easyinput v-model="formData.gr.zjlb" disabled />
-						</uni-forms-item>
-						<uni-forms-item label="证件号码" required>
-							<uni-easyinput v-model="formData.gr.zjhm" disabled />
-						</uni-forms-item>
-					</uni-card>
-					<uni-card title="结算账户信息">
-						<uni-forms-item label="开户银行" required>
-							<uni-easyinput v-model="formData.khyh" disabled type="textarea"/>
-						</uni-forms-item>
-						<uni-forms-item label="银行卡号" required>
-							<uni-easyinput v-model="formData.yhzh" disabled />
-						</uni-forms-item>
-						<uni-forms-item label="账户类别" required>
-							<uni-easyinput v-model="formData.zhlb"  disabled />
-						</uni-forms-item>
-					</uni-card>
+					</uni-forms>
+			</view>
+		</uni-section>
+		<uni-section title="法定代表人信息" type="line" v-if="grInfo.dwinfo.dwlb!='有房家庭'">
+			<view class="example">
+				<uni-forms ref="form2" :modelValue="formData">
+					<uni-forms-item label="姓名" required label-width="100">
+						<uni-easyinput v-model="formData.gr.grqch" disabled :inputBorder="false"/>
+					</uni-forms-item>
+					<view class="line"></view>
+					<uni-forms-item label="证件类别" required label-width="100">
+						<uni-easyinput v-model="formData.gr.zjlb" disabled :inputBorder="false"/>
+					</uni-forms-item>
+					<view class="line"></view>
+					<uni-forms-item label="证件号码" required label-width="100">
+						<uni-easyinput v-model="formData.gr.zjhm" disabled :inputBorder="false"/>
+					</uni-forms-item>
+					<view class="line"></view>
 				</uni-forms>
-				<button type="primary" @click="dwsubmit" v-if="formData.dw.isrz=='0'" class="save-btn1">开通</button>
-			</template>
-		</view>
+			</view>
+		</uni-section>
+		<uni-section title="结算账户信息" type="line" v-if="grInfo.dwinfo.dwlb!='有房家庭'">
+			<view class="example">
+				<uni-forms ref="form3" :modelValue="formData">
+					<uni-forms-item label="开户银行" required label-width="100">
+						<uni-easyinput v-model="formData.khyh" disabled type="textarea"/>
+					</uni-forms-item>
+					<view class="line"></view>
+					<uni-forms-item label="银行卡号" required label-width="100">
+						<uni-easyinput v-model="formData.yhzh" disabled :inputBorder="false"/>
+					</uni-forms-item>
+					<view class="line"></view>
+					<uni-forms-item label="账户类别" required label-width="100">
+						<uni-easyinput v-model="formData.zhlb"  disabled :inputBorder="false"/>
+					</uni-forms-item>
+					<view class="line"></view>
+				</uni-forms>
+				<button type="primary" @click="dwsubmit" v-if="formData.dw.isrz=='0'" style="margin-top: 15px;">开通</button>
+			</view>
+		</uni-section>
 	</view>
 </template>
 
@@ -320,7 +362,7 @@
 	}
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
 	.example {
 		padding: 16px;
 	}
@@ -345,5 +387,29 @@
 		text-align: center;
 		line-height: 40px;
 		margin-left: calc(50vw - 100px);
+	}
+	/* 使用深度选择器来更改uni-easyinput内部input的字体大小 */
+	.custom-input-wrapper /deep/ input {
+		font-size: 16px;
+		/* 设置为需要的字体大小 */
+	}
+	.custom-input-wrapper-picker /deep/ input {
+		background-color: #fff;
+	}
+	.uni-forms-item__label{
+		width: 100px !important;
+	}
+	.uni-forms-item__label text{
+		font-size: 16px !important;
+		// color: #303133 !important;
+	}
+	.uni-forms-item{
+		margin-bottom: 0px !important;
+		padding: 10px 0 !important;
+	}
+	.line{
+		width: 100%;
+		height: 1px;
+		background-color: rgb(214, 215, 217);
 	}
 </style>
