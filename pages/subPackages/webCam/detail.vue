@@ -395,7 +395,7 @@ export default {
 		async getDeviceDetail(data={},config={noLoad:true}){
 			await this.$com.showLoading();
 			await this.$api.getDeviceInfo({state:this.grInfo.grxh,deviceSerial:this.opt.deviceSerial,channelNo:this.opt.channelNo},config).then(async res=>{
-				await this.$http.post('/wxxcj/notice/getDeviceToken',{sn:this.opt.deviceSerial},{noLoad:true}).then(async re=>{
+				await this.$http.post('/wxxcj/notice/getDeviceToken',{sn:this.$store.getters['moduleLogin/getOpenid']},{noLoad:true}).then(async re=>{
 					this.tmplData = re;
 					this.subscribeStates = await this.$com.subscribeStates(this.tmplData.tmplIds);
 					this.device = res;
