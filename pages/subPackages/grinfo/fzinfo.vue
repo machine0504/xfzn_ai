@@ -69,7 +69,8 @@
 					</uni-forms-item>
 					<view class="line"></view>
 				</uni-forms>
-				<button type="primary" @click="submit" v-if="baseFormData.isrz=='0'" style="margin-top: 15px;">开通</button>
+				<button type="primary" @click="submit" v-if="baseFormData.isrz=='0'" style="margin-top: 15px;">开通入驻</button>
+				<button type="primary" @click="editRz" v-else style="margin-top: 15px;">取消入驻</button>
 			</view>
 		</uni-section>
 		<uni-section title="入驻信息" type="line" v-if="grInfo.dwinfo.dwlb!='有房家庭'">
@@ -160,7 +161,8 @@
 					</uni-forms-item>
 					<view class="line"></view>
 				</uni-forms>
-				<button type="primary" @click="dwsubmit" v-if="formData.dw.isrz=='0'" style="margin-top: 15px;">开通</button>
+				<button type="primary" @click="dwsubmit" v-if="formData.dw.isrz=='0'" style="margin-top: 15px;">开通入驻</button>
+				<button type="primary" @click="editRz" v-else style="margin-top: 15px;">取消入驻</button>
 			</view>
 		</uni-section>
 	</view>
@@ -260,6 +262,33 @@
 					})
 				}
 			},
+			editRz(){
+				uni.showModal({
+					title:'提示',
+					content:'确定取消分账入驻功能?',
+					success: (res) => {
+						if(res.confirm){
+							this.$http.get('/model/application/logoutShareProfit').then(res1=>{
+								this.$api.getLoginedUserInfo().then(res2 => {
+									res2.userinfo.dqdwlb = res2.dwinfo.dwlb
+									this.$store.commit('moduleGrInfo/setGrInfo', res2);
+									uni.showModal({
+										title:'温馨提示',
+										content:'取消分账入驻成功',
+										showCancel:false,
+										confirmText:'知道了',
+										success: () => {
+											uni.switchTab({
+												url:'/pages/index/index'
+											})
+										}
+									})
+								})
+							})
+						}
+					}
+				})
+			},
 			submit(){
 				if(this.grInfo.smrz==1){
 					if(this.grInfo.yhzh){
@@ -323,7 +352,7 @@
 				}
 			}
 		},
-		onShow() {
+		async onShow() {
 			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
 			if (this.grInfo.grqch != this.grInfo.zjhm) {
 				if(this.grInfo.dwinfo.dwlb=='有房家庭'){
@@ -340,21 +369,29 @@
 						this.baseFormData.zjsxrq2=lxshm.zjsxrq2
 					}
 				}else{
-					this.formData.dwqch = this.grInfo.dwinfo.dwqch
-					this.formData.zjlb = this.grInfo.dwinfo.zjmc
-					this.formData.zjhm = this.grInfo.dwinfo.zjhm
-					this.formData.khyh = this.grInfo.dwinfo.khyh
-					this.formData.yhzh = this.grInfo.dwinfo.yhzh
-					this.formData.dw.isrz=this.grInfo.dwinfo.isrz
-					this.formData.gr.grqch = this.grInfo.grqch
-					this.formData.gr.zjlb = this.grInfo.zjlb
-					this.formData.gr.zjhm = this.grInfo.zjhm
-					if(this.grInfo.dwinfo.lxshm){
-						let lxshm=JSON.parse(this.grInfo.dwinfo.lxshm)
-						this.formData.zjyxqlx=lxshm.zjyxqlx
-						this.formData.zjsxrq=lxshm.zjsxrq
-						this.formData.zjsxrq2=lxshm.zjsxrq2
-					}
+					await this.$http.get('/zt/dw/getDwAndAllGr').then(async res => {
+						console.log(123, res);
+						res.gr.map(v=>{
+							if(v.js=='法定代表人'){
+								this.formData.gr.grqch = v.grqch
+								this.formData.gr.zjlb = v.zjlb
+								this.formData.gr.zjhm = v.zjhm
+								return
+							}
+						})
+						this.formData.dwqch = this.grInfo.dwinfo.dwqch
+						this.formData.zjlb = this.grInfo.dwinfo.zjmc
+						this.formData.zjhm = this.grInfo.dwinfo.zjhm
+						this.formData.khyh = this.grInfo.dwinfo.khyh
+						this.formData.yhzh = this.grInfo.dwinfo.yhzh
+						this.formData.dw.isrz=this.grInfo.dwinfo.isrz
+						if(this.grInfo.dwinfo.lxshm){
+							let lxshm=JSON.parse(this.grInfo.dwinfo.lxshm)
+							this.formData.zjyxqlx=lxshm.zjyxqlx
+							this.formData.zjsxrq=lxshm.zjsxrq
+							this.formData.zjsxrq2=lxshm.zjsxrq2
+						}
+					})
 				}
 			}
 			console.log(8445,this.grInfo)

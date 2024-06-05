@@ -3,28 +3,33 @@
 	<view class="">
 		<uni-section title="银行信息" type="line" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
 			<view class="example">
+				<uni-notice-bar v-if="grInfo.dwinfo.isrz==1" show-icon text="已开通分账入驻功能,如需修改基本信息,请先取消分账入驻功能后再修改" />
 				<!-- 基础用法，不包含校验规则 -->
 				<uni-forms ref="form" :modelValue="baseFormData">
 					<uni-forms-item name="yhzh" required label="银行卡号" label-width="100">
 						<view class="custom-input-wrapper">
-							<uni-easyinput v-model="baseFormData.yhzh" type="number" placeholder="请输入" :inputBorder="false"/>
+							<uni-easyinput v-model="baseFormData.yhzh" type="number" placeholder="请输入" :clear="grInfo.dwinfo.isrz==0" :disabled="grInfo.dwinfo.isrz==1" :inputBorder="false"/>
 						</view>
 					</uni-forms-item>
 					<view class="line"></view>
 					<uni-forms-item name="yhkxzqh" required label="开户银行所在地" label-width="100">
-						<pick-regions @getRegion="handleGetRegion">
+						<pick-regions @getRegion="handleGetRegion" v-if="grInfo.dwinfo.isrz==0">
 							<view class="custom-input-wrapper">
 								<uni-easyinput v-model="regionName" placeholder="点击选择" suffixIcon="right" disabled :inputBorder="false"/>
 							</view>
 						</pick-regions>
+						<view class="custom-input-wrapper" v-else>
+							<uni-easyinput v-model="regionName" placeholder="点击选择" disabled :inputBorder="false"/>
+						</view>
 					</uni-forms-item>
 					<view class="line"></view>
 				</uni-forms>
-				<button type="primary" @click="save" style="margin-top: 15px;">保存</button>
+				<button type="primary" @click="save" style="margin-top: 15px;" v-if="grInfo.dwinfo.isrz==0">保存</button>
 			</view>
 		</uni-section>
 		<uni-section title="单位信息" v-if="grInfo.dwinfo.dwlb!='有房家庭'" type="line">
 			<view class="example">
+				<uni-notice-bar v-if="grInfo.dwinfo.isrz==1" show-icon text="已开通分账入驻功能,如需修改基本信息,请先取消分账入驻功能后再修改" />
 				<uni-forms ref="form" :modelValue="formData">
 						<uni-forms-item label="单位全称" label-width="100">
 							<view class="custom-input-wrapper">
@@ -45,17 +50,17 @@
 						</uni-forms-item>
 						<view class="line"></view>
 						<uni-forms-item label="有效期类型" name="zjyxqlx" required label-width="100">
-							<uni-data-select v-model="formData.zjyxqlx" :localdata="zjyxqlxArr" :clear="false" :border="false"
+							<uni-data-select v-model="formData.zjyxqlx" :localdata="zjyxqlxArr" :clear="false" :border="false" :disabled="grInfo.dwinfo.isrz==1"
 								placeholder="请选择证件有效期类型"></uni-data-select>
 						</uni-forms-item>
 						<view class="line"></view>
 						<uni-forms-item  label="生效日期" name="zjsxrq" required label-width="100">
-							<uni-datetime-picker :border="false" ref="datetime" type="date" :clear-icon="false" v-model="formData.zjsxrq" @change="maskClick"/>
+							<uni-datetime-picker :border="false" ref="datetime" type="date" :clear-icon="false" v-model="formData.zjsxrq" @change="maskClick" :disabled="grInfo.dwinfo.isrz==1"/>
 						</uni-forms-item>
 						<view class="line"></view>
 						<template v-if="formData.zjyxqlx=='0'">
 							<uni-forms-item label="失效日期" name="zjsxrq2" required label-width="100">
-								<uni-datetime-picker :border="false" ref="datetimenew" type="date" :clear-icon="false" v-model="formData.zjsxrq2" @change="maskClick1"/>
+								<uni-datetime-picker :border="false" ref="datetimenew" type="date" :clear-icon="false" v-model="formData.zjsxrq2" @change="maskClick1" :disabled="grInfo.dwinfo.isrz==1"/>
 							</uni-forms-item>
 							<view class="line"></view>
 						</template>
@@ -67,42 +72,40 @@
 				<uni-forms ref="form1" :modelValue="formData">
 					<uni-forms-item label="开户银行" name="khzhmc" required label-width="100">
 						<uni-data-select v-model="formData.khzhmc" :localdata="khyhitems" :clear="false" :border="false"  @change="yhChange"
-							placeholder="请选择开户银行"></uni-data-select>
-	<!-- 					<fww-select label="开户银行" v-model="formData.khzhmc" :items="khyhitems" @change="yhChange"></fww-select> -->
+							placeholder="请选择开户银行" :disabled="grInfo.dwinfo.isrz==1"></uni-data-select>
 					</uni-forms-item>
 					<view class="line"></view>
 					<!-- 其他银行 -->
 					<template v-if="formData.khzhmc=='16'">
 						<uni-forms-item label="总行名称" name="qtyh" required label-width="100">
-							<uni-easyinput v-model="formData.qtyh"  placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClickZh"/>
-	<!-- 						<fww-input label="总行名称:" v-model="formData.qtyh" placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClickZh"></fww-input> -->
+							<uni-easyinput v-model="formData.qtyh"  placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClickZh" :disabled="grInfo.dwinfo.isrz==1"/>
 						</uni-forms-item>
 						<view class="line"></view>
 					</template>
 					<uni-forms-item label="开户银行所在地" name="yhkxzqh" required label-width="100">
-						<pick-regions @getRegion="handleGetRegion_yh">
+						<pick-regions @getRegion="handleGetRegion_yh" v-if="grInfo.dwinfo.isrz==0">
 							<view class="custom-input-wrapper">
 								<uni-easyinput v-model="regionName_yh" placeholder="点击选择" suffixIcon="right" disabled :inputBorder="false"/>
 							</view>
-	<!-- 						<fww-input label="银行卡所在省/市/区:" v-model="regionName_yh" type="textarea" autoHeight placeholder="点击选择" disabled></fww-input> -->
 						</pick-regions>
+						<view class="custom-input-wrapper" v-else>
+							<uni-easyinput v-model="regionName_yh" placeholder="点击选择" disabled :inputBorder="false"/>
+						</view>
 					</uni-forms-item>
 					<view class="line"></view>
 					<uni-forms-item label="开户支行" name="khyh" required label-width="100">
-						<uni-easyinput v-model="formData.khyh" @blur="inputFnContext"  placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClick"/>
-<!-- 						<fww-input @blur="inputFnContext" label="开户支行:" v-model="formData.khyh" placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClick"></fww-input> -->
+						<uni-easyinput v-model="formData.khyh" @blur="inputFnContext"  placeholder="请输入关键词点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClick" :disabled="grInfo.dwinfo.isrz==1"/>
 					</uni-forms-item>
 					<view class="line"></view>
 					<uni-forms-item label="银行卡号" name="yhzh" required label-width="100">
-<!-- 						<fww-input label="银行卡号:" v-model="formData.yhzh"  placeholder="请输入"></fww-input> -->
-						<uni-easyinput v-model="formData.yhzh"  placeholder="请输入" :inputBorder="false"/>
+						<uni-easyinput v-model="formData.yhzh" :clear="grInfo.dwinfo.isrz==0"  placeholder="请输入" :inputBorder="false" :disabled="grInfo.dwinfo.isrz==1"/>
 					</uni-forms-item>
 					<view class="line"></view>
 					<uni-forms-item label="账户类别" name="zhlb" label-width="100">
 <!-- 						<fww-input label="账户类别:" v-model="formData.zhlb" disabled></fww-input> -->
 						<uni-easyinput v-model="formData.zhlb"  placeholder="请输入" :inputBorder="false" disabled/>
 					</uni-forms-item>
-					<button type="primary" @click="dwsave" style="margin-top: 15px;">保存</button>
+					<button type="primary" @click="dwsave" style="margin-top: 15px;" v-if="grInfo.dwinfo.isrz==0">保存</button>
 				</uni-forms>
 			</view>
 		</uni-section>

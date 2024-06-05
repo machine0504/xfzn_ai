@@ -27,7 +27,7 @@
 					<view class="line"></view>
 					<uni-forms-item name="zjsxrq" required label="证件生效日期" label-width="100">
 						<view class="custom-input-wrapper">
-							<uni-datetime-picker :border="false" ref="datetime" type="date" :clear-icon="false"
+							<uni-datetime-picker :border="false" ref="datetime" type="date"
 								v-model="formData.zjsxrq" @change="maskClick" />
 						</view>
 					</uni-forms-item>
@@ -82,7 +82,7 @@
 					<view class="line"></view>
 					<template v-if="formData.khzhmc=='其他银行'">
 						<uni-forms-item label="总行名称" name="qtyh" required label-width="100">
-							<uni-easyinput v-model="formData.qtyh" placeholder="请输入关键词点击搜索" type="textarea" autoHeight
+							<uni-easyinput v-model="formData.qtyh" placeholder="请输入关键词点击搜索" @blur="inputFnZhName" type="textarea" autoHeight
 								suffixIcon="search" @iconClick="onClickZh" />
 						</uni-forms-item>
 						<view class="line"></view>
@@ -150,7 +150,7 @@
 				</view>
 				<view class="mask-content">
 					<cus-selects placeholder="点击选择总行名称" :filterable='true' :searchType='1' :size="300"
-						:closeSelect.sync='close' :data="qtselectList" v-model="value" @change='changeQt'
+						:closeSelect.sync='close' :data="qtselectList" v-model="zhvalue" @change='changeQt'
 						:clearable='true' :valueType="alias"></cus-selects>
 				</view>
 			</view>
@@ -198,7 +198,6 @@
 					zjsxrq2: '',
 					fzrlxdh: ''
 				},
-				zjitems: [],
 				khyhitems: [],
 				zhlbitems: [{
 						value: '对公账户',
@@ -218,6 +217,7 @@
 				}, ],
 				//
 				value: '',
+				zhvalue:'',
 				selectList: [ //根据自己需求获得的下拉数据，如果数据不是{label:'',value:''}结构的就需要起一个别名来代指一下，就需要valueType
 				],
 				qtselectList: [ //根据自己需求获得的下拉数据，如果数据不是{label:'',value:''}结构的就需要起一个别名来代指一下，就需要valueType
@@ -252,16 +252,25 @@
 					showCancel: false,
 					success: (res) => {
 						if (res.confirm) {
+							
 							uni.navigateTo({
 								url: '/pages/subPackages/grinfo/idcard'
 							})
 						}
 					}
 				})
-			}else{
+			}
+		},
+		async onReady() {
+			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
+			if (this.grInfo.grqch != this.grInfo.zjhm) {
+				this.formData.fddbrqc = this.grInfo.grqch
+				this.formData.fddbrzjlb = this.grInfo.zjlb
+				this.formData.fddbrzjhm = this.grInfo.zjhm
+				this.formData.fddbrlxdh = this.grInfo.yddhhm
+			}
 			if (this.$store.getters['moduleLogin/getTempSelectList']) {
 				this.khyhitems = this.$store.getters['moduleLogin/getTempSelectList'].khyh;
-				this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
 			} else {
 				await this.$http.get('/dictionary/bzzdzAll').then(async res => {
 					let tempSelectList = {}
@@ -273,24 +282,11 @@
 								tempSelectList[val.zddm] = [];
 								tempSelectList[val.zddm].push(val);
 							}
-
+			
 						}
 					})
 					this.khyhitems = tempSelectList.khyh
-					console.log(51256, this.khyhitems)
-					console.log(51256, tempSelectList)
-					this.zjitems = tempSelectList.jyzzjmc
 				})
-			}
-			if (this.zjitems) {
-				let copyData = [];
-				this.zjitems.forEach((v, m) => {
-					copyData.push({
-						value: v.zdz,
-						text: v.zdz
-					});
-				});
-				this.zjitems = copyData;
 			}
 			if (this.khyhitems) {
 				let copyData = [];
@@ -304,16 +300,6 @@
 				this.khyhitems = copyData;
 				this.formData.khzhmc = this.khyhitems[0].value;
 				this.formData.khzhxh = this.khyhitems[0].xh;
-			}
-			}
-		},
-		onReady() {
-			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
-			if (this.grInfo.grqch != this.grInfo.zjhm) {
-				this.formData.fddbrqc = this.grInfo.grqch
-				this.formData.fddbrzjlb = this.grInfo.zjlb
-				this.formData.fddbrzjhm = this.grInfo.zjhm
-				this.formData.fddbrlxdh = this.grInfo.yddhhm
 			}
 			this.$refs.form.setRules({
 				xzqhxh: this.$util.rules({
@@ -412,6 +398,11 @@
 			inputFnContext() {
 				if (!this.iconClickShow) {
 					this.onClick()
+				}
+			},
+			inputFnZhName(){
+				if (!this.qticonClickShow) {
+					this.onClickZh()
 				}
 			},
 			async onClickZh() {

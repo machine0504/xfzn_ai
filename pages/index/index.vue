@@ -112,65 +112,16 @@
 				<view class="loadmore" v-if="aiData.length>4">
 					<uni-load-more iconType="auto" :status="status" />
 				</view>
-<!-- 				<view class="zn-house">
-					贺卡制作
-				</view> -->
-<!-- 				<view class="menu-views">
-					<view class="zn-img" @click="makeCard">
-						<image src="https://www.fangwinwin.com.cn/files/test/2024/01/29/2024012900043/1706511108818964.png" mode="scaleToFill" style="width:100%;height:200px;border-radius: 8px;"></image>
-						<view class="" style="z-index: 1;bottom: 48px;position: absolute;right: 8px;color: #fff;font-size: 14px;font-weight: 400;">
-							立即制作 >
-						</view>
-						<view class="center" style="font-weight: 400;text-align: center;">
-							贺卡生图(缪代旭)
-						</view>
-					</view>
-					<view class="zn-img" @click="makeVideo">
-						<image src="https://www.fangwinwin.com.cn/files/test/2024/02/02/2024020200038/1706859197737820.png" mode="scaleToFill" style="width:100%;height:200px;border-radius: 8px;"></image>
-						<view class="" style="z-index: 1;bottom: 48px;position: absolute;right: 8px;color: #fff;font-size: 14px;font-weight: 400;">
-							立即成片 >
-						</view>
-						<view class="center" style="font-weight: 400;text-align: center;">
-							贺卡成片(李成洪)
-						</view>
-					</view>
-					<view class="zn-img" @click="goDishIdentification">
-						<image src="https://www.fangwinwin.com.cn/files/test/2024/01/31/2024013100073/1706686748061886.png" mode="scaleToFill" style="width:100%;height:200px;border-radius: 8px;"></image>
-						<view class="" style="z-index: 1;bottom: 48px;position: absolute;right: 8px;color: #fff;font-size: 14px;font-weight: 400;">
-							立即识别 >
-						</view>
-						<view class="center" style="font-weight: 400;text-align: center;">
-							菜品营养(王小天)
-						</view>
-					</view>
-					<view class="zn-img" @click="goCoverQuilt">
-						<image src="https://www.fangwinwin.com.cn/files/test/2024/01/31/2024013100096/1706690569402262.png" mode="scaleToFill" style="width:100%;height:200px;border-radius: 8px;"></image>
-						<view class="" style="z-index: 1;bottom: 48px;position: absolute;right: 8px;color: #fff;font-size: 14px;font-weight: 400;">
-							立即体验 >
-						</view>
-						<view class="center" style="font-weight: 400;text-align: center;">
-							盖被子(王小天)
-						</view>
-					</view>
-					<view class="zn-img" @click="goWebCam">
-						<image src="https://www.fangwinwin.com.cn/files/prod/2024/02/06/2024020600002/1707185564190980.png" mode="scaleToFill" style="width:100%;height:200px;border-radius: 8px;"></image>
-						<view class="" style="z-index: 1;bottom: 48px;position: absolute;right: 8px;color: #fff;font-size: 14px;font-weight: 400;">
-							立即体验 >
-						</view>
-						<view class="center" style="font-weight: 400;text-align: center;">
-							摄像头(盖被子)
-						</view>
-					</view>
-					<view class="zn-img" @click="goMyModel">
-						<image src="https://www.fangwinwin.com.cn/files/prod/2024/03/01/2024030100008/1709261992565442.png" mode="scaleToFill" style="width:100%;height:200px;border-radius: 8px;"></image>
-						<view class="" style="z-index: 1;bottom: 48px;position: absolute;right: 8px;color: #fff;font-size: 14px;font-weight: 400;">
-							立即体验 >
-						</view>
-						<view class="center" style="font-weight: 400;text-align: center;">
-							模型训练
-						</view>
-					</view>
-				</view> -->
+		</view>
+		<view v-if="!getToken" class="" style="position: fixed;left: 12px;;bottom: 24px;z-index: 99;width: calc(100vw - 24px);height: 36px;background-color: #424242;border-radius: 18px;">
+			<view class="" style="width: 100%;display: flex;align-items: center;justify-content: space-between;height: 100%;">
+				<view class="" style="color: #fff;margin-left: 32px;">
+					登录后查看更多信息
+				</view>
+				<view class=""  @click="goLogin" style="background-color: #4baffe;height: 26px;width: 70px;border-radius: 15px;margin-right: 10px;text-align: center;line-height: 26px;color: #fff;font-weight: 600;">
+					去登录
+				</view>
+			</view>
 		</view>
 		<uni-popup ref="popup" background-color="transparent" :is-mask-click="false">
 			<view class="popup-content-container">
@@ -248,14 +199,17 @@ export default {
 			],
 			sel_content:[
 				{text:'全部',type:1,selected:true},{text:'已购',type:2,selected:false},{text:'未购',type:3,selected:false},
-			]
+			],
+			getToken:''
 		};
 	},
 	async onLoad(opt) {
 		console.log('首页：',opt)
 	},
 	onReady() {
-		this.$refs.popup.open('center')
+		if(this.$store.getters['moduleLogin/getToken']){
+			this.$refs.popup.open('center')
+		}
 	},
 	onReachBottom() {
 		if(this.aiData.length>4){
@@ -282,6 +236,12 @@ export default {
 		this.pageSize=5
 		this.ywxlxh=''
 		if(this.$store.getters['moduleLogin/getToken']){
+			this.getToken=this.$store.getters['moduleLogin/getToken']
+			uni.showTabBar()
+		}else{
+			uni.hideTabBar()
+		}
+		// if(this.$store.getters['moduleLogin/getToken']){
 			await this.$http.post('/model/application/queryPublishedAppResult',{
 				pageNum:this.pageNum,
 				pageSize:this.pageSize,
@@ -290,7 +250,7 @@ export default {
 				console.log(res)
 				this.aiData=res
 			})
-		}
+		// }
 		// #ifdef MP-WEIXIN
 			// const selectedCity = citySelector.getCity(); // 选择城市后返回城市信息对象，若未选择返回null
 			// if(selectedCity){
@@ -365,6 +325,11 @@ export default {
 		this.$refs.returnTop.topData(e.scrollTop);
 	},
 	methods: {
+		goLogin(){
+			uni.navigateTo({
+				url:'/pages/subPackages/login/authorize'
+			})
+		},
 		jsFn(type){
 			if(type=='1'){
 				this.$refs.popup.close()

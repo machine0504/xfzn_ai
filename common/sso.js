@@ -45,7 +45,8 @@ export default {
 	 * @author 王小天
 	 * @param {String} openid 微信公众号获取的openid
 	 */
-	wxLogin:async (openid,vipTip=true)=>{
+	wxLogin:async (openid,vipTip=true,url='')=>{
+		console.log(url)
 		//根据openid 登陆
 		let openId = openid?openid:store.getters['moduleLogin/getOpenid'];
 		// let openId='o0utL5Ub_4rdFvCi05kPJurAEjWI'
@@ -76,9 +77,11 @@ export default {
 				// 	})
 				// }
 				if(res.isRegister=='否'){
-					uni.navigateTo({
-						url:'/pages/subPackages/login/authorize'
-					});
+					if(url&&url!='/pages/index/index'){
+						uni.navigateTo({
+							url:'/pages/subPackages/login/authorize'
+						})
+					}
 				}else{
 					// res.grInfo.dwInfo=res.grInfo.dqdwinfo
 					// store.commit('moduleGrInfo/setGrInfo',{...res.grInfo,...{dlzh:openId}});
@@ -87,6 +90,9 @@ export default {
 					await _this.$api.getLoginedUserInfo().then(async res1=>{
 						res1.userinfo.dqdwlb = res1.dwinfo.dwlb
 						store.commit('moduleGrInfo/setGrInfo',res1);
+						uni.switchTab({
+							url:'/pages/index/index'
+						})
 					})	
 				}
 			})

@@ -14,7 +14,8 @@ export default {
 		"/pages/subPackages/collection/collection",
 		"/pages/subPackages/agreement/index",
 		"/pages/subPackages/calculator/calculator",
+		"/pages/subPackages/search/search"
 	],
 	//登录页
-	loginPage:"/pages/subPackages/login/login"
+	loginPage:"/pages/subPackages/login/authorize"
 }

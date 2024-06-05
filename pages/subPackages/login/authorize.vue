@@ -1,7 +1,7 @@
 <template>
 	<view>
 		<!-- 授权 -->
-		<view class="code-login-view" style="padding: 0 20px 20px 20px;">
+		<view class="code-login-view" style="padding: 60px 20px 20px 20px;">
 			<view class="code-login-t uni-mb-10">
 <!-- 				<text class="text-t uni-mb-4 font-20 iconfont1">欢迎使用“幸福智能”</text> -->
 <!-- 				<view class="text-st font-15">
@@ -97,13 +97,13 @@
 				</view>
 			</view> -->
 			<view class="btn-view">
-				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 42px;font-size: 16px;" v-if="!checked" @click="alertFn">一键登录</button>
-				<button  class="fww-btn-primary" type="primary" style="background-color: 4baffe;height: 42px;font-size: 16px;" @click="loginFn" v-else>一键登录</button>
+				<button style="background: linear-gradient(135deg, #c7e9fb, #a6defa, #80d4f9, #5bc9f8, #35bef7);height: 42px;font-size: 16px;color: #fff;margin-top: 60px;" v-if="!checked" @click="alertFn">登录</button>
+				<button style="background: linear-gradient(135deg, #c7e9fb, #a6defa, #80d4f9, #5bc9f8, #35bef7);height: 42px;font-size: 16px;color: #fff;margin-top: 60px;" @click="loginFn" v-else>登录</button>
 			</view>
-			<view class="" style="margin-top: 12px;">
+			<view class="" style="margin-top: 20px;">
 				<checkbox-group @change="checkChange">
 					<label>
-						<checkbox color="#4baffe" value="cb"/>打勾表示您已阅读并同意<text style="color:#4baffe;z-index: 1;" @click="goAgreementFn('yhfwxy')">《用户注册服务协议及隐私政策》</text>
+						<checkbox color="#4baffe" value="cb"/>阅读并同意<text style="color:#4baffe;z-index: 1;" @click.stop="goAgreementFn('yhfwxy')">《用户协议及隐私政策》</text>
 					</label>
 				</checkbox-group>
 			</view>
@@ -173,19 +173,6 @@ export default {
 			return this.region.map(item => item.dickey).join(' ');
 		}
 	},
-	// onLoad() {
-	// 	uni.showModal({
-	// 		title:'提示',
-	// 		content:'首次注册/登录,需要获取您的基本信息,用于验证是否已经在HAI应用其他平台(如PC/APP端)注册登录,以用于进行账号关联',
-	// 		showCancel:false,
-	// 		confirmText:'我已知晓',
-	// 		success(res) {
-	// 			if(res.confirm){
-					
-	// 			}
-	// 		}
-	// 	})
-	// },
 	async onLoad(option) {
 		if(option.xsdlgrxh){
 			this.xsdlgrxh=option.xsdlgrxh
@@ -195,6 +182,7 @@ export default {
 		}
 	},
 	async onShow() {
+		this.checked=false
 		// if (this.$store.getters['moduleLogin/getTempSelectList']) {
 		// 	this.zjitems = this.$store.getters['moduleLogin/getTempSelectList'].jyzzjmc;
 		// 	this.khyhitems = this.$store.getters['moduleLogin/getTempSelectList'].khyh;

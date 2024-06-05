@@ -104,12 +104,13 @@
 				uni.showModal({
 					title:'提示',
 					content:'请先完善个人实名信息',
-					showCancel:false,
 					success(res) {
 						if(res.confirm){
 							uni.navigateTo({
 								url:'/pages/subPackages/grinfo/idcard'
 							})
+						}else{
+							uni.navigateBack()
 						}
 					}
 				})

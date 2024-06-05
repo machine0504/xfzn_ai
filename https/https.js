@@ -21,7 +21,7 @@ function requestFn(method,url,data,config){
 	return new Promise((resolve,reject)=>{
 		if(!config.noLoad){
 			uni.showLoading({
-				title: ''
+				title: store.getters['moduleLogin/getToken']?'加载中':'登录中'
 			});
 		}
 		// #ifdef MP-WEIXIN
@@ -29,7 +29,7 @@ function requestFn(method,url,data,config){
 			var baseUrl='https://www.fangwinwin.com.cn:30999/iinew-ui'
 			// var baseUrl='https://3415001g53.goho.co/iinew-ui'
 			//var baseUrl='http://192.168.1.2:8081/iinew-ui'
-			if(accountInfo.miniProgram.envVersion=='release'){
+			if(accountInfo.miniProgram.envVersion!='release'){
 				//小程序正式版
 				baseUrl = 'https://www.fangwinwin.com.cn/iinew-ui';
 			}

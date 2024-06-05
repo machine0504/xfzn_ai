@@ -18,7 +18,7 @@ export default function initApp( ) {
 			let storageZdVersion=store.getters['moduleLogin/getzdVersion']?store.getters['moduleLogin/getzdVersion']:''
 			let storageXzqhVersion=store.getters['moduleLogin/getxzqhVersion']?store.getters['moduleLogin/getxzqhVersion']:''
 			//if (storageZdVersion != zdVersion) {
-			if (false) {
+			if (!store.getters['moduleLogin/getTempSelectList']) {
 				_this.$http.get('/dictionary/bzzdzAll').then(async res => {
 					let tempSelectList={}
 					res.forEach(val=>{
@@ -92,8 +92,7 @@ export default function initApp( ) {
 			} else {
 				//需要登录
 				if (!token) {
-					console.log(125536)
-					_this.$com.wxLogin();
+					_this.$com.wxLogin('',true,url);
 					return false;
 				} else {
 					console.log(125899,e)

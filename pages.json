@@ -33,7 +33,7 @@
 			{
 				"path": "login/authorize",
 				"style": {
-					"navigationBarTitleText": "注册/登录",
+					"navigationBarTitleText": "登录",
 					"enablePullDownRefresh": false
 				}
 			},
@@ -169,6 +169,13 @@
 				"path": "myunit/myunit",
 				"style": {
 					"navigationBarTitleText": "我的单位",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "myunit/joinunit",
+				"style": {
+					"navigationBarTitleText": "加入单位",
 					"enablePullDownRefresh": false
 				}
 			},

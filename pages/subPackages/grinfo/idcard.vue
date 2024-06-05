@@ -3,6 +3,7 @@
 	<view class="container">
 		<view class="example" style="padding-bottom: 0;">
 			<!-- 基础用法，不包含校验规则 -->
+			<uni-notice-bar v-if="grInfo.dwinfo.isrz==1" show-icon text="已开通分账入驻功能,如需修改基本信息,请先取消分账入驻功能后再修改" />
 			<uni-forms ref="form" :modelValue="baseFormData">
 				<uni-forms-item label="姓名" name="grqch" required label-width="80">
 					<view class="custom-input-wrapper">
@@ -12,7 +13,7 @@
 				<view class="line"></view>
 				<uni-forms-item label="联系电话" name="yddhhm" required label-width="80">
 					<view class="custom-input-wrapper">
-						<uni-easyinput v-model="baseFormData.yddhhm" type="number" placeholder="请输入" :inputBorder="false" />
+						<uni-easyinput v-model="baseFormData.yddhhm" type="number" placeholder="请输入" :clear="grInfo.dwinfo.isrz==0" :inputBorder="false" :disabled="grInfo.dwinfo.isrz==1" />
 					</view>
 				</uni-forms-item>
 				<view class="line"></view>
@@ -20,7 +21,7 @@
 		</view>
 		<uni-section title="证件信息" type="line">
 			<view class="example">
-				<uni-forms  ref="form1" :modelValue="baseFormData" >
+				<uni-forms  ref="form1" :modelValue="baseFormData">
 					<template v-if="smrz==1">
 						<uni-forms-item label="证件类别" name="zjlb" required label-width="80">
 							<view class="custom-input-wrapper">
@@ -51,22 +52,22 @@
 						<view class="line"></view>
 					</template>
 					<uni-forms-item label="有效期类型" name="zjyxqlx" required label-width="100">
-						<uni-data-select v-model="baseFormData.zjyxqlx" :localdata="zjyxqlxArr" :clear="false" :border="false"
+						<uni-data-select v-model="baseFormData.zjyxqlx" :localdata="zjyxqlxArr" :clear="false" :border="false"  :disabled="grInfo.dwinfo.isrz==1"
 							placeholder="请选择"></uni-data-select>
 					</uni-forms-item>
 					<view class="line"></view>
 					<uni-forms-item label="生效日期" name="zjsxrq" required label-width="80">
-						<uni-datetime-picker :border="false" ref="datetime" type="date" :clear-icon="false" v-model="baseFormData.zjsxrq" @change="maskClick"/>
+						<uni-datetime-picker :border="false" ref="datetime" type="date" :clear-icon="false" v-model="baseFormData.zjsxrq" @change="maskClick"  :disabled="grInfo.dwinfo.isrz==1"/>
 					</uni-forms-item>
 					<view class="line"></view>
 					<template v-if="baseFormData.zjyxqlx=='0'">
 						<uni-forms-item label="失效日期" name="zjsxrq2" required label-width="80">
-							<uni-datetime-picker :border="false" ref="datetimenew" type="date" :clear-icon="false" v-model="baseFormData.zjsxrq2" @change="maskClick1"/>
+							<uni-datetime-picker :border="false" ref="datetimenew" type="date" :clear-icon="false" v-model="baseFormData.zjsxrq2" @change="maskClick1" :disabled="grInfo.dwinfo.isrz==1"/>
 						</uni-forms-item>
 					</template>
 					<view class="line"></view>
 				</uni-forms>
-				<button type="primary" @click="save" style="margin-top: 15px;">保存</button>
+				<button v-if="grInfo.dwinfo.isrz==0" type="primary" @click="save" style="margin-top: 15px;">保存</button>
 			</view>
 		</uni-section>
 	</view>
