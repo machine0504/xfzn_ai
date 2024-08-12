@@ -12,7 +12,7 @@
 				<view class="arrow-clear" v-if="value&&clearable">x</view>
 			</view>
 		</view>
-		<view class="select_modal_con" v-if="show"
+		<view class="select_modal_con"
 			@touchmove.stop.prevent="() => {}">
 			<scroll-view scroll-y="true" class="select_modal select_modal_scroll">
 				<view class="select_content" ref="select_content">

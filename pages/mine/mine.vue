@@ -163,13 +163,13 @@
 						<text class="slot-box slot-text color-666 font-15">个人信息</text>
 					</template>
 				</uni-list-item>
-				<uni-list-item :ellipsis="1" link @click="goBankInfo" v-if="grInfo.dwinfo.dwlb=='有房家庭'||grInfo.js=='法定代表人'||grInfo.js=='总负责人'">
+				<uni-list-item :ellipsis="1" link @click="goBankInfo" v-if="grInfo.dwinfo.dwlb!='有房家庭'&&(grInfo.js=='法定代表人'||grInfo.js=='总负责人')">
 					<template v-slot:body>
 						<uni-icons type="gear-filled" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">银行信息</text>
 					</template>
 				</uni-list-item>
-				<uni-list-item :ellipsis="1" link @click="goFzInfo" v-if="grInfo.dwinfo.dwlb=='有房家庭'||grInfo.js=='法定代表人'||grInfo.js=='总负责人'">
+				<uni-list-item :ellipsis="1" link @click="goFzInfo" v-if="grInfo.dwinfo.dwlb!='有房家庭'&&(grInfo.js=='法定代表人'||grInfo.js=='总负责人')">
 					<template v-slot:body>
 						<uni-icons type="gift-filled" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">分账入驻</text>
@@ -181,13 +181,13 @@
 						<text class="slot-box slot-text color-666 font-15">单位注册</text>
 					</template>
 				</uni-list-item>
-				<uni-list-item :ellipsis="1" link @click="goSeeYe" v-if="grInfo.dwinfo.dwlb=='有房家庭'||grInfo.js=='法定代表人'||grInfo.js=='总负责人'">
+				<uni-list-item :ellipsis="1" link @click="goSeeYe" v-if="grInfo.dwinfo.dwlb!='有房家庭'&&(grInfo.js=='法定代表人'||grInfo.js=='总负责人')">
 					<template v-slot:body>
 						<uni-icons type="shop-filled" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">{{grInfo.dwinfo.dwlb == '有房家庭'?'个人余额':'单位余额'}}</text>
 					</template>
 				</uni-list-item>
-				<uni-list-item :ellipsis="1" link @click="goXsdl" v-if="grInfo.dwinfo.dwlb=='有房家庭'||grInfo.js=='法定代表人'||grInfo.js=='总负责人'">
+				<uni-list-item :ellipsis="1" link @click="goXsdl" v-if="grInfo.dwinfo.dwlb!='有房家庭'&&(grInfo.js=='法定代表人'||grInfo.js=='总负责人')">
 					<template v-slot:body>
 						<uni-icons type="contact" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">销售代理</text>
