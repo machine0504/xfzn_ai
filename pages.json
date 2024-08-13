@@ -101,13 +101,6 @@
 				}
 			},
 			{
-				"path": "syt/syt",
-				"style": {
-					"navigationBarTitleText": "收银台",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
 				"path": "order/seefp",
 				"style": {
 					"navigationBarTitleText": "查看发票",

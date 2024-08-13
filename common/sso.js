@@ -49,7 +49,7 @@ export default {
 		console.log(url)
 		//根据openid 登陆
 		let openId = openid?openid:store.getters['moduleLogin/getOpenid'];
-		// let openId='o0utL5Ub_4rdFvCi05kPJurAEjWI'
+		// let openId='o0utL5XbIybCtQNpKSTC9qKBUUQw'
 		if(!openId){
 			return false;
 		}
