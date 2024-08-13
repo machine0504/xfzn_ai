@@ -4,10 +4,10 @@ const accountInfo = uni.getAccountInfoSync();
 if(accountInfo.miniProgram.envVersion=='release'){
 	//小程序正式版
 	//pythonBaseurl = 'https://www.fangwinwin.com.cn:30999/aii';
-	pythonBaseurl = 'https://u113409-90db-c0fa5baa.westx.seetacloud.com:8443';
+	pythonBaseurl = 'https://u113409-bd74-ebbe170b.westx.seetacloud.com:8443';
 }else{
 	//pythonBaseurl = 'https://www.fangwinwin.com.cn:30999/aii';
-	pythonBaseurl = 'https://u113409-90db-c0fa5baa.westx.seetacloud.com:8443';
+	pythonBaseurl = 'https://u113409-bd74-ebbe170b.westx.seetacloud.com:8443';
 	//pythonBaseurl = 'https://34784h32y7.imdo.co';
 }
 export default {
