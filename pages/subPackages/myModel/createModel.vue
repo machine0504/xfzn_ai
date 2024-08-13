@@ -145,6 +145,7 @@
 				})
 			},
 			addDataList(){
+				console.log('1')
 				if(this.ywbh==null||this.ywbh==''||this.ywbh==undefined){
 					this.$com.showModal('请先创建初始分类!')
 					return false
