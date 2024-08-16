@@ -16,34 +16,35 @@
 						<uni-easyinput v-model="formData.dwqch" placeholder="请输入" type="textarea" autoHeight />
 					</uni-forms-item>
 					<view class="line"></view>
-					<uni-forms-item name="zjhm" required label="统一社会信用代码" label-width="100">
-						<uni-easyinput v-model="formData.zjhm" placeholder="请输入" :inputBorder="false" maxlength="18" />
-					</uni-forms-item>
-					<view class="line"></view>
-					<uni-forms-item name="zjyxqlx" required label="证件有效类型" label-width="100">
-						<uni-data-select v-model="formData.zjyxqlx" :localdata="zjyxqlxArr" :clear="false"
-							:border="false" placeholder="请选择"></uni-data-select>
-					</uni-forms-item>
-					<view class="line"></view>
-					<uni-forms-item name="zjsxrq" required label="证件生效日期" label-width="100">
-						<view class="custom-input-wrapper">
-							<uni-datetime-picker :border="false" ref="datetime" type="date"
-								v-model="formData.zjsxrq" @change="maskClick" />
+					<uni-section title="统一社会信用代码证" type="circle">
+						<view class="example1">
+							<uni-forms-item name="zjhm" required label="证件号码" label-width="100">
+								<uni-easyinput v-model="formData.zjhm" placeholder="请输入" :inputBorder="false" maxlength="18" />
+							</uni-forms-item>
+							<view class="line"></view>
+							<uni-forms-item name="zjyxqlx" required label="证件有效类型" label-width="100">
+								<uni-data-select v-model="formData.zjyxqlx" :localdata="zjyxqlxArr" :clear="false"
+									:border="false" placeholder="请选择"></uni-data-select>
+							</uni-forms-item>
+							<view class="line"></view>
+							<uni-forms-item name="zjsxrq" required label="证件生效日期" label-width="100">
+								<view class="custom-input-wrapper">
+									<uni-datetime-picker :border="false" ref="datetime" type="date"
+										v-model="formData.zjsxrq" @change="maskClick" />
+								</view>
+							</uni-forms-item>
+							<view class="line"></view>
+							<template v-if="formData.zjyxqlx=='0'">
+								<uni-forms-item name="zjsxrq2" required label="统一社会信用代码证件失效日期" label-width="100">
+									<view class="custom-input-wrapper">
+										<uni-datetime-picker :border="false" ref="datetimenew" type="date" :clear-icon="false"
+											v-model="formData.zjsxrq2" @change="maskClick1" />
+									</view>
+								</uni-forms-item>
+								<view class="line"></view>
+							</template>
 						</view>
-					</uni-forms-item>
-					<view class="line"></view>
-					<template v-if="formData.zjyxqlx=='0'">
-						<uni-forms-item name="zjsxrq2" required label="证件失效日期" label-width="100">
-							<view class="custom-input-wrapper">
-								<uni-datetime-picker :border="false" ref="datetimenew" type="date" :clear-icon="false"
-									v-model="formData.zjsxrq2" @change="maskClick1" />
-							</view>
-						</uni-forms-item>
-						<view class="line"></view>
-					</template>
-					<uni-forms-item name="qysh" required label="纳税人识别号" label-width="100">
-						<uni-easyinput v-model="formData.qysh" placeholder="请输入" :inputBorder="false" />
-					</uni-forms-item>
+					</uni-section>
 					<view class="line"></view>
 					<uni-forms-item name="sshy" required label="所属行业" label-width="100">
 						<uni-easyinput v-model="formData.sshy" placeholder="请输入" type="textarea" autoHeight />
@@ -174,7 +175,6 @@
 					dwqch: '',
 					zjmc: '统一社会信用代码',
 					zjhm: '',
-					qysh: '',
 					sshy: '',
 					lxxxdz: '',
 					yzbm: '',
@@ -313,10 +313,6 @@
 				zjhm: this.$util.rules({
 					label: '统一社会信用代码',
 					rules: ['required', 'length:18']
-				}),
-				qysh: this.$util.rules({
-					label: '纳税人识别号',
-					rules: ['required']
 				}),
 				sshy: this.$util.rules({
 					label: '所属行业',
@@ -629,6 +625,9 @@
 
 	.example {
 		padding: 16px;
+	}
+	.example1{
+		padding: 0 16px 16px 16px;
 	}
 
 	/* 使用深度选择器来更改uni-easyinput内部input的字体大小 */

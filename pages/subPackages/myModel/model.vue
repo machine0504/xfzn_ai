@@ -135,13 +135,33 @@
 				ywxlxh: '30010121',
 				modelName: '',
 				ywbh: null,
+				grInfo:{}
 			};
 		},
 		components: {
 			uniPopupDialog
 		},
 		onShow(option) {
-			this.queryModel()
+			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
+			if(this.grInfo.dwinfo.dwlb!='有房家庭'){
+				this.queryModel()
+			}else{
+				uni.showModal({
+					title:'温馨提示',
+					content:'个人暂未开通此功能,请注册单位后在进下应用训练/创作',
+					cancelText:'暂不',
+					confirmText:'立即前往',
+					success: (res) => {
+						if(res.confirm){
+							uni.navigateTo({
+								url:'/pages/subPackages/unitregister/unitregister'
+							})
+						}else{
+							uni.navigateBack()
+						}
+					}
+				})
+			}
 		},
 		methods: {
 

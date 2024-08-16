@@ -271,6 +271,13 @@
 				}
 			},
 			{
+				"path": "share/wxkf",
+				"style": {
+					"navigationBarTitleText": "联系客服",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
 				"path": "order/fpinfo",
 				"style": {
 					"navigationBarTitleText": "发票信息维护",

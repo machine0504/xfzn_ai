@@ -350,6 +350,9 @@
 				// this.formData.khzhmc = this.khyhitems[0].value;
 				// this.formData.khzhxh = this.khyhitems[0].xh;
 				console.log(126,this.khyhitems[this.formData.khzhmc].text,this.formData.khzhxh)
+				if(this.khyhitems[this.formData.khzhmc].text=='其他银行'){
+					this.formData.qtyh=this.grInfo.dwinfo.khyh.split('银行')[0]+'银行'
+				}
 			}
 		},
 		methods: {
