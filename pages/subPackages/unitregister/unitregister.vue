@@ -3,80 +3,82 @@
 		<uni-section title="单位基本信息" type="line">
 			<view class="example">
 				<uni-forms ref="form" :modelValue="formData">
-					<uni-forms-item name="xzqhxh" required label="注册所在地" label-width="100">
-						<pick-regions @getRegion="handleGetRegion">
-							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="regionName" placeholder="点击选择" suffixIcon="right" disabled
-									:inputBorder="false" />
-							</view>
-						</pick-regions>
-					</uni-forms-item>
-					<view class="line"></view>
 					<uni-forms-item name="dwqch" required label="全称" label-width="100">
-						<uni-easyinput v-model="formData.dwqch" placeholder="请输入" type="textarea" autoHeight />
+						<uni-easyinput v-model="formData.dwqch" placeholder="请输入单位全称,点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClickDw"/>
 					</uni-forms-item>
 					<view class="line"></view>
-					<uni-section title="统一社会信用代码证" type="circle">
-						<view class="example1">
-							<uni-forms-item name="zjhm" required label="证件号码" label-width="100">
-								<uni-easyinput v-model="formData.zjhm" placeholder="请输入" :inputBorder="false" maxlength="18" />
-							</uni-forms-item>
-							<view class="line"></view>
-							<uni-forms-item name="zjyxqlx" required label="证件有效类型" label-width="100">
-								<uni-data-select v-model="formData.zjyxqlx" :localdata="zjyxqlxArr" :clear="false"
-									:border="false" placeholder="请选择"></uni-data-select>
-							</uni-forms-item>
-							<view class="line"></view>
-							<uni-forms-item name="zjsxrq" required label="证件生效日期" label-width="100">
+					<template v-if="dwSearchShow">
+						<uni-forms-item name="xzqhxh" required label="注册所在地" label-width="100">
+							<pick-regions @getRegion="handleGetRegion">
 								<view class="custom-input-wrapper">
-									<uni-datetime-picker :border="false" ref="datetime" type="date"
-										v-model="formData.zjsxrq" @change="maskClick" />
+									<uni-easyinput v-model="regionName" placeholder="点击选择" suffixIcon="right" disabled
+										:inputBorder="false" />
 								</view>
-							</uni-forms-item>
-							<view class="line"></view>
-							<template v-if="formData.zjyxqlx=='0'">
-								<uni-forms-item name="zjsxrq2" required label="统一社会信用代码证件失效日期" label-width="100">
+							</pick-regions>
+						</uni-forms-item>
+						<view class="line"></view>
+						<uni-section title="统一社会信用代码" type="circle">
+							<view class="example1">
+								<uni-forms-item name="zjhm" required label="证件号码" label-width="100">
+									<uni-easyinput v-model="formData.zjhm" placeholder="请输入" :inputBorder="false" maxlength="18" />
+								</uni-forms-item>
+								<view class="line"></view>
+								<uni-forms-item name="zjyxqlx" required label="证件有效类型" label-width="100">
+									<uni-data-select v-model="formData.zjyxqlx" :localdata="zjyxqlxArr" :clear="false"
+										:border="false" placeholder="请选择"></uni-data-select>
+								</uni-forms-item>
+								<view class="line"></view>
+								<uni-forms-item name="zjsxrq" required label="证件生效日期" label-width="100">
 									<view class="custom-input-wrapper">
-										<uni-datetime-picker :border="false" ref="datetimenew" type="date" :clear-icon="false"
-											v-model="formData.zjsxrq2" @change="maskClick1" />
+										<uni-datetime-picker :border="false" ref="datetime" type="date"
+											v-model="formData.zjsxrq" @change="maskClick" />
 									</view>
 								</uni-forms-item>
 								<view class="line"></view>
-							</template>
-						</view>
-					</uni-section>
-					<view class="line"></view>
-					<uni-forms-item name="sshy" required label="所属行业" label-width="100">
-						<uni-easyinput v-model="formData.sshy" placeholder="请输入" type="textarea" autoHeight />
-					</uni-forms-item>
-					<view class="line"></view>
-					<uni-forms-item name="lxxxdz" required label="通讯地址" label-width="100">
-						<uni-easyinput v-model="formData.lxxxdz" placeholder="请输入" type="textarea" autoHeight />
-					</uni-forms-item>
-					<view class="line"></view>
-					<uni-forms-item name="yx" required label="单位邮箱" label-width="100">
-						<uni-easyinput v-model="formData.yx" placeholder="请输入" :inputBorder="false" />
-					</uni-forms-item>
-					<view class="line"></view>
-					<uni-forms-item name="wxh" required label="微信号" label-width="100">
-						<uni-easyinput v-model="formData.wxh" placeholder="请输入" :inputBorder="false" />
-					</uni-forms-item>
-					<view class="line"></view>
-					<uni-forms-item name="yzbm" required label="邮政编码" label-width="100">
-						<uni-easyinput v-model="formData.yzbm" placeholder="请输入" :inputBorder="false" />
-					</uni-forms-item>
-					<view class="line"></view>
-					<uni-forms-item name="yddhhm" required label="联系电话" label-width="100">
-						<uni-easyinput v-model="formData.yddhhm" placeholder="请输入" :inputBorder="false" type="number" />
-					</uni-forms-item>
-					<view class="line"></view>
+								<template v-if="formData.zjyxqlx=='0'">
+									<uni-forms-item name="zjsxrq2" required label="统一社会信用代码证件失效日期" label-width="100">
+										<view class="custom-input-wrapper">
+											<uni-datetime-picker :border="false" ref="datetimenew" type="date" :clear-icon="false"
+												v-model="formData.zjsxrq2" @change="maskClick1" />
+										</view>
+									</uni-forms-item>
+									<view class="line"></view>
+								</template>
+							</view>
+						</uni-section>
+						<view class="line"></view>
+						<uni-forms-item name="sshy" required label="所属行业" label-width="100">
+							<uni-easyinput v-model="formData.sshy" placeholder="请输入" type="textarea" autoHeight />
+						</uni-forms-item>
+						<view class="line"></view>
+						<uni-forms-item name="lxxxdz" required label="通讯地址" label-width="100">
+							<uni-easyinput v-model="formData.lxxxdz" placeholder="请输入" type="textarea" autoHeight />
+						</uni-forms-item>
+						<view class="line"></view>
+						<uni-forms-item name="yx" required label="单位邮箱" label-width="100">
+							<uni-easyinput v-model="formData.yx" placeholder="请输入" :inputBorder="false" />
+						</uni-forms-item>
+						<view class="line"></view>
+						<uni-forms-item name="wxh" required label="微信号" label-width="100">
+							<uni-easyinput v-model="formData.wxh" placeholder="请输入" :inputBorder="false" />
+						</uni-forms-item>
+						<view class="line"></view>
+						<uni-forms-item name="yzbm" required label="邮政编码" label-width="100">
+							<uni-easyinput v-model="formData.yzbm" placeholder="请输入" :inputBorder="false" />
+						</uni-forms-item>
+						<view class="line"></view>
+						<uni-forms-item name="yddhhm" required label="联系电话" label-width="100">
+							<uni-easyinput v-model="formData.yddhhm" placeholder="请输入" :inputBorder="false" type="number" />
+						</uni-forms-item>
+						<view class="line"></view>
+					</template>
 				</uni-forms>
 			</view>
 		</uni-section>
-		<uni-section title="结算账户信息" type="line">
+		<uni-section title="结算账户信息" type="line" v-if="dwSearchShow">
 			<view class="example">
 				<uni-forms ref="form1" :modelValue="formData">
-					<uni-forms-item label="开户银行" name="khzhmc" required label-width="100">
+					<uni-forms-item label="开户总行" name="khzhmc" required label-width="100">
 						<uni-data-select v-model="formData.khzhmc" :localdata="khyhitems" :clear="false" :border="false"
 							@change="yhChange" placeholder="请选择开户银行"></uni-data-select>
 					</uni-forms-item>
@@ -88,7 +90,7 @@
 						</uni-forms-item>
 						<view class="line"></view>
 					</template>
-					<uni-forms-item label="开户银行所在地" name="yhkxzqh" required label-width="100">
+					<uni-forms-item label="开户支行所在地" name="yhkxzqh" required label-width="100">
 						<pick-regions @getRegion="handleGetRegion_yh">
 							<view class="custom-input-wrapper">
 								<uni-easyinput v-model="regionName_yh" placeholder="点击选择" suffixIcon="right" disabled
@@ -97,7 +99,7 @@
 						</pick-regions>
 					</uni-forms-item>
 					<view class="line"></view>
-					<uni-forms-item label="开户支行" name="khyh" required label-width="100">
+					<uni-forms-item label="开户支行名称" name="khyh" required label-width="100">
 						<uni-easyinput v-model="formData.khyh" @blur="inputFnContext" placeholder="请输入关键词点击搜索"
 							type="textarea" autoHeight suffixIcon="search" @iconClick="onClick" />
 					</uni-forms-item>
@@ -229,18 +231,27 @@
 				close: false,
 				iconClickShow: false,
 				qticonClickShow: false,
+				dwSearchShow:false,
+				regionName:''
 			};
 		},
 		computed: {
-			regionName() {
-				// 转为字符串
-				console.log(23, this.region);
-				return this.region.map(item => item.dickey).join(' ');
-			},
+			// regionName() {
+			// 	// 转为字符串
+			// 	console.log(23, this.region);
+			// 	return this.region.map(item => item.dickey).join(' ');
+			// },
 			regionName_yh() {
 				// 转为字符串
 				console.log(23, this.region_yh);
 				return this.region_yh.map(item => item.dickey).join(' ');
+			}
+		},
+		watch:{
+			regionName(nval,oval){
+				// 转为字符串
+				console.log(23, this.region);
+				return this.region.map(item => item.dickey).join(' ');
 			}
 		},
 		async onShow() {
@@ -401,6 +412,107 @@
 					this.onClickZh()
 				}
 			},
+			async onClickDw(){
+				if(this.formData.dwqch){
+					await this.$http.post('/zt/dw/queryOrgByOther',{
+						dwbs:this.formData.dwqch
+					}).then(res=>{
+						const accountInfo = uni.getAccountInfoSync();
+						if(accountInfo.miniProgram.envVersion =='release'){
+							if(res.dwqch){
+								if(res.fddbr==this.grInfo.grqch){
+									this.formData.xzqhxh=res.xzqhxh
+									this.formData.zjyxqlx=res.zjyxqlx
+									this.formData.zjsxrq=res.zjsxrq.substring(0,4)+'-'+res.zjsxrq.substring(4,6)+'-'+res.zjsxrq.substring(6,8)
+									this.formData.zjhm=res.zjhm
+									this.formData.sshy=res.sshy
+									this.formData.lxxxdz=res.lxxxdz
+									this.formData.yddhhm=res.yddhhm
+									this.formData.zhlb=res.zhlb
+									this.formData.yhzh=res.yhzh
+									this.formData.khyh=res.khyh
+									let NoQtyh=false
+									this.khyhitems.forEach((v,m)=>{
+										if(this.formData.khyh.indexOf(v.text)!=-1){
+											this.formData.khzhmc=v.value
+											this.formData.khzhxh=v.xh
+											NoQtyh=true
+										}
+									})
+									if(!NoQtyh){
+										this.formData.khzhmc=this.khyhitems[this.khyhitems.length-1].value
+										this.formData.khzhxh=this.khyhitems[this.khyhitems.length-1].xh
+										this.formData.qtyh=this.formData.khyh.split('银行')[0]+'银行'
+									}
+									this.formData.zjmc=res.zjmc
+									this.regionName=res.lxs+' '+res.lxshi+' '+res.lxqx
+									this.dwSearchShow=true
+								}else{
+									uni.showModal({
+										title:'温馨提示',
+										content:`查询法定代表人信息(${res.fddbr})与当前登录人信息不符,不允许注册`,
+										showCancel:false,
+										success: () => {
+											uni.navigateBack()
+										}
+									})
+								}
+							}else{
+								uni.showModal({
+									title:'温馨提示',
+									content:'无查询结果,请检查信息是否录入正确',
+									showCancel:false
+								})
+							}
+						}else{
+							if(res.dwqch){
+								this.formData.xzqhxh=res.xzqhxh
+								this.formData.zjyxqlx=res.zjyxqlx
+								this.formData.zjsxrq=res.zjsxrq.substring(0,4)+'-'+res.zjsxrq.substring(4,6)+'-'+res.zjsxrq.substring(6,8)
+								this.formData.zjhm=res.zjhm
+								this.formData.sshy=res.sshy
+								this.formData.lxxxdz=res.lxxxdz
+								this.formData.yddhhm=res.yddhhm
+								this.formData.zhlb=res.zhlb
+								this.formData.yhzh=res.yhzh
+								this.formData.khyh=res.khyh
+								let NoQtyh=false
+								this.khyhitems.forEach((v,m)=>{
+									if(this.formData.khyh.indexOf(v.text)!=-1){
+										this.formData.khzhmc=v.value
+										this.formData.khzhxh=v.xh
+										NoQtyh=true
+									}
+								})
+								if(!NoQtyh){
+									this.formData.khzhmc=this.khyhitems[this.khyhitems.length-1].value
+									this.formData.khzhxh=this.khyhitems[this.khyhitems.length-1].xh
+									this.formData.qtyh=this.formData.khyh.split('银行')[0]+'银行'
+								}
+								this.formData.zjmc=res.zjmc
+								this.regionName=res.lxs+' '+res.lxshi+' '+res.lxqx
+								this.dwSearchShow=true
+							}else{
+								uni.showModal({
+									title:'温馨提示',
+									content:'无查询结果,是否手动录入',
+									success: (res1) => {
+										if(res1.confirm){
+											this.dwSearchShow=true
+										}
+									}
+								})
+							}
+						}
+					})
+				}else{
+					uni.showModal({
+						title:'温馨提示',
+						content:'搜索内容不能为空',
+						showCancel:false
+					})
+				}
+			},
 			async onClickZh() {
 				if (this.formData.qtyh) {
 					await this.$http.post('/zt/bank/list', {
@@ -527,14 +639,15 @@
 				});
 			},
 			async submitDwRegister() {
-					this.formData.zjsxrq=this.formData.zjsxrq.replace(/-/g,'')
-					this.formData.zjsxrq2=this.formData.zjsxrq2.replace(/-/g,'')
-				await this.$http.post('/iinew/business/getSsywxx', {
-					bsllywmc: '单位实名注册新建'
-				}).then(async res => {
-					this.formData.ywbh = res.ywbh
-						await this.validate().then(async response => {
-							if (response) {
+				if(this.dwSearchShow){
+					await this.validate().then(async response => {
+						if (response) {
+							await this.$http.post('/iinew/business/getSsywxx', {
+								bsllywmc: '单位实名注册新建'
+							}).then(async res => {
+								this.formData.ywbh = res.ywbh
+								this.formData.zjsxrq=this.formData.zjsxrq.replace(/-/g,'')
+								this.formData.zjsxrq2=this.formData.zjsxrq2.replace(/-/g,'')
 								await this.$http.post("/zt/dw/dwxj", this.formData).then(async (res2) => {
 										// await this.share1(res.ywbh, res.dw);
 										await this.$http.post(
@@ -565,15 +678,22 @@
 												})
 										})
 									});
-							}
-						}).catch(err=>{
-							uni.showToast({
-								title:err,
-								icon:'error',
-								duration:3000
 							})
+						}
+					}).catch(err=>{
+						uni.showToast({
+							title:err,
+							icon:'error',
+							duration:3000
 						})
-				})
+					})
+				}else{
+					uni.showModal({
+						title:'温馨提示',
+						content:'请先搜索完善单位注册信息',
+						showCancel:false
+					})
+				}
 			},
 		}
 	};
