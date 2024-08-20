@@ -431,18 +431,21 @@
 									this.formData.zhlb=res.zhlb
 									this.formData.yhzh=res.yhzh
 									this.formData.khyh=res.khyh
-									let NoQtyh=false
-									this.khyhitems.forEach((v,m)=>{
-										if(this.formData.khyh.indexOf(v.text)!=-1){
-											this.formData.khzhmc=v.value
-											this.formData.khzhxh=v.xh
-											NoQtyh=true
+									if(res.khyh){
+										this.formData.khyh=res.khyh
+										let NoQtyh=false
+										this.khyhitems.forEach((v,m)=>{
+											if(this.formData.khyh.indexOf(v.text)!=-1){
+												this.formData.khzhmc=v.value
+												this.formData.khzhxh=v.xh
+												NoQtyh=true
+											}
+										})
+										if(!NoQtyh){
+											this.formData.khzhmc=this.khyhitems[this.khyhitems.length-1].value
+											this.formData.khzhxh=this.khyhitems[this.khyhitems.length-1].xh
+											this.formData.qtyh=this.formData.khyh.split('银行')[0]+'银行'
 										}
-									})
-									if(!NoQtyh){
-										this.formData.khzhmc=this.khyhitems[this.khyhitems.length-1].value
-										this.formData.khzhxh=this.khyhitems[this.khyhitems.length-1].xh
-										this.formData.qtyh=this.formData.khyh.split('银行')[0]+'银行'
 									}
 									this.formData.zjmc=res.zjmc
 									this.regionName=res.lxs+' '+res.lxshi+' '+res.lxqx
@@ -475,19 +478,21 @@
 								this.formData.yddhhm=res.yddhhm
 								this.formData.zhlb=res.zhlb
 								this.formData.yhzh=res.yhzh
-								this.formData.khyh=res.khyh
-								let NoQtyh=false
-								this.khyhitems.forEach((v,m)=>{
-									if(this.formData.khyh.indexOf(v.text)!=-1){
-										this.formData.khzhmc=v.value
-										this.formData.khzhxh=v.xh
-										NoQtyh=true
+								if(res.khyh){
+									this.formData.khyh=res.khyh
+									let NoQtyh=false
+									this.khyhitems.forEach((v,m)=>{
+										if(this.formData.khyh.indexOf(v.text)!=-1){
+											this.formData.khzhmc=v.value
+											this.formData.khzhxh=v.xh
+											NoQtyh=true
+										}
+									})
+									if(!NoQtyh){
+										this.formData.khzhmc=this.khyhitems[this.khyhitems.length-1].value
+										this.formData.khzhxh=this.khyhitems[this.khyhitems.length-1].xh
+										this.formData.qtyh=this.formData.khyh.split('银行')[0]+'银行'
 									}
-								})
-								if(!NoQtyh){
-									this.formData.khzhmc=this.khyhitems[this.khyhitems.length-1].value
-									this.formData.khzhxh=this.khyhitems[this.khyhitems.length-1].xh
-									this.formData.qtyh=this.formData.khyh.split('银行')[0]+'银行'
 								}
 								this.formData.zjmc=res.zjmc
 								this.regionName=res.lxs+' '+res.lxshi+' '+res.lxqx
