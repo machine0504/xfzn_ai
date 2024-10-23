@@ -154,11 +154,11 @@
 					if(news){
 						let index = this.data.findIndex(ite=>ite[this.valueType.value]==news)
 						if(index==-1){
-							uni.showToast({
-								title:'传入的value不存在',
-								icon:'none',
-								duration:1500
-							})
+							// uni.showToast({
+							// 	title:'传入的value不存在',
+							// 	icon:'none',
+							// 	duration:1500
+							// })
 						}else{
 							this.selLabel = this.data[index][this.valueType.label]
 						}

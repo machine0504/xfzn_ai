@@ -4,7 +4,8 @@
 			<view class="example">
 				<uni-forms ref="form" :modelValue="formData">
 					<uni-forms-item name="dwqch" required label="全称" label-width="100">
-						<uni-easyinput v-model="formData.dwqch" placeholder="请输入单位全称,点击搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClickDw"/>
+						<uni-easyinput v-model="dwvalue"  @blur="inputFnDwName"
+						 placeholder="请输入单位全称,点击搜索,支持模糊搜索" type="textarea" autoHeight suffixIcon="search" @iconClick="onClickDw"/>
 					</uni-forms-item>
 					<view class="line"></view>
 					<template v-if="dwSearchShow">
@@ -158,6 +159,18 @@
 				</view>
 			</view>
 		</view>
+		<view class="mask" v-if="dwiconClickShow">
+			<view class="mask-wrap">
+				<view class="mask-btn">
+					<button size="mini" @click="dwbtnClick">重新搜索</button>
+				</view>
+				<view class="mask-content">
+					<cus-selects placeholder="点击选择单位全称" :filterable='true' :searchType='1' :size="300"
+						:closeSelect.sync='close' :data="dwselectList" v-model="dwvalue" @change='changeDw'
+						:clearable='true' :valueType="aliasDw"></cus-selects>
+				</view>
+			</view>
+		</view>
 	</view>
 </template>
 <script>
@@ -220,17 +233,25 @@
 				//
 				value: '',
 				zhvalue:'',
+				dwvalue:'',
 				selectList: [ //根据自己需求获得的下拉数据，如果数据不是{label:'',value:''}结构的就需要起一个别名来代指一下，就需要valueType
 				],
 				qtselectList: [ //根据自己需求获得的下拉数据，如果数据不是{label:'',value:''}结构的就需要起一个别名来代指一下，就需要valueType
+				],
+				dwselectList: [ //根据自己需求获得的下拉数据，如果数据不是{label:'',value:''}结构的就需要起一个别名来代指一下，就需要valueType
 				],
 				alias: { //别名来代指一下
 					label: 'zdz',
 					value: 'xh'
 				},
+				aliasDw:{
+					label:'Name',
+					value:'Name'
+				},
 				close: false,
 				iconClickShow: false,
 				qticonClickShow: false,
+				dwiconClickShow: false,
 				dwSearchShow:false,
 				regionName:''
 			};
@@ -412,102 +433,27 @@
 					this.onClickZh()
 				}
 			},
+			inputFnDwName(){
+				if (!this.dwiconClickShow) {
+					this.onClickDw()
+				}
+			},
 			async onClickDw(){
+				this.formData.dwqch=this.dwvalue
+				//模糊搜索单位
 				if(this.formData.dwqch){
-					await this.$http.post('/zt/dw/queryOrgByOther',{
-						dwbs:this.formData.dwqch
+					await this.$http.post('/zt/dw/queryOrgNameByOther',{
+						dwmc:this.formData.dwqch
 					}).then(res=>{
-						const accountInfo = uni.getAccountInfoSync();
-						if(accountInfo.miniProgram.envVersion =='release'){
-							if(res.dwqch){
-								if(res.fddbr==this.grInfo.grqch){
-									this.formData.xzqhxh=res.xzqhxh
-									this.formData.zjyxqlx=res.zjyxqlx
-									this.formData.zjsxrq=res.zjsxrq.substring(0,4)+'-'+res.zjsxrq.substring(4,6)+'-'+res.zjsxrq.substring(6,8)
-									this.formData.zjhm=res.zjhm
-									this.formData.sshy=res.sshy
-									this.formData.lxxxdz=res.lxxxdz
-									this.formData.yddhhm=res.yddhhm
-									this.formData.zhlb=res.zhlb
-									this.formData.yhzh=res.yhzh
-									this.formData.khyh=res.khyh
-									if(res.khyh){
-										this.formData.khyh=res.khyh
-										let NoQtyh=false
-										this.khyhitems.forEach((v,m)=>{
-											if(this.formData.khyh.indexOf(v.text)!=-1){
-												this.formData.khzhmc=v.value
-												this.formData.khzhxh=v.xh
-												NoQtyh=true
-											}
-										})
-										if(!NoQtyh){
-											this.formData.khzhmc=this.khyhitems[this.khyhitems.length-1].value
-											this.formData.khzhxh=this.khyhitems[this.khyhitems.length-1].xh
-											this.formData.qtyh=this.formData.khyh.split('银行')[0]+'银行'
-										}
-									}
-									this.formData.zjmc=res.zjmc
-									this.regionName=res.lxs+' '+res.lxshi+' '+res.lxqx
-									this.dwSearchShow=true
-								}else{
-									uni.showModal({
-										title:'温馨提示',
-										content:`查询法定代表人信息(${res.fddbr})与当前登录人信息不符,不允许注册`,
-										showCancel:false,
-										success: () => {
-											uni.navigateBack()
-										}
-									})
-								}
-							}else{
-								uni.showModal({
-									title:'温馨提示',
-									content:'无查询结果,请检查信息是否录入正确',
-									showCancel:false
-								})
-							}
+						if (res && res.length > 0) {
+							this.dwiconClickShow = true
+							this.dwselectList = res
 						}else{
-							if(res.dwqch){
-								this.formData.xzqhxh=res.xzqhxh
-								this.formData.zjyxqlx=res.zjyxqlx
-								this.formData.zjsxrq=res.zjsxrq.substring(0,4)+'-'+res.zjsxrq.substring(4,6)+'-'+res.zjsxrq.substring(6,8)
-								this.formData.zjhm=res.zjhm
-								this.formData.sshy=res.sshy
-								this.formData.lxxxdz=res.lxxxdz
-								this.formData.yddhhm=res.yddhhm
-								this.formData.zhlb=res.zhlb
-								this.formData.yhzh=res.yhzh
-								if(res.khyh){
-									this.formData.khyh=res.khyh
-									let NoQtyh=false
-									this.khyhitems.forEach((v,m)=>{
-										if(this.formData.khyh.indexOf(v.text)!=-1){
-											this.formData.khzhmc=v.value
-											this.formData.khzhxh=v.xh
-											NoQtyh=true
-										}
-									})
-									if(!NoQtyh){
-										this.formData.khzhmc=this.khyhitems[this.khyhitems.length-1].value
-										this.formData.khzhxh=this.khyhitems[this.khyhitems.length-1].xh
-										this.formData.qtyh=this.formData.khyh.split('银行')[0]+'银行'
-									}
-								}
-								this.formData.zjmc=res.zjmc
-								this.regionName=res.lxs+' '+res.lxshi+' '+res.lxqx
-								this.dwSearchShow=true
-							}else{
-								uni.showModal({
-									title:'温馨提示',
-									content:'无查询结果,是否手动录入',
-									success: (res1) => {
-										if(res1.confirm){
-											this.dwSearchShow=true
-										}
-									}
-								})
-							}
+							uni.showModal({
+								title:'温馨提示',
+								content:'无搜索内容,请检查输入内容是否正确',
+								showCancel:false
+							})
 						}
 					})
 				}else{
@@ -582,6 +528,9 @@
 			qtbtnClick() {
 				this.qticonClickShow = false
 			},
+			dwbtnClick(){
+				this.dwiconClickShow = false
+			},
 			change(e) {
 				this.selectList.forEach(v => {
 					if (v.xh == e) {
@@ -595,6 +544,109 @@
 					if (v.xh == e) {
 						this.formData.qtyh = v.zdz
 						this.qticonClickShow = false
+					}
+				})
+			},
+			async changeDw(){
+				this.formData.dwqch=this.dwvalue
+				//精确查找单位
+				await this.$http.post('/zt/dw/queryOrgByOther',{
+					dwbs:this.formData.dwqch
+				}).then(res=>{
+					const accountInfo = uni.getAccountInfoSync();
+					if(accountInfo.miniProgram.envVersion =='release'){
+						if(res.dwqch){
+							if(res.fddbr==this.grInfo.grqch){
+								this.formData.xzqhxh=res.xzqhxh
+								this.formData.zjyxqlx=res.zjyxqlx
+								this.formData.zjsxrq=res.zjsxrq.substring(0,4)+'-'+res.zjsxrq.substring(4,6)+'-'+res.zjsxrq.substring(6,8)
+								this.formData.zjhm=res.zjhm
+								this.formData.sshy=res.sshy
+								this.formData.lxxxdz=res.lxxxdz
+								this.formData.yddhhm=res.yddhhm
+								this.formData.zhlb=res.zhlb
+								this.formData.yhzh=res.yhzh
+								this.formData.khyh=res.khyh
+								if(res.khyh){
+									this.formData.khyh=res.khyh
+									let NoQtyh=false
+									this.khyhitems.forEach((v,m)=>{
+										if(this.formData.khyh.indexOf(v.text)!=-1){
+											this.formData.khzhmc=v.value
+											this.formData.khzhxh=v.xh
+											NoQtyh=true
+										}
+									})
+									if(!NoQtyh){
+										this.formData.khzhmc=this.khyhitems[this.khyhitems.length-1].value
+										this.formData.khzhxh=this.khyhitems[this.khyhitems.length-1].xh
+										this.formData.qtyh=this.formData.khyh.split('银行')[0]+'银行'
+									}
+								}
+								this.formData.zjmc=res.zjmc
+								this.regionName=res.lxs+' '+res.lxshi+' '+res.lxqx
+								this.dwSearchShow=true
+								this.dwiconClickShow=false
+							}else{
+								uni.showModal({
+									title:'温馨提示',
+									content:`查询法定代表人信息(${res.fddbr})与当前登录人信息不符,不允许注册`,
+									showCancel:false,
+									success: () => {
+										uni.navigateBack()
+									}
+								})
+							}
+						}else{
+							uni.showModal({
+								title:'温馨提示',
+								content:'无查询结果,请检查信息是否录入正确',
+								showCancel:false
+							})
+						}
+					}else{
+						if(res.dwqch){
+							this.formData.xzqhxh=res.xzqhxh
+							this.formData.zjyxqlx=res.zjyxqlx
+							this.formData.zjsxrq=res.zjsxrq.substring(0,4)+'-'+res.zjsxrq.substring(4,6)+'-'+res.zjsxrq.substring(6,8)
+							this.formData.zjhm=res.zjhm
+							this.formData.sshy=res.sshy
+							this.formData.lxxxdz=res.lxxxdz
+							this.formData.yddhhm=res.yddhhm
+							this.formData.zhlb=res.zhlb
+							this.formData.yhzh=res.yhzh
+							if(res.khyh){
+								this.formData.khyh=res.khyh
+								let NoQtyh=false
+								this.khyhitems.forEach((v,m)=>{
+									if(this.formData.khyh.indexOf(v.text)!=-1){
+										this.formData.khzhmc=v.value
+										this.formData.khzhxh=v.xh
+										NoQtyh=true
+									}
+								})
+								if(!NoQtyh){
+									this.formData.khzhmc=this.khyhitems[this.khyhitems.length-1].value
+									this.formData.khzhxh=this.khyhitems[this.khyhitems.length-1].xh
+									this.formData.qtyh=this.formData.khyh.split('银行')[0]+'银行'
+								}
+							}
+							this.formData.zjmc=res.zjmc
+							this.regionName=res.lxs+' '+res.lxshi+' '+res.lxqx
+							this.dwSearchShow=true
+							this.dwiconClickShow=false
+						}else{
+							uni.showModal({
+								title:'温馨提示',
+								content:'无查询结果,是否手动录入',
+								success: (res1) => {
+									if(res1.confirm){
+										this.dwSearchShow=true
+										this.dwiconClickShow=false
+									}
+								}
+							})
+						}
 					}
 				})
 			},
