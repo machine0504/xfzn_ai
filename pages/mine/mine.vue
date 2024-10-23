@@ -163,13 +163,19 @@
 						<text class="slot-box slot-text color-666 font-15">个人信息</text>
 					</template>
 				</uni-list-item>
-				<uni-list-item :ellipsis="1" link @click="goBankInfo" v-if="grInfo.dwinfo.dwlb!='有房家庭'&&(grInfo.js=='法定代表人'||grInfo.js=='总负责人')">
+				<uni-list-item :ellipsis="1" link @click="goBankInfo" v-if="grInfo.dwinfo.dwlb=='有房家庭'||grInfo.js=='法定代表人'||grInfo.js=='总负责人'">
 					<template v-slot:body>
 						<uni-icons type="gear-filled" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">银行信息</text>
 					</template>
 				</uni-list-item>
-				<uni-list-item :ellipsis="1" link @click="goFzInfo" v-if="grInfo.dwinfo.dwlb!='有房家庭'&&(grInfo.js=='法定代表人'||grInfo.js=='总负责人')">
+				<uni-list-item :ellipsis="1" link @click="goMyunit">
+					<template v-slot:body>
+						<uni-icons type="auth" style="margin-right: 8px;"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15">我的单位</text>
+					</template>
+				</uni-list-item>
+				<uni-list-item :ellipsis="1" link @click="goFzInfo" v-if="grInfo.dwinfo.dwlb=='有房家庭'||grInfo.js=='法定代表人'||grInfo.js=='总负责人'">
 					<template v-slot:body>
 						<uni-icons type="gift-filled" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">分账入驻</text>
@@ -184,10 +190,10 @@
 				<uni-list-item :ellipsis="1" link @click="goSeeYe" v-if="grInfo.dwinfo.dwlb!='有房家庭'&&(grInfo.js=='法定代表人'||grInfo.js=='总负责人')">
 					<template v-slot:body>
 						<uni-icons type="shop-filled" style="margin-right: 8px;"></uni-icons>
-						<text class="slot-box slot-text color-666 font-15">{{grInfo.dwinfo.dwlb == '有房家庭'?'个人余额':'单位余额'}}</text>
+						<text class="slot-box slot-text color-666  font-15">{{grInfo.dwinfo.dwlb == '有房家庭'?'个人余额':'单位余额'}}</text>
 					</template>
 				</uni-list-item>
-				<uni-list-item :ellipsis="1" link @click="goXsdl" v-if="grInfo.dwinfo.dwlb!='有房家庭'&&(grInfo.js=='法定代表人'||grInfo.js=='总负责人')">
+				<uni-list-item :ellipsis="1" link @click="goXsdl" v-if="grInfo.dwinfo.dwlb=='有房家庭'||grInfo.js=='法定代表人'||grInfo.js=='总负责人'">
 					<template v-slot:body>
 						<uni-icons type="contact" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">销售代理</text>
@@ -205,6 +211,18 @@
 						<text class="slot-box slot-text color-666 font-15">关于我们</text>
 					</template>
 				</uni-list-item>
+<!-- 				<uni-list-item :ellipsis="1" link @click="lxKf">
+					<template v-slot:body>
+						<uni-icons type="chat-filled" style="margin-right: 8px;"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15">联系客服</text>
+					</template>
+				</uni-list-item> -->
+<!-- 				<uni-list-item :ellipsis="1" link @click="exitMiniProgram">
+					<template v-slot:body>
+						<uni-icons type="refreshempty" style="margin-right: 8px;"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15">退出登录</text>
+					</template>
+				</uni-list-item> -->
 <!-- 				<uni-list-item :ellipsis="1" link @click="goTest">
 					<template v-slot:body>
 						<uni-icons type="phone-filled" style="margin-right: 8px;"></uni-icons>
@@ -270,13 +288,21 @@ export default {
 		},
 		goAbout(){
 			uni.navigateTo({
-				url:'/pages/subPackages/myunit/joinunit'
+				url:'/pages/subPackages/about/about'
 			})
 		},
 		goXsdl(){
-			uni.navigateTo({
-				url:'/pages/subPackages/xsdl/xsdl'
-			})
+			if(this.grInfo.dwinfo.dwlb!='有房家庭'){
+				uni.navigateTo({
+					url:'/pages/subPackages/xsdl/xsdl'
+				})
+			}else{
+				uni.showModal({
+					title:'温馨提示',
+					content:'个人暂未开通此功能,请注册单位后在开通销售代理',
+					showCancel:false,
+				})
+			}
 		},
 		shareWx(){
 			uni.navigateTo({
@@ -288,20 +314,55 @@ export default {
 				url:'/pages/subPackages/test/test'
 			})
 		},
+		exitMiniProgram(){
+			uni.exitMiniProgram()
+		},
 		goGrInfo(){
 			uni.navigateTo({
 				url:'/pages/subPackages/grinfo/idcard'
 			})
 		},
 		goBankInfo(){
-			uni.navigateTo({
-				url:'/pages/subPackages/grinfo/bkcard'
-			})
+			if(this.grInfo.dwinfo.dwlb!='有房家庭'){
+				uni.navigateTo({
+					url:'/pages/subPackages/grinfo/bkcard'
+				})
+			}else{
+				uni.showModal({
+					title:'温馨提示',
+					content:'个人暂未开通此功能,请注册单位后在维护银行信息',
+					cancelText:'暂不',
+					confirmText:'立即前往',
+					success: (res) => {
+						if(res.confirm){
+							uni.navigateTo({
+								url:'/pages/subPackages/unitregister/unitregister'
+							})
+						}
+					}
+				})
+			}
 		},
 		goFzInfo(){
-			uni.navigateTo({
-				url:'/pages/subPackages/grinfo/fzinfo'
-			})
+			if(this.grInfo.dwinfo.dwlb!='有房家庭'){
+				uni.navigateTo({
+					url:'/pages/subPackages/grinfo/fzinfo'
+				})
+			}else{
+				uni.showModal({
+					title:'温馨提示',
+					content:'个人暂未开通此功能,请注册单位后在开通分账功能',
+					cancelText:'暂不',
+					confirmText:'立即前往',
+					success: (res) => {
+						if(res.confirm){
+							uni.navigateTo({
+								url:'/pages/subPackages/unitregister/unitregister'
+							})
+						}
+					}
+				})
+			}
 		},
 		goUnitRrgister(){
 			uni.navigateTo({
@@ -311,6 +372,11 @@ export default {
 		goShList(){
 			uni.navigateTo({
 				url:'/pages/subPackages/sh/list'
+			})
+		},
+		lxKf(){
+			uni.navigateTo({
+				url:'/pages/subPackages/share/wxkf'
 			})
 		},
 		goFeedback(){

@@ -19,7 +19,6 @@
 		</view>
 		<button class="share-btn" @click="signFn" v-if="isdl==0">签字确认</button>
 		<button open-type="share" class="share-btn" v-else>一键分享</button>
-<!-- 		<button @click="exitMiniProgram">按钮退出测试</button> -->
 		<Signature ref="sig" v-model="signval"></Signature>
 		<uni-popup ref="popup" :is-mask-click="false">
 		  <view class="popup-content">

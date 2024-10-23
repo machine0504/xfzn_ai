@@ -101,13 +101,6 @@
 				}
 			},
 			{
-				"path": "syt/syt",
-				"style": {
-					"navigationBarTitleText": "收银台",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
 				"path": "order/seefp",
 				"style": {
 					"navigationBarTitleText": "查看发票",
@@ -274,6 +267,13 @@
 				"path": "share/share",
 				"style": {
 					"navigationBarTitleText": "邀请好友",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "share/wxkf",
+				"style": {
+					"navigationBarTitleText": "联系客服",
 					"enablePullDownRefresh": false
 				}
 			},
