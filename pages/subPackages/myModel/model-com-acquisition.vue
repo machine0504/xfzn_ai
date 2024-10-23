@@ -32,6 +32,7 @@
 						已上传:{{item.datalist}}
 					</view>
 					<view class='model-button-query' @click='queryImgList(item)'>查看</view>
+					<view class='model-button-delete' @click='changeDataNmae(item)'>修改</view>
 					<view class='model-button-delete' @click='deletList(item)'>删除</view>
 				</view>
 			</view>
@@ -44,6 +45,12 @@
 		<uni-popup ref="dialogInput" type="dialog">
 		    <uni-popup-dialog ref="inputClose"  mode="input" title="数据分类名称" :value="dataname"
 		    	placeholder="请输入数据分类名称" @close="close" @confirm="dialogInputConfirm"></uni-popup-dialog>
+		</uni-popup>
+		
+		
+		<uni-popup ref="ModelInput" type="dialog">
+		    <uni-popup-dialog ref="inputClose2"  mode="input" title="数据分类名称" 
+		    	:value="dataname" placeholder="请输入数据分类名称" @confirm="ModelConfirm"></uni-popup-dialog>
 		</uni-popup>
 		
 		<view class='video-bottom-button'>
@@ -92,9 +99,36 @@ export default {
 			this.$refs['dialogInput'].open()
 			
 		},
+		changeDataNmae(){
+			this.$refs['ModelInput'].val = ''
+			this.$refs['ModelInput'].open()
+			
+		},
 		close(){
 			this.$refs['dialogInput'].close()
 		},
+		//修改分类名称
+		ModelConfirm(val){
+			if(val==''||val==null||val==undefined){
+				return false
+			}
+			let nameStr = val.trim()
+			let namelist = []
+			this.datalist.forEach(item=>{
+				namelist.push(item.zgmc)
+			})
+			if(namelist.indexOf(nameStr)!=-1){
+				this.$com.showModal('分类名称不能相同!')
+				return false
+			}
+			// 关闭窗口后，恢复默认内容
+			this.$http.post('/model/category/add',{ywbh:this.ywbh,zgmc:nameStr}).then(wj=>{
+				this.$refs['dialogInput'].close()
+				this.$emit('queryData')
+				
+			})
+		},
+		//添加分类
 		dialogInputConfirm(val) {
 			if(val==''||val==null||val==undefined){
 				return false
