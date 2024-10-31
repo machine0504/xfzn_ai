@@ -205,6 +205,7 @@ export default {
 	},
 	async onLoad(opt) {
 		console.log('首页：',opt)
+		this.setTitle(this.$com.xcxName())
 	},
 	onReady() {
 		if(this.$store.getters['moduleLogin/getToken']){
@@ -325,6 +326,17 @@ export default {
 		this.$refs.returnTop.topData(e.scrollTop);
 	},
 	methods: {
+		setTitle(title){
+			uni.setNavigationBarTitle({
+				title:title,
+				success() {
+					
+				},
+				fail() {
+					
+				}
+			})
+		},
 		goLogin(){
 			uni.navigateTo({
 				url:'/pages/subPackages/login/authorize'

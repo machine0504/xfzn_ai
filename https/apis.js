@@ -59,7 +59,7 @@ export default {
 	 * @param {Object} data 请求的data
 	 * @param {Object} config 配置object
 	 */
-	getResult:(data,config) => Http.post('/appfaceication/getFaceIDResult', data, config),
+	getResult:(data,config) => Http.post('/appfaceication/getResult', data, config),
 	/**
 	 * 获取vip信息
 	 * @author 王小天

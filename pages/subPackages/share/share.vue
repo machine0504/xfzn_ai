@@ -43,10 +43,10 @@
 		methods:{
 			async onShareAppMessage() {
 				return {
-					title:`[${this.xldlname}]邀请您加入幸福智能`,
+					title:`[${this.xldlname}]邀请您加入${this.$com.xcxName()}`,
 					path: `/pages/subPackages/login/authorize?xsdldwxh=${this.xsdldwxh}&xsdlgrxh=${this.xsdlgrxh}`,
 					imageUrl:'../../../static/logo.png',
-					content:'幸福智能,人人都是创新者'
+					content:`${this.$com.xcxName()},人人都是创新者`
 				}
 			},
 		}

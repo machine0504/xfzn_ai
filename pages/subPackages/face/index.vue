@@ -44,8 +44,8 @@ export default {
 			type:'',
 		};
 	},
-	onLoad(opt) {
-		this.type = opt.type?opt.type:'';
+	onLoad() {
+
 	},
 	onReady() {
 		this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];

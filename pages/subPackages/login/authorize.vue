@@ -3,19 +3,6 @@
 		<!-- 授权 -->
 		<view class="code-login-view" style="padding: 60px 20px 20px 20px;">
 			<view class="code-login-t uni-mb-10">
-<!-- 				<text class="text-t uni-mb-4 font-20 iconfont1">欢迎使用“幸福智能”</text> -->
-<!-- 				<view class="text-st font-15">
-					<text>为保障您的合法权益以及更好的为您提供服务,请知悉:</text>
-				</view>
-				<view class="text-st uni-px-4 font-15">
-					<text class="text-xh">1.</text>
-					<text>首次登录,我们需要获取您的基本信息。</text>
-				</view> -->
-<!-- 				<view class="text-st uni-px-4 font-15">
-					<text class="text-xh">2.</text>
-					<view><view class="r">点击“一键登录”即表示您已阅读并同意所列内容及协议《<text>幸福智能用户服务协议</text>》《>幸福智能注册服务协议</text>》《<text>幸福智能隐私政策</text>》</view></view>		
-				</view> -->
-				<!-- <image src="../../../static/logo.png" mode="aspectFit"></image> -->
 			</view>	
 			<view class="" style="width: 100%;display: flex;justify-content: center;align-items: center;flex-wrap: wrap;">
 				<image style="width: 160px;height: 120px;" src="../../../static/logo.png"></image>

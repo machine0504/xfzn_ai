@@ -10,28 +10,25 @@ const _this = Vue.prototype;
  * @param {Object} returnUrlObj 回调URL参数
  */
 
-let baseUrl = 'https://www.fangwinwin.com.cn:30999/fww-ui';//测试
+let baseUrl = 'https://www.fangwinwin.com.cn:30999/iinew-ui';//测试
 if(uni.getAccountInfoSync()&&uni.getAccountInfoSync().miniProgram.envVersion==='release'){
-	baseUrl = 'https://www.fangwinwin.com.cn/fww-ui';//正式
+	baseUrl = 'https://www.fangwinwin.com.cn/iinew-ui';//正式
 }
-const face = (data,returnUrlObj={},llywmc,repalce)=>{
+const face = (data,returnUrlObj={},pageurl,repalce)=>{
 	return new Promise(async (resolve,reject)=>{
 		if(repalce === void 0){
 			repalce = false;
 		}
 		await _this.$com.showLoading();
 		await _this.$api.getFaceIDtoken({
-			return_url:_this.$util.objectToUrl('https://www.fangwinwin.com.cn:30999/fangww-ui/html',returnUrlObj),
-			notify_url:baseUrl+'/appfaceication/notifyCallback',
+			return_url:_this.$util.objectToUrl('https://www.fangwinwin.com.cn/faceresult.html',returnUrlObj),
+			notify_url:'https://www.fangwinwin.com.cn/faceresult.html',
 			action_http_method:'GET',
 			idcard_name:data.grqch,
-			grqch:data.grqch,
 			idcard_number:data.zjhm,
-			zjhm:data.zjhm,
-			llywmc,
-		},{...(llywmc==='个人新建'?{header:{AITTUSERTOKEN:returnUrlObj.token}}:{})}).then(async res=>{
+		}).then(async res=>{
 			await _this.$com.hideLoading();
-			store.commit('moduleFace/setResultObj',{biz_id:res.biz_id,biz_no:res.biz_no,llywmc});
+			store.commit('moduleFace/setResultObj',{biz_id:res.biz_id,biz_no:res.biz_no,pageurl:pageurl});
 			if(repalce){
 				uni.redirectTo({
 					url:_this.$util.objectToUrl('/pages/subPackages/face/face',{face_token:res.token})

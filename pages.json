@@ -2,7 +2,7 @@
 	"pages": [{
 			"path": "pages/index/index",
 			"style": {
-				"navigationBarTitleText": "幸福智能",
+				"navigationBarTitleText": "胡撸萌宠",
 				"enablePullDownRefresh": false
 			}
 		},
@@ -512,7 +512,7 @@
 		"navigationStyle": "custom",
 		//#endif
 		"navigationBarTextStyle": "white",
-		"navigationBarTitleText": "幸福智能",
+		"navigationBarTitleText": "胡撸萌宠",
 		"navigationBarBackgroundColor": "#4baffe",
 		"backgroundColor": "#F8F8F8",
 		"h5": {

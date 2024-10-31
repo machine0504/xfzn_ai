@@ -15,7 +15,7 @@
       </view>
       <view class="result-btn">
         <button v-if="result === '-1'" class="fww-btn-error uni-my-10" type="error" @click="goFaceFn">重新认证</button>
-        <button class="fww-btn-primary uni-my-10" type="primary" @click="backFn">返回首页</button>
+<!--        <button class="fww-btn-primary uni-my-10" type="primary" @click="backFn">返回首页</button> -->
       </view>
     </view>
   </view>
@@ -37,26 +37,33 @@ export default {
   },
   async onReady() {
     this.resultObj = this.$store.getters['moduleFace/getResultObj'] || {}
+	console.log(51552,this.resultObj)
     this.getFaceResultFn()
   },
   methods: {
     //#if
     //获取结果
     async getFaceResultFn() {
-      if (this.biz_id === this.resultObj.biz_id) {
+      if (this.resultObj.biz_id) {
         await this.$com.showLoading();
-				if(this.resultObj.llywmc==='个人新建'){
-					this.resultObj.image_return = false;
-				}
         await this.$api.getResult(this.resultObj, { ...(this.token ? { header: { AITTUSERTOKEN: this.token } } : {}) }).then(async (res) => {
-						if(this.resultObj.llywmc==='个人新建'){
-							await this.$com.autoLogin(() => {},() => {},false,false);
-						}
-            this.result = '1';
+			console.log(res)
+			if(res.status == 'OK'&&res.liveness_result.result=='PASS'&&res.verify_result.result_faceid.confidence > res.verify_result.result_faceid.thresholds['1e-4']){
+				this.result = '1';
+			}else{
+				this.result = '-1';
+			}
             await this.$com.hideLoading()
-          }).catch(async (err) => {
-            this.result = '-1';
-            await this.$com.hideLoading()
+			if(this.result==='1'){
+				await uni.showLoading({
+					title:'即将自动返回',
+					success:()=>{
+						uni.navigateTo({
+							url:`${this.resultObj.pageurl}?faceResult=1`
+						})
+					}
+				})
+			}
           })
       } else {
         this.result = '3';
@@ -65,23 +72,9 @@ export default {
     //返回首页
     backFn() {
       if (this.$store.getters['moduleLogin/getLogin']) {
-        if (this.resultObj.llywmc==='个人新建'&&+this.$store.getters['moduleGrInfo/getGrInfo'].smrz===1&&!this.$store.getters['moduleGrInfo/getGrInfo'].vip.isVip) {
-          this.$com.showModal('您的VIP服务未开通或已过期,请及时购买!以免影响您的体验!', ['暂不购买','去购买']).then(async btn => {
-            if(btn.btnIndex===0){
-							uni.switchTab({
-							  url: '/pages/index/index',
-							})
-						}else if(btn.btnIndex===1){
-							uni.redirectTo({
-							  url: '/pages/subPackages/service/service',
-							})
-						}
-          })
-        } else {
           uni.switchTab({
             url: '/pages/index/index',
           })
-        }
       }
     },
     //重新认证

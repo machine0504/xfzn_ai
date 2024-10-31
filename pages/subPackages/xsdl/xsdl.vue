@@ -24,7 +24,7 @@
 		  <view class="popup-content">
 			<view class="wrap">
 				<text class="wxts">温馨提示</text>
-				<text class="gs">感谢您选择幸福智能!</text>
+				<text class="gs">感谢您选择{{$com.xcxName()}}!</text>
 				<view class="ms">我们对您的个人信息处理将严格按照法律法规进行，为了更好地保障您的合法权益，请您在使用我们的服务前，务必审慎阅读并充分理解<view class="link" @click="previewPdf">销售代理协议</view>的所有条款。</view>
 				<text class="zy">【请您注意】点击“同意”即表示您已充分阅读、理解并接受上述协议的全部内容。</text>
 				<view class="btns">
@@ -118,10 +118,10 @@
 		onReady() {
 			if(this.isdl){
 				uni.showShareMenu({
-					title:`[${this.xsdlname}]邀请您加入幸福智能`,
+					title:`[${this.xsdlname}]邀请您加入${this.$com.xcxName()}`,
 					path: `/pages/subPackages/login/authorize?xsdldwxh=${this.xsdldwxh}&xsdlgrxh=${this.xsdlgrxh}`,
 					imageUrl:'../../../static/logo.png',
-					content:'幸福智能,人人都是创新者'
+					content:`${this.$com.xcxName()},人人都是创新者`
 				})
 			}
 		},
@@ -184,10 +184,10 @@
 			},
 			async onShareAppMessage() {
 				return {
-					title:`[${this.xsdlname}]邀请您加入幸福智能`,
+					title:`[${this.xsdlname}]邀请您加入${this.$com.xcxName()}`,
 					path: `/pages/subPackages/login/authorize?xsdldwxh=${this.xsdldwxh}&xsdlgrxh=${this.xsdlgrxh}`,
 					imageUrl:'../../../static/logo.png',
-					content:'幸福智能,人人都是创新者'
+					content:`${this.$com.xcxName()},人人都是创新者`
 				}
 			},
 			signFn(){

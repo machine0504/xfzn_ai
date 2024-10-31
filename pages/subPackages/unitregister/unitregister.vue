@@ -253,7 +253,10 @@
 				qticonClickShow: false,
 				dwiconClickShow: false,
 				dwSearchShow:false,
-				regionName:''
+				regionName:'',
+				faceResult:false,
+				resultObj: {},
+				token:'',
 			};
 		},
 		computed: {
@@ -291,10 +294,14 @@
 						}
 					}
 				})
+			}else{
+				this.resultObj = this.$store.getters['moduleFace/getResultObj'] || {}
+				this.getFaceResultFn()
 			}
 		},
 		async onReady() {
 			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
+			this.token = this.$store.getters['moduleLogin/getToken'];
 			if (this.grInfo.grqch != this.grInfo.zjhm) {
 				this.formData.fddbrqc = this.grInfo.grqch
 				this.formData.fddbrzjlb = this.grInfo.zjlb
@@ -413,6 +420,26 @@
 			})
 		},
 		methods: {
+			async getFaceResultFn(){
+				if (this.resultObj.biz_id) {
+				  await this.$com.showLoading();
+				  await this.$api.getResult(this.resultObj).then(async (res) => {
+							console.log(res)
+							if(res.status == 'OK'&&res.liveness_result.result=='PASS'&&res.verify_result.result_faceid.confidence > res.verify_result.result_faceid.thresholds['1e-4']){
+								this.faceResult=true
+								this.submitDwRegister()
+							}else{
+								uni.showModal({
+									title:'提示',
+									content:'人脸识别认证失败!',
+									icon:Error,
+									showCancel:false
+								})
+							}
+				      await this.$com.hideLoading()
+				    })
+				}
+			},
 			maskClick(e) {
 				this.formData.zjsxrq = e
 				this.$refs.datetime.close()
@@ -699,43 +726,47 @@
 				if(this.dwSearchShow){
 					await this.validate().then(async response => {
 						if (response) {
-							await this.$http.post('/iinew/business/getSsywxx', {
-								bsllywmc: '单位实名注册新建'
-							}).then(async res => {
-								this.formData.ywbh = res.ywbh
-								this.formData.zjsxrq=this.formData.zjsxrq.replace(/-/g,'')
-								this.formData.zjsxrq2=this.formData.zjsxrq2.replace(/-/g,'')
-								await this.$http.post("/zt/dw/dwxj", this.formData).then(async (res2) => {
-										// await this.share1(res.ywbh, res.dw);
-										await this.$http.post(
-										"/iinew/workflow/submit", {
-											ywbh: res2.ywbh,
-											yjnr: '同意',
-										}).then(async res3 => {
+							if(!this.faceResult){
+								await this.$util.face({grqch:this.formData.fddbrqc,zjhm:this.formData.fddbrzjhm},{token:this.token},'/pages/subPackages/grinfo/idcard');
+							}else{
+								await this.$http.post('/iinew/business/getSsywxx', {
+									bsllywmc: '单位实名注册新建'
+								}).then(async res => {
+									this.formData.ywbh = res.ywbh
+									this.formData.zjsxrq=this.formData.zjsxrq.replace(/-/g,'')
+									this.formData.zjsxrq2=this.formData.zjsxrq2.replace(/-/g,'')
+									await this.$http.post("/zt/dw/dwxj", this.formData).then(async (res2) => {
+											// await this.share1(res.ywbh, res.dw);
 											await this.$http.post(
-												'/zt/dw/changeNewDw',
-												res2.dw).then(
-											async res4 => {
-													//保存token
-													await this.$store.commit('moduleLogin/setToken',res4.token);
-													await this.$store.commit('moduleLogin/setLogin',true);
-													await this.$api.getLoginedUserInfo().then(async res5 => {
-															res5.userinfo.dqdwlb =res5.dwinfo.dwlb;
-															await this.$store.commit('moduleGrInfo/setGrInfo',res5);
-																await uni.showModal({title: '提示',content: '注册成功!',showCancel: false,
-																		success: res7 => {
-																			if (res7.confirm) {
-																				uni.switchTab({
-																					url: '/pages/mine/mine'
-																			});
+											"/iinew/workflow/submit", {
+												ywbh: res2.ywbh,
+												yjnr: '同意',
+											}).then(async res3 => {
+												await this.$http.post(
+													'/zt/dw/changeNewDw',
+													res2.dw).then(
+												async res4 => {
+														//保存token
+														await this.$store.commit('moduleLogin/setToken',res4.token);
+														await this.$store.commit('moduleLogin/setLogin',true);
+														await this.$api.getLoginedUserInfo().then(async res5 => {
+																res5.userinfo.dqdwlb =res5.dwinfo.dwlb;
+																await this.$store.commit('moduleGrInfo/setGrInfo',res5);
+																	await uni.showModal({title: '提示',content: '注册成功!',showCancel: false,
+																			success: res7 => {
+																				if (res7.confirm) {
+																					uni.switchTab({
+																						url: '/pages/mine/mine'
+																				});
+																		}
 																	}
-																}
+																});
 															});
-														});
-												})
-										})
-									});
-							})
+													})
+											})
+										});
+								})
+							}
 						}
 					}).catch(err=>{
 						uni.showToast({

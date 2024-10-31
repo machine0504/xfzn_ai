@@ -1,7 +1,7 @@
 <template>
 	<view class="page-about">
 		<view class="t">
-			<view class="bt">幸福智能</view>
+			<view class="bt">{{$com.xcxName()}}</view>
 			<view class="img">
 				<image style="width: 100%;height: 100%;" lazy-load src="@/static/logo.png" mode="scaleToFill"></image>
 			</view>

@@ -67,7 +67,7 @@
 					</template>
 					<view class="line"></view>
 				</uni-forms>
-				<button v-if="grInfo.dwinfo.isrz==0" type="primary" @click="save" style="margin-top: 15px;">保存</button>
+				<button v-if="grInfo.dwinfo.isrz==0" type="primary" @click="save" style="margin-top: 15px;">实名认证</button>
 			</view>
 		</uni-section>
 	</view>
@@ -105,7 +105,10 @@
 						text: "长期有效"
 					},
 				],
-				smrz:''
+				smrz:'',
+				token:'',
+				faceResult:false,
+				resultObj: {},
 				// styles: {
 				// 	color: '#2979FF',
 				// 	borderColor: '#2979FF',
@@ -121,6 +124,7 @@
 			}
 		},
 		onReady() {
+			this.token = this.$store.getters['moduleLogin/getToken'];
 			this.$refs.form.setRules({
 				grqch: this.$util.rules({
 					label: '个人全称',
@@ -242,8 +246,30 @@
 					this.baseFormData.zjlb = this.zjitems[0].value;
 				}
 			}
+			this.resultObj = this.$store.getters['moduleFace/getResultObj'] || {}
+			this.getFaceResultFn()
 		},
 		methods: {
+			async getFaceResultFn(){
+				if (this.resultObj.biz_id) {
+				  await this.$com.showLoading();
+				  await this.$api.getResult(this.resultObj).then(async (res) => {
+							console.log(res)
+							if(res.status == 'OK'&&res.liveness_result.result=='PASS'&&res.verify_result.result_faceid.confidence > res.verify_result.result_faceid.thresholds['1e-4']){
+								this.faceResult=true
+								this.save()
+							}else{
+								uni.showModal({
+									title:'提示',
+									content:'人脸识别认证失败!',
+									icon:Error,
+									showCancel:false
+								})
+							}
+				      await this.$com.hideLoading()
+				    })
+				}
+			},
 			maskClick(e){
 				this.baseFormData.zjsxrq=e
 				this.$refs.datetime.close()
@@ -279,6 +305,9 @@
 			async save() {
 				await this.validate().then(async res => {
 					if (res) {
+						if(!this.faceResult){
+							await this.$util.face({grqch:this.baseFormData.grqch,zjhm:this.baseFormData.zjhm},{token:this.token},'/pages/subPackages/grinfo/idcard');
+						}else{
 							await this.$http
 								.post('/zt/gr/grRealname', {
 									grqch: this.baseFormData.grqch,
@@ -294,7 +323,7 @@
 										this.$store.commit('moduleGrInfo/setGrInfo', res2);
 										await uni.showModal({
 											title: '提示',
-											content: '保存成功',
+											content: '实名认证成功',
 											showCancel: false,
 											success: (res3) => {
 												if (res3.confirm) {
@@ -306,6 +335,7 @@
 										})
 									})
 								})
+						}
 					}
 				}).catch(err=>{
 					uni.showToast({

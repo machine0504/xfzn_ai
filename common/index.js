@@ -6,6 +6,7 @@ import Toast from "./toast.js";
 import Sso from "./sso.js";
 import InterceptFn from "./intercept-fn.js";
 import SubscribeStateFn from "./subscribe.js";
+import Xcxname from "./xcx_name.js";
 
 
 export default {
@@ -15,4 +16,5 @@ export default {
 	...Sso,
 	...InterceptFn,
 	...SubscribeStateFn,
+	...Xcxname
 }

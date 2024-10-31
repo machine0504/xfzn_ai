@@ -6,7 +6,7 @@
 				<view class="user-img">
 					<image style="width: 100%;height: 100%;" lazy-load src="~@/static/mine/avtar.png" mode="scaleToFill"></image>
 				</view>
-<!-- 				<template v-if="grInfo.grqch">
+				<template v-if="grInfo.smrz=='1'">
 					<view class="user-span">
 						<text>已实名</text>
 					</view>
@@ -15,7 +15,7 @@
 					<view class="user-span">
 						<text>未实名</text>
 					</view>
-				</template> -->
+				</template>
 			</view>
 			<view class="fww-user-l">
 				<template v-if="isLogin">
@@ -160,9 +160,15 @@
 				<uni-list-item :ellipsis="1" link @click="goGrInfo" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
 					<template v-slot:body>
 						<uni-icons type="person-filled" style="margin-right: 8px;"></uni-icons>
-						<text class="slot-box slot-text color-666 font-15">个人信息</text>
+						<text class="slot-box slot-text color-666 font-15">实名认证</text>
 					</template>
 				</uni-list-item>
+<!-- 				<uni-list-item :ellipsis="1" link @click="goFace" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
+					<template v-slot:body>
+						<uni-icons type="person-filled" style="margin-right: 8px;"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15">实名认证</text>
+					</template>
+				</uni-list-item> -->
 				<uni-list-item :ellipsis="1" link @click="goBankInfo" v-if="grInfo.dwinfo.dwlb=='有房家庭'||grInfo.js=='法定代表人'||grInfo.js=='总负责人'">
 					<template v-slot:body>
 						<uni-icons type="gear-filled" style="margin-right: 8px;"></uni-icons>

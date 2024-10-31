@@ -1,7 +1,7 @@
 <template>
 	<view>
 		<template v-if="openWebView">
-			<web-view ref="webViews" :src="url" allow="camera *;" append="no"></web-view>
+			<web-view ref="webViews" :src="url" allow="camera *;" append="no" @message="handleMessage" ></web-view>
 		</template>
 		<template v-if="!openWebView">
 			<view class="tip">正在实名认证初始化...</view>
@@ -28,7 +28,11 @@
 			},0)			
 		},
 		methods:{
-			
+			async handleMessage(e){
+				// uni.navigateTo({
+				// 	url:'/pages/subPackages/face/result'
+				// })
+			},
 		}
 	}
 </script>

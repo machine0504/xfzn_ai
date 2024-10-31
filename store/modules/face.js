@@ -4,7 +4,7 @@ export default {
 		resultObj:{
 			biz_id:'',
 			biz_no:'',
-			llywmc:''
+			pageurl:''
 		}
 	},
 	getters: {

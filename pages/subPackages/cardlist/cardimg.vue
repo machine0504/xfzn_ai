@@ -33,7 +33,7 @@
 		},
 		onShareAppMessage() {
 			return{
-				title:'幸福智能-贺卡生图',
+				title:`${this.$com.xcxName()}-贺卡生图`,
 				path:`/pages/subPackages/cardlist/cardimg?ywbh=${this.ywbh}`
 			}
 		},

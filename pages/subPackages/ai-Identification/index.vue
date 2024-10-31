@@ -56,7 +56,7 @@ export default {
 	},
 	onShareAppMessage(){
 		return{
-			title:`幸福智能-${this.ywdy.hdmc?this.ywdy.hdmc:'A I 识别'}`,
+			title:`${this.$com.xcxName()}-${this.ywdy.hdmc?this.ywdy.hdmc:'A I 识别'}`,
 			path:`/pages/subPackages/ai-Identification/index?ywbh=${this.ywbh}`
 		}
 	},

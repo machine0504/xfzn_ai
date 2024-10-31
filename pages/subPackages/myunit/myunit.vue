@@ -324,7 +324,7 @@
 					title: `[${this.yqrname}]邀请您加入:${this.yqrdwqch}`,
 					path: `/pages/subPackages/myunit/joinunit?dwxh=${this.yqrdwxh}&dwqch=${this.yqrdwqch}`,
 					imageUrl: '../../../static/logo.png',
-					content: '幸福智能,人人都是创新者'
+					content: `${this.$com.xcxName()},人人都是创新者`
 				}
 			},
 			async changeDw(item) {
