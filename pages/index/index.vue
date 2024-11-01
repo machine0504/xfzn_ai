@@ -207,11 +207,13 @@ export default {
 		console.log('首页：',opt)
 		this.setTitle(this.$com.xcxName())
 	},
-	onReady() {
-		if(this.$store.getters['moduleLogin/getToken']){
-			this.$refs.popup.open('center')
-		}
-	},
+	// onReady() {
+	// 	console.log(52262)
+	// 	console.log(this.$store.getters['moduleLogin/getToken'])
+	// 	if(this.$store.getters['moduleLogin/getToken']){
+	// 		this.$refs.popup.open('center')
+	// 	}
+	// },
 	onReachBottom() {
 		if(this.aiData.length>4){
 			this.status='loading'
@@ -239,6 +241,13 @@ export default {
 		if(this.$store.getters['moduleLogin/getToken']){
 			this.getToken=this.$store.getters['moduleLogin/getToken']
 			uni.showTabBar()
+			const isFirstOpen = uni.getStorageSync('isFirstOpen');
+			  if (!isFirstOpen) {
+			    // 如果没有记录，表示首次打开
+			    this.$refs.popup.open('center')
+			    // 设置存储，表示不是首次打开了
+			    uni.setStorageSync('isFirstOpen', true);
+			  }
 		}else{
 			uni.hideTabBar()
 		}

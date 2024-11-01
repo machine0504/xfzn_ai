@@ -35,10 +35,10 @@
 						</uni-forms-item>
 					</template>
 					<view class="line"></view>
-					<template v-if="baseFormData.zjlb === '居民身份证'">
+					<template v-if="baseFormData.zjlb == '0'">
 						<uni-forms-item label="证件号码" name="idzjhm" required label-width="80">
 							<view class="custom-input-wrapper">
-								<uni-easyinput v-model="baseFormData.zjhm" type="idcard" placeholder="请输入" :disabled="smrz==1?true:false" :inputBorder="false"/>
+								<uni-easyinput v-model="baseFormData.zjhm" type="idcard" :disabled="smrz==1?true:false" placeholder="请输入" :inputBorder="false"/>
 							</view>
 						</uni-forms-item>
 						<view class="line"></view>
@@ -85,7 +85,7 @@
 				// 基础表单数据
 				baseFormData: {
 					grqch: '',
-					zjlb: '居民身份证',
+					zjlb: '0',
 					zjhm: '',
 					yddhhm: '',
 					zjyxqlx: '0',
@@ -305,7 +305,7 @@
 			async save() {
 				await this.validate().then(async res => {
 					if (res) {
-						if(!this.faceResult){
+						if(!this.faceResult && (this.smrz!=1?this.zjitems[this.baseFormData.zjlb].text:this.baseFormData.zjlb)=='居民身份证'){
 							await this.$util.face({grqch:this.baseFormData.grqch,zjhm:this.baseFormData.zjhm},{token:this.token},'/pages/subPackages/grinfo/idcard');
 						}else{
 							await this.$http
