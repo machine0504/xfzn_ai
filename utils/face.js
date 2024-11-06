@@ -14,7 +14,7 @@ let baseUrl = 'https://www.fangwinwin.com.cn:30999/iinew-ui';//测试
 if(uni.getAccountInfoSync()&&uni.getAccountInfoSync().miniProgram.envVersion==='release'){
 	baseUrl = 'https://www.fangwinwin.com.cn/iinew-ui';//正式
 }
-const face = (data,returnUrlObj={},pageurl,repalce)=>{
+const face = (data,returnUrlObj={},repalce)=>{
 	return new Promise(async (resolve,reject)=>{
 		if(repalce === void 0){
 			repalce = false;
@@ -28,7 +28,7 @@ const face = (data,returnUrlObj={},pageurl,repalce)=>{
 			idcard_number:data.zjhm,
 		}).then(async res=>{
 			await _this.$com.hideLoading();
-			store.commit('moduleFace/setResultObj',{biz_id:res.biz_id,biz_no:res.biz_no,pageurl:pageurl});
+			store.commit('moduleFace/setResultObj',{biz_id:res.biz_id,biz_no:res.biz_no});
 			if(repalce){
 				uni.redirectTo({
 					url:_this.$util.objectToUrl('/pages/subPackages/face/face',{face_token:res.token})

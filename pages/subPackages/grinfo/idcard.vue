@@ -306,7 +306,7 @@
 				await this.validate().then(async res => {
 					if (res) {
 						if(!this.faceResult && (this.smrz!=1?this.zjitems[this.baseFormData.zjlb].text:this.baseFormData.zjlb)=='居民身份证'){
-							await this.$util.face({grqch:this.baseFormData.grqch,zjhm:this.baseFormData.zjhm},{token:this.token},'/pages/subPackages/grinfo/idcard');
+							await this.$util.face({grqch:this.baseFormData.grqch,zjhm:this.baseFormData.zjhm},{token:this.token});
 						}else{
 							await this.$http
 								.post('/zt/gr/grRealname', {
@@ -327,6 +327,7 @@
 											showCancel: false,
 											success: (res3) => {
 												if (res3.confirm) {
+													this.$store.commit('moduleFace/setResultObj',{biz_id:'',biz_no:''});
 													uni.switchTab({
 														url: '/pages/mine/mine'
 													})

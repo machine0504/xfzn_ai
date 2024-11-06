@@ -27,11 +27,19 @@ function requestFn(method,url,data,config){
 		// #ifdef MP-WEIXIN
 			const accountInfo = uni.getAccountInfoSync();
 			var baseUrl='https://www.fangwinwin.com.cn:30999/iinew-ui'
-			//var baseUrl = 'https://www.fangwinwin.com.cn/iinew-ui'
-			
+			console.log(5232,_this.$com.xcxName())
+			if(_this.$com.xcxName()=='幸福智能'){
+				baseUrl='https://www.fangwinwin.com.cn:30999/iinew-ui'
+			}else if(_this.$com.xcxName()=='胡撸萌宠'){
+				baseUrl='https://www.fangwinwin.com.cn:30999/hlmc-ui'
+			}		
 			if(accountInfo.miniProgram.envVersion =='release'){
 				//小程序正式版
-				baseUrl = 'https://www.fangwinwin.com.cn/iinew-ui';
+				if(_this.$com.xcxName()=='幸福智能'){
+					baseUrl='https://www.fangwinwin.com.cn/iinew-ui'
+				}else if(_this.$com.xcxName()=='胡撸萌宠'){
+					baseUrl='https://www.fangwinwin.com.cn/hlmc-ui'
+				}
 			}
 		// #endif
 		// #ifdef H5

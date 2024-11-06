@@ -727,7 +727,7 @@
 					await this.validate().then(async response => {
 						if (response) {
 							if(!this.faceResult){
-								await this.$util.face({grqch:this.formData.fddbrqc,zjhm:this.formData.fddbrzjhm},{token:this.token},'/pages/subPackages/grinfo/idcard');
+								await this.$util.face({grqch:this.formData.fddbrqc,zjhm:this.formData.fddbrzjhm},{token:this.token});
 							}else{
 								await this.$http.post('/iinew/business/getSsywxx', {
 									bsllywmc: '单位实名注册新建'
@@ -755,6 +755,7 @@
 																	await uni.showModal({title: '提示',content: '注册成功!',showCancel: false,
 																			success: res7 => {
 																				if (res7.confirm) {
+																					this.$store.commit('moduleFace/setResultObj',{biz_id:'',biz_no:''});
 																					uni.switchTab({
 																						url: '/pages/mine/mine'
 																				});
