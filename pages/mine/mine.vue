@@ -390,11 +390,6 @@ export default {
 				url:'/pages/subPackages/feedback/feedback'
 			})
 		},
-		goCollection(){
-			uni.navigateTo({
-				url:'/pages/subPackages/collection/collection'
-			})
-		},
 		goLogin(){
 			this.$store.commit('moduleLogin/setOpenid','');
 			uni.switchTab({

@@ -303,12 +303,6 @@
 					"enablePullDownRefresh": false
 				}
 			}, {
-				"path": "collection/collection",
-				"style": {
-					"navigationBarTitleText": "我的收藏",
-					"enablePullDownRefresh": false
-				}
-			}, {
 				"path": "agreement/index",
 				"style": {
 					"navigationBarTitleText": " ",

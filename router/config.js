@@ -11,7 +11,6 @@ export default {
 		"/pages/subPackages/face/index",
 		"/pages/subPackages/face/face",
 		"/pages/subPackages/feedback/feedback",
-		"/pages/subPackages/collection/collection",
 		"/pages/subPackages/agreement/index",
 		"/pages/subPackages/calculator/calculator",
 		"/pages/subPackages/search/search"
