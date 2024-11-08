@@ -62,7 +62,7 @@
 			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
 			if(this.grInfo.grqch != this.grInfo.zjhm){
 				//是否开通入驻
-				if(this.grInfo.dwinfo.isrz=='1'){
+				if(this.grInfo.dwinfo.isrz=='0'){
 					this.isdl=this.grInfo.dwinfo.isdl
 					if(this.grInfo.dwinfo.dwlb=='有房家庭'){
 						this.xsdlname=this.grInfo.grqch
