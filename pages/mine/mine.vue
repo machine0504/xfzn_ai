@@ -160,7 +160,7 @@
 				<uni-list-item :ellipsis="1" link @click="goGrInfo" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
 					<template v-slot:body>
 						<uni-icons type="person-filled" style="margin-right: 8px;"></uni-icons>
-						<text class="slot-box slot-text color-666 font-15">实名认证</text>
+						<text class="slot-box slot-text color-666 font-15">{{grInfo.smrz==1?'个人信息':'实名认证'}}</text>
 					</template>
 				</uni-list-item>
 <!-- 				<uni-list-item :ellipsis="1" link @click="goFace" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
@@ -298,17 +298,9 @@ export default {
 			})
 		},
 		goXsdl(){
-			if(this.grInfo.dwinfo.dwlb!='有房家庭'){
 				uni.navigateTo({
 					url:'/pages/subPackages/xsdl/xsdl'
 				})
-			}else{
-				uni.showModal({
-					title:'温馨提示',
-					content:'个人暂未开通此功能,请注册单位后在开通销售代理',
-					showCancel:false,
-				})
-			}
 		},
 		shareWx(){
 			uni.navigateTo({
