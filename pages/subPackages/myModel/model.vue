@@ -38,7 +38,7 @@
 			</view>
 			<view class='model-class-border1'></view>
 			<view class='model-class-border2'></view>
-			<view class='model-class-item'>
+<!-- 			<view class='model-class-item'>
 				<view class='model-class-item-icon'>
 					<image src="../../../static/video.svg" mode="scaleToFill" style="width: 40rpx;height: 40rpx;">
 					</image>
@@ -71,7 +71,7 @@
 				<view class='model-class-item-button'>
 					<view class='create-button' @click="goCreate('问答应用')">去创建</view>
 				</view>
-			</view>
+			</view> -->
 		</view>
 		<view class='split_box'></view>
 		<view class='model-list-title'>我的已有应用</view>
@@ -84,14 +84,14 @@
 				class='model-list-button margin-class-button'>
 				声音分类
 			</view>
-			<view @click="changeActive('视频应用')" :class="{'active-button':active=='视频应用'}"
+<!-- 			<view @click="changeActive('视频应用')" :class="{'active-button':active=='视频应用'}"
 				class='model-list-button margin-class-button'>
 				视频分类
 			</view>
 			<view @click="changeActive('文本应用')" :class="{'active-button':active=='文本应用'}"
 				class='model-list-button margin-class-button'>
 				智能问答
-			</view>
+			</view> -->
 
 		</view>
 		<view v-if='modellist.length&&modellist.length>0' class='model-list-table'>

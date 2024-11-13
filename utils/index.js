@@ -12,6 +12,7 @@ import Round from "./round.js";
 import Rules from "./rules.js";
 import Price from "./price.js";
 import Arith from "./arith.js";
+import IdcardCheck from "./idcardcheck.js"
 
 
 export default {
@@ -25,5 +26,6 @@ export default {
 	...Env,
 	...Rules,
 	...Price,
-	...Arith
+	...Arith,
+	...IdcardCheck
 }

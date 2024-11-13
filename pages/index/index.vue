@@ -185,7 +185,11 @@ export default {
 			// 刚进入页面tab与顶部的距离
 			goodsTabOffSetTop: 0,
 			buyList:[{text:'全部',select:true,type:'1'},{text:'已购买',select:true,type:'2'},{text:'未购买',select:true,type:'3'}],
-			tagList:[{text:'全部',select:true,ywxlxh:''},{text:'文本',select:false,ywxlxh:'30010120'},{text:'图片',select:false,ywxlxh:'30010121'},{text:'声音',select:false,ywxlxh:'30010122'},{text:'视频',select:false,ywxlxh:'30010123'}],
+			tagList:[{text:'全部',select:true,ywxlxh:''},
+			// {text:'文本',select:false,ywxlxh:'30010120'},
+			{text:'图片',select:false,ywxlxh:'30010121'},{text:'声音',select:false,ywxlxh:'30010122'},
+			// {text:'视频',select:false,ywxlxh:'30010123'},
+			],
 			aiData:[],
 			pageSize:5,
 			pageNum:1,

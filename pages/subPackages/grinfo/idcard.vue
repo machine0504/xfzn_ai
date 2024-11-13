@@ -303,39 +303,56 @@
 			// },
 			//绑定
 			async save() {
+				console.log(111)
+				console.log(this.$util.checkCard(this.baseFormData.zjhm,this.baseFormData.zjsxrq))
 				await this.validate().then(async res => {
 					if (res) {
-						if(!this.faceResult && (this.smrz!=1?this.zjitems[this.baseFormData.zjlb].text:this.baseFormData.zjlb)=='居民身份证' && this.smrz!=1){
-							await this.$util.face({grqch:this.baseFormData.grqch,zjhm:this.baseFormData.zjhm},{token:this.token});
-						}else{
-							await this.$http
-								.post('/zt/gr/grRealname', {
-									grqch: this.baseFormData.grqch,
-									zjlb: this.smrz!=1?this.zjitems[this.baseFormData.zjlb].text:this.baseFormData.zjlb,
-									zjhm: this.baseFormData.zjhm.toLocaleUpperCase(),
-									yddhhm: this.baseFormData.yddhhm,
-									zjyxqlx: this.baseFormData.zjyxqlx,
-									zjsxrq: this.baseFormData.zjsxrq.replace(/-/g,''),
-									zjsxrq2: this.baseFormData.zjsxrq2.replace(/-/g,''),
-								}).then(async res1 => {
-									await this.$api.getLoginedUserInfo().then(async res2 => {
-										res2.userinfo.dqdwlb = res2.dwinfo.dwlb
-										this.$store.commit('moduleGrInfo/setGrInfo', res2);
-										await uni.showModal({
-											title: '提示',
-											content: this.smrz!=1?'实名认证成功':'修改信息成功',
-											showCancel: false,
-											success: (res3) => {
-												if (res3.confirm) {
-													this.$store.commit('moduleFace/setResultObj',{biz_id:'',biz_no:''});
-													uni.switchTab({
-														url: '/pages/mine/mine'
-													})
+						let obj=this.$util.checkCard(this.baseFormData.zjhm,this.baseFormData.zjsxrq)
+						if(obj.validate){
+							if(obj.zjsxrq2&&obj.zjsxrq2!='长期有效'){
+								this.baseFormData.zjsxrq2=obj.zjsxrq2
+							}else if(obj.zjsxrq2&&obj.zjsxrq2=='长期有效'){
+								this.baseFormData.zjyxqlx='1'
+							}else{
+								uni.showModal({
+									title:'温馨提示',
+									content:'日期格式不规范,请检查',
+									showCancel:false,
+									confirmText:'知道了'
+								})
+							}
+							if(!this.faceResult && (this.smrz!=1?this.zjitems[this.baseFormData.zjlb].text:this.baseFormData.zjlb)=='居民身份证' && this.smrz!=1){
+								await this.$util.face({grqch:this.baseFormData.grqch,zjhm:this.baseFormData.zjhm},{token:this.token});
+							}else{
+								await this.$http
+									.post('/zt/gr/grRealname', {
+										grqch: this.baseFormData.grqch,
+										zjlb: this.smrz!=1?this.zjitems[this.baseFormData.zjlb].text:this.baseFormData.zjlb,
+										zjhm: this.baseFormData.zjhm.toLocaleUpperCase(),
+										yddhhm: this.baseFormData.yddhhm,
+										zjyxqlx: this.baseFormData.zjyxqlx,
+										zjsxrq: this.baseFormData.zjsxrq.replace(/-/g,''),
+										zjsxrq2: this.baseFormData.zjsxrq2.replace(/-/g,''),
+									}).then(async res1 => {
+										await this.$api.getLoginedUserInfo().then(async res2 => {
+											res2.userinfo.dqdwlb = res2.dwinfo.dwlb
+											this.$store.commit('moduleGrInfo/setGrInfo', res2);
+											await uni.showModal({
+												title: '提示',
+												content: this.smrz!=1?'实名认证成功':'修改信息成功',
+												showCancel: false,
+												success: (res3) => {
+													if (res3.confirm) {
+														this.$store.commit('moduleFace/setResultObj',{biz_id:'',biz_no:''});
+														uni.switchTab({
+															url: '/pages/mine/mine'
+														})
+													}
 												}
-											}
+											})
 										})
 									})
-								})
+							}
 						}
 					}
 				}).catch(err=>{

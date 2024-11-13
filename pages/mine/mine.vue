@@ -321,46 +321,46 @@ export default {
 			})
 		},
 		goBankInfo(){
-			if(this.grInfo.dwinfo.dwlb!='有房家庭'){
+			// if(this.grInfo.dwinfo.dwlb!='有房家庭'){
 				uni.navigateTo({
 					url:'/pages/subPackages/grinfo/bkcard'
 				})
-			}else{
-				uni.showModal({
-					title:'温馨提示',
-					content:'个人暂未开通此功能,请注册单位后在维护银行信息',
-					cancelText:'暂不',
-					confirmText:'立即前往',
-					success: (res) => {
-						if(res.confirm){
-							uni.navigateTo({
-								url:'/pages/subPackages/unitregister/unitregister'
-							})
-						}
-					}
-				})
-			}
+			// }else{
+			// 	uni.showModal({
+			// 		title:'温馨提示',
+			// 		content:'个人暂未开通此功能,请注册单位后在维护银行信息',
+			// 		cancelText:'暂不',
+			// 		confirmText:'立即前往',
+			// 		success: (res) => {
+			// 			if(res.confirm){
+			// 				uni.navigateTo({
+			// 					url:'/pages/subPackages/unitregister/unitregister'
+			// 				})
+			// 			}
+			// 		}
+			// 	})
+			// }
 		},
 		goFzInfo(){
-			if(this.grInfo.dwinfo.dwlb!='有房家庭'){
+			// if(this.grInfo.dwinfo.dwlb!='有房家庭'){
 				uni.navigateTo({
 					url:'/pages/subPackages/grinfo/fzinfo'
 				})
-			}else{
-				uni.showModal({
-					title:'温馨提示',
-					content:'个人暂未开通此功能,请注册单位后在开通分账功能',
-					cancelText:'暂不',
-					confirmText:'立即前往',
-					success: (res) => {
-						if(res.confirm){
-							uni.navigateTo({
-								url:'/pages/subPackages/unitregister/unitregister'
-							})
-						}
-					}
-				})
-			}
+			// }else{
+			// 	uni.showModal({
+			// 		title:'温馨提示',
+			// 		content:'个人暂未开通此功能,请注册单位后在开通分账功能',
+			// 		cancelText:'暂不',
+			// 		confirmText:'立即前往',
+			// 		success: (res) => {
+			// 			if(res.confirm){
+			// 				uni.navigateTo({
+			// 					url:'/pages/subPackages/unitregister/unitregister'
+			// 				})
+			// 			}
+			// 		}
+			// 	})
+			// }
 		},
 		goUnitRrgister(){
 			uni.navigateTo({
