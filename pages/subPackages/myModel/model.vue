@@ -76,6 +76,10 @@
 		<view class='split_box'></view>
 		<view class='model-list-title'>我的已有应用</view>
 		<view class='model-list-type'>
+			<view @click="changeActive('全部应用')" :class="{'active-button':active=='全部应用'}"
+				class='model-list-button margin-class-button'>
+				全部应用
+			</view>
 			<view @click="changeActive('图片应用')" :class="{'active-button':active=='图片应用'}"
 				class='model-list-button margin-class-button'>
 				图片分类
@@ -130,9 +134,9 @@
 	export default {
 		data() {
 			return {
-				active: '图片应用',
+				active: '全部应用',
 				modellist: [],
-				ywxlxh: '30010121',
+				ywxlxh: '',
 				modelName: '',
 				ywbh: null,
 				grInfo:{}
@@ -143,25 +147,25 @@
 		},
 		onShow(option) {
 			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
-			// if(this.grInfo.dwinfo.dwlb!='有房家庭'){
+			if(this.grInfo.dwinfo.dwlb!='有房家庭'){
 				this.queryModel()
-			// }else{
-			// 	uni.showModal({
-			// 		title:'温馨提示',
-			// 		content:'个人暂未开通此功能,请注册单位后在进下应用训练/创作',
-			// 		cancelText:'暂不',
-			// 		confirmText:'立即前往',
-			// 		success: (res) => {
-			// 			if(res.confirm){
-			// 				uni.navigateTo({
-			// 					url:'/pages/subPackages/unitregister/unitregister'
-			// 				})
-			// 			}else{
-			// 				uni.navigateBack()
-			// 			}
-			// 		}
-			// 	})
-			// }
+			}else{
+				uni.showModal({
+					title:'温馨提示',
+					content:'个人暂未开通此功能,请注册单位后在进下应用训练/创作',
+					cancelText:'暂不',
+					confirmText:'立即前往',
+					success: (res) => {
+						if(res.confirm){
+							uni.navigateTo({
+								url:'/pages/subPackages/unitregister/unitregister'
+							})
+						}else{
+							uni.navigateBack()
+						}
+					}
+				})
+			}
 		},
 		methods: {
 
@@ -186,6 +190,7 @@
 				})
 			},
 			changeActive(text) {
+				this.ywxlxh= ''
 				this.active = text
 				if (text == '图片应用') {
 					this.ywxlxh = '30010121'
