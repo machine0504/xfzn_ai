@@ -136,6 +136,7 @@ export default {
 		};
 	},
 	onLoad(opt) {
+		console.log(opt)
 		this.opt = opt;
 		this.opt.zgmc = decodeURIComponent(this.opt.zgmc);
 		this.eventChannel = this.getOpenerEventChannel();

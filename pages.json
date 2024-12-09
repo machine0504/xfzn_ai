@@ -419,13 +419,7 @@
 					"navigationBarBackgroundColor": "#ffffff",
 					"navigationBarTextStyle": "black"
 				}
-			}, {
-				"path": "myModel/index",
-				"style": {
-					"navigationBarTitleText": "我的应用",
-					"enablePullDownRefresh": false
-				}
-			}, {
+			},  {
 				"path": "myModel/model-detail",
 				"style": {
 					"navigationBarTitleText": "应用详细",

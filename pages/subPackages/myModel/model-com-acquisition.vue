@@ -32,12 +32,17 @@
 						已上传:{{item.datalist}}
 					</view>
 					<view class='model-button-query' @click='queryImgList(item)'>查看</view>
+					<!-- <view class='model-button-query' @click='queryImgList(item)'>标记</view> -->
 					<view class='model-button-delete' @click='changeDataNmae(item)'>修改</view>
 					<view class='model-button-delete' @click='deletList(item)'>删除</view>
 				</view>
 			</view>
 		</view>
 		<view class='add-but' @click="addDataList">添加更多分类
+		    <image src="../../../static/add.svg" mode="scaleToFill" style="width: 32rpx;height: 32rpx;">
+			</image>
+		</view>
+		<view class='add-but' @click="gosxt">绑定摄像头
 		    <image src="../../../static/add.svg" mode="scaleToFill" style="width: 32rpx;height: 32rpx;">
 			</image>
 		</view>
@@ -227,6 +232,12 @@ export default {
 		lower(){
 			
 		},
+		gosxt(){
+			uni.navigateTo({
+				url:this.$util.objectToUrl('/pages/subPackages/webCam/list',{isBind:true,zgmc:this.datalist[0].zgmc,appid:this.datalist[0].modelid,ywbh:this.ywbh})
+			})
+			
+		}
 	}
 };
 </script>

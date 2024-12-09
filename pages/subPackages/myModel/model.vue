@@ -161,7 +161,7 @@
 								url:'/pages/subPackages/unitregister/unitregister'
 							})
 						}else{
-							uni.navigateBack()
+							// uni.navigateBack()
 						}
 					}
 				})
