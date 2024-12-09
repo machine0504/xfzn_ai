@@ -138,7 +138,21 @@
 			{
 				"path": "zf/ye",
 				"style": {
-					"navigationBarTitleText": "我的余额",
+					"navigationBarTitleText": "账户信息",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "zf/fp",
+				"style": {
+					"navigationBarTitleText": "上传发票",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "zf/model_change",
+				"style": {
+					"navigationBarTitleText": "模型变化",
 					"enablePullDownRefresh": false
 				}
 			},

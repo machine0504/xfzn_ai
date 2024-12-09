@@ -196,7 +196,13 @@
 				<uni-list-item :ellipsis="1" link @click="goSeeYe" v-if="grInfo.dwinfo.dwlb!='有房家庭'&&(grInfo.js=='法定代表人'||grInfo.js=='总负责人')">
 					<template v-slot:body>
 						<uni-icons type="shop-filled" style="margin-right: 8px;"></uni-icons>
-						<text class="slot-box slot-text color-666  font-15">{{grInfo.dwinfo.dwlb == '有房家庭'?'个人余额':'单位余额'}}</text>
+						<text class="slot-box slot-text color-666  font-15">{{grInfo.dwinfo.dwlb == '有房家庭'?'我的账户':'单位账户'}}</text>
+					</template>
+				</uni-list-item>
+				<uni-list-item :ellipsis="1" link @click="goModelChange">
+					<template v-slot:body>
+						<uni-icons type="auth-filled" style="margin-right: 8px;"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15">模型变化</text>
 					</template>
 				</uni-list-item>
 				<uni-list-item :ellipsis="1" link @click="goXsdl" v-if="grInfo.dwinfo.dwlb=='有房家庭'||grInfo.js=='法定代表人'||grInfo.js=='总负责人'">
@@ -209,6 +215,12 @@
 					<template v-slot:body>
 						<uni-icons type="weixin" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">邀请好友</text>
+					</template>
+				</uni-list-item>
+				<uni-list-item :ellipsis="1" link @click="goVideo">
+					<template v-slot:body>
+						<uni-icons type="camera-filled" style="margin-right: 8px;"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15">摄像头</text>
 					</template>
 				</uni-list-item>
 				<uni-list-item :ellipsis="1" link @click="goAbout">
@@ -277,6 +289,11 @@ export default {
 		// })
 	},
 	methods:{
+		goModelChange(){
+			uni.navigateTo({
+				url:'/pages/subPackages/zf/model_change'
+			})
+		},
 		goMyAssets(){
 			uni.navigateTo({
 				url:'/pages/subPackages/myAssets/index_ai'
@@ -290,6 +307,11 @@ export default {
 		goSeeYe(){
 			uni.navigateTo({
 				url:'/pages/subPackages/zf/ye'
+			})
+		},
+		goVideo(){
+			uni.navigateTo({
+				url:'/pages/subPackages/webCam/list'
 			})
 		},
 		goAbout(){
