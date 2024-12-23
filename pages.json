@@ -458,8 +458,18 @@
 					"navigationBarBackgroundColor": "#ffffff",
 					"navigationBarTextStyle": "black"
 				}
+			},
+			{
+				"path": "myModel/model-label",
+				"style": {
+					"navigationBarTitleText": "标注",
+					"enablePullDownRefresh": false,
+					"navigationBarBackgroundColor": "#ffffff",
+					"navigationBarTextStyle": "black"
+				}
 			}
-		]
+		    
+            ]
 	}],
 	"preloadRule": {
 		"pages/index/index": {

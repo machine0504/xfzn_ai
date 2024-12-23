@@ -11,7 +11,7 @@
 		<view class='model-class-border2'></view>
 		<view class="model-mode">
 			<scroll-view scroll-y="true" class="scroll-Y" @scrolltolower="lowerFn">
-				<model-com-acquisition :showUploadFile='showUploadFile' :ywbh="ywbh" :datalist="datalist" :ywxlxh="ywxlxh" @queryData="queryData" @test='runTest' v-show="indexType=='acquisition'"></model-com-acquisition>
+				<model-com-acquisition :showUploadFile='showUploadFile' :ywbh="ywbh" :datalist="datalist" :LabelList="LabelList" :ywxlxh="ywxlxh" @queryData="queryData" @test='runTest' v-show="indexType=='acquisition'"></model-com-acquisition>
 				<model-com-training   @fileUploadType="fileUploadType" ref="trainingRef" :ywbh="ywbh" :ywxlxh="ywxlxh"  v-show="indexType=='training'" ></model-com-training>
 			</scroll-view>
 		</view>
@@ -27,6 +27,7 @@
 				ywxlxh:null,
 				dataname:'',
 				datalist:[],
+				LabelList:[],
 				canTrainingBtn:false,
 				zgmc:null,
 				type:'图片分类',
@@ -40,6 +41,7 @@
 				this.ywxlxh=option.ywxlxh
 				this.zgmc = option.zgmc
 				//如果参数等于这个 等于用户要求马上开始训练
+				
 				if(option.isTest&&option.isTest=='test'){
 					this.runTest()
 				}
@@ -76,6 +78,9 @@
 			queryData(){
 				this.$http.post('/model/category/query',{ywbh:this.ywbh}).then(res=>{
 					this.datalist = res
+				})
+				this.$http.post('/iinew/file/queryFile',{pageNum:1,pageSize:20,ywbh:this.ywbh,shm:''}).then(res=>{
+					this.LabelList = res
 				})
 			},
 			fileUploadType(e){
