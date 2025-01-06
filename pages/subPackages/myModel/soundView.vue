@@ -87,6 +87,7 @@
 			},
 			uploadtype(BASELIST){
 				this.$com.showLoading()
+		
 				this.$api.uploadFile4ModelList({classification:this.zgxh+'', ywbh:this.ywbh,files:BASELIST},{noLoad:false}).then(res=>{
 					if(this.type == 'index'){
 						 uni.redirectTo({
