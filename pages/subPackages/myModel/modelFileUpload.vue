@@ -131,6 +131,7 @@
 				if(this.ywxlxh == '30010121'){
 					await newUploadList.changeFile('img','',9).then(async res=>{
 						let Base64List = res
+					
 						await this.$api.uploadFile4ModelList({classification:this.zgxh+'', ywbh:this.ywbh,files:Base64List})
 						this.init()
 						this.$com.hideLoading()
@@ -143,6 +144,7 @@
 			},
 			async deleteimage(index){
 				uni.showLoading({ })
+				
 				await this.$api.DeleteModelList({classification:this.zgxh+'', ywbh:this.ywbh,filenames:[{filename:this.imglist[index].wjmc,filetype:this.imglist[index].wjlb}] })
 				this.imglist.splice(index,1)
 			},

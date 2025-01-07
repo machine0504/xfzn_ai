@@ -9,14 +9,15 @@ if(accountInfo.miniProgram.envVersion=='release'){
 	if(accountInfo.miniProgram.appId=='wxf4b71bacc76c4783'){//幸福智能
 		pythonBaseurl = 'https://u113409-bd74-ebbe170b.westx.seetacloud.com:8443/aiiprod';
 	}else if(accountInfo.miniProgram.appId=='wxa09454445f61d8f3'){//胡撸萌宠
-		pythonBaseurl = 'https://u113409-bd74-ebbe170b.westx.seetacloud.com:8443/hlmcprod';
+		// pythonBaseurl = 'https://u113409-bd74-ebbe170b.westx.seetacloud.com:8443/hlmcprod';
+		pythonBaseurl = 'https://u113409-83c6-be541783.westx.seetacloud.com:8443/hlmcprod';
 	}	
 }else{
 	//pythonBaseurl = 'https://www.fangwinwin.com.cn:30999/aii';
 	if(accountInfo.miniProgram.appId=='wxf4b71bacc76c4783'){
 		pythonBaseurl = 'https://u113409-bd74-ebbe170b.westx.seetacloud.com:8443/aiitest';
 	}else if(accountInfo.miniProgram.appId=='wxa09454445f61d8f3'){
-		pythonBaseurl = 'https://u113409-bd74-ebbe170b.westx.seetacloud.com:8443/hlmctest';
+		pythonBaseurl = 'https://u113409-83c6-be541783.westx.seetacloud.com:8443/hlmctest';
 	}	
 	//pythonBaseurl = 'https://34784h32y7.imdo.co';
 }
