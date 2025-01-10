@@ -164,6 +164,7 @@
 			</view>
 		</uni-section>
 		<uni-section title="发票收取授权信息" type="line" v-if="grInfo.dwinfo.dwlb!='有房家庭'">
+			<uni-notice-bar v-if="formData.dw.isrz=='0'" show-icon text="授权信息请联系客服获取!" />
 			<view class="example">
 				<uni-forms ref="form4" :modelValue="fpData">
 					<uni-forms-item label="授权状态" required label-width="100">
