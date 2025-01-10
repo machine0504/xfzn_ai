@@ -109,7 +109,7 @@
 				}
 				let str = `确定将选中数据标注为${this.activeLabel.zgmc}分类`
 				let CheckList = []
-				
+				let CheckListWjxh = []
 				this.imglist.forEach(data=>{
 					this.checkData.forEach(item=>{
 						if(item == data.wjbm){
@@ -119,6 +119,7 @@
 								zjlj:data.zjlj,
 								wjxh:data.wjxh,
 							})
+							CheckListWjxh.push(data.wjxh)
 						}
 					})
 				})
@@ -134,7 +135,7 @@
 							// 	this.$com.showModal('标记成功!')
 							// 	this.init()
 							// })
-							this.$http.post('/business/camera/video2audio',{ywbh:this.ywbh,wjxh:CheckList[0].wjxh,tags:this.activeLabel.zgxh}).then(res=>{
+							this.$http.post('/business/camera/video2audio',{ywbh:this.ywbh,wjxh:CheckListWjxh,tags:this.activeLabel.zgxh}).then(res=>{
 							 	this.$com.showModal('标记成功!')
 							 	this.init()
 							 })
