@@ -217,12 +217,12 @@
 						<text class="slot-box slot-text color-666 font-15">邀请好友</text>
 					</template>
 				</uni-list-item>
-				<uni-list-item :ellipsis="1" link @click="goVideo">
+<!-- 				<uni-list-item :ellipsis="1" link @click="goVideo">
 					<template v-slot:body>
 						<uni-icons type="camera-filled" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">摄像头</text>
 					</template>
-				</uni-list-item>
+				</uni-list-item> -->
 				<uni-list-item :ellipsis="1" link @click="goAbout">
 					<template v-slot:body>
 						<uni-icons type="phone-filled" style="margin-right: 8px;"></uni-icons>

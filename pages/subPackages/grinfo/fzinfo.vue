@@ -161,6 +161,31 @@
 					</uni-forms-item>
 					<view class="line"></view>
 				</uni-forms>
+			</view>
+		</uni-section>
+		<uni-section title="发票收取授权信息" type="line" v-if="grInfo.dwinfo.dwlb!='有房家庭'">
+			<view class="example">
+				<uni-forms ref="form4" :modelValue="fpData">
+					<uni-forms-item label="授权状态" required label-width="100">
+						<uni-easyinput :value="fpData.appId?'已授权':'未授权'" disabled :inputBorder="false"/>
+					</uni-forms-item>
+					<uni-forms-item label="第三方应用id" name="appId" required label-width="100">
+						<uni-easyinput v-model="fpData.appId" :disabled="formData.dw.isrz=='0'?false:true" :inputBorder="false" placeholder="请输入" :clear="baseFormData.isrz==0" />
+					</uni-forms-item>
+					<view class="line"></view>
+					<uni-forms-item label="第三方应用Securet" name="appSecret" required label-width="100">
+						<uni-easyinput v-model="fpData.appSecret" :disabled="formData.dw.isrz=='0'?false:true" :inputBorder="false" placeholder="请输入" :clear="baseFormData.isrz==0"/>
+					</uni-forms-item>
+					<view class="line"></view>
+					<uni-forms-item label="租户数据中心id" name="accountId" required label-width="100">
+						<uni-easyinput v-model="fpData.accountId" :disabled="formData.dw.isrz=='0'?false:true" :inputBorder="false" placeholder="请输入" :clear="baseFormData.isrz==0"/>
+					</uni-forms-item>
+					<view class="line"></view>
+					<uni-forms-item label="登录用户" name="user" required label-width="100">
+						<uni-easyinput v-model="fpData.user" :disabled="formData.dw.isrz=='0'?false:true" :inputBorder="false" placeholder="请输入" :clear="baseFormData.isrz==0"/>
+					</uni-forms-item>
+					<view class="line"></view>
+				</uni-forms>
 				<button type="primary" @click="dwsubmit" v-if="formData.dw.isrz=='0'" style="margin-top: 15px;">开通入驻</button>
 				<button type="primary" @click="editRz" v-else style="margin-top: 15px;">取消入驻</button>
 			</view>
@@ -204,6 +229,12 @@
 					yhzh:'',
 					zhlb:'对公账户'
 				},
+				fpData:{
+					appId:'',// "第三方应用id"
+					appSecret:'',// "第三方应用Securet",
+					accountId:'',// "租户数据中心id",
+					user:'',// "登录用户"
+				},
 				zjyxqlxArr: [
 					{
 						value: "0",
@@ -215,6 +246,26 @@
 				],
 			}
 		},
+		onReady() {
+			this.$refs.form4.setRules({
+				appId: this.$util.rules({
+					label: '第三方应用id',
+					rules: ['required']
+				}),
+				appSecret: this.$util.rules({
+					label: '第三方应用Securet',
+					rules: ['required']
+				}),
+				accountId: this.$util.rules({
+					label: '租户数据中心id',
+					rules: ['required']
+				}),
+				user: this.$util.rules({
+					label: '登录用户',
+					rules: ['required']
+				}),
+			});
+		},
 		methods:{
 			dwsubmit(){
 				if(this.grInfo.dwinfo.yhzh){
@@ -225,20 +276,32 @@
 						confirmText:'开通',
 						success: (res) => {
 							if(res.confirm){
-								this.$http.post('/model/application/saveShareProfitInfo',{}).then(res1=>{
-									this.$api.getLoginedUserInfo().then(res2 => {
-										res2.userinfo.dqdwlb = res2.dwinfo.dwlb
-										this.$store.commit('moduleGrInfo/setGrInfo', res2);
-										uni.showModal({
-											title:'提示',
-											content:'开通成功',
-											showCancel:false,
-											success: (response) => {
-												if(response.confirm){
-													uni.navigateBack()
-												}
-											}
+								this.validate().then(async respnose => {
+									if(respnose){
+										this.$http.post('/zt/dw/addDwAuthInfo',this.fpData).then(res11=>{
+											this.$http.post('/model/application/saveShareProfitInfo',{}).then(res1=>{
+												this.$api.getLoginedUserInfo().then(res2 => {
+													res2.userinfo.dqdwlb = res2.dwinfo.dwlb
+													this.$store.commit('moduleGrInfo/setGrInfo', res2);
+													uni.showModal({
+														title:'提示',
+														content:'开通成功',
+														showCancel:false,
+														success: (response) => {
+															if(response.confirm){
+																uni.navigateBack()
+															}
+														}
+													})
+												})
+											})
 										})
+									}
+								}).catch(err=>{
+									uni.showToast({
+										title:err,
+										icon:'error',
+										duration:3000
 									})
 								})
 							}else{
@@ -288,6 +351,16 @@
 						}
 					}
 				})
+			},
+			//校验
+			validate() {
+				return new Promise((resolve, reject) => {
+					this.$refs.form4.validate().then(res => {
+							resolve('数据校验成功');
+						}).catch(err => {
+							reject('数据校验失败')
+						});
+				});
 			},
 			submit(){
 				if(this.grInfo.smrz==1){
@@ -353,6 +426,12 @@
 			}
 		},
 		async onShow() {
+			await this.$http.post('/zt/dw/queryDwAuthInfo',{}).then(res=>{
+				console.log(res)
+				if(res){
+					this.fpData=JSON.parse(res.zgnr)
+				}
+			})
 			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
 			if (this.grInfo.grqch != this.grInfo.zjhm) {
 				if(this.grInfo.dwinfo.dwlb=='有房家庭'){

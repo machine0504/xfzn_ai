@@ -397,7 +397,25 @@ export default {
 							if(this.grInfo.dwinfo.yhzh){
 								//是否开通入驻
 								if(this.grInfo.dwinfo.isrz=='1'){
-									await this.deploymentFn();
+									//是否授权发票信息
+									await this.$http.post('/zt/dw/queryDwAuthInfo',{}).then(async res=>{
+										if(res){
+											await this.deploymentFn();
+										}else{
+											uni.showModal({
+												title:'提示',
+												content:'发布应用需先填写发票收取授权信息',
+												confirmText:'前往',
+												success: (resp) => {
+													if(resp.confirm){
+														uni.navigateTo({
+															url:'/pages/subPackages/grinfo/fzinfo'
+														})
+													}
+												}
+											})
+										}
+									})
 								}else{
 									uni.showModal({
 										title:'提示',
