@@ -6,10 +6,11 @@
 		<!-- <view class='model-title'>{{zgmc}}</view> -->
 			<view  class='video-image'>
 				<view class='video-image-file'>
-					<view @click='checkDataClick(item)' v-for='(item,index) in imglist' :key='item.wjmc' class='imgage-list-item'>
+					<view  v-for='(item,index) in imglist' :key='item.wjmc' class='imgage-list-item'>
+						<view class='click-box' @click='showVide(item)'></view>
 						<video  :src="item.zjlj" >
 						</video>
-						<view :class="{'showCheck':checkData.indexOf(item.wjbm)>=0}" class='check-box'>
+						<view @click='checkDataClick(item)' :class="{'showCheck':checkData.indexOf(item.wjbm)>=0}" class='check-box'>
 						    <image v-if="checkData.indexOf(item.wjbm)>=0" src="../../../static/gougou.svg" mode="scaleToFill" style="width: 30rpx;height: 30rpx;">
 						    </image>
 						</view>
@@ -26,8 +27,20 @@
 			<view @click='showLabelClick(item)' :class="{'showLabel':item.zgxh == activeLabel.zgxh}" class='label-button-text' v-for="item in datalist" :key='item.zgmc'>{{item.zgmc}}</view>
 		</view>
 		<view class='video-bottom-button'>
-			<button @click="submit">标注</button>
+			<button @click="">标注</button>
 		</view>
+		
+		<uni-popup ref="popup" @close="closePopup">
+			<view class="popup-content">
+				<view class='popup-video'>
+					<video  :src="showVideo.zjlj" >
+					</video>
+				</view>
+				<view class='popup-button'>
+					<button @click="closePopup">关闭</button>
+				</view>
+			</view>
+		</uni-popup>
 	</view>
 	
 </template>
@@ -51,7 +64,9 @@
 				LoadNumber:0,
 				datalist:[],
 				checkData:[],
-				activeLabel:{}
+				activeLabel:{},
+				
+				showVideo:{},
 			}
 		},
 		onLoad(option) {
@@ -61,6 +76,15 @@
 			}
 		},
 		methods: {
+			closePopup() {
+				this.showVideo = {}
+				this.$refs.popup.close();
+			},
+			showVide(item){
+				this.showVideo = item
+				this.$refs.popup.open();
+				
+			},
 			checkDataClick(item){
 				if(this.checkData.indexOf(item.wjbm)>=0){
 					this.checkData = this.checkData.filter(bm => bm !== item.wjbm)
@@ -77,7 +101,7 @@
 				this.$http.post('/model/category/query',{ywbh:this.ywbh}).then(res=>{
 					this.datalist = res
 				})
-				this.$http.post('/iinew/file/queryFile',{pageNum:this.pageNum,pageSize:this.pageSize,ywbh:this.ywbh,shm:''}).then(res=>{
+				this.$http.post('/iinew/file/queryAppFile',{pageNum:this.pageNum,pageSize:this.pageSize,ywbh:this.ywbh,shm:''}).then(res=>{
 					this.imglist = res
 				})
 			},
@@ -88,7 +112,7 @@
 					uni.showLoading({ })
 					this.ToLower = false
 					this.pageNum = this.pageNum + 1
-					this.$http.post('/iinew/file/queryFile',{pageNum:this.pageNum,pageSize:this.pageSize,ywbh:this.ywbh,shm:this.zgxh}).then(res=>{
+					this.$http.post('/iinew/file/queryAppFile',{pageNum:this.pageNum,pageSize:this.pageSize,ywbh:this.ywbh,shm:this.zgxh}).then(res=>{
 						this.ToLower = true
 						this.imglist = [...this.imglist,...res]
 						this.ToLower = false
@@ -238,6 +262,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	z-index: 100;
 }
 .showCheck{
 	background: #3b86fd;
@@ -291,5 +316,38 @@
 	align-items: center;
 	justify-content: center;
 	color: #3b86fd;
+}
+.click-box{
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	left: 0px;
+	top: 0px;
+	z-index: 10;
+}
+.popup-content{
+	background-color: #fff;
+	width: 300px;
+	height: 300px;
+	border-radius: 15px;
+	padding: 10px;
+	margin-top: -50%;
+	.popup-video{
+		height: 200px;
+		background-color: #fff;
+		width: 100%;
+	}
+	.popup-button{
+		height: 30px;
+		width: 100%;
+		padding-left: 80px;
+		padding-right: 80px;
+		box-sizing: border-box;
+		margin-top: 45px;
+		button{
+			background: #1e80ff;
+			color: #ffffff;
+		}
+	}
 }
 </style>
