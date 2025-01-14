@@ -27,7 +27,7 @@
 			<view @click='showLabelClick(item)' :class="{'showLabel':item.zgxh == activeLabel.zgxh}" class='label-button-text' v-for="item in datalist" :key='item.zgmc'>{{item.zgmc}}</view>
 		</view>
 		<view class='video-bottom-button'>
-			<button @click="">标注</button>
+			<button @click="submit">标注</button>
 		</view>
 		
 		<uni-popup ref="popup" @close="closePopup">
@@ -262,7 +262,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	z-index: 100;
+	z-index: 30;
 }
 .showCheck{
 	background: #3b86fd;
