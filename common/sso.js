@@ -48,8 +48,8 @@ export default {
 	wxLogin:async (openid,vipTip=true,url='')=>{
 		console.log(url)
 		//根据openid 登陆
-		//let openId = openid?openid:store.getters['moduleLogin/getOpenid'];
-		let openId='oPieW6yscofik3PbYqs6wp7_e3tg'
+		let openId = openid?openid:store.getters['moduleLogin/getOpenid'];
+		// let openId='oPieW6yscofik3PbYqs6wp7_e3tg'
 		// let openId = 'oPieW61_BtiPyXXlmVBUgkzIHhCA'
 		if(!openId){
 			return false;

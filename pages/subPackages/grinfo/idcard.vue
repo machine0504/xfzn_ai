@@ -7,7 +7,7 @@
 			<uni-forms ref="form" :modelValue="baseFormData">
 				<uni-forms-item label="姓名" name="grqch" required label-width="80">
 					<view class="custom-input-wrapper">
-						<uni-easyinput v-model="baseFormData.grqch"  :disabled="smrz==1?true:false" :inputBorder="false" />
+						<uni-easyinput v-model="baseFormData.grqch" placeholder="请输入"  :disabled="smrz==1?true:false" :inputBorder="false" />
 					</view>
 				</uni-forms-item>
 				<view class="line"></view>
