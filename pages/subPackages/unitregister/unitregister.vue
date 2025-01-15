@@ -725,50 +725,50 @@
 			async submitDwRegister() {
 				if(this.dwSearchShow){
 					await this.validate().then(async response => {
-						// if (response) {
-						// 	if(!this.faceResult){
-						// 		await this.$util.face({grqch:this.formData.fddbrqc,zjhm:this.formData.fddbrzjhm},{token:this.token});
-						// 	}else{
-						// 		await this.$http.post('/iinew/business/getSsywxx', {
-						// 			bsllywmc: '单位实名注册新建'
-						// 		}).then(async res => {
-						// 			this.formData.ywbh = res.ywbh
-						// 			this.formData.zjsxrq=this.formData.zjsxrq.replace(/-/g,'')
-						// 			this.formData.zjsxrq2=this.formData.zjsxrq2.replace(/-/g,'')
-						// 			await this.$http.post("/zt/dw/dwxj", this.formData).then(async (res2) => {
-						// 					// await this.share1(res.ywbh, res.dw);
-						// 					await this.$http.post(
-						// 					"/iinew/workflow/submit", {
-						// 						ywbh: res2.ywbh,
-						// 						yjnr: '同意',
-						// 					}).then(async res3 => {
-						// 						await this.$http.post(
-						// 							'/zt/dw/changeNewDw',
-						// 							res2.dw).then(
-						// 						async res4 => {
-						// 								//保存token
-						// 								await this.$store.commit('moduleLogin/setToken',res4.token);
-						// 								await this.$store.commit('moduleLogin/setLogin',true);
-						// 								await this.$api.getLoginedUserInfo().then(async res5 => {
-						// 										res5.userinfo.dqdwlb =res5.dwinfo.dwlb;
-						// 										await this.$store.commit('moduleGrInfo/setGrInfo',res5);
-						// 											await uni.showModal({title: '提示',content: '注册成功!',showCancel: false,
-						// 													success: res7 => {
-						// 														if (res7.confirm) {
-						// 															this.$store.commit('moduleFace/setResultObj',{biz_id:'',biz_no:''});
-						// 															uni.switchTab({
-						// 																url: '/pages/mine/mine'
-						// 														});
-						// 												}
-						// 											}
-						// 										});
-						// 									});
-						// 							})
-						// 					})
-						// 				});
-						// 		})
-						// 	}
-						// }
+						if (response) {
+							if(!this.faceResult){
+								await this.$util.face({grqch:this.formData.fddbrqc,zjhm:this.formData.fddbrzjhm},{token:this.token});
+							}else{
+								await this.$http.post('/iinew/business/getSsywxx', {
+									bsllywmc: '单位实名注册新建'
+								}).then(async res => {
+									this.formData.ywbh = res.ywbh
+									this.formData.zjsxrq=this.formData.zjsxrq.replace(/-/g,'')
+									this.formData.zjsxrq2=this.formData.zjsxrq2.replace(/-/g,'')
+									await this.$http.post("/zt/dw/dwxj", this.formData).then(async (res2) => {
+											// await this.share1(res.ywbh, res.dw);
+											await this.$http.post(
+											"/iinew/workflow/submit", {
+												ywbh: res2.ywbh,
+												yjnr: '同意',
+											}).then(async res3 => {
+												await this.$http.post(
+													'/zt/dw/changeNewDw',
+													res2.dw).then(
+												async res4 => {
+														//保存token
+														await this.$store.commit('moduleLogin/setToken',res4.token);
+														await this.$store.commit('moduleLogin/setLogin',true);
+														await this.$api.getLoginedUserInfo().then(async res5 => {
+																res5.userinfo.dqdwlb =res5.dwinfo.dwlb;
+																await this.$store.commit('moduleGrInfo/setGrInfo',res5);
+																	await uni.showModal({title: '提示',content: '注册成功!',showCancel: false,
+																			success: res7 => {
+																				if (res7.confirm) {
+																					this.$store.commit('moduleFace/setResultObj',{biz_id:'',biz_no:''});
+																					uni.switchTab({
+																						url: '/pages/mine/mine'
+																				});
+																		}
+																	}
+																});
+															});
+													})
+											})
+										});
+								})
+							}
+						}
 					}).catch(err=>{
 						uni.showToast({
 							title:err,

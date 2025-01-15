@@ -1,30 +1,30 @@
 <template>
 	<view class="main" style="padding: 0 12px;">
-		<!-- <uni-notice-bar v-if="acctStat==1" show-icon text="收款金额隔天10点左右会划转到您分账的银行卡,然后清零;如遇周末/节假日可能会有延迟,敬请谅解" /> -->
+		<uni-notice-bar v-if="acctStat==1" show-icon text="待分账金额将于隔天10点左右会划转到您分账的银行卡,然后清零;如遇周末/节假日可能会有延迟,敬请谅解" />
 		<view class="start-btn bg1">
-			<view class="iconfont1" v-if="acctStat==1" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">收款金额:{{balanceAmt}}元</view>
+			<view class="iconfont1" v-if="acctStat==1" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">总分账金额:{{zfzje}}元</view>
 			<view class="iconfont" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">
 				账户状态:{{acctStat==0?'暂未开通分账功能':acctStat==1?'正常':acctStat==2?'冻结':'销户'}}
 			</view>
 			<template v-if="acctStat==1">
-				<view class="iconfont" style="color: #000;font-weight: bold;font-size: 18px;margin-top: 8px;" @click="tqMoney">
+<!-- 				<view class="iconfont" style="color: #000;font-weight: bold;font-size: 18px;margin-top: 8px;" @click="tqMoney">
 					点击提取
-				</view>
+				</view> -->
 			</template>
 			<template v-else>
-				<view class="iconfont" style="color: #000;font-weight: bold;font-size: 18px;margin-top: 8px;" @click="tqMoney">
+				<view class="iconfont" style="color: #000;font-weight: bold;font-size: 18px;margin-top: 8px;" @click="goFz">
 					前往开通
 				</view>
 			</template>
 		</view>
 		<view class="start-btn bg2">
-			<view class="iconfont1" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">付款金额:0元</view>
-			<view class="iconfont" style="color: #000;font-weight: bold;font-size: 18px;margin-top: 8px;">
+			<view class="iconfont1" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">已分账金额:{{yfzje}}元</view>
+<!-- 			<view class="iconfont" style="color: #000;font-weight: bold;font-size: 18px;margin-top: 8px;">
 				查看明细
-			</view>
+			</view> -->
 		</view>
 		<view class="start-btn bg3">
-			<view class="iconfont1" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">结余金额:0元</view>
+			<view class="iconfont1" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">待分账金额:{{dfzje}}元</view>
 <!-- 			<view class="iconfont" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">
 				账户状态:{{acctStat==0?'关闭':acctStat==1?'正常':acctStat==2?'冻结':'销户'}}
 			</view> -->
@@ -85,7 +85,9 @@
 		data(){
 			return{
 				acctStat:'',//账户状态0-关闭1-正常2-冻结3-销户
-				balanceAmt:'',//账户余额,
+				zfzje:1,//总分账金额
+				yfzje:0,//已分账金额
+				dfzje:0,//待分账金额
 				
 			}
 		},
@@ -93,13 +95,20 @@
 			this.$http.get('/model/application/queryAccountBalance').then(res=>{
 				console.log(res)
 				this.acctStat=res.acctStat
-				this.balanceAmt=res.balanceAmt
+				this.zfzje=res.zfzje
+				this.yfzje=res.yfzje
+				this.dfzje=res.dfzje
 			})
 		},
 		methods:{
 			tqMoney(){
 				uni.navigateTo({
 					url:'/pages/subPackages/zf/fp'
+				})
+			},
+			goFz(){
+				uni.navigateTo({
+					url:'/pages/subPackages/grinfo/fzinfo'
 				})
 			}
 		}
