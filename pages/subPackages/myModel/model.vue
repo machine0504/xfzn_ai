@@ -185,8 +185,21 @@
 				})
 			},
 			goDetail(item) {
+				let ywxlxh = ''
+				if (item.sjywmc == '图片分类') {
+					ywxlxh = '30010121'
+				}
+				if (item.sjywmc == '文本分类') {
+					ywxlxh = '30010120'
+				}
+				if (item.sjywmc == '声音分类') {
+					ywxlxh = '30010122'
+				}
+				if (item.sjywmc == '视频分类') {
+					ywxlxh = '30010123'
+				}
 				uni.navigateTo({
-					url: `/pages/subPackages/myModel/modelIndex?ywxlxh=${this.ywxlxh}&ywbh=${item.ywbh}&zgmc=${item.zgmc}`,
+					url: `/pages/subPackages/myModel/modelIndex?ywxlxh=${ywxlxh}&ywbh=${item.ywbh}&zgmc=${item.zgmc}`,
 				})
 			},
 			changeActive(text) {
