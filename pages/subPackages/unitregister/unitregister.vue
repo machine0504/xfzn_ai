@@ -742,10 +742,7 @@
 												ywbh: res2.ywbh,
 												yjnr: '同意',
 											}).then(async res3 => {
-												await this.$http.post(
-													'/zt/dw/changeNewDw',
-													res2.dw).then(
-												async res4 => {
+												await this.$http.post('/zt/dw/changeNewDw',res2.dw).then(async res4 => {
 														//保存token
 														await this.$store.commit('moduleLogin/setToken',res4.token);
 														await this.$store.commit('moduleLogin/setLogin',true);
