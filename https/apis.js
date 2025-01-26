@@ -21,6 +21,13 @@ if(accountInfo.miniProgram.envVersion=='release'){
 	}	
 	//pythonBaseurl = 'https://34784h32y7.imdo.co';
 }
+
+    var baseUrl='https://www.fangwinwin.com.cn:30999/hlmc-ui'
+	if(accountInfo.miniProgram.envVersion =='release'){
+		//小程序正式版
+			baseUrl='https://www.fangwinwin.com.cn/hlmc-ui'
+		
+	}
 export default {
 	/**
 	 * 获取手机验证码
@@ -209,8 +216,8 @@ export default {
 	 * 模型分类上传图片
 	 * @author 李成洪
 	 */
-	uploadFile4ModelList:(data,config) => Http.post(pythonBaseurl+'/addDataSetsV2', data, config),
-	
+	// uploadFile4ModelList:(data,config) => Http.post(pythonBaseurl+'/addDataSetsV2', data, config),
+	uploadFile4ModelList:(data,config) => Http.post(baseUrl + '/dataSets/addDataSets', data, config),
 	/**
 	 * 模型分类删除
 	 * @author 李成洪
