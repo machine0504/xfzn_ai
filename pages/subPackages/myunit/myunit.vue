@@ -190,6 +190,13 @@
 			this.yqrdwqch = this.grInfo.dwinfo.dwqch
 			this.yqrname = this.grInfo.grqch
 			this.dwList = this.grInfo.ssdwlb
+			//去重
+			const uniqueObjects = (objects, key) => {
+			    const map = new Map();
+			    return objects.filter(obj => !map.has(obj[key]) && map.set(obj[key], true));
+			};
+			const uniqueItems = uniqueObjects(this.dwList, 'dwxh');
+			this.dwList=uniqueItems
 			////获取单位成员列表
 			await this.$http.get('/zt/dw/getDwAndAllGr').then(async res => {
 				console.log(123, res);

@@ -248,24 +248,26 @@
 			}
 		},
 		onReady() {
-			this.$refs.form4.setRules({
-				appId: this.$util.rules({
-					label: '第三方应用id',
-					rules: ['required']
-				}),
-				appSecret: this.$util.rules({
-					label: '第三方应用Securet',
-					rules: ['required']
-				}),
-				accountId: this.$util.rules({
-					label: '租户数据中心id',
-					rules: ['required']
-				}),
-				user: this.$util.rules({
-					label: '登录用户',
-					rules: ['required']
-				}),
-			});
+			if(this.$refs.form4){
+				this.$refs.form4.setRules({
+					appId: this.$util.rules({
+						label: '第三方应用id',
+						rules: ['required']
+					}),
+					appSecret: this.$util.rules({
+						label: '第三方应用Securet',
+						rules: ['required']
+					}),
+					accountId: this.$util.rules({
+						label: '租户数据中心id',
+						rules: ['required']
+					}),
+					user: this.$util.rules({
+						label: '登录用户',
+						rules: ['required']
+					}),
+				});
+			}
 		},
 		methods:{
 			dwsubmit(){
@@ -428,12 +430,13 @@
 		},
 		async onShow() {
 			await this.$http.post('/zt/dw/queryDwAuthInfo',{}).then(res=>{
-				console.log(res)
-				if(res){
+				console.log(562,res)
+				if(res.zgbm){
 					this.fpData=JSON.parse(res.zgnr)
 				}
 			})
 			this.grInfo = this.$store.getters['moduleGrInfo/getGrInfo'];
+			console.log(56622,this.grInfo)
 			if (this.grInfo.grqch != this.grInfo.zjhm) {
 				if(this.grInfo.dwinfo.dwlb=='有房家庭'){
 					this.baseFormData.grqch = this.grInfo.grqch
