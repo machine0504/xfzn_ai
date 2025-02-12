@@ -331,6 +331,7 @@ export default {
 	},
 	//监听页面滚动
 	onPageScroll(e){
+		
 		if (parseInt(e.scrollTop) > this.goodsTabOffSetTop) {
 			this.isFixedGoodsTab = true;
 		} else {

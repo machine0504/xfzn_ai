@@ -304,13 +304,8 @@
 					"navigationBarTitleText": "签字确认",
 					"enablePullDownRefresh": false
 				}
-			}, {
-				"path": "houseInfo/houseInfo",
-				"style": {
-					"navigationBarTitleText": "房源发布",
-					"enablePullDownRefresh": false
-				}
-			}, {
+			},
+			{
 				"path": "feedback/feedback",
 				"style": {
 					"navigationBarTitleText": "意见反馈",
