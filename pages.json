@@ -58,13 +58,13 @@
 					"enablePullDownRefresh": false
 				}
 			},
-			{
-				"path": "luckycard/luckycard",
-				"style": {
-					"navigationBarTitleText": "贺卡生图",
-					"enablePullDownRefresh": false
-				}
-			},
+			// {
+			// 	"path": "luckycard/luckycard",
+			// 	"style": {
+			// 		"navigationBarTitleText": "贺卡生图",
+			// 		"enablePullDownRefresh": false
+			// 	}
+			// },
 			{
 				"path": "cardlist/cardlist",
 				"style": {

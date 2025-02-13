@@ -13,7 +13,7 @@
 					<view class="add-bg">
 						<uni-icons type="plusempty" color="#000" size="24"></uni-icons>
 					</view>
-					<view class="iconfont1" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">创建AI应用</view>
+					<view class="iconfont1" style="color: #fff;font-weight: bold;font-size: 18px;margin-top: 8px;">创建应用</view>
 					<view class="iconfont" style="color: #fff;font-weight: bold;font-size: 20px;margin-top: 8px;">
 						人人都是创新者
 					</view>
