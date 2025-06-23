@@ -29,7 +29,7 @@
 			<view class='video-image-file'>
 				<view class='video-image-file-add' @click='changefile'>
 					<view class='video-image-file-image'>
-						<image src="../../../static/add.jpg" mode="scaleToFill" style="width: 39rpx;height: 38rpx;">
+						<image src="../../../static/add.svg" mode="scaleToFill" style="width: 39rpx;height: 38rpx;">
 						</image>
 					</view>
 					<view class='video-image-file-text'>
@@ -52,7 +52,7 @@
 			<view class='video-image-file'>
 				<view v-if="videoList.length<1" class='video-image-file-add' @click='changevideo'>
 					<view class='video-image-file-image'>
-						<image src="../../../static/add.jpg" mode="scaleToFill" style="width: 39rpx;height: 38rpx;">
+						<image src="../../../static/add.svg" mode="scaleToFill" style="width: 39rpx;height: 38rpx;">
 						</image>
 					</view>
 					<view class='video-image-file-text'>

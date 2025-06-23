@@ -43,7 +43,7 @@ function requestFn(method,url,data,config){
 			}
 		// #endif
 		// #ifdef H5
-			var baseUrl='http://yth.bit-service.com:30960/iinew-ui'
+			var baseUrl='https://www.fangwinwin.com.cn/hlmc-ui'
 		// #endif
 		uni.request({
 			url: (url.indexOf('http')==0)?url:(baseUrl+url),

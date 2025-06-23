@@ -332,6 +332,7 @@
 </script>
 
 <style lang="scss">
+	/* 添加在样式顶部 */
 	.signature-wrap {
 		height: 100%;
 		width: 100%;
@@ -378,7 +379,7 @@
 			flex-direction: column;
 			justify-content: center;
 			height: 100vh;
-			color: $uni-text-color;
+			color: #000;
 
 			text {
 				transform: rotate(90deg);
@@ -426,17 +427,17 @@
 
 				&.btn-clear {
 					// background-color: #fc2a07;
-					color: $uni-color-success;
+					color: #fc2a07;
 				}
 
 				&.btn-cancel {
 					// background-color: #eff4f4;
-					color: $uni-color-warning;
+					color: #f0ad4e;
 				}
 
 				&.btn-ok {
 					// background-color: $uni-color-success;
-					color: $uni-color-primary;
+					color: #4cd964;
 				}
 			}
 		}

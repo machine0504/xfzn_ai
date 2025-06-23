@@ -1,6 +1,7 @@
 import Http from '@/https/https.js';
 import Vue from 'vue'
 const _this = Vue.prototype;
+// #ifdef MP-WEIXIN
 let pythonBaseurl ='';
 const accountInfo = uni.getAccountInfoSync();
 if(accountInfo.miniProgram.envVersion=='release'){
@@ -21,13 +22,18 @@ if(accountInfo.miniProgram.envVersion=='release'){
 	}	
 	//pythonBaseurl = 'https://34784h32y7.imdo.co';
 }
+var baseUrl='https://www.fangwinwin.com.cn:30999/hlmc-ui'
+if(accountInfo.miniProgram.envVersion =='release'){
+	//小程序正式版
+	baseUrl='https://www.fangwinwin.com.cn/hlmc-ui'
+	
+}
+// #endif
+// #ifdef H5
+let pythonBaseurl ='https://u113409-83c6-be541783.westx.seetacloud.com:8443/hlmcprod';
+let baseUrl ='https://www.fangwinwin.com.cn/hlmc-ui'
+// #endif
 
-    var baseUrl='https://www.fangwinwin.com.cn:30999/hlmc-ui'
-	if(accountInfo.miniProgram.envVersion =='release'){
-		//小程序正式版
-			baseUrl='https://www.fangwinwin.com.cn/hlmc-ui'
-		
-	}
 export default {
 	/**
 	 * 获取手机验证码

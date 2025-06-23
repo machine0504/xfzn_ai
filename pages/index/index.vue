@@ -113,7 +113,8 @@
 					<uni-load-more iconType="auto" :status="status" />
 				</view>
 		</view>
-		<view v-if="!getToken" class="" style="position: fixed;left: 12px;;bottom: 24px;z-index: 99;width: calc(100vw - 24px);height: 36px;background-color: #424242;border-radius: 18px;">
+		<!-- #ifdef MP-WEIXIN -->
+		<view v-if="!getToken" class="" style="position: fixed;left: 12px;bottom: 24px;z-index: 99;width: calc(100vw - 24px);height: 36px;background-color: #424242;border-radius: 18px;">
 			<view class="" style="width: 100%;display: flex;align-items: center;justify-content: space-between;height: 100%;">
 				<view class="" style="color: #fff;margin-left: 32px;">
 					登录后查看更多信息
@@ -123,6 +124,19 @@
 				</view>
 			</view>
 		</view>
+		<!-- #endif -->
+		<!-- #ifdef H5 -->
+		<view v-if="!getToken" class="" style="position: fixed;left: 12px;bottom: 48px;z-index: 99;width: calc(100vw - 24px);height: 36px;background-color: #424242;border-radius: 18px;">
+			<view class="" style="width: 100%;display: flex;align-items: center;justify-content: space-between;height: 100%;">
+				<view class="" style="color: #fff;margin-left: 32px;">
+					登录后查看更多信息
+				</view>
+				<view class=""  @click="goLogin" style="background-color: #4baffe;height: 26px;width: 70px;border-radius: 15px;margin-right: 10px;text-align: center;line-height: 26px;color: #fff;font-weight: 600;">
+					去登录
+				</view>
+			</view>
+		</view>
+		<!-- #endif -->
 		<uni-popup ref="popup" background-color="transparent" :is-mask-click="false">
 			<view class="popup-content-container">
 				<view class="pay-type">

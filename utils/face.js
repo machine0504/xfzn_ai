@@ -9,11 +9,15 @@ const _this = Vue.prototype;
  * @param {String} data.zjhm 实名证件号码
  * @param {Object} returnUrlObj 回调URL参数
  */
-
-let baseUrl = 'https://www.fangwinwin.com.cn:30999/iinew-ui';//测试
-if(uni.getAccountInfoSync()&&uni.getAccountInfoSync().miniProgram.envVersion==='release'){
-	baseUrl = 'https://www.fangwinwin.com.cn/iinew-ui';//正式
-}
+// #ifdef MP-WEIXIN
+	let baseUrl = 'https://www.fangwinwin.com.cn:30999/iinew-ui';//测试
+	if(uni.getAccountInfoSync()&&uni.getAccountInfoSync().miniProgram.envVersion==='release'){
+		baseUrl = 'https://www.fangwinwin.com.cn/iinew-ui';//正式
+	}
+// #endif
+// #ifdef H5
+	let baseUrl = 'https://www.fangwinwin.com.cn/iinew-ui';//正式
+// #endif
 const face = (data,returnUrlObj={},repalce)=>{
 	return new Promise(async (resolve,reject)=>{
 		if(repalce === void 0){

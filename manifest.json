@@ -1,6 +1,8 @@
 {
     "name" : "xfzn",
     "appid" : "__UNI__ACCF3BD",
+	  // 添加以下配置 ↓
+	  "sassImplementationName": "node-sass",
     "description" : "",
     "versionName" : "1.0.0",
     "versionCode" : "100",
