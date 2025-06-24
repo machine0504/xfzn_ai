@@ -27,7 +27,6 @@
 							<view class="code-btn" @click="getCodeFn">
 								获取验证码 
 							</view>
-							<button type="default" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber">获取手机号</button>
 						</template>
 					</uni-forms-item>
 				</uni-forms>
@@ -40,10 +39,10 @@
 				<view class="btn-view">
 					<button class="fww-btn-primary" type="primary" @click="loginFn">立即登录</button>
 				</view>
-				<view class="other-view uni-mt-15">
-					<text class="other-text">忘记密码→</text>
-					<!-- <text class="other-text other-s">忘记密码?</text> -->
-				</view>
+<!-- 				<view class="other-view uni-mt-15">
+					<text class="other-text">立即注册→</text>
+					<text class="other-text other-s">忘记密码?</text>
+				</view> -->
 			</view>
 		</view>
 	</view>

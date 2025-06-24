@@ -5,6 +5,7 @@ export default{
 	 * @author 缪代旭
 	 */
 	xcxName:()=>{
+		// #ifdef MP-WEIXIN
 		const accountInfo = uni.getAccountInfoSync();
 		if (accountInfo.miniProgram) {
 		  const appId = accountInfo.miniProgram.appId;
@@ -15,5 +16,9 @@ export default{
 		  }
 		  // ... 其他小程序判断
 		}
+		// #endif
+		// #ifdef H5|APP
+			 return '智慧云平台'
+		// #endif
 	}
 }

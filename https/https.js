@@ -42,8 +42,8 @@ function requestFn(method,url,data,config){
 				}
 			}
 		// #endif
-		// #ifdef H5
-			var baseUrl='https://www.fangwinwin.com.cn/hlmc-ui'
+		// #ifdef H5|APP
+			var baseUrl='https://www.fangwinwin.com.cn/iinew-ui'
 		// #endif
 		uni.request({
 			url: (url.indexOf('http')==0)?url:(baseUrl+url),

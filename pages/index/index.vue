@@ -125,7 +125,7 @@
 			</view>
 		</view>
 		<!-- #endif -->
-		<!-- #ifdef H5 -->
+		<!-- #ifdef H5|APP -->
 		<view v-if="!getToken" class="" style="position: fixed;left: 12px;bottom: 48px;z-index: 99;width: calc(100vw - 24px);height: 36px;background-color: #424242;border-radius: 18px;">
 			<view class="" style="width: 100%;display: flex;align-items: center;justify-content: space-between;height: 100%;">
 				<view class="" style="color: #fff;margin-left: 32px;">
@@ -366,9 +366,17 @@ export default {
 			})
 		},
 		goLogin(){
-			uni.navigateTo({
-				url:'/pages/subPackages/login/authorize'
-			})
+			// #ifdef MP-WEIXIN
+				uni.navigateTo({
+					url:'/pages/subPackages/login/authorize'
+				})
+			// #endif
+			// #ifdef H5|APP
+				uni.navigateTo({
+					url:'/pages/subPackages/login/loginPas'
+				})
+			// #endif
+			
 		},
 		jsFn(type){
 			if(type=='1'){

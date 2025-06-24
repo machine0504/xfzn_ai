@@ -171,8 +171,8 @@
 				</uni-list-item> -->
 				<uni-list-item :ellipsis="1" link @click="goBankInfo" v-if="grInfo.dwinfo.dwlb=='有房家庭'||grInfo.js=='法定代表人'||grInfo.js=='总负责人'">
 					<template v-slot:body>
-						<uni-icons type="gear-filled" style="margin-right: 8px;"></uni-icons>
-						<text class="slot-box slot-text color-666 font-15">银行信息</text>
+						<uni-icons type="gear-filled"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15"  style="margin-left: 0">银行信息</text>
 					</template>
 				</uni-list-item>
 				<uni-list-item :ellipsis="1" link @click="goMyunit">
@@ -489,6 +489,17 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+	::v-deep .uni-list-item__container {
+	  flex:initial
+	}
+	
+	::v-deep .uni-icons {
+	  margin-right: 8px; /* 图标和文字间距 */
+	}
+	
+	::v-deep .slot-text {
+	  margin-left: 0 !important; /* 强制文字无左间距 */
+	}
 .fww-user {
 	background-color: $primary;
 	display: flex;

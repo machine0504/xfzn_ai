@@ -4,6 +4,9 @@
 			"style": {
 				"navigationBarTitleText": "胡撸萌宠",
 				"enablePullDownRefresh": false
+				// #ifdef H5 
+					,"navigationStyle": "custom"
+				// #endif 
 			}
 		},
 		// {
@@ -18,6 +21,9 @@
 			"style": {
 				"navigationBarTitleText": "",
 				"enablePullDownRefresh": false
+				// #ifdef H5 
+					,"navigationStyle": "custom"
+				// #endif 
 			}
 		}
 	],
@@ -26,9 +32,19 @@
 		"pages": [{
 				"path": "login/login",
 				"style": {
-					"navigationBarTitleText": "登录",
+					"navigationBarTitleText": "验证码登录",
 					"enablePullDownRefresh": false
 				}
+			},
+			{
+					"path": "login/loginPas",
+					"style": {
+						// #ifdef H5|APP 
+							"navigationStyle": "custom",
+						// #endif 
+						"navigationBarTitleText": "密码登录",
+						"enablePullDownRefresh": false
+					}
 			},
 			{
 				"path": "login/authorize",
@@ -47,6 +63,9 @@
 			{
 				"path": "register/register",
 				"style": {
+					// #ifdef H5|APP 
+					"navigationStyle": "custom",
+					// #endif 
 					"navigationBarTitleText": "实名认证",
 					"enablePullDownRefresh": false
 				}
@@ -515,9 +534,9 @@
 		]
 	},
 	"globalStyle": {
-		//#ifdef H5
-		"navigationStyle": "custom",
-		//#endif
+		// //#ifdef MP-WEIXIN
+		// "navigationStyle": "custom",
+		// //#endif
 		"navigationBarTextStyle": "white",
 		"navigationBarTitleText": "胡撸萌宠",
 		"navigationBarBackgroundColor": "#4baffe",

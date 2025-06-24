@@ -29,9 +29,9 @@ if(accountInfo.miniProgram.envVersion =='release'){
 	
 }
 // #endif
-// #ifdef H5
-let pythonBaseurl ='https://u113409-83c6-be541783.westx.seetacloud.com:8443/hlmcprod';
-let baseUrl ='https://www.fangwinwin.com.cn/hlmc-ui'
+// #ifdef H5|APP
+let pythonBaseurl ='https://u113409-bd74-ebbe170b.westx.seetacloud.com:8443/aiiprod';
+let baseUrl ='https://www.fangwinwin.com.cn/iinew-ui'
 // #endif
 
 export default {

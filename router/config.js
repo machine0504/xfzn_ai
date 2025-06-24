@@ -4,6 +4,7 @@ export default {
 		"/",
 		"/pages/subPackages/test/test",
 		"/pages/subPackages/login/login",
+		"/pages/subPackages/login/loginPas",
 		"/pages/subPackages/login/authorize",
 		"/pages/subPackages/login/bind",
 		"/pages/subPackages/register/register",
