@@ -32,7 +32,7 @@
 							已上传:{{item.datalist}}
 						</view>
 						<view class='model-button-query' @click='queryImgList(item)'>查看</view>
-						<!-- <view class='model-button-query' @click='queryImgList(item)'>标记</view> -->
+						<view class='model-button-query' @click='importFile(item)'>导入</view>
 						<view class='model-button-delete' @click='changeDataNmae(item)'>修改</view>
 						<view class='model-button-delete' @click='deletList(item)'>删除</view>
 					</view>
@@ -74,10 +74,15 @@
 				<image src="../../../static/add.svg" mode="scaleToFill" style="width: 32rpx;height: 32rpx;">
 				</image>
 			</view>
+		<!-- 	<view class='add-but' @click="addImport">导入数据
+				<image src="../../../static/add.svg" mode="scaleToFill" style="width: 32rpx;height: 32rpx;">
+				</image>
+			</view> -->
 			<view class='add-but' @click="gosxt">绑定摄像头
 				<image src="../../../static/add.svg" mode="scaleToFill" style="width: 32rpx;height: 32rpx;">
 				</image>
 			</view>
+			
 		</scroll-view>
 		<uni-popup ref="dialogInput" type="dialog">
 			<uni-popup-dialog ref="inputClose" mode="input" title="数据分类名称" :value="dataname" placeholder="请输入数据分类名称"
@@ -88,6 +93,11 @@
 		<uni-popup ref="ModelInput" type="dialog">
 			<uni-popup-dialog ref="inputClose2" mode="input" title="数据分类名称" :value="dataname" placeholder="请输入数据分类名称"
 				@confirm="ModelConfirm"></uni-popup-dialog>
+		</uni-popup>
+		
+		<uni-popup ref="importFile" type="dialog">
+			<uni-popup-dialog ref="inputClose3" mode="input" title="导入文件网站地址" :value="dataname" placeholder="请输入导入文件网站地址"
+				@confirm="ImportConfirm"></uni-popup-dialog>
 		</uni-popup>
 
 		<view class='video-bottom-button'>
@@ -107,7 +117,7 @@
 			return {
 				dataSet: [],
 				dataname: '',
-
+                ImportFile:{},
 				type: '图片'
 			};
 		},
@@ -145,6 +155,13 @@
 		},
 
 		methods: {
+			//导入文件打开
+			importFile(item){
+				this.ImportFile.ywbh = item.ywbh
+				this.ImportFile.classification = item.zgxh
+				this.$refs['ModelInput'].val = ''
+				this.$refs['importFile'].open()
+			},
 			querylabeLIST(){
 				uni.navigateTo({
 					url: `/pages/subPackages/myModel/model-label?ywbh=${this.ywbh}&ywxlxh=${this.ywxlxh}`,
@@ -156,12 +173,29 @@
 
 			},
 			changeDataNmae() {
-				this.$refs['ModelInput'].val = ''
+				this.$refs['inputClose'].val = ''
 				this.$refs['ModelInput'].open()
 
 			},
 			close() {
 				this.$refs['dialogInput'].close()
+			},
+			//导入文件
+			ImportConfirm(val) {
+				if (val == '' || val == null || val == undefined) {
+					return false
+				}
+				this.ImportFile.dataUrl =  val
+				this.$http.post('/dataSets/autoGetDatasets', {
+					...this.ImportFile
+				}).then(wj => {
+					this.$refs['importFile'].close()
+					this.$emit('queryData')
+
+				})
+			
+				
+				
 			},
 			//修改分类名称
 			ModelConfirm(val) {
