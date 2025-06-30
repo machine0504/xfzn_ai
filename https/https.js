@@ -252,7 +252,15 @@ uni.addInterceptor('request',{
 		//请求头
 		e.header = {
 			AITTUSERTOKEN:store.getters['moduleLogin/getToken'],
-			bitfrom:'dsf',
+			// #ifdef H5
+				bitfrom:'PC',
+			// #endif
+			// #ifdef APP
+				bitfrom:'Mobile',
+			// #endif
+			// #ifdef MP
+				bitfrom:'dsf',
+			// #endif
 			...e.header
 		}
 		//超时 10分钟

@@ -28,7 +28,7 @@
           <view class="form-item">
             <view class="form-label">密码</view>
             <input 
-              type="dlmm" 
+              type="password" 
               v-model="formData.dlmm" 
               placeholder="请输入密码"
               class="form-input"
@@ -82,6 +82,7 @@
 </template>
 
 <script>
+import sm2EncryptionFn from '@/common/sm2EncryptionFn.js'
 export default {
   data() {
     return {
@@ -119,8 +120,8 @@ export default {
       if (!this.validateForm()) return;
       this.loading = true;
       await this.$http.post('/zt/gr/login',{
-      		dlzh: this.formData.dlzh,
-      		dlmm: this.formData.dlmm
+      		dlzh: sm2EncryptionFn(this.formData.dlzh),
+      		dlmm: sm2EncryptionFn(this.formData.dlmm)
       	 }).then(async res2 => {
       		//保存token
       		await this.$store.commit('moduleLogin/setToken', res2.token);
