@@ -9,7 +9,7 @@
 					<view v-if="" @click='deleteimage(index)' class='deleteimage'><uni-icons type="closeempty" size="16"
 							color="#ffffff" /></view>
 					
-					 <image v-if="item.zjlj.indexOf('markdown')>=0" src="../../../static/file-markdown-fill.png" mode="scaleToFill"></image>
+					 <image v-if="item.zjlj.indexOf('markdown')>=0" src="../../../static/file-markdown-fill.svg" mode="scaleToFill"></image>
 					<image v-else @click='viewImage(index)' :src="item.zjlj" mode="scaleToFill"></image>
 				</view>
 			</view>
