@@ -23,10 +23,18 @@ if(accountInfo.miniProgram.envVersion=='release'){
 	//pythonBaseurl = 'https://34784h32y7.imdo.co';
 }
 var baseUrl='https://www.fangwinwin.com.cn:30999/hlmc-ui'
-if(accountInfo.miniProgram.envVersion =='release'){
-	//小程序正式版
-	baseUrl='https://www.fangwinwin.com.cn/hlmc-ui'
-	
+if(accountInfo.miniProgram.appId=='wxf4b71bacc76c4783'){//幸福智能
+	if(accountInfo.miniProgram.envVersion =='release'){
+		baseUrl='https://www.fangwinwin.com.cn/iinew-ui'
+	}else{
+		baseUrl='https://www.fangwinwin.com.cn:30999/iinew-ui'
+	}
+}else if(accountInfo.miniProgram.appId=='wxa09454445f61d8f3'){
+	if(accountInfo.miniProgram.envVersion =='release'){
+		baseUrl='https://www.fangwinwin.com.cn/hlmc-ui'
+	}else{
+		baseUrl='https://www.fangwinwin.com.cn:30999/hlmc-ui'
+	}
 }
 // #endif
 // #ifdef H5|APP

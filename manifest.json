@@ -105,7 +105,7 @@
     "quickapp" : {},
     /* 快应用特有相关 */
     "mp-weixin" : {
-        "appid" : "wxa09454445f61d8f3",
+        "appid" : "wxf4b71bacc76c4783",
         "setting" : {
             "urlCheck" : false,
             "es6" : true,
