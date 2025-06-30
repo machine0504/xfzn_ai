@@ -4,7 +4,7 @@ const _this = Vue.prototype;
 // #ifdef MP-WEIXIN
 let pythonBaseurl ='';
 const accountInfo = uni.getAccountInfoSync();
-if(accountInfo.miniProgram.envVersion=='release'){
+if(accountInfo.miniProgram.envVersion!='release'){
 	//小程序正式版
 	//pythonBaseurl = 'https://www.fangwinwin.com.cn:30999/aii';
 	if(accountInfo.miniProgram.appId=='wxf4b71bacc76c4783'){//幸福智能
@@ -24,13 +24,13 @@ if(accountInfo.miniProgram.envVersion=='release'){
 }
 var baseUrl='https://www.fangwinwin.com.cn:30999/hlmc-ui'
 if(accountInfo.miniProgram.appId=='wxf4b71bacc76c4783'){//幸福智能
-	if(accountInfo.miniProgram.envVersion =='release'){
+	if(accountInfo.miniProgram.envVersion !='release'){
 		baseUrl='https://www.fangwinwin.com.cn/iinew-ui'
 	}else{
 		baseUrl='https://www.fangwinwin.com.cn:30999/iinew-ui'
 	}
 }else if(accountInfo.miniProgram.appId=='wxa09454445f61d8f3'){
-	if(accountInfo.miniProgram.envVersion =='release'){
+	if(accountInfo.miniProgram.envVersion !='release'){
 		baseUrl='https://www.fangwinwin.com.cn/hlmc-ui'
 	}else{
 		baseUrl='https://www.fangwinwin.com.cn:30999/hlmc-ui'
