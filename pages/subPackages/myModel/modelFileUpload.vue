@@ -6,9 +6,11 @@
 		<view v-if="ywxlxh == '30010121'" class='video-image'>
 			<view class='video-image-file'>
 				<view v-for='(item,index) in imglist' :key='item.wjmc' class='imgage-list-item'>
-					<view @click='deleteimage(index)' class='deleteimage'><uni-icons type="closeempty" size="16"
+					<view v-if="" @click='deleteimage(index)' class='deleteimage'><uni-icons type="closeempty" size="16"
 							color="#ffffff" /></view>
-					<image @click='viewImage(index)' :src="item.zjlj" mode="scaleToFill"></image>
+					
+					 <image v-if="item.zjlj.indexOf('markdown')>=0" src="../../../static/file-markdown-fill.png" mode="scaleToFill"></image>
+					<image v-else @click='viewImage(index)' :src="item.zjlj" mode="scaleToFill"></image>
 				</view>
 			</view>
 			
