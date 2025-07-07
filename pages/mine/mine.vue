@@ -235,12 +235,12 @@
 						<text class="slot-box slot-text color-666 font-15">联系客服</text>
 					</template>
 				</uni-list-item> -->
-<!-- 				<uni-list-item :ellipsis="1" link @click="exitMiniProgram">
+				<uni-list-item :ellipsis="1" link @click="exitMiniProgram">
 					<template v-slot:body>
 						<uni-icons type="refreshempty" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">退出登录</text>
 					</template>
-				</uni-list-item> -->
+				</uni-list-item>
 <!-- 				<uni-list-item :ellipsis="1" link @click="goTest">
 					<template v-slot:body>
 						<uni-icons type="phone-filled" style="margin-right: 8px;"></uni-icons>
@@ -335,7 +335,17 @@ export default {
 			})
 		},
 		exitMiniProgram(){
-			uni.exitMiniProgram()
+			// #ifdef MP-WEIXIN
+						uni.exitMiniProgram()
+			// #endif
+			// #ifdef APP|H5
+					//清除token
+					 this.$store.commit('moduleLogin/setToken', '');
+					 this.$store.commit('moduleLogin/setLogin', false);
+					uni.switchTab({
+						url:'/pages/index/index'
+					})
+			// #endif
 		},
 		goGrInfo(){
 			uni.navigateTo({

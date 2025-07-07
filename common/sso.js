@@ -82,25 +82,31 @@ export default {
 			}
 		// #endif
 		// #ifdef H5|APP
-				await _this.$api.login({openid:'oPieW6yscofik3PbYqs6wp7_e3tg'}).then(async res=>{
-					if(res.isRegister=='否'){
-						if(url&&url!='/pages/index/index'){
-							uni.navigateTo({
-								url:'/pages/subPackages/login/login'
-							})
+				if(openid){
+					await _this.$api.login({openid:openid}).then(async res=>{
+						if(res.isRegister=='否'){
+							if(url&&url!='/pages/index/index'){
+								uni.navigateTo({
+									url:'/pages/subPackages/login/loginPas'
+								})
+							}
+						}else{
+							await store.commit('moduleLogin/setToken',res.token);
+							await store.commit('moduleLogin/setLogin',true);
+							await _this.$api.getLoginedUserInfo().then(async res1=>{
+								res1.userinfo.dqdwlb = res1.dwinfo.dwlb
+								store.commit('moduleGrInfo/setGrInfo',res1);
+								uni.switchTab({
+									url:'/pages/index/index'
+								})
+							})	
 						}
-					}else{
-						await store.commit('moduleLogin/setToken',res.token);
-						await store.commit('moduleLogin/setLogin',true);
-						await _this.$api.getLoginedUserInfo().then(async res1=>{
-							res1.userinfo.dqdwlb = res1.dwinfo.dwlb
-							store.commit('moduleGrInfo/setGrInfo',res1);
-							uni.switchTab({
-								url:'/pages/index/index'
-							})
-						})	
-					}
-				})
+					})
+				}else{
+					uni.navigateTo({
+						url:'/pages/subPackages/login/loginPas'
+					})
+				}
 		// #endif
 	},
 } 

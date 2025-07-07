@@ -252,11 +252,15 @@ export default {
 		}
 	},
 	async onShow() {
-		await this.$onLaunched
+		// #ifdef MP-WEIXIN
+				await this.$onLaunched
+		// #endif
 		this.pageNum=1
 		this.pageSize=5
 		this.ywxlxh=''
+		console.log(885555,this.$store.getters['moduleLogin/getToken'])
 		if(this.$store.getters['moduleLogin/getToken']){
+			console.log(55455)
 			this.getToken=this.$store.getters['moduleLogin/getToken']
 			uni.showTabBar()
 			const isFirstOpen = uni.getStorageSync('isFirstOpen');
