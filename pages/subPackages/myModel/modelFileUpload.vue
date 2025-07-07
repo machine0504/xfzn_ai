@@ -116,6 +116,11 @@
 				this.markContent = ''
 			},
 			viewMarkdown(item){
+				uni.showToast({
+					title:'正在加载文件！',
+					icon:'success',
+					duration:1500
+				})
 				uni.request({
 					url: item.zjlj,
 					method:"get",
