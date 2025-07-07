@@ -1,31 +1,41 @@
 <template>
-	<view  class='model-page'  >
-		<scroll-view   scroll-y="true" class="scroll-Y" 
-							 @scroll="onScrollToLower">
-		<view class='model-title'>{{zgmc}}</view>
-		<view v-if="ywxlxh == '30010121'" class='video-image'>
-			<view class='video-image-file'>
-				<view v-for='(item,index) in imglist' :key='item.wjmc' class='imgage-list-item'>
-					<view v-if="" @click='deleteimage(index)' class='deleteimage'><uni-icons type="closeempty" size="16"
-							color="#ffffff" /></view>
-					
-					 <image v-if="item.zjlj.indexOf('markdown')>=0" src="../../../static/file-markdown-fill.svg" mode="scaleToFill"></image>
-					<image v-else @click='viewImage(index)' :src="item.zjlj" mode="scaleToFill"></image>
+	<view>
+		<view v-if="!showmark"  class='model-page'  >
+			<scroll-view   scroll-y="true" class="scroll-Y" 
+								 @scroll="onScrollToLower">
+			<view class='model-title'>{{zgmc}}</view>
+			<view v-if="ywxlxh == '30010121'" class='video-image'>
+				<view class='video-image-file'>
+					<view v-for='(item,index) in imglist' :key='item.wjmc' class='imgage-list-item'>
+						<view v-if="" @click='deleteimage(index)' class='deleteimage'><uni-icons type="closeempty" size="16"
+								color="#ffffff" /></view>
+						
+						 <image @click="viewMarkdown(item)" v-if="item.zjlj.indexOf('markdown')>=0" src="../../../static/file-markdown-fill.svg" mode="scaleToFill"></image>
+						<image v-else @click='viewImage(index)' :src="item.zjlj" mode="scaleToFill"></image>
+					</view>
 				</view>
+				
+			</view>
+			<view v-if="ywxlxh == '30010122'" class='sound'>
+				<view  v-for='(item,index) in imglist' :key='item.wjmc'>
+					<free-audio  :audioId='item.wjmc' :audio='item.zjlj'></free-audio>
+				</view>
+				<view v-if='LoadNumber>0' class='add-but' @click="addDataList">待加载音频数量{{LoadNumber}}</view>
 			</view>
 			
-		</view>
-		<view v-if="ywxlxh == '30010122'" class='sound'>
-			<view  v-for='(item,index) in imglist' :key='item.wjmc'>
-				<free-audio  :audioId='item.wjmc' :audio='item.zjlj'></free-audio>
+			<view class='video-bottom-button'>
+				<button @click='addData'>添加{{type}}</button>
 			</view>
-			<view v-if='LoadNumber>0' class='add-but' @click="addDataList">待加载音频数量{{LoadNumber}}</view>
+			</scroll-view>
 		</view>
-		
-		<view class='video-bottom-button'>
-			<button @click='addData'>添加{{type}}</button>
+		<view class='model-page' v-if="showmark">
+			<scroll-view   scroll-y="true" class="scroll-Y">
+				<zero-markdown-view :markdown="markContent"></zero-markdown-view>
+		    </scroll-view>
+			<view class='Mark-bottom-button'>
+				<button @click='closeMark'>关闭预览</button>
+			</view>
 		</view>
-		</scroll-view>
 	</view>
 	
 </template>
@@ -47,6 +57,8 @@
 				ywxlxh:null,
 				type:'图片',
 				LoadNumber:0,
+				showmark:false,
+				markContent:''
 			}
 		},
 		onLoad(option) {
@@ -96,6 +108,20 @@
 					}
 					if(this.type=='声音'){
 						this.downFileList(res)
+					}
+				})
+			},
+			closeMark(){
+				this.showmark = false
+				this.markContent = ''
+			},
+			viewMarkdown(item){
+				uni.request({
+					url: item.zjlj,
+					method:"get",
+					success: res =>{
+						this.markContent = res.data
+						this.showmark =true
 					}
 				})
 			},
@@ -200,6 +226,10 @@
 	
 	
 }
+.view-mark{
+	height: 100%;
+	overflow-y: auot;
+}
 .video-image {
 		padding-left: 22rpx;
 		padding-right: 22rpx;
@@ -247,26 +277,26 @@
 			flex-wrap: wrap;}
 			
 .video-bottom-button {
-		position: fixed;
-		bottom: 100rpx;
-		height: 80rpx;
-		padding-left: 60rpx;
-		padding-right: 60rpx;
-		width: 100%;
-		box-sizing: border-box;
+	position: fixed;
+	bottom: 100rpx;
+	height: 80rpx;
+	padding-left: 60rpx;
+	padding-right: 60rpx;
+	width: 100%;
+	box-sizing: border-box;
 
-		button {
-			height: 100%;
-			width: 100%;
-			text-align: center;
-			background: #568dea;
-			border-radius: 20rpx;
-			color: #ffffff;
-			font-size: 28rpx;
-			line-height: 80rpx;
-			letter-spacing: 2rpx;
-		}
+	button {
+		height: 100%;
+		width: 100%;
+		text-align: center;
+		background: #568dea;
+		border-radius: 20rpx;
+		color: #ffffff;
+		font-size: 28rpx;
+		line-height: 80rpx;
+		letter-spacing: 2rpx;
 	}
+}
 	.scroll-Y{
 		height: 95vh;
 		padding-bottom: 130rpx;
@@ -286,4 +316,26 @@
 		justify-content: center;
 		color: #3b86fd;
 	}
+.Mark-bottom-button{
+	position: fixed;
+	bottom: 100rpx;
+	height: 80rpx;
+	padding-left: 60rpx;
+	padding-right: 60rpx;
+	width: 100%;
+	box-sizing: border-box;
+	z-index: 100;
+	
+	button {
+		height: 100%;
+		width: 100%;
+		text-align: center;
+		background: #568dea;
+		border-radius: 20rpx;
+		color: #ffffff;
+		font-size: 28rpx;
+		line-height: 80rpx;
+		letter-spacing: 2rpx;
+	}
+}
 </style>

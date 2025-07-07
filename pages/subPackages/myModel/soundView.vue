@@ -69,7 +69,8 @@
 					let extensionMatch = file.name.match(/(\.[^.]+)$/);
 					Base64List.push({
 						filecontent:  file.file.split(',')[1],
-						filetype: extensionMatch ? extensionMatch[0].slice(1) : ''
+						filetype: extensionMatch ? extensionMatch[0].slice(1) : '',
+						wjbm:this.$util.uuid()
 					})
 				})
 			    if(this.type == 'index'||this.type == 'upload'||this.type == 'file'){
