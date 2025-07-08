@@ -488,6 +488,15 @@
 				{
 					"navigationBarTitleText" : ""
 				}
+			},
+			{
+				"path" : "thirdInstall/thirdInstall",
+				"style": {
+					"navigationBarTitleText": "注册",
+					"enablePullDownRefresh": false,
+					"navigationBarBackgroundColor": "#ffffff",
+					"navigationBarTextStyle": "black"
+				}
 			}
 		    
             ]

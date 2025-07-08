@@ -163,6 +163,12 @@
 						<text class="slot-box slot-text color-666 font-15">{{grInfo.smrz==1?'个人信息':'实名认证'}}</text>
 					</template>
 				</uni-list-item>
+				<uni-list-item :ellipsis="1" link @click="goThrid" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
+					<template v-slot:body>
+						<uni-icons type="person-filled" style="margin-right: 8px;"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15">三方公司注册</text>
+					</template>
+				</uni-list-item>
 <!-- 				<uni-list-item :ellipsis="1" link @click="goFace" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
 					<template v-slot:body>
 						<uni-icons type="person-filled" style="margin-right: 8px;"></uni-icons>
@@ -289,6 +295,12 @@ export default {
 		// })
 	},
 	methods:{
+		goThrid(){
+			uni.navigateTo({
+				url:'/pages/subPackages/thirdInstall/thirdInstall'
+			})
+		
+		},
 		goModelChange(){
 			uni.navigateTo({
 				url:'/pages/subPackages/zf/model_change'
