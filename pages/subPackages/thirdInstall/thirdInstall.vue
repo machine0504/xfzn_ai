@@ -28,9 +28,9 @@
 					</uni-forms-item>
 			
 			
-						<uni-forms-item name="token" required>
+						<uni-forms-item name="dataToken" required>
 							<uni-easyinput 
-								v-model="baseFormData.token" 
+								v-model="baseFormData.dataToken" 
 								placeholder="令牌" 
 								class="form-input"
 								:placeholderStyle="placeholderStyle"
@@ -73,7 +73,7 @@ export default {
 			baseFormData: {
 	            passWord:"",
 				path:"",
-				token:"",
+				dataToken:"",
 				passWord:""
 			},
 			
@@ -84,7 +84,7 @@ export default {
 	},
 	onReady() {
 		this.$refs.form.setRules({
-			token: this.$util.rules({
+			dataToken: this.$util.rules({
 				label: '令牌',
 				rules: ['required', 'minLength:2']
 			}),
