@@ -1,5 +1,5 @@
 // common/sm2-encrypt.js
-const CryptoJS=require('@/static/js/sm2/crypto-js.js')
+const CryptoJS=require('../login/js/sm2/crypto-js.js')
 console.log(88555,CryptoJS)
 if (typeof window !== 'undefined') {
   window.CryptoJS = CryptoJS;
@@ -7,7 +7,7 @@ if (typeof window !== 'undefined') {
   global.CryptoJS = CryptoJS;
 }
 // 引入 SM2 加密库（确保文件路径正确）
-import '../static/js/sm2/sm2.js'
+import './js/sm2/sm2.js'
 
 /**
  * SM2 加密方法

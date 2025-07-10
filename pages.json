@@ -9,13 +9,6 @@
 				// #endif 
 			}
 		},
-		// {
-		// 	"path": "pages/message/message",
-		// 	"style": {
-		// 		"navigationBarTitleText": "幸福智能",
-		// 		"enablePullDownRefresh": false
-		// 	}
-		// },
 		{
 			"path": "pages/mine/mine",
 			"style": {
@@ -514,12 +507,12 @@
 			"desc": "你的位置信息将用于小程序位置接口的效果展示"
 		}
 	},
-	"plugins": {
-		"citySelector": {
-			"version": "1.0.2",
-			"provider": "wx63ffb7b7894e99ae"
-		}
-	},
+	// "plugins": {
+	// 	"citySelector": {
+	// 		"version": "1.0.2",
+	// 		"provider": "wx63ffb7b7894e99ae"
+	// 	}
+	// },
 	"requiredPrivateInfos": [
 		"getLocation",
 		"chooseLocation"
@@ -574,9 +567,9 @@
 			"^fww-(.*)": "@/components/fww-$1/fww-$1.vue",
 			"^uni-list-(.*)": "@/uni_modules/uni-list/components/uni-list-$1/uni-list-$1.vue",
 			"^uni-forms-(.*)": "@/uni_modules/uni-forms/components/uni-forms-$1/uni-forms-$1.vue",
-			"^model-com-(.*)": "@/pages/subPackages/myModel/model-com-$1.vue",
-			"prediction-model-poup": "@/components/prediction-model-poup/prediction-model-poup.vue",
-			"voice-play": "@/components/prediction-model-poup/voice-play.vue"
+			"^model-com-(.*)": "@/pages/subPackages/myModel/model-com-$1.vue"
+			// "prediction-model-poup": "@/components/prediction-model-poup/prediction-model-poup.vue",
+			// "voice-play": "@/components/prediction-model-poup/voice-play.vue"
 		}
 	},
 	"topWindow": {

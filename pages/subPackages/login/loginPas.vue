@@ -82,7 +82,7 @@
 </template>
 
 <script>
-import sm2EncryptionFn from '@/common/sm2EncryptionFn.js'
+import sm2EncryptionFn from './sm2EncryptionFn.js'
 export default {
   data() {
     return {
