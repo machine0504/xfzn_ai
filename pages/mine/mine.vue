@@ -235,6 +235,12 @@
 						<text class="slot-box slot-text color-666 font-15">关于我们</text>
 					</template>
 				</uni-list-item>
+				<uni-list-item :ellipsis="1" link @click="goUnitInfo">
+					<template v-slot:body>
+						<uni-icons type="phone-filled" style="margin-right: 8px;"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15">列表信息</text>
+					</template>
+				</uni-list-item>
 <!-- 				<uni-list-item :ellipsis="1" link @click="lxKf">
 					<template v-slot:body>
 						<uni-icons type="chat-filled" style="margin-right: 8px;"></uni-icons>
@@ -300,6 +306,11 @@ export default {
 				url:'/pages/subPackages/thirdInstall/thirdInstall'
 			})
 		
+		},
+		goUnitInfo(){
+			uni.navigateTo({
+				url:'/pages/subPackages/unitregister/list'
+			})
 		},
 		goModelChange(){
 			uni.navigateTo({

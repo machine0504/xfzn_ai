@@ -155,6 +155,13 @@
 				}
 			},
 			{
+				"path": "unitregister/list",
+				"style": {
+					"navigationBarTitleText": "列表信息",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
 				"path": "zf/fp",
 				"style": {
 					"navigationBarTitleText": "上传发票",
