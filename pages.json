@@ -497,6 +497,16 @@
 					"navigationBarBackgroundColor": "#ffffff",
 					"navigationBarTextStyle": "black"
 				}
+			},
+			{
+				"path" : "thirdInstallInfo/thirdInstallInfo",
+				"style" : 
+				{
+					"navigationBarTitleText": "已注册信息",
+					"enablePullDownRefresh": false,
+					"navigationBarBackgroundColor": "#ffffff",
+					"navigationBarTextStyle": "black"
+				}
 			}
 		    
             ]

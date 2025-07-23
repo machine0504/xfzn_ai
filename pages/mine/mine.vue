@@ -169,6 +169,12 @@
 						<text class="slot-box slot-text color-666 font-15">三方公司注册</text>
 					</template>
 				</uni-list-item>
+				<uni-list-item :ellipsis="1" link @click=" goThridInfo" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
+					<template v-slot:body>
+						<uni-icons type="person-filled" style="margin-right: 8px;"></uni-icons>
+						<text class="slot-box slot-text color-666 font-15">已注册三方公司信息</text>
+					</template>
+				</uni-list-item>
 <!-- 				<uni-list-item :ellipsis="1" link @click="goFace" v-if="grInfo.dwinfo.dwlb=='有房家庭'">
 					<template v-slot:body>
 						<uni-icons type="person-filled" style="margin-right: 8px;"></uni-icons>
@@ -306,6 +312,11 @@ export default {
 				url:'/pages/subPackages/thirdInstall/thirdInstall'
 			})
 		
+		},
+		goThridInfo(){
+			uni.navigateTo({
+				url:'/pages/subPackages/thirdInstallInfo/thirdInstallInfo'
+			})
 		},
 		goUnitInfo(){
 			uni.navigateTo({
