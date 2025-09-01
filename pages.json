@@ -106,6 +106,13 @@
 				}
 			},
 			{
+				"path": "km/index",
+				"style": {
+					"navigationBarTitleText": "微信支付",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
 				"path": "imgupload/imgupload",
 				"style": {
 					"navigationBarTitleText": "图像识别",
@@ -151,13 +158,6 @@
 				"path": "zf/ye",
 				"style": {
 					"navigationBarTitleText": "账户信息",
-					"enablePullDownRefresh": false
-				}
-			},
-			{
-				"path": "unitregister/list",
-				"style": {
-					"navigationBarTitleText": "列表信息",
 					"enablePullDownRefresh": false
 				}
 			},

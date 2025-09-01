@@ -14,7 +14,8 @@ export default {
 		"/pages/subPackages/feedback/feedback",
 		"/pages/subPackages/agreement/index",
 		"/pages/subPackages/calculator/calculator",
-		"/pages/subPackages/search/search"
+		"/pages/subPackages/search/search",
+		"/pages/subPackages/km/index"
 	],
 	//登录页
 	loginPage:"/pages/subPackages/login/authorize"

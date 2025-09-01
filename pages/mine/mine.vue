@@ -184,7 +184,7 @@
 				<uni-list-item :ellipsis="1" link @click="goBankInfo" v-if="grInfo.dwinfo.dwlb=='有房家庭'||grInfo.js=='法定代表人'||grInfo.js=='总负责人'">
 					<template v-slot:body>
 						<uni-icons type="gear-filled"></uni-icons>
-						<text class="slot-box slot-text color-666 font-15"  style="margin-left: 0">银行信息</text>
+						<text class="slot-box slot-text color-666 font-15">银行信息</text>
 					</template>
 				</uni-list-item>
 				<uni-list-item :ellipsis="1" link @click="goMyunit">
@@ -239,12 +239,6 @@
 					<template v-slot:body>
 						<uni-icons type="phone-filled" style="margin-right: 8px;"></uni-icons>
 						<text class="slot-box slot-text color-666 font-15">关于我们</text>
-					</template>
-				</uni-list-item>
-				<uni-list-item :ellipsis="1" link @click="goUnitInfo">
-					<template v-slot:body>
-						<uni-icons type="phone-filled" style="margin-right: 8px;"></uni-icons>
-						<text class="slot-box slot-text color-666 font-15">列表信息</text>
 					</template>
 				</uni-list-item>
 <!-- 				<uni-list-item :ellipsis="1" link @click="lxKf">
@@ -316,11 +310,6 @@ export default {
 		goThridInfo(){
 			uni.navigateTo({
 				url:'/pages/subPackages/thirdInstallInfo/thirdInstallInfo'
-			})
-		},
-		goUnitInfo(){
-			uni.navigateTo({
-				url:'/pages/subPackages/unitregister/list'
 			})
 		},
 		goModelChange(){

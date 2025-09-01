@@ -29,7 +29,7 @@ function requestFn(method,url,data,config){
 			var baseUrl='https://www.fangwinwin.com.cn:30999/iinew-ui'
 			console.log(5232,_this.$com.xcxName(),accountInfo)
 			if(_this.$com.xcxName()=='幸福智能'){
-				baseUrl='https://www.fangwinwin.com.cn:30999/iinew-ui'
+				baseUrl='https://www.fangwinwin.com.cn:30999/c-ui'
 			}else if(_this.$com.xcxName()=='胡撸萌宠'){
 				baseUrl='https://www.fangwinwin.com.cn:30999/hlmc-ui'
 			}		

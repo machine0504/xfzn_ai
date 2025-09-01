@@ -327,6 +327,18 @@ export default {
 			// 	await this.$com.wxLogin();
 			// }
 		// #endif
+		// this.$http.post('/sfzj/member/getBitsPackage',{
+		// 	pageNum:1,
+		// 	pageSize:15
+		// }).then(res=>{
+		// 	console.log(5556,res)
+		// 	this.$http.post('/sfzj/member/topupByBits',{
+		// 		ywbh:'',
+		// 		vipLevel:res[0]
+		// 	}).then(res1=>{
+		// 		console.log(res1)
+		// 	})
+		// })
 		
 	},
 	onUnload() {
