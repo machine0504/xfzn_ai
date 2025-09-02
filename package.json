@@ -16,5 +16,8 @@
             "前端组件",
             "通用组件"
         ]
+    },
+    "devDependencies": {
+        "node-sass": "^9.0.0"
     }
 }

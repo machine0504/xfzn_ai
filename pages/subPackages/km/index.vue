@@ -6,12 +6,16 @@
 	export default {
 		data() {
 			return {
-				ywbh: ''
+				ywbh: '',
+				dwxh: '',
+				grxh: ''
 			}
 		},
 		onLoad(option) {
 			if (option.ywbh) {
 				this.ywbh = option.ywbh
+				this.dwxh = option.dwxh
+				this.grxh = option.grxh
 			}
 		},
 		onShow() {
@@ -23,10 +27,13 @@
 						await this.$http.post('/zt/gr/getOpenidByJscode', {
 							code: loginRes.code
 						}).then(async res => {
+							console.log(1234567)
 							this.$http.post('/sfzj/member/payOrd', {
 								ywbh: this.ywbh,
 								zffs: 'wx',
-								openId: res.openid
+								openId: res.openid,
+								dwxh: this.dwxh,
+								grxh: this.grxh
 							}).then(res1 => {
 								uni.requestPayment({
 									provider: 'wxpay',
@@ -37,14 +44,14 @@
 									paySign: res1.extendInfo.paySign,
 									success: async ok => {
 										uni.showToast({
-											title:'支付成功',
-											icon:'success'
+											title: '支付成功',
+											icon: 'success'
 										})
 									},
 									fail: async fail => {
 										uni.showToast({
-											title:'支付成功',
-											icon:'fail'
+											title: '支付成功',
+											icon: 'fail'
 										})
 									}
 								})
