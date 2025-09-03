@@ -12,6 +12,7 @@
 			}
 		},
 		onLoad(option) {
+			console.log(366455,option)
 			if (option.ywbh) {
 				this.ywbh = option.ywbh
 				this.dwxh = option.dwxh
@@ -45,13 +46,23 @@
 									success: async ok => {
 										uni.showToast({
 											title: '支付成功',
-											icon: 'success'
+											icon: 'success',
+											success() {
+												uni.switchTab({
+													url:'/pages/index/index'
+												})
+											}
 										})
 									},
 									fail: async fail => {
 										uni.showToast({
-											title: '支付成功',
-											icon: 'fail'
+											title: '支付失败',
+											icon: 'fail',
+											success() {
+												uni.switchTab({
+													url:'/pages/index/index'
+												})
+											}
 										})
 									}
 								})
