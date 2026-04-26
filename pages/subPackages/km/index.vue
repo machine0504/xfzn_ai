@@ -13,6 +13,7 @@
 		},
 		onLoad(option) {
 			console.log(366455,option)
+			//通过dwxh grxh ywbh合并查询订单详情信息
 			if (option.ywbh) {
 				this.ywbh = option.ywbh
 				this.dwxh = option.dwxh
